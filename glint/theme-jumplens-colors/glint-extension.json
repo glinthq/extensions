@@ -1,0 +1,30 @@
+{
+  "id": "theme-jumplens-colors",
+  "name": "JumpLens Colors",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "JumpLens One Dark and JumpLens IDEA Dark.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "JumpLens One Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/onedark.json"
+      },
+      {
+        "label": "JumpLens IDEA Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/idea.json"
+      }
+    ]
+  }
+}

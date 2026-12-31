@@ -1,0 +1,31 @@
+{
+  "id": "theme-orange-robot",
+  "name": "Orange Robot",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Orange Robot and Orange Robot Paper.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "light",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Orange Robot",
+        "uiTheme": "vs-dark",
+        "path": "themes/orange-robot.json"
+      },
+      {
+        "label": "Orange Robot Paper",
+        "uiTheme": "vs",
+        "path": "themes/orange-robot-paper.json"
+      }
+    ]
+  }
+}

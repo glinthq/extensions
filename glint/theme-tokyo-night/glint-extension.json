@@ -1,0 +1,36 @@
+{
+  "id": "theme-tokyo-night",
+  "name": "Tokyo Night",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Tokyo Night, Tokyo Night Storm and Tokyo Night Light.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "light",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Tokyo Night",
+        "uiTheme": "vs-dark",
+        "path": "themes/tokyo-night.json"
+      },
+      {
+        "label": "Tokyo Night Storm",
+        "uiTheme": "vs-dark",
+        "path": "themes/tokyo-night-storm.json"
+      },
+      {
+        "label": "Tokyo Night Light",
+        "uiTheme": "vs",
+        "path": "themes/tokyo-night-light.json"
+      }
+    ]
+  }
+}

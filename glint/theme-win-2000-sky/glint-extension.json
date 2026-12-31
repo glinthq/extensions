@@ -1,0 +1,25 @@
+{
+  "id": "theme-win-2000-sky",
+  "name": "Win 2000 Sky",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Win 2000 Sky colors for the editor, interface and terminal.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "light",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Win 2000 Sky",
+        "uiTheme": "vs",
+        "path": "themes/service-pack-sky.json"
+      }
+    ]
+  }
+}

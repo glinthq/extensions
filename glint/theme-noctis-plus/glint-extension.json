@@ -1,0 +1,111 @@
+{
+  "id": "theme-noctis-plus",
+  "name": "Noctis Plus",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "18 dark and light variants of Noctis Plus for the editor, interface and terminal.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "light",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Noctis+ Lilac",
+        "uiTheme": "vs",
+        "path": "themes/lilac.json"
+      },
+      {
+        "label": "Noctis+ Lux",
+        "uiTheme": "vs",
+        "path": "themes/lux.json"
+      },
+      {
+        "label": "Noctis+ Hibernus",
+        "uiTheme": "vs",
+        "path": "themes/hibernus.json"
+      },
+      {
+        "label": "Noctis+ Rose",
+        "uiTheme": "vs",
+        "path": "themes/rose.json"
+      },
+      {
+        "label": "Noctis+ Verdant",
+        "uiTheme": "vs",
+        "path": "themes/verdant.json"
+      },
+      {
+        "label": "Noctis+ Amber",
+        "uiTheme": "vs",
+        "path": "themes/amber.json"
+      },
+      {
+        "label": "Noctis+ Slate",
+        "uiTheme": "vs",
+        "path": "themes/slate.json"
+      },
+      {
+        "label": "Noctis+ Coral",
+        "uiTheme": "vs",
+        "path": "themes/coral.json"
+      },
+      {
+        "label": "Noctis+ Teal",
+        "uiTheme": "vs",
+        "path": "themes/teal.json"
+      },
+      {
+        "label": "Noctis+ Copper",
+        "uiTheme": "vs",
+        "path": "themes/copper.json"
+      },
+      {
+        "label": "Noctis+",
+        "uiTheme": "vs-dark",
+        "path": "themes/noctis.json"
+      },
+      {
+        "label": "Noctis+ Azureus",
+        "uiTheme": "vs-dark",
+        "path": "themes/azureus.json"
+      },
+      {
+        "label": "Noctis+ Bordo",
+        "uiTheme": "vs-dark",
+        "path": "themes/bordo.json"
+      },
+      {
+        "label": "Noctis+ Obscuro",
+        "uiTheme": "vs-dark",
+        "path": "themes/obscuro.json"
+      },
+      {
+        "label": "Noctis+ Sereno",
+        "uiTheme": "vs-dark",
+        "path": "themes/sereno.json"
+      },
+      {
+        "label": "Noctis+ Uva",
+        "uiTheme": "vs-dark",
+        "path": "themes/uva.json"
+      },
+      {
+        "label": "Noctis+ Viola",
+        "uiTheme": "vs-dark",
+        "path": "themes/viola.json"
+      },
+      {
+        "label": "Noctis+ Minimus",
+        "uiTheme": "vs-dark",
+        "path": "themes/minimus.json"
+      }
+    ]
+  }
+}

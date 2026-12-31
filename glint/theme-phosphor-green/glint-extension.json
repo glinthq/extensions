@@ -1,0 +1,25 @@
+{
+  "id": "theme-phosphor-green",
+  "name": "Phosphor Green",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Phosphor Green colors for the editor, interface and terminal.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Phosphor Green",
+        "uiTheme": "vs-dark",
+        "path": "themes/phosphor-green.json"
+      }
+    ]
+  }
+}

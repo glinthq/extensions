@@ -1,0 +1,25 @@
+{
+  "id": "theme-arc-blueberry",
+  "name": "Arc Blueberry",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Arc Blueberry colors for the editor, interface and terminal.",
+  "license": "GPL-3.0-only",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Arc Blueberry",
+        "uiTheme": "vs-dark",
+        "path": "themes/arc-blueberry.json"
+      }
+    ]
+  }
+}

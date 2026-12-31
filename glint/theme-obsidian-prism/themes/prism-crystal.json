@@ -1,0 +1,227 @@
+{
+  "name": "Obsidian Prism · 白昼冷晶 (Daylight Crystal)",
+  "type": "light",
+  "colors": {
+    "foreground": "#334155",
+    "descriptionForeground": "#4b5b73",
+    "disabledForeground": "#7c8290",
+    "sideBar.background": "#e8eef6",
+    "sideBar.foreground": "#334155",
+    "sideBar.border": "#d0d6e0",
+    "titleBar.activeBackground": "#f4f7fb",
+    "editorGroupHeader.tabsBackground": "#e8eef6",
+    "activityBar.background": "#e8eef6",
+    "editorWidget.background": "#ffffff",
+    "editorWidget.border": "#dbdee4",
+    "input.border": "#d2d6dc",
+    "focusBorder": "#2563eb",
+    "activityBarBadge.background": "#2563eb",
+    "button.background": "#2563eb",
+    "button.foreground": "#ffffff",
+    "list.activeSelectionBackground": "#d5dbe4",
+    "list.inactiveSelectionBackground": "#d5dbe4c4",
+    "list.hoverBackground": "#0f172a11",
+    "list.focusBackground": "#d5dbe4",
+    "list.highlightForeground": "#1d4ed8",
+    "editor.background": "#fdfdfe",
+    "editor.foreground": "#0f172a",
+    "editorGutter.background": "#fdfdfe",
+    "editorLineNumber.foreground": "#4b5b73",
+    "editorLineNumber.activeForeground": "#0f172a",
+    "editor.lineHighlightBackground": "#0f172a0b",
+    "editorCursor.foreground": "#2563eb",
+    "editor.selectionBackground": "#2563eb38",
+    "editor.inactiveSelectionBackground": "#cedbfa99",
+    "editor.wordHighlightBackground": "#2563eb24",
+    "editor.findMatchHighlightBackground": "#2563eb38",
+    "editor.findMatchBackground": "#2563eb61",
+    "editorBracketMatch.background": "#2563eb38",
+    "editorIndentGuide.background1": "#0f172a1f",
+    "editorIndentGuide.activeBackground1": "#0f172a4a",
+    "editorWhitespace.foreground": "#0f172a42",
+    "editorInlayHint.foreground": "#4b5b73",
+    "scrollbarSlider.background": "#0f172a30",
+    "scrollbarSlider.hoverBackground": "#0f172a57",
+    "gitDecoration.addedResourceForeground": "#059669",
+    "gitDecoration.modifiedResourceForeground": "#2563eb",
+    "gitDecoration.deletedResourceForeground": "#dc2626",
+    "gitDecoration.untrackedResourceForeground": "#0d9488",
+    "gitDecoration.ignoredResourceForeground": "#637389",
+    "gitDecoration.conflictingResourceForeground": "#2563eb",
+    "editorError.foreground": "#dc2626",
+    "editorWarning.foreground": "#2563eb",
+    "editorInfo.foreground": "#2563eb",
+    "editorHint.foreground": "#1c5f86",
+    "testing.iconPassed": "#059669",
+    "terminal.background": "#edf2f9",
+    "terminal.foreground": "#0f172a",
+    "terminalCursor.foreground": "#2563eb",
+    "terminal.selectionBackground": "#c9d8f6",
+    "terminal.ansiBlack": "#0f172a",
+    "terminal.ansiBrightBlack": "#4b5b73",
+    "terminal.ansiRed": "#d22526",
+    "terminal.ansiBrightRed": "#9e1b1b",
+    "terminal.ansiGreen": "#077b5c",
+    "terminal.ansiBrightGreen": "#046c4c",
+    "terminal.ansiYellow": "#a05c10",
+    "terminal.ansiBrightYellow": "#834b0b",
+    "terminal.ansiBlue": "#2563eb",
+    "terminal.ansiBrightBlue": "#1d4ed8",
+    "terminal.ansiMagenta": "#6a3fb8",
+    "terminal.ansiBrightMagenta": "#51308c",
+    "terminal.ansiCyan": "#1c5f86",
+    "terminal.ansiBrightCyan": "#154866",
+    "terminal.ansiWhite": "#e9eff8",
+    "terminal.ansiBrightWhite": "#0f172a",
+    "diffEditor.insertedLineBackground": "#dcfce7",
+    "diffEditor.insertedTextBackground": "#bbf7d0",
+    "diffEditor.removedLineBackground": "#fee2e2",
+    "diffEditor.removedTextBackground": "#fecaca"
+  },
+  "tokenColors": [
+    {
+      "scope": [
+        "comment",
+        "punctuation.definition.comment"
+      ],
+      "settings": {
+        "foreground": "#4b5b73",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "scope": [
+        "keyword",
+        "storage.type",
+        "storage.modifier",
+        "variable.language"
+      ],
+      "settings": {
+        "foreground": "#1f4fae"
+      }
+    },
+    {
+      "scope": [
+        "keyword.operator",
+        "punctuation"
+      ],
+      "settings": {
+        "foreground": "#5c5c68"
+      }
+    },
+    {
+      "scope": [
+        "string",
+        "punctuation.definition.string",
+        "markup.inline.raw",
+        "markup.raw"
+      ],
+      "settings": {
+        "foreground": "#1c6b47"
+      }
+    },
+    {
+      "scope": [
+        "constant.numeric",
+        "constant.language",
+        "constant.character.escape"
+      ],
+      "settings": {
+        "foreground": "#9a5a08"
+      }
+    },
+    {
+      "scope": [
+        "entity.name.function",
+        "support.function",
+        "meta.function-call"
+      ],
+      "settings": {
+        "foreground": "#6a3fb8"
+      }
+    },
+    {
+      "scope": [
+        "entity.name.type",
+        "entity.name.class",
+        "support.type",
+        "support.class",
+        "variable.other.property"
+      ],
+      "settings": {
+        "foreground": "#1c5f86"
+      }
+    },
+    {
+      "scope": [
+        "variable",
+        "entity.name.tag"
+      ],
+      "settings": {
+        "foreground": "#0f172a"
+      }
+    },
+    {
+      "scope": [
+        "markup.heading",
+        "entity.name.section"
+      ],
+      "settings": {
+        "foreground": "#1d4ed8",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "scope": [
+        "markup.underline.link",
+        "string.other.link"
+      ],
+      "settings": {
+        "foreground": "#1d4ed8",
+        "fontStyle": "underline"
+      }
+    },
+    {
+      "scope": [
+        "markup.inserted"
+      ],
+      "settings": {
+        "foreground": "#087056"
+      }
+    },
+    {
+      "scope": [
+        "markup.deleted"
+      ],
+      "settings": {
+        "foreground": "#9e2227"
+      }
+    },
+    {
+      "scope": [
+        "markup.bold"
+      ],
+      "settings": {
+        "foreground": "#0f172a",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "scope": [
+        "markup.italic"
+      ],
+      "settings": {
+        "foreground": "#0f172a",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "scope": [
+        "entity.other.attribute-name"
+      ],
+      "settings": {
+        "foreground": "#0f172a"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "theme-monokai",
+  "name": "Monokai",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Monokai and Monokai (VS Code).",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Monokai",
+        "uiTheme": "vs-dark",
+        "path": "themes/monokai.json"
+      },
+      {
+        "label": "Monokai (VS Code)",
+        "uiTheme": "vs-dark",
+        "path": "themes/monokai-vscode.json"
+      }
+    ]
+  }
+}

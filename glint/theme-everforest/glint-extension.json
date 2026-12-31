@@ -1,0 +1,51 @@
+{
+  "id": "theme-everforest",
+  "name": "Everforest",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "6 dark and light variants of Everforest for the editor, interface and terminal.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "light",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Everforest Dark Hard",
+        "uiTheme": "vs-dark",
+        "path": "themes/everforest-dark-hard.json"
+      },
+      {
+        "label": "Everforest Dark Medium",
+        "uiTheme": "vs-dark",
+        "path": "themes/everforest-dark-medium.json"
+      },
+      {
+        "label": "Everforest Dark Soft",
+        "uiTheme": "vs-dark",
+        "path": "themes/everforest-dark-soft.json"
+      },
+      {
+        "label": "Everforest Light Hard",
+        "uiTheme": "vs",
+        "path": "themes/everforest-light-hard.json"
+      },
+      {
+        "label": "Everforest Light Medium",
+        "uiTheme": "vs",
+        "path": "themes/everforest-light-medium.json"
+      },
+      {
+        "label": "Everforest Light Soft",
+        "uiTheme": "vs",
+        "path": "themes/everforest-light-soft.json"
+      }
+    ]
+  }
+}

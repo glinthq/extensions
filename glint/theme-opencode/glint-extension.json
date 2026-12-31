@@ -1,0 +1,30 @@
+{
+  "id": "theme-opencode",
+  "name": "OpenCode",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "OpenCode New Dark and OpenCode Classic Dark.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "OpenCode New Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/opencode-new-dark.json"
+      },
+      {
+        "label": "OpenCode Classic Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/opencode-classic-dark.json"
+      }
+    ]
+  }
+}

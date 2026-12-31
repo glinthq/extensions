@@ -1,0 +1,31 @@
+{
+  "id": "theme-claude-paper",
+  "name": "Claude Paper",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Claude Paper · 素宣 and Claude Paper · 松烟.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "light",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Claude Paper · 素宣",
+        "uiTheme": "vs",
+        "path": "themes/claude-paper-light.json"
+      },
+      {
+        "label": "Claude Paper · 松烟",
+        "uiTheme": "vs-dark",
+        "path": "themes/claude-paper-dark.json"
+      }
+    ]
+  }
+}

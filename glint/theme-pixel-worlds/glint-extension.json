@@ -1,0 +1,90 @@
+{
+  "id": "theme-pixel-worlds",
+  "name": "Pixel Worlds",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "14 dark variants of Pixel Worlds for the editor, interface and terminal.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Pixel Orbit",
+        "uiTheme": "vs-dark",
+        "path": "themes/pixel-orbit-dark.json"
+      },
+      {
+        "label": "UFOdventure",
+        "uiTheme": "vs-dark",
+        "path": "themes/ufo.json"
+      },
+      {
+        "label": "Luciferno",
+        "uiTheme": "vs-dark",
+        "path": "themes/hell.json"
+      },
+      {
+        "label": "SnakeIt",
+        "uiTheme": "vs-dark",
+        "path": "themes/snake.json"
+      },
+      {
+        "label": "Swamp",
+        "uiTheme": "vs-dark",
+        "path": "themes/swamp.json"
+      },
+      {
+        "label": "Midnight Forest",
+        "uiTheme": "vs-dark",
+        "path": "themes/forest.json"
+      },
+      {
+        "label": "Aurora",
+        "uiTheme": "vs-dark",
+        "path": "themes/aurora.json"
+      },
+      {
+        "label": "Ocean Dreams",
+        "uiTheme": "vs-dark",
+        "path": "themes/ocean.json"
+      },
+      {
+        "label": "Sakura",
+        "uiTheme": "vs-dark",
+        "path": "themes/petals.json"
+      },
+      {
+        "label": "Tokyo Midnight",
+        "uiTheme": "vs-dark",
+        "path": "themes/tokyo.json"
+      },
+      {
+        "label": "Synthwave",
+        "uiTheme": "vs-dark",
+        "path": "themes/road.json"
+      },
+      {
+        "label": "Noon Swing",
+        "uiTheme": "vs-dark",
+        "path": "themes/swing.json"
+      },
+      {
+        "label": "Aquarium",
+        "uiTheme": "vs-dark",
+        "path": "themes/aquarium.json"
+      },
+      {
+        "label": "Catnap",
+        "uiTheme": "vs-dark",
+        "path": "themes/purr.json"
+      }
+    ]
+  }
+}

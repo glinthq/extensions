@@ -1,0 +1,236 @@
+{
+  "name": "GitHub Light (Jinja)",
+  "type": "light",
+  "colors": {
+    "foreground": "#1f2328",
+    "descriptionForeground": "#67696d",
+    "disabledForeground": "#8f9194",
+    "sideBar.background": "#ffffff",
+    "sideBar.foreground": "#1f2328",
+    "sideBar.border": "#1f232826",
+    "titleBar.activeBackground": "#ffffff",
+    "editorGroupHeader.tabsBackground": "#ffffff",
+    "activityBar.background": "#ffffff",
+    "editorWidget.background": "#ffffff",
+    "editorWidget.border": "#1f232826",
+    "input.border": "#1f232826",
+    "focusBorder": "#0969da",
+    "activityBarBadge.background": "#0969da",
+    "button.background": "#0969da",
+    "button.foreground": "#ffffff",
+    "list.activeSelectionBackground": "#0969da33",
+    "list.inactiveSelectionBackground": "#cee1f8c4",
+    "list.hoverBackground": "#1f232811",
+    "list.focusBackground": "#0969da33",
+    "list.highlightForeground": "#0969da",
+    "editor.background": "#ffffff",
+    "editor.foreground": "#1f2328",
+    "editorGutter.background": "#ffffff",
+    "editorLineNumber.foreground": "#8b8d8f",
+    "editorLineNumber.activeForeground": "#1f2328",
+    "editor.lineHighlightBackground": "#1f23280b",
+    "editorCursor.foreground": "#0969da",
+    "editor.selectionBackground": "#0969da45",
+    "editor.inactiveSelectionBackground": "#bcd6f599",
+    "editor.wordHighlightBackground": "#0969da24",
+    "editor.findMatchHighlightBackground": "#0550ae38",
+    "editor.findMatchBackground": "#0550ae61",
+    "editorBracketMatch.background": "#0969da38",
+    "editorIndentGuide.background1": "#1f23281f",
+    "editorIndentGuide.activeBackground1": "#1f23284a",
+    "editorWhitespace.foreground": "#1f232842",
+    "editorInlayHint.foreground": "#67696d",
+    "scrollbarSlider.background": "#1f232830",
+    "scrollbarSlider.hoverBackground": "#1f232857",
+    "gitDecoration.addedResourceForeground": "#0a3069",
+    "gitDecoration.modifiedResourceForeground": "#0550ae",
+    "gitDecoration.deletedResourceForeground": "#b52b47",
+    "gitDecoration.untrackedResourceForeground": "#0a3069",
+    "gitDecoration.ignoredResourceForeground": "#67696d",
+    "gitDecoration.conflictingResourceForeground": "#0550ae",
+    "editorError.foreground": "#b52b47",
+    "editorWarning.foreground": "#0550ae",
+    "editorInfo.foreground": "#6639ba",
+    "editorHint.foreground": "#953800",
+    "testing.iconPassed": "#0a3069",
+    "terminal.background": "#ffffff",
+    "terminal.foreground": "#1f2328",
+    "terminalCursor.foreground": "#0969da",
+    "terminal.selectionBackground": "#0969da45",
+    "terminal.ansiBlack": "#525763",
+    "terminal.ansiBrightBlack": "#42464f",
+    "terminal.ansiRed": "#b52b47",
+    "terminal.ansiBrightRed": "#912239",
+    "terminal.ansiGreen": "#0a3069",
+    "terminal.ansiBrightGreen": "#082654",
+    "terminal.ansiYellow": "#0550ae",
+    "terminal.ansiBrightYellow": "#04408b",
+    "terminal.ansiBlue": "#6639ba",
+    "terminal.ansiBrightBlue": "#522e95",
+    "terminal.ansiMagenta": "#cf222e",
+    "terminal.ansiBrightMagenta": "#a61b25",
+    "terminal.ansiCyan": "#953800",
+    "terminal.ansiBrightCyan": "#772d00",
+    "terminal.ansiWhite": "#b0b6bf",
+    "terminal.ansiBrightWhite": "#8d9299",
+    "diffEditor.insertedLineBackground": "#0a306921",
+    "diffEditor.insertedTextBackground": "#0a306942",
+    "diffEditor.removedLineBackground": "#b52b4721",
+    "diffEditor.removedTextBackground": "#b52b4742"
+  },
+  "tokenColors": [
+    {
+      "scope": [
+        "comment"
+      ],
+      "settings": {
+        "foreground": "#6e7781",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "scope": [
+        "keyword",
+        "storage",
+        "constant.language",
+        "variable.language"
+      ],
+      "settings": {
+        "foreground": "#cf222e"
+      }
+    },
+    {
+      "scope": [
+        "keyword.control"
+      ],
+      "settings": {
+        "foreground": "#8250df"
+      }
+    },
+    {
+      "scope": [
+        "keyword.operator"
+      ],
+      "settings": {
+        "foreground": "#cf222e"
+      }
+    },
+    {
+      "scope": [
+        "support.variable",
+        "variable.parameter"
+      ],
+      "settings": {
+        "foreground": "#0550ae"
+      }
+    },
+    {
+      "scope": [
+        "entity.name.type",
+        "support.type",
+        "support.class"
+      ],
+      "settings": {
+        "foreground": "#953800"
+      }
+    },
+    {
+      "scope": [
+        "entity.name.function",
+        "support.function",
+        "meta.decorator"
+      ],
+      "settings": {
+        "foreground": "#6639ba"
+      }
+    },
+    {
+      "scope": [
+        "string",
+        "markup.inline.raw"
+      ],
+      "settings": {
+        "foreground": "#0a3069"
+      }
+    },
+    {
+      "scope": [
+        "constant.character.escape",
+        "string.regexp"
+      ],
+      "settings": {
+        "foreground": "#116329"
+      }
+    },
+    {
+      "scope": [
+        "constant.numeric",
+        "constant"
+      ],
+      "settings": {
+        "foreground": "#0550ae"
+      }
+    },
+    {
+      "scope": [
+        "entity.name.tag",
+        "markup.heading"
+      ],
+      "settings": {
+        "foreground": "#116329"
+      }
+    },
+    {
+      "scope": [
+        "entity.other.attribute-name"
+      ],
+      "settings": {
+        "foreground": "#0550ae",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "scope": [
+        "support.type.property-name"
+      ],
+      "settings": {
+        "foreground": "#0550ae"
+      }
+    },
+    {
+      "scope": [
+        "markup.underline.link"
+      ],
+      "settings": {
+        "foreground": "#0969da",
+        "fontStyle": "underline"
+      }
+    },
+    {
+      "scope": [
+        "invalid"
+      ],
+      "settings": {
+        "foreground": "#82071e"
+      }
+    },
+    {
+      "scope": [
+        "variable.other.readwrite",
+        "punctuation.separator.delimiter"
+      ],
+      "settings": {
+        "foreground": "#1f2328"
+      }
+    },
+    {
+      "scope": [
+        "variable.other.property",
+        "variable.other.constant"
+      ],
+      "settings": {
+        "foreground": "#0550ae"
+      }
+    }
+  ]
+}

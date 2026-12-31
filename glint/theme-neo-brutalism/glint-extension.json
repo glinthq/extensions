@@ -1,0 +1,76 @@
+{
+  "id": "theme-neo-brutalism",
+  "name": "Neo Brutalism",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "11 dark and light variants of Neo Brutalism for the editor, interface and terminal.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "light",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Brutal Yellow",
+        "uiTheme": "vs",
+        "path": "themes/neo-brutalism-paper-yellow.json"
+      },
+      {
+        "label": "Brutal Yellow Frame",
+        "uiTheme": "vs",
+        "path": "themes/neo-brutalism-signal-yellow.json"
+      },
+      {
+        "label": "Brutal Dark Yellow",
+        "uiTheme": "vs-dark",
+        "path": "themes/neo-brutalism-dark-yellow.json"
+      },
+      {
+        "label": "Brutal Mint",
+        "uiTheme": "vs",
+        "path": "themes/neo-brutalism-paper-mint.json"
+      },
+      {
+        "label": "Brutal Dark Mint",
+        "uiTheme": "vs-dark",
+        "path": "themes/neo-brutalism-dark-mint.json"
+      },
+      {
+        "label": "Brutal Sky",
+        "uiTheme": "vs",
+        "path": "themes/neo-brutalism-paper-sky.json"
+      },
+      {
+        "label": "Brutal Dark Sky",
+        "uiTheme": "vs-dark",
+        "path": "themes/neo-brutalism-dark-sky.json"
+      },
+      {
+        "label": "Brutal Coral",
+        "uiTheme": "vs",
+        "path": "themes/neo-brutalism-paper-coral.json"
+      },
+      {
+        "label": "Brutal Dark Coral",
+        "uiTheme": "vs-dark",
+        "path": "themes/neo-brutalism-dark-coral.json"
+      },
+      {
+        "label": "Brutal Lavender",
+        "uiTheme": "vs",
+        "path": "themes/neo-brutalism-paper-lavender.json"
+      },
+      {
+        "label": "Brutal Dark Lavender",
+        "uiTheme": "vs-dark",
+        "path": "themes/neo-brutalism-dark-lavender.json"
+      }
+    ]
+  }
+}

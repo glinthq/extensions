@@ -1,0 +1,25 @@
+{
+  "id": "theme-cursor-dark",
+  "name": "Cursor Dark",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Cursor Dark colors for the editor, interface and terminal.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Cursor Dark (unofficial)",
+        "uiTheme": "vs-dark",
+        "path": "themes/cursor-dark.json"
+      }
+    ]
+  }
+}

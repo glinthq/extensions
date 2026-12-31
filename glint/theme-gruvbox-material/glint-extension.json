@@ -1,0 +1,31 @@
+{
+  "id": "theme-gruvbox-material",
+  "name": "Gruvbox Material",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Gruvbox Material Dark Medium and Gruvbox Material Light Medium.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "light",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Gruvbox Material Dark Medium",
+        "uiTheme": "vs-dark",
+        "path": "themes/gruvbox-material-dark-medium.json"
+      },
+      {
+        "label": "Gruvbox Material Light Medium",
+        "uiTheme": "vs",
+        "path": "themes/gruvbox-material-light-medium.json"
+      }
+    ]
+  }
+}

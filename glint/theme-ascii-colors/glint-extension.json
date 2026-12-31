@@ -1,0 +1,141 @@
+{
+  "id": "theme-ascii-colors",
+  "name": "ASCII Colors",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "24 dark and light variants of ASCII Colors for the editor, interface and terminal.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "light",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "ASCII · Coral Sunburst",
+        "uiTheme": "vs-dark",
+        "path": "themes/coral-sunburst.json"
+      },
+      {
+        "label": "ASCII · Cloud Drift",
+        "uiTheme": "vs-dark",
+        "path": "themes/cloud-drift.json"
+      },
+      {
+        "label": "ASCII · Honu Lagoon",
+        "uiTheme": "vs-dark",
+        "path": "themes/honu-lagoon.json"
+      },
+      {
+        "label": "ASCII · Koi Pond",
+        "uiTheme": "vs-dark",
+        "path": "themes/koi-pond.json"
+      },
+      {
+        "label": "ASCII · Jellyfish",
+        "uiTheme": "vs-dark",
+        "path": "themes/jellyfish.json"
+      },
+      {
+        "label": "ASCII · Paper Boats",
+        "uiTheme": "vs-dark",
+        "path": "themes/paper-boats.json"
+      },
+      {
+        "label": "ASCII · Fireflies",
+        "uiTheme": "vs-dark",
+        "path": "themes/fireflies.json"
+      },
+      {
+        "label": "ASCII · Moonlit",
+        "uiTheme": "vs-dark",
+        "path": "themes/moonlit.json"
+      },
+      {
+        "label": "ASCII · Aurora",
+        "uiTheme": "vs-dark",
+        "path": "themes/aurora.json"
+      },
+      {
+        "label": "ASCII · Neon City",
+        "uiTheme": "vs-dark",
+        "path": "themes/neon-city.json"
+      },
+      {
+        "label": "ASCII · Rainy Window",
+        "uiTheme": "vs-dark",
+        "path": "themes/rainy-window.json"
+      },
+      {
+        "label": "ASCII · Coral Reef",
+        "uiTheme": "vs-dark",
+        "path": "themes/coral-reef.json"
+      },
+      {
+        "label": "ASCII · Snowfall Cabin",
+        "uiTheme": "vs-dark",
+        "path": "themes/snowfall-cabin.json"
+      },
+      {
+        "label": "ASCII · Cherry Blossom",
+        "uiTheme": "vs",
+        "path": "themes/cherry-blossom.json"
+      },
+      {
+        "label": "ASCII · Việt Nam",
+        "uiTheme": "vs-dark",
+        "path": "themes/viet-nam.json"
+      },
+      {
+        "label": "ASCII · Night Train",
+        "uiTheme": "vs-dark",
+        "path": "themes/night-train.json"
+      },
+      {
+        "label": "ASCII · Windmill Meadow",
+        "uiTheme": "vs",
+        "path": "themes/windmill-meadow.json"
+      },
+      {
+        "label": "ASCII · Zen Garden",
+        "uiTheme": "vs",
+        "path": "themes/zen-garden.json"
+      },
+      {
+        "label": "ASCII · Hot Air Balloons",
+        "uiTheme": "vs",
+        "path": "themes/hot-air-balloons.json"
+      },
+      {
+        "label": "ASCII · Lemon Café",
+        "uiTheme": "vs",
+        "path": "themes/lemon-cafe.json"
+      },
+      {
+        "label": "ASCII · Santa Flight",
+        "uiTheme": "vs-dark",
+        "path": "themes/santa-flight.json"
+      },
+      {
+        "label": "ASCII · Christmas.exe",
+        "uiTheme": "vs-dark",
+        "path": "themes/christmas-exe.json"
+      },
+      {
+        "label": "ASCII · Four Seasons",
+        "uiTheme": "vs-dark",
+        "path": "themes/four-seasons.json"
+      },
+      {
+        "label": "ASCII · Helios Orrery",
+        "uiTheme": "vs-dark",
+        "path": "themes/helios-orrery.json"
+      }
+    ]
+  }
+}

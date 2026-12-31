@@ -1,0 +1,41 @@
+{
+  "id": "theme-intellij-new-ui",
+  "name": "IntelliJ New UI",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "IntelliJ New UI Dark, IntelliJ New UI Light, IntelliJ Islands Dark and IntelliJ Islands Light.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "light",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "IntelliJ New UI Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/new-ui-dark.json"
+      },
+      {
+        "label": "IntelliJ New UI Light",
+        "uiTheme": "vs",
+        "path": "themes/new-ui-light.json"
+      },
+      {
+        "label": "IntelliJ Islands Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/islands-dark.json"
+      },
+      {
+        "label": "IntelliJ Islands Light",
+        "uiTheme": "vs",
+        "path": "themes/islands-light.json"
+      }
+    ]
+  }
+}

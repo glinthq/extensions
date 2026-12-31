@@ -1,0 +1,71 @@
+{
+  "id": "theme-dither-glass",
+  "name": "Dither Glass",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "10 dark and light variants of Dither Glass for the editor, interface and terminal.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "light",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Dither Glass — Violet",
+        "uiTheme": "vs-dark",
+        "path": "themes/dither-glass-dark.json"
+      },
+      {
+        "label": "Dither Glass — Cyan",
+        "uiTheme": "vs-dark",
+        "path": "themes/dither-glass-cyan.json"
+      },
+      {
+        "label": "Dither Glass — Pink",
+        "uiTheme": "vs-dark",
+        "path": "themes/dither-glass-pink.json"
+      },
+      {
+        "label": "Dither Glass — Amber",
+        "uiTheme": "vs-dark",
+        "path": "themes/dither-glass-amber.json"
+      },
+      {
+        "label": "Dither Glass — Ice",
+        "uiTheme": "vs-dark",
+        "path": "themes/dither-glass-ice.json"
+      },
+      {
+        "label": "Dither Glass Light — Violet",
+        "uiTheme": "vs",
+        "path": "themes/dither-glass-light-violet.json"
+      },
+      {
+        "label": "Dither Glass Light — Cyan",
+        "uiTheme": "vs",
+        "path": "themes/dither-glass-light-cyan.json"
+      },
+      {
+        "label": "Dither Glass Light — Pink",
+        "uiTheme": "vs",
+        "path": "themes/dither-glass-light-pink.json"
+      },
+      {
+        "label": "Dither Glass Light — Amber",
+        "uiTheme": "vs",
+        "path": "themes/dither-glass-light-amber.json"
+      },
+      {
+        "label": "Dither Glass Light — Ice",
+        "uiTheme": "vs",
+        "path": "themes/dither-glass-light-ice.json"
+      }
+    ]
+  }
+}

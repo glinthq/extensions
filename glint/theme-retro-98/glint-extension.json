@@ -1,0 +1,36 @@
+{
+  "id": "theme-retro-98",
+  "name": "Retro 98",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Retro 98, Retro 98 Night and Retro 98 Blue Editor.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "light",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Retro 98",
+        "uiTheme": "vs",
+        "path": "themes/retro-98-theme-retro.json"
+      },
+      {
+        "label": "Retro 98 Night",
+        "uiTheme": "vs-dark",
+        "path": "themes/retro-98-theme-retro-dark.json"
+      },
+      {
+        "label": "Retro 98 Blue Editor",
+        "uiTheme": "vs-dark",
+        "path": "themes/retro-98-theme-blue-editor.json"
+      }
+    ]
+  }
+}

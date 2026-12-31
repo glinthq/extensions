@@ -1,0 +1,31 @@
+{
+  "id": "theme-borderless-mono",
+  "name": "Borderless Mono",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Borderless Mono Dark and Borderless Mono Light.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "light",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Borderless Mono Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/borderless-mono-dark.json"
+      },
+      {
+        "label": "Borderless Mono Light",
+        "uiTheme": "vs",
+        "path": "themes/borderless-mono-light.json"
+      }
+    ]
+  }
+}

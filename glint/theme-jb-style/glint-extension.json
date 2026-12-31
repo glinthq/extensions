@@ -1,0 +1,36 @@
+{
+  "id": "theme-jb-style",
+  "name": "JB Style",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Islands Dark (JetBrains-style), Dark (JetBrains-style) and Islands Light (JetBrains-style).",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "light",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Islands Dark (JetBrains-style)",
+        "uiTheme": "vs-dark",
+        "path": "themes/islands-dark.json"
+      },
+      {
+        "label": "Dark (JetBrains-style)",
+        "uiTheme": "vs-dark",
+        "path": "themes/dark.json"
+      },
+      {
+        "label": "Islands Light (JetBrains-style)",
+        "uiTheme": "vs",
+        "path": "themes/islands-light.json"
+      }
+    ]
+  }
+}

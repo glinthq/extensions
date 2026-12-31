@@ -1,0 +1,31 @@
+{
+  "id": "theme-moonlit-aurora",
+  "name": "Moonlit Aurora",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Moonlit Aurora Dark（夜光） and Moonlit Aurora Light（昼波）.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "light",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Moonlit Aurora Dark（夜光）",
+        "uiTheme": "vs-dark",
+        "path": "themes/moonlit-aurora-dark.json"
+      },
+      {
+        "label": "Moonlit Aurora Light（昼波）",
+        "uiTheme": "vs",
+        "path": "themes/moonlit-aurora-light.json"
+      }
+    ]
+  }
+}

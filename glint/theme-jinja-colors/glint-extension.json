@@ -1,0 +1,51 @@
+{
+  "id": "theme-jinja-colors",
+  "name": "Jinja Colors",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "6 dark and light variants of Jinja Colors for the editor, interface and terminal.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "light",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "One Dark (Jinja)",
+        "uiTheme": "vs-dark",
+        "path": "themes/one-dark.json"
+      },
+      {
+        "label": "Dracula (Jinja)",
+        "uiTheme": "vs-dark",
+        "path": "themes/dracula.json"
+      },
+      {
+        "label": "Monokai (Jinja)",
+        "uiTheme": "vs-dark",
+        "path": "themes/monokai.json"
+      },
+      {
+        "label": "Nord (Jinja)",
+        "uiTheme": "vs-dark",
+        "path": "themes/nord.json"
+      },
+      {
+        "label": "GitHub Light (Jinja)",
+        "uiTheme": "vs",
+        "path": "themes/github-light.json"
+      },
+      {
+        "label": "Solarized Light (Jinja)",
+        "uiTheme": "vs",
+        "path": "themes/solarized-light.json"
+      }
+    ]
+  }
+}

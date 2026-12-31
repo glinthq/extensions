@@ -1,0 +1,36 @@
+{
+  "id": "theme-kanagawa",
+  "name": "Kanagawa",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Kanagawa Wave, Kanagawa Dragon and Kanagawa Lotus.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "light",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Kanagawa Wave",
+        "uiTheme": "vs-dark",
+        "path": "themes/kanagawa-wave.json"
+      },
+      {
+        "label": "Kanagawa Dragon",
+        "uiTheme": "vs-dark",
+        "path": "themes/kanagawa-dragon.json"
+      },
+      {
+        "label": "Kanagawa Lotus",
+        "uiTheme": "vs",
+        "path": "themes/kanagawa-lotus.json"
+      }
+    ]
+  }
+}

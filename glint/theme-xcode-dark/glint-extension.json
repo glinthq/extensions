@@ -1,0 +1,25 @@
+{
+  "id": "theme-xcode-dark",
+  "name": "Xcode Dark",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Xcode Dark colors for the editor, interface and terminal.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Xcode Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/xcode-dark.json"
+      }
+    ]
+  }
+}
