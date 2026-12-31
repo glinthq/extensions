@@ -8,7 +8,7 @@ Its first contents came from `infra/extensions-registry/` in
 [Glint's repository](https://github.com/glinthq/glint), which keeps a copy for its tests.
 
 ```text
-glint/<id>/glint-extension.json   the team's own extensions, in full ("by Glint")
+glint/<id>/                       the team's own extensions, in full ("by Glint")
 entries/<id>.json                 everyone else's: where the source is
 api/                              the crate extensions with code are written with (glint-extension-api)
 examples/<id>/                    two extensions with code to start from; checked, never published

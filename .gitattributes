@@ -1,2 +1,5 @@
 # Glint reads comments in a manifest. GitHub takes .json for JSON that has none, and shows them in red.
 glint-extension.json linguist-language=JSON-with-Comments
+# Crates of others, changed by Glint: GLINT.md in each says what and why.
+glint/excalidraw/excalidraw-render/** linguist-vendored
+glint/excalidraw/excalidraw-render-fonts/** linguist-vendored
