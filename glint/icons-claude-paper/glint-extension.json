@@ -1,0 +1,25 @@
+{
+  "id": "icons-claude-paper",
+  "name": "Claude Paper Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "458 file and folder icons for 357 file extensions and 147 file names.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-claude-paper",
+        "label": "Claude Paper Icons",
+        "path": "icons-claude-paper.json"
+      }
+    ]
+  }
+}

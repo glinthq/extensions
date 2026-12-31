@@ -1,0 +1,25 @@
+{
+  "id": "icons-claude",
+  "name": "Claude Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "47 file and folder icons for 53 file extensions and 23 file names.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-claude",
+        "label": "Claude Icons",
+        "path": "icons-claude.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+<defs><linearGradient id="silk" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffdb88"/><stop offset="1" stop-color="#f59538"/></linearGradient><linearGradient id="brass" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff2ac"/><stop offset="1" stop-color="#efa345"/></linearGradient></defs>
+<path fill="url(#brass)" d="M1 20V5Q1 2.5 3.5 2.5H9L12 5H20Q22 5 22 7V19Z"/>
+<path fill="#39243c" d="M2 6H21V18H2Z"/><path fill="#fff1c7" d="M3 9L18 6V15H3Z"/>
+<path fill="url(#silk)" stroke="#ffd28a" stroke-width=".8" d="M1 19L4 10Q4.5 8.5 6 8.5H22Q24 8.5 23.5 10.5L21 19Q20.5 21 18 21H3Q1 21 1 19Z"/>
+<path fill="#ffdb86" d="M3 3H8V5H3Z"/><path fill="#df5137" d="M4 3H6V6L5 5.3L4 6Z"/>
+<path fill="#ffdc85" d="M9 5Q20 5 23 1.5L22 6.3H11Z"/><path fill="#fff4b8" d="M14 5L23 1.5L22.7 3.2Z"/>
+<path transform="translate(7.4 9.4) scale(.89)" fill="none" stroke="#171936" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" d="M0 1H12V4H0ZM2 4V11H10V4M5 7H7"/>
+</svg>

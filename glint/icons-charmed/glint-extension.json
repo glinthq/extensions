@@ -1,0 +1,40 @@
+{
+  "id": "icons-charmed",
+  "name": "Charmed Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "872 file and folder icons for 180 file extensions and 123 file names. Includes 4 variants.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-charmed-base",
+        "label": "Charmed Icons Base",
+        "path": "icons-charmed-base.json"
+      },
+      {
+        "id": "icons-charmed-light",
+        "label": "Charmed Icons Light",
+        "path": "icons-charmed-light.json"
+      },
+      {
+        "id": "icons-charmed-soft",
+        "label": "Charmed Icons Soft",
+        "path": "icons-charmed-soft.json"
+      },
+      {
+        "id": "icons-charmed-warm",
+        "label": "Charmed Icons Warm",
+        "path": "icons-charmed-warm.json"
+      }
+    ]
+  }
+}

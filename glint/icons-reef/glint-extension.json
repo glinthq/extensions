@@ -1,0 +1,25 @@
+{
+  "id": "icons-reef",
+  "name": "Orkit Reef",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "94 file and folder icons for 325 file extensions and 105 file names.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-reef",
+        "label": "Orkit Reef",
+        "path": "icons-reef.json"
+      }
+    ]
+  }
+}

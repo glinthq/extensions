@@ -1,0 +1,25 @@
+{
+  "id": "icons-jetbrains",
+  "name": "JetBrains Universal Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "124 file and folder icons for 211 file extensions and 90 file names.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-jetbrains",
+        "label": "JetBrains Universal Icons",
+        "path": "icons-jetbrains.json"
+      }
+    ]
+  }
+}

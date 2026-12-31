@@ -1,0 +1,25 @@
+{
+  "id": "icons-material-classic",
+  "name": "Material Classic Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "348 file and folder icons for 202 file extensions and 115 file names.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-material-classic",
+        "label": "Material Classic Icons",
+        "path": "icons-material-classic.json"
+      }
+    ]
+  }
+}

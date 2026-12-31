@@ -1,0 +1,1889 @@
+{
+  "iconDefinitions": {
+    "icons/file": {
+      "iconPath": "icons/file.svg"
+    },
+    "icons/files/extension-7z": {
+      "iconPath": "icons/files/extension-7z.svg"
+    },
+    "icons/files/extension-a": {
+      "iconPath": "icons/files/extension-a.svg"
+    },
+    "icons/files/extension-aac": {
+      "iconPath": "icons/files/extension-aac.svg"
+    },
+    "icons/files/extension-adoc": {
+      "iconPath": "icons/files/extension-adoc.svg"
+    },
+    "icons/files/extension-ai": {
+      "iconPath": "icons/files/extension-ai.svg"
+    },
+    "icons/files/extension-arrow": {
+      "iconPath": "icons/files/extension-arrow.svg"
+    },
+    "icons/files/extension-asc": {
+      "iconPath": "icons/files/extension-asc.svg"
+    },
+    "icons/files/extension-asm": {
+      "iconPath": "icons/files/extension-asm.svg"
+    },
+    "icons/files/extension-astro": {
+      "iconPath": "icons/files/extension-astro.svg"
+    },
+    "icons/files/extension-atom": {
+      "iconPath": "icons/files/extension-atom.svg"
+    },
+    "icons/files/extension-avi": {
+      "iconPath": "icons/files/extension-avi.svg"
+    },
+    "icons/files/extension-avif": {
+      "iconPath": "icons/files/extension-avif.svg"
+    },
+    "icons/files/extension-bash": {
+      "iconPath": "icons/files/extension-bash.svg"
+    },
+    "icons/files/extension-bat": {
+      "iconPath": "icons/files/extension-bat.svg"
+    },
+    "icons/files/extension-bazel": {
+      "iconPath": "icons/files/extension-bazel.svg"
+    },
+    "icons/files/extension-bib": {
+      "iconPath": "icons/files/extension-bib.svg"
+    },
+    "icons/files/extension-bin": {
+      "iconPath": "icons/files/extension-bin.svg"
+    },
+    "icons/files/extension-blend": {
+      "iconPath": "icons/files/extension-blend.svg"
+    },
+    "icons/files/extension-bmp": {
+      "iconPath": "icons/files/extension-bmp.svg"
+    },
+    "icons/files/extension-bst": {
+      "iconPath": "icons/files/extension-bst.svg"
+    },
+    "icons/files/extension-bz2": {
+      "iconPath": "icons/files/extension-bz2.svg"
+    },
+    "icons/files/extension-bzl": {
+      "iconPath": "icons/files/extension-bzl.svg"
+    },
+    "icons/files/extension-c": {
+      "iconPath": "icons/files/extension-c.svg"
+    },
+    "icons/files/extension-cc": {
+      "iconPath": "icons/files/extension-cc.svg"
+    },
+    "icons/files/extension-cer": {
+      "iconPath": "icons/files/extension-cer.svg"
+    },
+    "icons/files/extension-cfg": {
+      "iconPath": "icons/files/extension-cfg.svg"
+    },
+    "icons/files/extension-cjs": {
+      "iconPath": "icons/files/extension-cjs.svg"
+    },
+    "icons/files/extension-cl": {
+      "iconPath": "icons/files/extension-cl.svg"
+    },
+    "icons/files/extension-class": {
+      "iconPath": "icons/files/extension-class.svg"
+    },
+    "icons/files/extension-clj": {
+      "iconPath": "icons/files/extension-clj.svg"
+    },
+    "icons/files/extension-cljc": {
+      "iconPath": "icons/files/extension-cljc.svg"
+    },
+    "icons/files/extension-cljs": {
+      "iconPath": "icons/files/extension-cljs.svg"
+    },
+    "icons/files/extension-cls": {
+      "iconPath": "icons/files/extension-cls.svg"
+    },
+    "icons/files/extension-cmake": {
+      "iconPath": "icons/files/extension-cmake.svg"
+    },
+    "icons/files/extension-cmd": {
+      "iconPath": "icons/files/extension-cmd.svg"
+    },
+    "icons/files/extension-conf": {
+      "iconPath": "icons/files/extension-conf.svg"
+    },
+    "icons/files/extension-config": {
+      "iconPath": "icons/files/extension-config.svg"
+    },
+    "icons/files/extension-config-cjs": {
+      "iconPath": "icons/files/extension-config-cjs.svg"
+    },
+    "icons/files/extension-config-js": {
+      "iconPath": "icons/files/extension-config-js.svg"
+    },
+    "icons/files/extension-config-json": {
+      "iconPath": "icons/files/extension-config-json.svg"
+    },
+    "icons/files/extension-config-mjs": {
+      "iconPath": "icons/files/extension-config-mjs.svg"
+    },
+    "icons/files/extension-config-ts": {
+      "iconPath": "icons/files/extension-config-ts.svg"
+    },
+    "icons/files/extension-cpp": {
+      "iconPath": "icons/files/extension-cpp.svg"
+    },
+    "icons/files/extension-crt": {
+      "iconPath": "icons/files/extension-crt.svg"
+    },
+    "icons/files/extension-cs": {
+      "iconPath": "icons/files/extension-cs.svg"
+    },
+    "icons/files/extension-csproj": {
+      "iconPath": "icons/files/extension-csproj.svg"
+    },
+    "icons/files/extension-css": {
+      "iconPath": "icons/files/extension-css.svg"
+    },
+    "icons/files/extension-csv": {
+      "iconPath": "icons/files/extension-csv.svg"
+    },
+    "icons/files/extension-cts": {
+      "iconPath": "icons/files/extension-cts.svg"
+    },
+    "icons/files/extension-cu": {
+      "iconPath": "icons/files/extension-cu.svg"
+    },
+    "icons/files/extension-cuh": {
+      "iconPath": "icons/files/extension-cuh.svg"
+    },
+    "icons/files/extension-cxx": {
+      "iconPath": "icons/files/extension-cxx.svg"
+    },
+    "icons/files/extension-d": {
+      "iconPath": "icons/files/extension-d.svg"
+    },
+    "icons/files/extension-d-cts": {
+      "iconPath": "icons/files/extension-d-cts.svg"
+    },
+    "icons/files/extension-d-mts": {
+      "iconPath": "icons/files/extension-d-mts.svg"
+    },
+    "icons/files/extension-d-ts": {
+      "iconPath": "icons/files/extension-d-ts.svg"
+    },
+    "icons/files/extension-dart": {
+      "iconPath": "icons/files/extension-dart.svg"
+    },
+    "icons/files/extension-db": {
+      "iconPath": "icons/files/extension-db.svg"
+    },
+    "icons/files/extension-diff": {
+      "iconPath": "icons/files/extension-diff.svg"
+    },
+    "icons/files/extension-dll": {
+      "iconPath": "icons/files/extension-dll.svg"
+    },
+    "icons/files/extension-doc": {
+      "iconPath": "icons/files/extension-doc.svg"
+    },
+    "icons/files/extension-dockerfile": {
+      "iconPath": "icons/files/extension-dockerfile.svg"
+    },
+    "icons/files/extension-docm": {
+      "iconPath": "icons/files/extension-docm.svg"
+    },
+    "icons/files/extension-docx": {
+      "iconPath": "icons/files/extension-docx.svg"
+    },
+    "icons/files/extension-dotm": {
+      "iconPath": "icons/files/extension-dotm.svg"
+    },
+    "icons/files/extension-dotx": {
+      "iconPath": "icons/files/extension-dotx.svg"
+    },
+    "icons/files/extension-dta": {
+      "iconPath": "icons/files/extension-dta.svg"
+    },
+    "icons/files/extension-dylib": {
+      "iconPath": "icons/files/extension-dylib.svg"
+    },
+    "icons/files/extension-edn": {
+      "iconPath": "icons/files/extension-edn.svg"
+    },
+    "icons/files/extension-ejs": {
+      "iconPath": "icons/files/extension-ejs.svg"
+    },
+    "icons/files/extension-el": {
+      "iconPath": "icons/files/extension-el.svg"
+    },
+    "icons/files/extension-eps": {
+      "iconPath": "icons/files/extension-eps.svg"
+    },
+    "icons/files/extension-epub": {
+      "iconPath": "icons/files/extension-epub.svg"
+    },
+    "icons/files/extension-erb": {
+      "iconPath": "icons/files/extension-erb.svg"
+    },
+    "icons/files/extension-erl": {
+      "iconPath": "icons/files/extension-erl.svg"
+    },
+    "icons/files/extension-ex": {
+      "iconPath": "icons/files/extension-ex.svg"
+    },
+    "icons/files/extension-exe": {
+      "iconPath": "icons/files/extension-exe.svg"
+    },
+    "icons/files/extension-exs": {
+      "iconPath": "icons/files/extension-exs.svg"
+    },
+    "icons/files/extension-f": {
+      "iconPath": "icons/files/extension-f.svg"
+    },
+    "icons/files/extension-f03": {
+      "iconPath": "icons/files/extension-f03.svg"
+    },
+    "icons/files/extension-f08": {
+      "iconPath": "icons/files/extension-f08.svg"
+    },
+    "icons/files/extension-f18": {
+      "iconPath": "icons/files/extension-f18.svg"
+    },
+    "icons/files/extension-f23": {
+      "iconPath": "icons/files/extension-f23.svg"
+    },
+    "icons/files/extension-f90": {
+      "iconPath": "icons/files/extension-f90.svg"
+    },
+    "icons/files/extension-f95": {
+      "iconPath": "icons/files/extension-f95.svg"
+    },
+    "icons/files/extension-feather": {
+      "iconPath": "icons/files/extension-feather.svg"
+    },
+    "icons/files/extension-feature": {
+      "iconPath": "icons/files/extension-feature.svg"
+    },
+    "icons/files/extension-fig": {
+      "iconPath": "icons/files/extension-fig.svg"
+    },
+    "icons/files/extension-fish": {
+      "iconPath": "icons/files/extension-fish.svg"
+    },
+    "icons/files/extension-fit": {
+      "iconPath": "icons/files/extension-fit.svg"
+    },
+    "icons/files/extension-fits": {
+      "iconPath": "icons/files/extension-fits.svg"
+    },
+    "icons/files/extension-flac": {
+      "iconPath": "icons/files/extension-flac.svg"
+    },
+    "icons/files/extension-for": {
+      "iconPath": "icons/files/extension-for.svg"
+    },
+    "icons/files/extension-frag": {
+      "iconPath": "icons/files/extension-frag.svg"
+    },
+    "icons/files/extension-fs": {
+      "iconPath": "icons/files/extension-fs.svg"
+    },
+    "icons/files/extension-fsproj": {
+      "iconPath": "icons/files/extension-fsproj.svg"
+    },
+    "icons/files/extension-fsx": {
+      "iconPath": "icons/files/extension-fsx.svg"
+    },
+    "icons/files/extension-ftn": {
+      "iconPath": "icons/files/extension-ftn.svg"
+    },
+    "icons/files/extension-geojson": {
+      "iconPath": "icons/files/extension-geojson.svg"
+    },
+    "icons/files/extension-gif": {
+      "iconPath": "icons/files/extension-gif.svg"
+    },
+    "icons/files/extension-glb": {
+      "iconPath": "icons/files/extension-glb.svg"
+    },
+    "icons/files/extension-glsl": {
+      "iconPath": "icons/files/extension-glsl.svg"
+    },
+    "icons/files/extension-gltf": {
+      "iconPath": "icons/files/extension-gltf.svg"
+    },
+    "icons/files/extension-go": {
+      "iconPath": "icons/files/extension-go.svg"
+    },
+    "icons/files/extension-gpg": {
+      "iconPath": "icons/files/extension-gpg.svg"
+    },
+    "icons/files/extension-gql": {
+      "iconPath": "icons/files/extension-gql.svg"
+    },
+    "icons/files/extension-gradle": {
+      "iconPath": "icons/files/extension-gradle.svg"
+    },
+    "icons/files/extension-graphql": {
+      "iconPath": "icons/files/extension-graphql.svg"
+    },
+    "icons/files/extension-groovy": {
+      "iconPath": "icons/files/extension-groovy.svg"
+    },
+    "icons/files/extension-gz": {
+      "iconPath": "icons/files/extension-gz.svg"
+    },
+    "icons/files/extension-h": {
+      "iconPath": "icons/files/extension-h.svg"
+    },
+    "icons/files/extension-h5": {
+      "iconPath": "icons/files/extension-h5.svg"
+    },
+    "icons/files/extension-hbs": {
+      "iconPath": "icons/files/extension-hbs.svg"
+    },
+    "icons/files/extension-hcl": {
+      "iconPath": "icons/files/extension-hcl.svg"
+    },
+    "icons/files/extension-hdf": {
+      "iconPath": "icons/files/extension-hdf.svg"
+    },
+    "icons/files/extension-hdf5": {
+      "iconPath": "icons/files/extension-hdf5.svg"
+    },
+    "icons/files/extension-heic": {
+      "iconPath": "icons/files/extension-heic.svg"
+    },
+    "icons/files/extension-heif": {
+      "iconPath": "icons/files/extension-heif.svg"
+    },
+    "icons/files/extension-hlsl": {
+      "iconPath": "icons/files/extension-hlsl.svg"
+    },
+    "icons/files/extension-hpp": {
+      "iconPath": "icons/files/extension-hpp.svg"
+    },
+    "icons/files/extension-hrl": {
+      "iconPath": "icons/files/extension-hrl.svg"
+    },
+    "icons/files/extension-hs": {
+      "iconPath": "icons/files/extension-hs.svg"
+    },
+    "icons/files/extension-htm": {
+      "iconPath": "icons/files/extension-htm.svg"
+    },
+    "icons/files/extension-html": {
+      "iconPath": "icons/files/extension-html.svg"
+    },
+    "icons/files/extension-hxx": {
+      "iconPath": "icons/files/extension-hxx.svg"
+    },
+    "icons/files/extension-ico": {
+      "iconPath": "icons/files/extension-ico.svg"
+    },
+    "icons/files/extension-idl": {
+      "iconPath": "icons/files/extension-idl.svg"
+    },
+    "icons/files/extension-ini": {
+      "iconPath": "icons/files/extension-ini.svg"
+    },
+    "icons/files/extension-ipynb": {
+      "iconPath": "icons/files/extension-ipynb.svg"
+    },
+    "icons/files/extension-jar": {
+      "iconPath": "icons/files/extension-jar.svg"
+    },
+    "icons/files/extension-java": {
+      "iconPath": "icons/files/extension-java.svg"
+    },
+    "icons/files/extension-jinja": {
+      "iconPath": "icons/files/extension-jinja.svg"
+    },
+    "icons/files/extension-jinja2": {
+      "iconPath": "icons/files/extension-jinja2.svg"
+    },
+    "icons/files/extension-jl": {
+      "iconPath": "icons/files/extension-jl.svg"
+    },
+    "icons/files/extension-jpeg": {
+      "iconPath": "icons/files/extension-jpeg.svg"
+    },
+    "icons/files/extension-jpg": {
+      "iconPath": "icons/files/extension-jpg.svg"
+    },
+    "icons/files/extension-js": {
+      "iconPath": "icons/files/extension-js.svg"
+    },
+    "icons/files/extension-json": {
+      "iconPath": "icons/files/extension-json.svg"
+    },
+    "icons/files/extension-json5": {
+      "iconPath": "icons/files/extension-json5.svg"
+    },
+    "icons/files/extension-jsonc": {
+      "iconPath": "icons/files/extension-jsonc.svg"
+    },
+    "icons/files/extension-jsonl": {
+      "iconPath": "icons/files/extension-jsonl.svg"
+    },
+    "icons/files/extension-jsx": {
+      "iconPath": "icons/files/extension-jsx.svg"
+    },
+    "icons/files/extension-key": {
+      "iconPath": "icons/files/extension-key.svg"
+    },
+    "icons/files/extension-kt": {
+      "iconPath": "icons/files/extension-kt.svg"
+    },
+    "icons/files/extension-kts": {
+      "iconPath": "icons/files/extension-kts.svg"
+    },
+    "icons/files/extension-less": {
+      "iconPath": "icons/files/extension-less.svg"
+    },
+    "icons/files/extension-lhs": {
+      "iconPath": "icons/files/extension-lhs.svg"
+    },
+    "icons/files/extension-lib": {
+      "iconPath": "icons/files/extension-lib.svg"
+    },
+    "icons/files/extension-liquid": {
+      "iconPath": "icons/files/extension-liquid.svg"
+    },
+    "icons/files/extension-lisp": {
+      "iconPath": "icons/files/extension-lisp.svg"
+    },
+    "icons/files/extension-lock": {
+      "iconPath": "icons/files/extension-lock.svg"
+    },
+    "icons/files/extension-lockb": {
+      "iconPath": "icons/files/extension-lockb.svg"
+    },
+    "icons/files/extension-log": {
+      "iconPath": "icons/files/extension-log.svg"
+    },
+    "icons/files/extension-ltx": {
+      "iconPath": "icons/files/extension-ltx.svg"
+    },
+    "icons/files/extension-lua": {
+      "iconPath": "icons/files/extension-lua.svg"
+    },
+    "icons/files/extension-m": {
+      "iconPath": "icons/files/extension-m.svg"
+    },
+    "icons/files/extension-m4a": {
+      "iconPath": "icons/files/extension-m4a.svg"
+    },
+    "icons/files/extension-markdown": {
+      "iconPath": "icons/files/extension-markdown.svg"
+    },
+    "icons/files/extension-mat": {
+      "iconPath": "icons/files/extension-mat.svg"
+    },
+    "icons/files/extension-md": {
+      "iconPath": "icons/files/extension-md.svg"
+    },
+    "icons/files/extension-mdx": {
+      "iconPath": "icons/files/extension-mdx.svg"
+    },
+    "icons/files/extension-meson": {
+      "iconPath": "icons/files/extension-meson.svg"
+    },
+    "icons/files/extension-mid": {
+      "iconPath": "icons/files/extension-mid.svg"
+    },
+    "icons/files/extension-midi": {
+      "iconPath": "icons/files/extension-midi.svg"
+    },
+    "icons/files/extension-mjs": {
+      "iconPath": "icons/files/extension-mjs.svg"
+    },
+    "icons/files/extension-mk": {
+      "iconPath": "icons/files/extension-mk.svg"
+    },
+    "icons/files/extension-mkv": {
+      "iconPath": "icons/files/extension-mkv.svg"
+    },
+    "icons/files/extension-ml": {
+      "iconPath": "icons/files/extension-ml.svg"
+    },
+    "icons/files/extension-mli": {
+      "iconPath": "icons/files/extension-mli.svg"
+    },
+    "icons/files/extension-mm": {
+      "iconPath": "icons/files/extension-mm.svg"
+    },
+    "icons/files/extension-mobi": {
+      "iconPath": "icons/files/extension-mobi.svg"
+    },
+    "icons/files/extension-mov": {
+      "iconPath": "icons/files/extension-mov.svg"
+    },
+    "icons/files/extension-move": {
+      "iconPath": "icons/files/extension-move.svg"
+    },
+    "icons/files/extension-mp3": {
+      "iconPath": "icons/files/extension-mp3.svg"
+    },
+    "icons/files/extension-mp4": {
+      "iconPath": "icons/files/extension-mp4.svg"
+    },
+    "icons/files/extension-mts": {
+      "iconPath": "icons/files/extension-mts.svg"
+    },
+    "icons/files/extension-mustache": {
+      "iconPath": "icons/files/extension-mustache.svg"
+    },
+    "icons/files/extension-nc": {
+      "iconPath": "icons/files/extension-nc.svg"
+    },
+    "icons/files/extension-ndjson": {
+      "iconPath": "icons/files/extension-ndjson.svg"
+    },
+    "icons/files/extension-netcdf": {
+      "iconPath": "icons/files/extension-netcdf.svg"
+    },
+    "icons/files/extension-nim": {
+      "iconPath": "icons/files/extension-nim.svg"
+    },
+    "icons/files/extension-nims": {
+      "iconPath": "icons/files/extension-nims.svg"
+    },
+    "icons/files/extension-ninja": {
+      "iconPath": "icons/files/extension-ninja.svg"
+    },
+    "icons/files/extension-nix": {
+      "iconPath": "icons/files/extension-nix.svg"
+    },
+    "icons/files/extension-njk": {
+      "iconPath": "icons/files/extension-njk.svg"
+    },
+    "icons/files/extension-npy": {
+      "iconPath": "icons/files/extension-npy.svg"
+    },
+    "icons/files/extension-npz": {
+      "iconPath": "icons/files/extension-npz.svg"
+    },
+    "icons/files/extension-nu": {
+      "iconPath": "icons/files/extension-nu.svg"
+    },
+    "icons/files/extension-numbers": {
+      "iconPath": "icons/files/extension-numbers.svg"
+    },
+    "icons/files/extension-o": {
+      "iconPath": "icons/files/extension-o.svg"
+    },
+    "icons/files/extension-obj": {
+      "iconPath": "icons/files/extension-obj.svg"
+    },
+    "icons/files/extension-odp": {
+      "iconPath": "icons/files/extension-odp.svg"
+    },
+    "icons/files/extension-ods": {
+      "iconPath": "icons/files/extension-ods.svg"
+    },
+    "icons/files/extension-odt": {
+      "iconPath": "icons/files/extension-odt.svg"
+    },
+    "icons/files/extension-ogg": {
+      "iconPath": "icons/files/extension-ogg.svg"
+    },
+    "icons/files/extension-org": {
+      "iconPath": "icons/files/extension-org.svg"
+    },
+    "icons/files/extension-otf": {
+      "iconPath": "icons/files/extension-otf.svg"
+    },
+    "icons/files/extension-p12": {
+      "iconPath": "icons/files/extension-p12.svg"
+    },
+    "icons/files/extension-pages": {
+      "iconPath": "icons/files/extension-pages.svg"
+    },
+    "icons/files/extension-parquet": {
+      "iconPath": "icons/files/extension-parquet.svg"
+    },
+    "icons/files/extension-pas": {
+      "iconPath": "icons/files/extension-pas.svg"
+    },
+    "icons/files/extension-patch": {
+      "iconPath": "icons/files/extension-patch.svg"
+    },
+    "icons/files/extension-pcss": {
+      "iconPath": "icons/files/extension-pcss.svg"
+    },
+    "icons/files/extension-pdf": {
+      "iconPath": "icons/files/extension-pdf.svg"
+    },
+    "icons/files/extension-pem": {
+      "iconPath": "icons/files/extension-pem.svg"
+    },
+    "icons/files/extension-pfx": {
+      "iconPath": "icons/files/extension-pfx.svg"
+    },
+    "icons/files/extension-php": {
+      "iconPath": "icons/files/extension-php.svg"
+    },
+    "icons/files/extension-phtml": {
+      "iconPath": "icons/files/extension-phtml.svg"
+    },
+    "icons/files/extension-pickle": {
+      "iconPath": "icons/files/extension-pickle.svg"
+    },
+    "icons/files/extension-pkl": {
+      "iconPath": "icons/files/extension-pkl.svg"
+    },
+    "icons/files/extension-pl": {
+      "iconPath": "icons/files/extension-pl.svg"
+    },
+    "icons/files/extension-plist": {
+      "iconPath": "icons/files/extension-plist.svg"
+    },
+    "icons/files/extension-pm": {
+      "iconPath": "icons/files/extension-pm.svg"
+    },
+    "icons/files/extension-png": {
+      "iconPath": "icons/files/extension-png.svg"
+    },
+    "icons/files/extension-potx": {
+      "iconPath": "icons/files/extension-potx.svg"
+    },
+    "icons/files/extension-pp": {
+      "iconPath": "icons/files/extension-pp.svg"
+    },
+    "icons/files/extension-ppt": {
+      "iconPath": "icons/files/extension-ppt.svg"
+    },
+    "icons/files/extension-pptm": {
+      "iconPath": "icons/files/extension-pptm.svg"
+    },
+    "icons/files/extension-pptx": {
+      "iconPath": "icons/files/extension-pptx.svg"
+    },
+    "icons/files/extension-prisma": {
+      "iconPath": "icons/files/extension-prisma.svg"
+    },
+    "icons/files/extension-properties": {
+      "iconPath": "icons/files/extension-properties.svg"
+    },
+    "icons/files/extension-proto": {
+      "iconPath": "icons/files/extension-proto.svg"
+    },
+    "icons/files/extension-ps1": {
+      "iconPath": "icons/files/extension-ps1.svg"
+    },
+    "icons/files/extension-psd": {
+      "iconPath": "icons/files/extension-psd.svg"
+    },
+    "icons/files/extension-psd1": {
+      "iconPath": "icons/files/extension-psd1.svg"
+    },
+    "icons/files/extension-psm1": {
+      "iconPath": "icons/files/extension-psm1.svg"
+    },
+    "icons/files/extension-psv": {
+      "iconPath": "icons/files/extension-psv.svg"
+    },
+    "icons/files/extension-pub": {
+      "iconPath": "icons/files/extension-pub.svg"
+    },
+    "icons/files/extension-pug": {
+      "iconPath": "icons/files/extension-pug.svg"
+    },
+    "icons/files/extension-pxd": {
+      "iconPath": "icons/files/extension-pxd.svg"
+    },
+    "icons/files/extension-py": {
+      "iconPath": "icons/files/extension-py.svg"
+    },
+    "icons/files/extension-pyc": {
+      "iconPath": "icons/files/extension-pyc.svg"
+    },
+    "icons/files/extension-pyd": {
+      "iconPath": "icons/files/extension-pyd.svg"
+    },
+    "icons/files/extension-pyi": {
+      "iconPath": "icons/files/extension-pyi.svg"
+    },
+    "icons/files/extension-pyo": {
+      "iconPath": "icons/files/extension-pyo.svg"
+    },
+    "icons/files/extension-pyw": {
+      "iconPath": "icons/files/extension-pyw.svg"
+    },
+    "icons/files/extension-pyx": {
+      "iconPath": "icons/files/extension-pyx.svg"
+    },
+    "icons/files/extension-qmd": {
+      "iconPath": "icons/files/extension-qmd.svg"
+    },
+    "icons/files/extension-r": {
+      "iconPath": "icons/files/extension-r.svg"
+    },
+    "icons/files/extension-rar": {
+      "iconPath": "icons/files/extension-rar.svg"
+    },
+    "icons/files/extension-rb": {
+      "iconPath": "icons/files/extension-rb.svg"
+    },
+    "icons/files/extension-rbs": {
+      "iconPath": "icons/files/extension-rbs.svg"
+    },
+    "icons/files/extension-rdata": {
+      "iconPath": "icons/files/extension-rdata.svg"
+    },
+    "icons/files/extension-rdataset": {
+      "iconPath": "icons/files/extension-rdataset.svg"
+    },
+    "icons/files/extension-rds": {
+      "iconPath": "icons/files/extension-rds.svg"
+    },
+    "icons/files/extension-rkt": {
+      "iconPath": "icons/files/extension-rkt.svg"
+    },
+    "icons/files/extension-rmd": {
+      "iconPath": "icons/files/extension-rmd.svg"
+    },
+    "icons/files/extension-rs": {
+      "iconPath": "icons/files/extension-rs.svg"
+    },
+    "icons/files/extension-rss": {
+      "iconPath": "icons/files/extension-rss.svg"
+    },
+    "icons/files/extension-rst": {
+      "iconPath": "icons/files/extension-rst.svg"
+    },
+    "icons/files/extension-rtf": {
+      "iconPath": "icons/files/extension-rtf.svg"
+    },
+    "icons/files/extension-s": {
+      "iconPath": "icons/files/extension-s.svg"
+    },
+    "icons/files/extension-sass": {
+      "iconPath": "icons/files/extension-sass.svg"
+    },
+    "icons/files/extension-sav": {
+      "iconPath": "icons/files/extension-sav.svg"
+    },
+    "icons/files/extension-sc": {
+      "iconPath": "icons/files/extension-sc.svg"
+    },
+    "icons/files/extension-scala": {
+      "iconPath": "icons/files/extension-scala.svg"
+    },
+    "icons/files/extension-scm": {
+      "iconPath": "icons/files/extension-scm.svg"
+    },
+    "icons/files/extension-scss": {
+      "iconPath": "icons/files/extension-scss.svg"
+    },
+    "icons/files/extension-sh": {
+      "iconPath": "icons/files/extension-sh.svg"
+    },
+    "icons/files/extension-shader": {
+      "iconPath": "icons/files/extension-shader.svg"
+    },
+    "icons/files/extension-shtml": {
+      "iconPath": "icons/files/extension-shtml.svg"
+    },
+    "icons/files/extension-sketch": {
+      "iconPath": "icons/files/extension-sketch.svg"
+    },
+    "icons/files/extension-sln": {
+      "iconPath": "icons/files/extension-sln.svg"
+    },
+    "icons/files/extension-so": {
+      "iconPath": "icons/files/extension-so.svg"
+    },
+    "icons/files/extension-sol": {
+      "iconPath": "icons/files/extension-sol.svg"
+    },
+    "icons/files/extension-spec-js": {
+      "iconPath": "icons/files/extension-spec-js.svg"
+    },
+    "icons/files/extension-spec-jsx": {
+      "iconPath": "icons/files/extension-spec-jsx.svg"
+    },
+    "icons/files/extension-spec-ts": {
+      "iconPath": "icons/files/extension-spec-ts.svg"
+    },
+    "icons/files/extension-spec-tsx": {
+      "iconPath": "icons/files/extension-spec-tsx.svg"
+    },
+    "icons/files/extension-sql": {
+      "iconPath": "icons/files/extension-sql.svg"
+    },
+    "icons/files/extension-sqlite": {
+      "iconPath": "icons/files/extension-sqlite.svg"
+    },
+    "icons/files/extension-sqlite3": {
+      "iconPath": "icons/files/extension-sqlite3.svg"
+    },
+    "icons/files/extension-stl": {
+      "iconPath": "icons/files/extension-stl.svg"
+    },
+    "icons/files/extension-sty": {
+      "iconPath": "icons/files/extension-sty.svg"
+    },
+    "icons/files/extension-styl": {
+      "iconPath": "icons/files/extension-styl.svg"
+    },
+    "icons/files/extension-svelte": {
+      "iconPath": "icons/files/extension-svelte.svg"
+    },
+    "icons/files/extension-svg": {
+      "iconPath": "icons/files/extension-svg.svg"
+    },
+    "icons/files/extension-svgz": {
+      "iconPath": "icons/files/extension-svgz.svg"
+    },
+    "icons/files/extension-swift": {
+      "iconPath": "icons/files/extension-swift.svg"
+    },
+    "icons/files/extension-tar": {
+      "iconPath": "icons/files/extension-tar.svg"
+    },
+    "icons/files/extension-tar-gz": {
+      "iconPath": "icons/files/extension-tar-gz.svg"
+    },
+    "icons/files/extension-tar-xz": {
+      "iconPath": "icons/files/extension-tar-xz.svg"
+    },
+    "icons/files/extension-test-js": {
+      "iconPath": "icons/files/extension-test-js.svg"
+    },
+    "icons/files/extension-test-jsx": {
+      "iconPath": "icons/files/extension-test-jsx.svg"
+    },
+    "icons/files/extension-test-mjs": {
+      "iconPath": "icons/files/extension-test-mjs.svg"
+    },
+    "icons/files/extension-test-py": {
+      "iconPath": "icons/files/extension-test-py.svg"
+    },
+    "icons/files/extension-test-ts": {
+      "iconPath": "icons/files/extension-test-ts.svg"
+    },
+    "icons/files/extension-test-tsx": {
+      "iconPath": "icons/files/extension-test-tsx.svg"
+    },
+    "icons/files/extension-tex": {
+      "iconPath": "icons/files/extension-tex.svg"
+    },
+    "icons/files/extension-text": {
+      "iconPath": "icons/files/extension-text.svg"
+    },
+    "icons/files/extension-tf": {
+      "iconPath": "icons/files/extension-tf.svg"
+    },
+    "icons/files/extension-tfstate": {
+      "iconPath": "icons/files/extension-tfstate.svg"
+    },
+    "icons/files/extension-tfvars": {
+      "iconPath": "icons/files/extension-tfvars.svg"
+    },
+    "icons/files/extension-tgz": {
+      "iconPath": "icons/files/extension-tgz.svg"
+    },
+    "icons/files/extension-thrift": {
+      "iconPath": "icons/files/extension-thrift.svg"
+    },
+    "icons/files/extension-tif": {
+      "iconPath": "icons/files/extension-tif.svg"
+    },
+    "icons/files/extension-tiff": {
+      "iconPath": "icons/files/extension-tiff.svg"
+    },
+    "icons/files/extension-toml": {
+      "iconPath": "icons/files/extension-toml.svg"
+    },
+    "icons/files/extension-ts": {
+      "iconPath": "icons/files/extension-ts.svg"
+    },
+    "icons/files/extension-tsv": {
+      "iconPath": "icons/files/extension-tsv.svg"
+    },
+    "icons/files/extension-tsx": {
+      "iconPath": "icons/files/extension-tsx.svg"
+    },
+    "icons/files/extension-ttf": {
+      "iconPath": "icons/files/extension-ttf.svg"
+    },
+    "icons/files/extension-twig": {
+      "iconPath": "icons/files/extension-twig.svg"
+    },
+    "icons/files/extension-txt": {
+      "iconPath": "icons/files/extension-txt.svg"
+    },
+    "icons/files/extension-v": {
+      "iconPath": "icons/files/extension-v.svg"
+    },
+    "icons/files/extension-vb": {
+      "iconPath": "icons/files/extension-vb.svg"
+    },
+    "icons/files/extension-vbs": {
+      "iconPath": "icons/files/extension-vbs.svg"
+    },
+    "icons/files/extension-vcxproj": {
+      "iconPath": "icons/files/extension-vcxproj.svg"
+    },
+    "icons/files/extension-vert": {
+      "iconPath": "icons/files/extension-vert.svg"
+    },
+    "icons/files/extension-vue": {
+      "iconPath": "icons/files/extension-vue.svg"
+    },
+    "icons/files/extension-war": {
+      "iconPath": "icons/files/extension-war.svg"
+    },
+    "icons/files/extension-wasm": {
+      "iconPath": "icons/files/extension-wasm.svg"
+    },
+    "icons/files/extension-wav": {
+      "iconPath": "icons/files/extension-wav.svg"
+    },
+    "icons/files/extension-webm": {
+      "iconPath": "icons/files/extension-webm.svg"
+    },
+    "icons/files/extension-webmanifest": {
+      "iconPath": "icons/files/extension-webmanifest.svg"
+    },
+    "icons/files/extension-webp": {
+      "iconPath": "icons/files/extension-webp.svg"
+    },
+    "icons/files/extension-wgsl": {
+      "iconPath": "icons/files/extension-wgsl.svg"
+    },
+    "icons/files/extension-whl": {
+      "iconPath": "icons/files/extension-whl.svg"
+    },
+    "icons/files/extension-woff": {
+      "iconPath": "icons/files/extension-woff.svg"
+    },
+    "icons/files/extension-woff2": {
+      "iconPath": "icons/files/extension-woff2.svg"
+    },
+    "icons/files/extension-xaml": {
+      "iconPath": "icons/files/extension-xaml.svg"
+    },
+    "icons/files/extension-xhtml": {
+      "iconPath": "icons/files/extension-xhtml.svg"
+    },
+    "icons/files/extension-xls": {
+      "iconPath": "icons/files/extension-xls.svg"
+    },
+    "icons/files/extension-xlsb": {
+      "iconPath": "icons/files/extension-xlsb.svg"
+    },
+    "icons/files/extension-xlsm": {
+      "iconPath": "icons/files/extension-xlsm.svg"
+    },
+    "icons/files/extension-xlsx": {
+      "iconPath": "icons/files/extension-xlsx.svg"
+    },
+    "icons/files/extension-xltx": {
+      "iconPath": "icons/files/extension-xltx.svg"
+    },
+    "icons/files/extension-xml": {
+      "iconPath": "icons/files/extension-xml.svg"
+    },
+    "icons/files/extension-xps": {
+      "iconPath": "icons/files/extension-xps.svg"
+    },
+    "icons/files/extension-xsd": {
+      "iconPath": "icons/files/extension-xsd.svg"
+    },
+    "icons/files/extension-xsl": {
+      "iconPath": "icons/files/extension-xsl.svg"
+    },
+    "icons/files/extension-xslt": {
+      "iconPath": "icons/files/extension-xslt.svg"
+    },
+    "icons/files/extension-xz": {
+      "iconPath": "icons/files/extension-xz.svg"
+    },
+    "icons/files/extension-yaml": {
+      "iconPath": "icons/files/extension-yaml.svg"
+    },
+    "icons/files/extension-yml": {
+      "iconPath": "icons/files/extension-yml.svg"
+    },
+    "icons/files/extension-zarr": {
+      "iconPath": "icons/files/extension-zarr.svg"
+    },
+    "icons/files/extension-zig": {
+      "iconPath": "icons/files/extension-zig.svg"
+    },
+    "icons/files/extension-zip": {
+      "iconPath": "icons/files/extension-zip.svg"
+    },
+    "icons/files/extension-zsh": {
+      "iconPath": "icons/files/extension-zsh.svg"
+    },
+    "icons/files/extension-zst": {
+      "iconPath": "icons/files/extension-zst.svg"
+    },
+    "icons/files/name-agent-md": {
+      "iconPath": "icons/files/name-agent-md.svg"
+    },
+    "icons/files/name-agents-md": {
+      "iconPath": "icons/files/name-agents-md.svg"
+    },
+    "icons/files/name-authors": {
+      "iconPath": "icons/files/name-authors.svg"
+    },
+    "icons/files/name-azure-pipelines-yml": {
+      "iconPath": "icons/files/name-azure-pipelines-yml.svg"
+    },
+    "icons/files/name-biome-json": {
+      "iconPath": "icons/files/name-biome-json.svg"
+    },
+    "icons/files/name-build": {
+      "iconPath": "icons/files/name-build.svg"
+    },
+    "icons/files/name-build-bazel": {
+      "iconPath": "icons/files/name-build-bazel.svg"
+    },
+    "icons/files/name-build-gradle": {
+      "iconPath": "icons/files/name-build-gradle.svg"
+    },
+    "icons/files/name-build-gradle-kts": {
+      "iconPath": "icons/files/name-build-gradle-kts.svg"
+    },
+    "icons/files/name-bun-lock": {
+      "iconPath": "icons/files/name-bun-lock.svg"
+    },
+    "icons/files/name-bun-lockb": {
+      "iconPath": "icons/files/name-bun-lockb.svg"
+    },
+    "icons/files/name-cargo-lock": {
+      "iconPath": "icons/files/name-cargo-lock.svg"
+    },
+    "icons/files/name-cargo-toml": {
+      "iconPath": "icons/files/name-cargo-toml.svg"
+    },
+    "icons/files/name-changelog-md": {
+      "iconPath": "icons/files/name-changelog-md.svg"
+    },
+    "icons/files/name-changes-md": {
+      "iconPath": "icons/files/name-changes-md.svg"
+    },
+    "icons/files/name-citation-cff": {
+      "iconPath": "icons/files/name-citation-cff.svg"
+    },
+    "icons/files/name-claude-md": {
+      "iconPath": "icons/files/name-claude-md.svg"
+    },
+    "icons/files/name-cmakelists-txt": {
+      "iconPath": "icons/files/name-cmakelists-txt.svg"
+    },
+    "icons/files/name-code-of-conduct-md": {
+      "iconPath": "icons/files/name-code-of-conduct-md.svg"
+    },
+    "icons/files/name-codeowners": {
+      "iconPath": "icons/files/name-codeowners.svg"
+    },
+    "icons/files/name-compose-yaml": {
+      "iconPath": "icons/files/name-compose-yaml.svg"
+    },
+    "icons/files/name-compose-yml": {
+      "iconPath": "icons/files/name-compose-yml.svg"
+    },
+    "icons/files/name-composer-json": {
+      "iconPath": "icons/files/name-composer-json.svg"
+    },
+    "icons/files/name-composer-lock": {
+      "iconPath": "icons/files/name-composer-lock.svg"
+    },
+    "icons/files/name-containerfile": {
+      "iconPath": "icons/files/name-containerfile.svg"
+    },
+    "icons/files/name-contributing-md": {
+      "iconPath": "icons/files/name-contributing-md.svg"
+    },
+    "icons/files/name-copilot-instructions-md": {
+      "iconPath": "icons/files/name-copilot-instructions-md.svg"
+    },
+    "icons/files/name-copying": {
+      "iconPath": "icons/files/name-copying.svg"
+    },
+    "icons/files/name-deno-json": {
+      "iconPath": "icons/files/name-deno-json.svg"
+    },
+    "icons/files/name-deno-jsonc": {
+      "iconPath": "icons/files/name-deno-jsonc.svg"
+    },
+    "icons/files/name-docker-compose-yaml": {
+      "iconPath": "icons/files/name-docker-compose-yaml.svg"
+    },
+    "icons/files/name-docker-compose-yml": {
+      "iconPath": "icons/files/name-docker-compose-yml.svg"
+    },
+    "icons/files/name-dockerfile": {
+      "iconPath": "icons/files/name-dockerfile.svg"
+    },
+    "icons/files/name-dockerfile-dev": {
+      "iconPath": "icons/files/name-dockerfile-dev.svg"
+    },
+    "icons/files/name-dockerfile-prod": {
+      "iconPath": "icons/files/name-dockerfile-prod.svg"
+    },
+    "icons/files/name-dot-babelrc": {
+      "iconPath": "icons/files/name-dot-babelrc.svg"
+    },
+    "icons/files/name-dot-cursorrules": {
+      "iconPath": "icons/files/name-dot-cursorrules.svg"
+    },
+    "icons/files/name-dot-dockerignore": {
+      "iconPath": "icons/files/name-dot-dockerignore.svg"
+    },
+    "icons/files/name-dot-editorconfig": {
+      "iconPath": "icons/files/name-dot-editorconfig.svg"
+    },
+    "icons/files/name-dot-env": {
+      "iconPath": "icons/files/name-dot-env.svg"
+    },
+    "icons/files/name-dot-env-development": {
+      "iconPath": "icons/files/name-dot-env-development.svg"
+    },
+    "icons/files/name-dot-env-example": {
+      "iconPath": "icons/files/name-dot-env-example.svg"
+    },
+    "icons/files/name-dot-env-local": {
+      "iconPath": "icons/files/name-dot-env-local.svg"
+    },
+    "icons/files/name-dot-env-production": {
+      "iconPath": "icons/files/name-dot-env-production.svg"
+    },
+    "icons/files/name-dot-env-test": {
+      "iconPath": "icons/files/name-dot-env-test.svg"
+    },
+    "icons/files/name-dot-envrc": {
+      "iconPath": "icons/files/name-dot-envrc.svg"
+    },
+    "icons/files/name-dot-eslintrc": {
+      "iconPath": "icons/files/name-dot-eslintrc.svg"
+    },
+    "icons/files/name-dot-git-blame-ignore-revs": {
+      "iconPath": "icons/files/name-dot-git-blame-ignore-revs.svg"
+    },
+    "icons/files/name-dot-gitattributes": {
+      "iconPath": "icons/files/name-dot-gitattributes.svg"
+    },
+    "icons/files/name-dot-gitignore": {
+      "iconPath": "icons/files/name-dot-gitignore.svg"
+    },
+    "icons/files/name-dot-gitkeep": {
+      "iconPath": "icons/files/name-dot-gitkeep.svg"
+    },
+    "icons/files/name-dot-gitlab-ci-yml": {
+      "iconPath": "icons/files/name-dot-gitlab-ci-yml.svg"
+    },
+    "icons/files/name-dot-gitmodules": {
+      "iconPath": "icons/files/name-dot-gitmodules.svg"
+    },
+    "icons/files/name-dot-mailmap": {
+      "iconPath": "icons/files/name-dot-mailmap.svg"
+    },
+    "icons/files/name-dot-npmrc": {
+      "iconPath": "icons/files/name-dot-npmrc.svg"
+    },
+    "icons/files/name-dot-nvmrc": {
+      "iconPath": "icons/files/name-dot-nvmrc.svg"
+    },
+    "icons/files/name-dot-prettierrc": {
+      "iconPath": "icons/files/name-dot-prettierrc.svg"
+    },
+    "icons/files/name-dot-python-version": {
+      "iconPath": "icons/files/name-dot-python-version.svg"
+    },
+    "icons/files/name-dot-ruff-toml": {
+      "iconPath": "icons/files/name-dot-ruff-toml.svg"
+    },
+    "icons/files/name-dot-tool-versions": {
+      "iconPath": "icons/files/name-dot-tool-versions.svg"
+    },
+    "icons/files/name-dot-travis-yml": {
+      "iconPath": "icons/files/name-dot-travis-yml.svg"
+    },
+    "icons/files/name-dot-windsurfrules": {
+      "iconPath": "icons/files/name-dot-windsurfrules.svg"
+    },
+    "icons/files/name-eslint-config-js": {
+      "iconPath": "icons/files/name-eslint-config-js.svg"
+    },
+    "icons/files/name-eslint-config-mjs": {
+      "iconPath": "icons/files/name-eslint-config-mjs.svg"
+    },
+    "icons/files/name-flake-lock": {
+      "iconPath": "icons/files/name-flake-lock.svg"
+    },
+    "icons/files/name-gemfile": {
+      "iconPath": "icons/files/name-gemfile.svg"
+    },
+    "icons/files/name-gemfile-lock": {
+      "iconPath": "icons/files/name-gemfile-lock.svg"
+    },
+    "icons/files/name-gemini-md": {
+      "iconPath": "icons/files/name-gemini-md.svg"
+    },
+    "icons/files/name-gnumakefile": {
+      "iconPath": "icons/files/name-gnumakefile.svg"
+    },
+    "icons/files/name-go-mod": {
+      "iconPath": "icons/files/name-go-mod.svg"
+    },
+    "icons/files/name-go-sum": {
+      "iconPath": "icons/files/name-go-sum.svg"
+    },
+    "icons/files/name-history-md": {
+      "iconPath": "icons/files/name-history-md.svg"
+    },
+    "icons/files/name-jenkinsfile": {
+      "iconPath": "icons/files/name-jenkinsfile.svg"
+    },
+    "icons/files/name-jsconfig-json": {
+      "iconPath": "icons/files/name-jsconfig-json.svg"
+    },
+    "icons/files/name-justfile": {
+      "iconPath": "icons/files/name-justfile.svg"
+    },
+    "icons/files/name-licence": {
+      "iconPath": "icons/files/name-licence.svg"
+    },
+    "icons/files/name-license": {
+      "iconPath": "icons/files/name-license.svg"
+    },
+    "icons/files/name-license-md": {
+      "iconPath": "icons/files/name-license-md.svg"
+    },
+    "icons/files/name-license-txt": {
+      "iconPath": "icons/files/name-license-txt.svg"
+    },
+    "icons/files/name-llms-txt": {
+      "iconPath": "icons/files/name-llms-txt.svg"
+    },
+    "icons/files/name-makefile": {
+      "iconPath": "icons/files/name-makefile.svg"
+    },
+    "icons/files/name-meson-build": {
+      "iconPath": "icons/files/name-meson-build.svg"
+    },
+    "icons/files/name-news-md": {
+      "iconPath": "icons/files/name-news-md.svg"
+    },
+    "icons/files/name-next-config-js": {
+      "iconPath": "icons/files/name-next-config-js.svg"
+    },
+    "icons/files/name-next-config-mjs": {
+      "iconPath": "icons/files/name-next-config-mjs.svg"
+    },
+    "icons/files/name-next-config-ts": {
+      "iconPath": "icons/files/name-next-config-ts.svg"
+    },
+    "icons/files/name-notice": {
+      "iconPath": "icons/files/name-notice.svg"
+    },
+    "icons/files/name-orca-plugin-json": {
+      "iconPath": "icons/files/name-orca-plugin-json.svg"
+    },
+    "icons/files/name-package-json": {
+      "iconPath": "icons/files/name-package-json.svg"
+    },
+    "icons/files/name-package-lock-json": {
+      "iconPath": "icons/files/name-package-lock-json.svg"
+    },
+    "icons/files/name-pipfile-lock": {
+      "iconPath": "icons/files/name-pipfile-lock.svg"
+    },
+    "icons/files/name-pnpm-lock-yaml": {
+      "iconPath": "icons/files/name-pnpm-lock-yaml.svg"
+    },
+    "icons/files/name-poetry-lock": {
+      "iconPath": "icons/files/name-poetry-lock.svg"
+    },
+    "icons/files/name-pom-xml": {
+      "iconPath": "icons/files/name-pom-xml.svg"
+    },
+    "icons/files/name-pubspec-yaml": {
+      "iconPath": "icons/files/name-pubspec-yaml.svg"
+    },
+    "icons/files/name-pyproject-toml": {
+      "iconPath": "icons/files/name-pyproject-toml.svg"
+    },
+    "icons/files/name-pytest-ini": {
+      "iconPath": "icons/files/name-pytest-ini.svg"
+    },
+    "icons/files/name-readme": {
+      "iconPath": "icons/files/name-readme.svg"
+    },
+    "icons/files/name-readme-md": {
+      "iconPath": "icons/files/name-readme-md.svg"
+    },
+    "icons/files/name-readme-rst": {
+      "iconPath": "icons/files/name-readme-rst.svg"
+    },
+    "icons/files/name-readme-txt": {
+      "iconPath": "icons/files/name-readme-txt.svg"
+    },
+    "icons/files/name-releases-md": {
+      "iconPath": "icons/files/name-releases-md.svg"
+    },
+    "icons/files/name-requirements-txt": {
+      "iconPath": "icons/files/name-requirements-txt.svg"
+    },
+    "icons/files/name-ruff-toml": {
+      "iconPath": "icons/files/name-ruff-toml.svg"
+    },
+    "icons/files/name-rust-toolchain-toml": {
+      "iconPath": "icons/files/name-rust-toolchain-toml.svg"
+    },
+    "icons/files/name-security-md": {
+      "iconPath": "icons/files/name-security-md.svg"
+    },
+    "icons/files/name-setup-cfg": {
+      "iconPath": "icons/files/name-setup-cfg.svg"
+    },
+    "icons/files/name-setup-py": {
+      "iconPath": "icons/files/name-setup-py.svg"
+    },
+    "icons/files/name-taskfile-yml": {
+      "iconPath": "icons/files/name-taskfile-yml.svg"
+    },
+    "icons/files/name-tox-ini": {
+      "iconPath": "icons/files/name-tox-ini.svg"
+    },
+    "icons/files/name-tsconfig-json": {
+      "iconPath": "icons/files/name-tsconfig-json.svg"
+    },
+    "icons/files/name-uv-lock": {
+      "iconPath": "icons/files/name-uv-lock.svg"
+    },
+    "icons/files/name-vite-config-js": {
+      "iconPath": "icons/files/name-vite-config-js.svg"
+    },
+    "icons/files/name-vite-config-ts": {
+      "iconPath": "icons/files/name-vite-config-ts.svg"
+    },
+    "icons/files/name-yarn-lock": {
+      "iconPath": "icons/files/name-yarn-lock.svg"
+    },
+    "icons/folder": {
+      "iconPath": "icons/folder.svg"
+    },
+    "icons/folder-open": {
+      "iconPath": "icons/folder-open.svg"
+    }
+  },
+  "file": "icons/file",
+  "folder": "icons/folder",
+  "folderExpanded": "icons/folder-open",
+  "fileNames": {
+    ".babelrc": "icons/files/name-dot-babelrc",
+    ".bash_profile": "icons/files/extension-bash",
+    ".bashrc": "icons/files/extension-bash",
+    ".cursorrules": "icons/files/name-dot-cursorrules",
+    ".dockerignore": "icons/files/name-dot-dockerignore",
+    ".editorconfig": "icons/files/name-dot-editorconfig",
+    ".env": "icons/files/name-dot-env",
+    ".env.development": "icons/files/name-dot-env-development",
+    ".env.example": "icons/files/name-dot-env-example",
+    ".env.local": "icons/files/name-dot-env-local",
+    ".env.production": "icons/files/name-dot-env-production",
+    ".env.sample": "icons/files/name-dot-env-example",
+    ".env.test": "icons/files/name-dot-env-test",
+    ".envrc": "icons/files/name-dot-envrc",
+    ".eslintrc": "icons/files/name-dot-eslintrc",
+    ".eslintrc.json": "icons/files/name-dot-eslintrc",
+    ".git-blame-ignore-revs": "icons/files/name-dot-git-blame-ignore-revs",
+    ".gitattributes": "icons/files/name-dot-gitattributes",
+    ".gitignore": "icons/files/name-dot-gitignore",
+    ".gitkeep": "icons/files/name-dot-gitkeep",
+    ".gitlab-ci.yml": "icons/files/name-dot-gitlab-ci-yml",
+    ".gitmodules": "icons/files/name-dot-gitmodules",
+    ".justfile": "icons/files/name-justfile",
+    ".mailmap": "icons/files/name-dot-mailmap",
+    ".mcp.json": "icons/files/name-agents-md",
+    ".node-version": "icons/files/name-dot-nvmrc",
+    ".npmrc": "icons/files/name-dot-npmrc",
+    ".nvmrc": "icons/files/name-dot-nvmrc",
+    ".prettierignore": "icons/files/name-dot-prettierrc",
+    ".prettierrc": "icons/files/name-dot-prettierrc",
+    ".prettierrc.json": "icons/files/name-dot-prettierrc",
+    ".profile": "icons/files/extension-sh",
+    ".python-version": "icons/files/name-dot-python-version",
+    ".ruff.toml": "icons/files/name-dot-ruff-toml",
+    ".tool-versions": "icons/files/name-dot-tool-versions",
+    ".travis.yml": "icons/files/name-dot-travis-yml",
+    ".windsurfrules": "icons/files/name-dot-windsurfrules",
+    ".zprofile": "icons/files/extension-zsh",
+    ".zshenv": "icons/files/extension-zsh",
+    ".zshrc": "icons/files/extension-zsh",
+    "agent.md": "icons/files/name-agent-md",
+    "agents.md": "icons/files/name-agents-md",
+    "appfile": "icons/files/extension-rb",
+    "authors": "icons/files/name-authors",
+    "azure-pipelines.yml": "icons/files/name-azure-pipelines-yml",
+    "biome.json": "icons/files/name-biome-json",
+    "biome.jsonc": "icons/files/name-biome-json",
+    "build": "icons/files/name-build",
+    "build.bazel": "icons/files/name-build-bazel",
+    "build.gradle": "icons/files/name-build-gradle",
+    "build.gradle.kts": "icons/files/name-build-gradle-kts",
+    "bun.lock": "icons/files/name-bun-lock",
+    "bun.lockb": "icons/files/name-bun-lockb",
+    "cargo.lock": "icons/files/name-cargo-lock",
+    "cargo.toml": "icons/files/name-cargo-toml",
+    "changelog.md": "icons/files/name-changelog-md",
+    "changes.md": "icons/files/name-changes-md",
+    "citation.cff": "icons/files/name-citation-cff",
+    "claude.md": "icons/files/name-claude-md",
+    "cmakelists.txt": "icons/files/name-cmakelists-txt",
+    "code_of_conduct.md": "icons/files/name-code-of-conduct-md",
+    "codeowners": "icons/files/name-codeowners",
+    "compose.yaml": "icons/files/name-compose-yaml",
+    "compose.yml": "icons/files/name-compose-yml",
+    "composer.json": "icons/files/name-composer-json",
+    "composer.lock": "icons/files/name-composer-lock",
+    "containerfile": "icons/files/name-containerfile",
+    "contributing.md": "icons/files/name-contributing-md",
+    "copilot-instructions.md": "icons/files/name-copilot-instructions-md",
+    "copying": "icons/files/name-copying",
+    "deno.json": "icons/files/name-deno-json",
+    "deno.jsonc": "icons/files/name-deno-jsonc",
+    "docker-compose.yaml": "icons/files/name-docker-compose-yaml",
+    "docker-compose.yml": "icons/files/name-docker-compose-yml",
+    "dockerfile": "icons/files/name-dockerfile",
+    "dockerfile.dev": "icons/files/name-dockerfile-dev",
+    "dockerfile.prod": "icons/files/name-dockerfile-prod",
+    "eslint.config.js": "icons/files/name-eslint-config-js",
+    "eslint.config.mjs": "icons/files/name-eslint-config-mjs",
+    "eslint.config.ts": "icons/files/name-eslint-config-js",
+    "fastfile": "icons/files/extension-rb",
+    "flake.lock": "icons/files/name-flake-lock",
+    "gemfile": "icons/files/name-gemfile",
+    "gemfile.lock": "icons/files/name-gemfile-lock",
+    "gemini.md": "icons/files/name-gemini-md",
+    "gnumakefile": "icons/files/name-gnumakefile",
+    "go.mod": "icons/files/name-go-mod",
+    "go.sum": "icons/files/name-go-sum",
+    "go.work": "icons/files/name-go-mod",
+    "gradlew": "icons/files/extension-gradle",
+    "history.md": "icons/files/name-history-md",
+    "jenkinsfile": "icons/files/name-jenkinsfile",
+    "jsconfig.json": "icons/files/name-jsconfig-json",
+    "justfile": "icons/files/name-justfile",
+    "licence": "icons/files/name-licence",
+    "license": "icons/files/name-license",
+    "license.md": "icons/files/name-license-md",
+    "license.txt": "icons/files/name-license-txt",
+    "llms.txt": "icons/files/name-llms-txt",
+    "makefile": "icons/files/name-makefile",
+    "mcp.json": "icons/files/name-agents-md",
+    "meson.build": "icons/files/name-meson-build",
+    "mvnw": "icons/files/name-pom-xml",
+    "news.md": "icons/files/name-news-md",
+    "next.config.js": "icons/files/name-next-config-js",
+    "next.config.mjs": "icons/files/name-next-config-mjs",
+    "next.config.ts": "icons/files/name-next-config-ts",
+    "notice": "icons/files/name-notice",
+    "orca-plugin.json": "icons/files/name-orca-plugin-json",
+    "package-lock.json": "icons/files/name-package-lock-json",
+    "package.json": "icons/files/name-package-json",
+    "pipfile": "icons/files/name-pyproject-toml",
+    "pipfile.lock": "icons/files/name-pipfile-lock",
+    "pnpm-lock.yaml": "icons/files/name-pnpm-lock-yaml",
+    "podfile": "icons/files/extension-rb",
+    "poetry.lock": "icons/files/name-poetry-lock",
+    "pom.xml": "icons/files/name-pom-xml",
+    "prettier.config.js": "icons/files/name-dot-prettierrc",
+    "pubspec.yaml": "icons/files/name-pubspec-yaml",
+    "pyproject.toml": "icons/files/name-pyproject-toml",
+    "pytest.ini": "icons/files/name-pytest-ini",
+    "rakefile": "icons/files/extension-rb",
+    "readme": "icons/files/name-readme",
+    "readme.md": "icons/files/name-readme-md",
+    "readme.rst": "icons/files/name-readme-rst",
+    "readme.txt": "icons/files/name-readme-txt",
+    "releases.md": "icons/files/name-releases-md",
+    "requirements.txt": "icons/files/name-requirements-txt",
+    "ruff.toml": "icons/files/name-ruff-toml",
+    "rust-toolchain.toml": "icons/files/name-rust-toolchain-toml",
+    "security.md": "icons/files/name-security-md",
+    "setup.cfg": "icons/files/name-setup-cfg",
+    "setup.py": "icons/files/name-setup-py",
+    "skill.md": "icons/files/name-agents-md",
+    "snakefile": "icons/files/extension-py",
+    "taskfile.yaml": "icons/files/name-taskfile-yml",
+    "taskfile.yml": "icons/files/name-taskfile-yml",
+    "tox.ini": "icons/files/name-tox-ini",
+    "tsconfig.app.json": "icons/files/name-tsconfig-json",
+    "tsconfig.base.json": "icons/files/name-tsconfig-json",
+    "tsconfig.json": "icons/files/name-tsconfig-json",
+    "tsconfig.node.json": "icons/files/name-tsconfig-json",
+    "uv.lock": "icons/files/name-uv-lock",
+    "vite.config.js": "icons/files/name-vite-config-js",
+    "vite.config.mts": "icons/files/name-vite-config-ts",
+    "vite.config.ts": "icons/files/name-vite-config-ts",
+    "yarn.lock": "icons/files/name-yarn-lock"
+  },
+  "fileExtensions": {
+    "7z": "icons/files/extension-7z",
+    "a": "icons/files/extension-a",
+    "aac": "icons/files/extension-aac",
+    "adoc": "icons/files/extension-adoc",
+    "ai": "icons/files/extension-ai",
+    "arrow": "icons/files/extension-arrow",
+    "asc": "icons/files/extension-asc",
+    "asm": "icons/files/extension-asm",
+    "astro": "icons/files/extension-astro",
+    "atom": "icons/files/extension-atom",
+    "avi": "icons/files/extension-avi",
+    "avif": "icons/files/extension-avif",
+    "bash": "icons/files/extension-bash",
+    "bat": "icons/files/extension-bat",
+    "bazel": "icons/files/extension-bazel",
+    "bib": "icons/files/extension-bib",
+    "bin": "icons/files/extension-bin",
+    "blend": "icons/files/extension-blend",
+    "bmp": "icons/files/extension-bmp",
+    "bst": "icons/files/extension-bst",
+    "bz2": "icons/files/extension-bz2",
+    "bzl": "icons/files/extension-bzl",
+    "c": "icons/files/extension-c",
+    "cc": "icons/files/extension-cc",
+    "cer": "icons/files/extension-cer",
+    "cfg": "icons/files/extension-cfg",
+    "cjs": "icons/files/extension-cjs",
+    "cl": "icons/files/extension-cl",
+    "class": "icons/files/extension-class",
+    "clj": "icons/files/extension-clj",
+    "cljc": "icons/files/extension-cljc",
+    "cljs": "icons/files/extension-cljs",
+    "cls": "icons/files/extension-cls",
+    "cmake": "icons/files/extension-cmake",
+    "cmd": "icons/files/extension-cmd",
+    "conf": "icons/files/extension-conf",
+    "config": "icons/files/extension-config",
+    "config.cjs": "icons/files/extension-config-cjs",
+    "config.js": "icons/files/extension-config-js",
+    "config.json": "icons/files/extension-config-json",
+    "config.mjs": "icons/files/extension-config-mjs",
+    "config.ts": "icons/files/extension-config-ts",
+    "containerfile": "icons/files/name-containerfile",
+    "cpp": "icons/files/extension-cpp",
+    "crt": "icons/files/extension-crt",
+    "cs": "icons/files/extension-cs",
+    "csproj": "icons/files/extension-csproj",
+    "css": "icons/files/extension-css",
+    "csv": "icons/files/extension-csv",
+    "cts": "icons/files/extension-cts",
+    "cu": "icons/files/extension-cu",
+    "cuh": "icons/files/extension-cuh",
+    "cxx": "icons/files/extension-cxx",
+    "d": "icons/files/extension-d",
+    "d.cts": "icons/files/extension-d-cts",
+    "d.mts": "icons/files/extension-d-mts",
+    "d.ts": "icons/files/extension-d-ts",
+    "dart": "icons/files/extension-dart",
+    "db": "icons/files/extension-db",
+    "diff": "icons/files/extension-diff",
+    "dll": "icons/files/extension-dll",
+    "doc": "icons/files/extension-doc",
+    "dockerfile": "icons/files/extension-dockerfile",
+    "docm": "icons/files/extension-docm",
+    "docx": "icons/files/extension-docx",
+    "dotm": "icons/files/extension-dotm",
+    "dotx": "icons/files/extension-dotx",
+    "dta": "icons/files/extension-dta",
+    "dylib": "icons/files/extension-dylib",
+    "edn": "icons/files/extension-edn",
+    "ejs": "icons/files/extension-ejs",
+    "el": "icons/files/extension-el",
+    "entitlements": "icons/files/extension-plist",
+    "env": "icons/files/name-dot-env",
+    "eps": "icons/files/extension-eps",
+    "epub": "icons/files/extension-epub",
+    "erb": "icons/files/extension-erb",
+    "erl": "icons/files/extension-erl",
+    "ex": "icons/files/extension-ex",
+    "excalidraw": "icons/files/extension-svg",
+    "exe": "icons/files/extension-exe",
+    "exs": "icons/files/extension-exs",
+    "f": "icons/files/extension-f",
+    "f03": "icons/files/extension-f03",
+    "f08": "icons/files/extension-f08",
+    "f18": "icons/files/extension-f18",
+    "f23": "icons/files/extension-f23",
+    "f90": "icons/files/extension-f90",
+    "f95": "icons/files/extension-f95",
+    "feather": "icons/files/extension-feather",
+    "feature": "icons/files/extension-feature",
+    "fig": "icons/files/extension-fig",
+    "fish": "icons/files/extension-fish",
+    "fit": "icons/files/extension-fit",
+    "fits": "icons/files/extension-fits",
+    "flac": "icons/files/extension-flac",
+    "for": "icons/files/extension-for",
+    "frag": "icons/files/extension-frag",
+    "fs": "icons/files/extension-fs",
+    "fsproj": "icons/files/extension-fsproj",
+    "fsx": "icons/files/extension-fsx",
+    "ftn": "icons/files/extension-ftn",
+    "geojson": "icons/files/extension-geojson",
+    "gif": "icons/files/extension-gif",
+    "glb": "icons/files/extension-glb",
+    "glsl": "icons/files/extension-glsl",
+    "gltf": "icons/files/extension-gltf",
+    "go": "icons/files/extension-go",
+    "gpg": "icons/files/extension-gpg",
+    "gql": "icons/files/extension-gql",
+    "gradle": "icons/files/extension-gradle",
+    "graphql": "icons/files/extension-graphql",
+    "groovy": "icons/files/extension-groovy",
+    "gz": "icons/files/extension-gz",
+    "h": "icons/files/extension-h",
+    "h5": "icons/files/extension-h5",
+    "hbs": "icons/files/extension-hbs",
+    "hcl": "icons/files/extension-hcl",
+    "hdf": "icons/files/extension-hdf",
+    "hdf5": "icons/files/extension-hdf5",
+    "heic": "icons/files/extension-heic",
+    "heif": "icons/files/extension-heif",
+    "hlsl": "icons/files/extension-hlsl",
+    "hpp": "icons/files/extension-hpp",
+    "hrl": "icons/files/extension-hrl",
+    "hs": "icons/files/extension-hs",
+    "htm": "icons/files/extension-htm",
+    "html": "icons/files/extension-html",
+    "hxx": "icons/files/extension-hxx",
+    "ico": "icons/files/extension-ico",
+    "idl": "icons/files/extension-idl",
+    "ini": "icons/files/extension-ini",
+    "ipynb": "icons/files/extension-ipynb",
+    "jar": "icons/files/extension-jar",
+    "java": "icons/files/extension-java",
+    "jenkinsfile": "icons/files/name-jenkinsfile",
+    "jinja": "icons/files/extension-jinja",
+    "jinja2": "icons/files/extension-jinja2",
+    "jl": "icons/files/extension-jl",
+    "jpeg": "icons/files/extension-jpeg",
+    "jpg": "icons/files/extension-jpg",
+    "js": "icons/files/extension-js",
+    "json": "icons/files/extension-json",
+    "json5": "icons/files/extension-json5",
+    "jsonc": "icons/files/extension-jsonc",
+    "jsonl": "icons/files/extension-jsonl",
+    "jsp": "icons/files/extension-java",
+    "jsx": "icons/files/extension-jsx",
+    "just": "icons/files/name-justfile",
+    "key": "icons/files/extension-key",
+    "kt": "icons/files/extension-kt",
+    "kts": "icons/files/extension-kts",
+    "lean": "icons/files/extension-lisp",
+    "less": "icons/files/extension-less",
+    "lhs": "icons/files/extension-lhs",
+    "lib": "icons/files/extension-lib",
+    "liquid": "icons/files/extension-liquid",
+    "lisp": "icons/files/extension-lisp",
+    "lock": "icons/files/extension-lock",
+    "lockb": "icons/files/extension-lockb",
+    "log": "icons/files/extension-log",
+    "ltx": "icons/files/extension-ltx",
+    "lua": "icons/files/extension-lua",
+    "m": "icons/files/extension-m",
+    "m4a": "icons/files/extension-m4a",
+    "markdown": "icons/files/extension-markdown",
+    "mat": "icons/files/extension-mat",
+    "md": "icons/files/extension-md",
+    "mdx": "icons/files/extension-mdx",
+    "mermaid": "icons/files/extension-h5",
+    "meson": "icons/files/extension-meson",
+    "mid": "icons/files/extension-mid",
+    "midi": "icons/files/extension-midi",
+    "mjs": "icons/files/extension-mjs",
+    "mk": "icons/files/extension-mk",
+    "mkv": "icons/files/extension-mkv",
+    "ml": "icons/files/extension-ml",
+    "mli": "icons/files/extension-mli",
+    "mm": "icons/files/extension-mm",
+    "mmd": "icons/files/extension-h5",
+    "mobi": "icons/files/extension-mobi",
+    "mov": "icons/files/extension-mov",
+    "move": "icons/files/extension-move",
+    "mp3": "icons/files/extension-mp3",
+    "mp4": "icons/files/extension-mp4",
+    "mts": "icons/files/extension-mts",
+    "mustache": "icons/files/extension-mustache",
+    "nc": "icons/files/extension-nc",
+    "ndjson": "icons/files/extension-ndjson",
+    "netcdf": "icons/files/extension-netcdf",
+    "nim": "icons/files/extension-nim",
+    "nims": "icons/files/extension-nims",
+    "ninja": "icons/files/extension-ninja",
+    "nix": "icons/files/extension-nix",
+    "njk": "icons/files/extension-njk",
+    "npy": "icons/files/extension-npy",
+    "npz": "icons/files/extension-npz",
+    "nu": "icons/files/extension-nu",
+    "numbers": "icons/files/extension-numbers",
+    "o": "icons/files/extension-o",
+    "obj": "icons/files/extension-obj",
+    "odp": "icons/files/extension-odp",
+    "ods": "icons/files/extension-ods",
+    "odt": "icons/files/extension-odt",
+    "ogg": "icons/files/extension-ogg",
+    "org": "icons/files/extension-org",
+    "otf": "icons/files/extension-otf",
+    "p12": "icons/files/extension-p12",
+    "pages": "icons/files/extension-pages",
+    "parquet": "icons/files/extension-parquet",
+    "pas": "icons/files/extension-pas",
+    "patch": "icons/files/extension-patch",
+    "pcss": "icons/files/extension-pcss",
+    "pdf": "icons/files/extension-pdf",
+    "pem": "icons/files/extension-pem",
+    "pfx": "icons/files/extension-pfx",
+    "php": "icons/files/extension-php",
+    "phtml": "icons/files/extension-phtml",
+    "pickle": "icons/files/extension-pickle",
+    "pkl": "icons/files/extension-pkl",
+    "pl": "icons/files/extension-pl",
+    "plist": "icons/files/extension-plist",
+    "pm": "icons/files/extension-pm",
+    "png": "icons/files/extension-png",
+    "podspec": "icons/files/extension-rb",
+    "potx": "icons/files/extension-potx",
+    "pp": "icons/files/extension-pp",
+    "ppt": "icons/files/extension-ppt",
+    "pptm": "icons/files/extension-pptm",
+    "pptx": "icons/files/extension-pptx",
+    "prisma": "icons/files/extension-prisma",
+    "properties": "icons/files/extension-properties",
+    "proto": "icons/files/extension-proto",
+    "ps1": "icons/files/extension-ps1",
+    "psd": "icons/files/extension-psd",
+    "psd1": "icons/files/extension-psd1",
+    "psm1": "icons/files/extension-psm1",
+    "psv": "icons/files/extension-psv",
+    "pub": "icons/files/extension-pub",
+    "pug": "icons/files/extension-pug",
+    "pxd": "icons/files/extension-pxd",
+    "py": "icons/files/extension-py",
+    "pyc": "icons/files/extension-pyc",
+    "pyd": "icons/files/extension-pyd",
+    "pyi": "icons/files/extension-pyi",
+    "pyo": "icons/files/extension-pyo",
+    "pyw": "icons/files/extension-pyw",
+    "pyx": "icons/files/extension-pyx",
+    "qmd": "icons/files/extension-qmd",
+    "r": "icons/files/extension-r",
+    "rar": "icons/files/extension-rar",
+    "rb": "icons/files/extension-rb",
+    "rbs": "icons/files/extension-rbs",
+    "rdata": "icons/files/extension-rdata",
+    "rdataset": "icons/files/extension-rdataset",
+    "rds": "icons/files/extension-rds",
+    "rkt": "icons/files/extension-rkt",
+    "rmarkdown": "icons/files/extension-rmd",
+    "rmd": "icons/files/extension-rmd",
+    "rs": "icons/files/extension-rs",
+    "rss": "icons/files/extension-rss",
+    "rst": "icons/files/extension-rst",
+    "rtf": "icons/files/extension-rtf",
+    "s": "icons/files/extension-s",
+    "sass": "icons/files/extension-sass",
+    "sav": "icons/files/extension-sav",
+    "sc": "icons/files/extension-sc",
+    "scala": "icons/files/extension-scala",
+    "scm": "icons/files/extension-scm",
+    "scss": "icons/files/extension-scss",
+    "sh": "icons/files/extension-sh",
+    "shader": "icons/files/extension-shader",
+    "shtml": "icons/files/extension-shtml",
+    "sketch": "icons/files/extension-sketch",
+    "sln": "icons/files/extension-sln",
+    "smk": "icons/files/extension-py",
+    "so": "icons/files/extension-so",
+    "sol": "icons/files/extension-sol",
+    "spec.js": "icons/files/extension-spec-js",
+    "spec.jsx": "icons/files/extension-spec-jsx",
+    "spec.ts": "icons/files/extension-spec-ts",
+    "spec.tsx": "icons/files/extension-spec-tsx",
+    "sql": "icons/files/extension-sql",
+    "sqlite": "icons/files/extension-sqlite",
+    "sqlite3": "icons/files/extension-sqlite3",
+    "stl": "icons/files/extension-stl",
+    "sty": "icons/files/extension-sty",
+    "styl": "icons/files/extension-styl",
+    "sv": "icons/files/extension-v",
+    "svelte": "icons/files/extension-svelte",
+    "svg": "icons/files/extension-svg",
+    "svgz": "icons/files/extension-svgz",
+    "svh": "icons/files/extension-v",
+    "swift": "icons/files/extension-swift",
+    "tar": "icons/files/extension-tar",
+    "tar.gz": "icons/files/extension-tar-gz",
+    "tar.xz": "icons/files/extension-tar-xz",
+    "test.js": "icons/files/extension-test-js",
+    "test.jsx": "icons/files/extension-test-jsx",
+    "test.mjs": "icons/files/extension-test-mjs",
+    "test.py": "icons/files/extension-test-py",
+    "test.ts": "icons/files/extension-test-ts",
+    "test.tsx": "icons/files/extension-test-tsx",
+    "tex": "icons/files/extension-tex",
+    "text": "icons/files/extension-text",
+    "tf": "icons/files/extension-tf",
+    "tfstate": "icons/files/extension-tfstate",
+    "tfvars": "icons/files/extension-tfvars",
+    "tgz": "icons/files/extension-tgz",
+    "thrift": "icons/files/extension-thrift",
+    "tif": "icons/files/extension-tif",
+    "tiff": "icons/files/extension-tiff",
+    "toml": "icons/files/extension-toml",
+    "ts": "icons/files/extension-ts",
+    "tsv": "icons/files/extension-tsv",
+    "tsx": "icons/files/extension-tsx",
+    "ttf": "icons/files/extension-ttf",
+    "twig": "icons/files/extension-twig",
+    "txt": "icons/files/extension-txt",
+    "typ": "icons/files/extension-txt",
+    "v": "icons/files/extension-v",
+    "vb": "icons/files/extension-vb",
+    "vbs": "icons/files/extension-vbs",
+    "vcxproj": "icons/files/extension-vcxproj",
+    "vert": "icons/files/extension-vert",
+    "vh": "icons/files/extension-v",
+    "vue": "icons/files/extension-vue",
+    "war": "icons/files/extension-war",
+    "wasm": "icons/files/extension-wasm",
+    "wav": "icons/files/extension-wav",
+    "webm": "icons/files/extension-webm",
+    "webmanifest": "icons/files/extension-webmanifest",
+    "webp": "icons/files/extension-webp",
+    "wgsl": "icons/files/extension-wgsl",
+    "whl": "icons/files/extension-whl",
+    "woff": "icons/files/extension-woff",
+    "woff2": "icons/files/extension-woff2",
+    "xaml": "icons/files/extension-xaml",
+    "xhtml": "icons/files/extension-xhtml",
+    "xls": "icons/files/extension-xls",
+    "xlsb": "icons/files/extension-xlsb",
+    "xlsm": "icons/files/extension-xlsm",
+    "xlsx": "icons/files/extension-xlsx",
+    "xltx": "icons/files/extension-xltx",
+    "xml": "icons/files/extension-xml",
+    "xps": "icons/files/extension-xps",
+    "xsd": "icons/files/extension-xsd",
+    "xsl": "icons/files/extension-xsl",
+    "xslt": "icons/files/extension-xslt",
+    "xz": "icons/files/extension-xz",
+    "yaml": "icons/files/extension-yaml",
+    "yml": "icons/files/extension-yml",
+    "zarr": "icons/files/extension-zarr",
+    "zig": "icons/files/extension-zig",
+    "zip": "icons/files/extension-zip",
+    "zsh": "icons/files/extension-zsh",
+    "zst": "icons/files/extension-zst"
+  }
+}

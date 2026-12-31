@@ -1,0 +1,279 @@
+# Asset sources
+
+Every SVG in `i/` is a verbatim copy of a file from **https://github.com/vscode-icons/vscode-icons** at commit
+`866d4f48701ba71e39d309e9e519bcf2eaf1c3e2`, renamed to a short path so the theme JSON stays inside Orca's 16 KiB budget.
+
+- Upstream licence for the icons: **CC BY-SA 4.0** (https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+- Upstream source code licence: MIT. We import data (which suffix is which icon), not code.
+- The artwork is not redrawn or recoloured. The only edits are the file name and, for the icons
+  marked `<use> inlined`, replacing `<use>`/`<symbol>` with the content they reference: Orca's
+  SVG sanitizer drops those elements, so a browser would draw the icon and the file tree would not.
+  Icons marked `light variant` are upstream's own `file_type_light_*.svg`, shipped verbatim under
+  a `-light.svg` name for the second theme.
+  `sha256` is the hash of the file in `i/`; `icons/vendor-sources.json` also records
+  `upstreamSha256` for the inlined ones and `lightOf` for the light variants.
+- Brand marks inside these icons remain the trademarks of their owners; see `THIRD-PARTY-NOTICES.md`.
+
+Regenerate with `pnpm import:upstream` (add `--refresh` to re-fetch the commit).
+
+| File | Upstream path | Bytes | sha256 | Note |
+| --- | --- | ---: | --- | --- |
+| `i/actionscript.svg` | `icons/file_type_actionscript.svg` | 1841 | `1554f9e1150ada31…` | |
+| `i/ai.svg` | `icons/file_type_ai.svg` | 822 | `1f139cffa8acc42d…` | |
+| `i/al.svg` | `icons/file_type_al.svg` | 383 | `faaf7d5398f49502…` | |
+| `i/antlr.svg` | `icons/file_type_antlr.svg` | 1407 | `e1c8761d0682825a…` | |
+| `i/appscript.svg` | `icons/file_type_appscript.svg` | 775 | `f90e303e719bdff0…` | |
+| `i/asciidoc.svg` | `icons/file_type_asciidoc.svg` | 588 | `94e16786d198a6bf…` | |
+| `i/assembly.svg` | `icons/file_type_assembly.svg` | 1975 | `63db31233b9a881c…` | |
+| `i/astro-light.svg` | `icons/file_type_light_astro.svg` | 1012 | `9d9d9a1312cae844…` | |
+| `i/astro.svg` | `icons/file_type_astro.svg` | 1009 | `3909d5157d903eba…` | |
+| `i/audio.svg` | `icons/file_type_audio.svg` | 537 | `cdf7cea276b5c2cf…` | |
+| `i/avif.svg` | `icons/file_type_avif.svg` | 597 | `33709537378bbfe3…` | |
+| `i/awk.svg` | `icons/file_type_awk.svg` | 2318 | `d9ec54822fb405cf…` | |
+| `i/babel-light.svg` | `icons/file_type_light_babel.svg` | 17887 | `43c5aef873a5f6fa…` | |
+| `i/babel.svg` | `icons/file_type_babel.svg` | 17881 | `ef6e02eb0eb5a384…` | |
+| `i/bat.svg` | `icons/file_type_bat.svg` | 4131 | `b15fbf29c4560d8c…` | |
+| `i/befunge.svg` | `icons/file_type_befunge.svg` | 2621 | `44fc7fffe488664c…` | |
+| `i/binary.svg` | `icons/file_type_binary.svg` | 1071 | `3480ded49729a9c2…` | |
+| `i/biome.svg` | `icons/file_type_biome.svg` | 498 | `4fc4577874276a23…` | |
+| `i/blitzbasic.svg` | `icons/file_type_blitzbasic.svg` | 340 | `121f16f2cdb7928d…` | |
+| `i/bun.svg` | `icons/file_type_bun.svg` | 1682 | `94ba8aa65e4837d8…` | |
+| `i/c.svg` | `icons/file_type_c.svg` | 707 | `5eeaa3d6b7c97f0e…` | |
+| `i/c3.svg` | `icons/file_type_c3.svg` | 1393 | `fb4e1e865006f491…` | |
+| `i/cangjie.svg` | `icons/file_type_cangjie.svg` | 639 | `dc355f3547aac2c0…` | |
+| `i/cargo.svg` | `icons/file_type_cargo.svg` | 22731 | `dbed2a2ff06d5ff2…` | `<use>` inlined |
+| `i/cheader.svg` | `icons/file_type_cheader.svg` | 336 | `234c58cb88150ce2…` | |
+| `i/clojure.svg` | `icons/file_type_clojure.svg` | 1471 | `a25f5faa0f2a8ba2…` | |
+| `i/cmake.svg` | `icons/file_type_cmake.svg` | 2134 | `a2b213f6309a537d…` | |
+| `i/cobol.svg` | `icons/file_type_cobol.svg` | 1812 | `24f6f8929ca38438…` | |
+| `i/codeowners-light.svg` | `icons/file_type_light_codeowners.svg` | 614 | `1318b3b9f5aa0599…` | |
+| `i/codeowners.svg` | `icons/file_type_codeowners.svg` | 614 | `d694f5d55edc1495…` | |
+| `i/cpp.svg` | `icons/file_type_cpp.svg` | 921 | `9177dcd31db0cea7…` | |
+| `i/cppheader.svg` | `icons/file_type_cppheader.svg` | 428 | `a31bc52aa4cfd56b…` | |
+| `i/crystal-light.svg` | `icons/file_type_light_crystal.svg` | 518 | `d2febbc5df91b57b…` | |
+| `i/crystal.svg` | `icons/file_type_crystal.svg` | 512 | `223430c7821039fa…` | |
+| `i/csharp.svg` | `icons/file_type_csharp.svg` | 735 | `7f6b1a627927408f…` | |
+| `i/css.svg` | `icons/file_type_css.svg` | 1365 | `60770fec4356ea42…` | |
+| `i/csv.svg` | `icons/file_type_csv.svg` | 2453 | `80c4dfa78ab0a2f1…` | |
+| `i/cuda.svg` | `icons/file_type_cuda.svg` | 945 | `2a7ea685dde79b83…` | |
+| `i/dart.svg` | `icons/file_type_dartlang.svg` | 789 | `d0b819c4b3fb4756…` | |
+| `i/db-light.svg` | `icons/file_type_light_db.svg` | 1095 | `5322edf4f95df9e8…` | |
+| `i/db.svg` | `icons/file_type_db.svg` | 1089 | `bb10ba74e5e1788a…` | |
+| `i/diff.svg` | `icons/file_type_diff.svg` | 279 | `1987f358dfba9503…` | |
+| `i/dlang.svg` | `icons/file_type_dlang.svg` | 3413 | `1f49960bb8ccbc7f…` | |
+| `i/docker.svg` | `icons/file_type_docker.svg` | 5198 | `8d19e1a20124f9ac…` | |
+| `i/dotenv.svg` | `icons/file_type_dotenv.svg` | 519 | `3a424149b2fe7137…` | |
+| `i/editorconfig.svg` | `icons/file_type_editorconfig.svg` | 5896 | `f2af601ce8a37c2d…` | |
+| `i/ejs.svg` | `icons/file_type_ejs.svg` | 924 | `652ac58d6099b005…` | |
+| `i/elixir.svg` | `icons/file_type_elixir.svg` | 1587 | `84fe99b6fd8ac1fd…` | |
+| `i/elm.svg` | `icons/file_type_elm.svg` | 508 | `74ffac772ff231bb…` | |
+| `i/emacs.svg` | `icons/file_type_emacs.svg` | 1856 | `049551cf17cf3730…` | |
+| `i/epub.svg` | `icons/file_type_epub.svg` | 315 | `99087f895fafde44…` | |
+| `i/erlang.svg` | `icons/file_type_erlang.svg` | 478 | `47883b2cc3b40e9a…` | |
+| `i/eslint.svg` | `icons/file_type_eslint.svg` | 555 | `dc565a79e4ed14c7…` | |
+| `i/excel.svg` | `icons/file_type_excel.svg` | 1962 | `da165705f28f8392…` | |
+| `i/file.svg` | `icons/default_file.svg` | 168 | `06d28856c58270cc…` | |
+| `i/flutter_package.svg` | `icons/file_type_flutter_package.svg` | 1780 | `4dcf49f4cbd0b00b…` | |
+| `i/folder-api.svg` | `icons/folder_type_api.svg` | 1398 | `ba8068e39aac5d7b…` | |
+| `i/folder-asset.svg` | `icons/folder_type_asset.svg` | 1303 | `7fcb3c632e50d40b…` | |
+| `i/folder-binary.svg` | `icons/folder_type_binary.svg` | 1571 | `edc036d74a5c2d67…` | |
+| `i/folder-component.svg` | `icons/folder_type_component.svg` | 4790 | `714bdc3d2a154809…` | |
+| `i/folder-config.svg` | `icons/folder_type_config.svg` | 1007 | `776fe6bb8177725c…` | |
+| `i/folder-coverage.svg` | `icons/folder_type_coverage.svg` | 1604 | `2f47303ee198803a…` | |
+| `i/folder-db.svg` | `icons/folder_type_db.svg` | 1185 | `266a11f61575d5d7…` | |
+| `i/folder-dist.svg` | `icons/folder_type_dist.svg` | 4132 | `db1ce9f41e2d209a…` | |
+| `i/folder-docs.svg` | `icons/folder_type_docs.svg` | 2724 | `eb145b15e8813656…` | |
+| `i/folder-git-open.svg` | `icons/folder_type_git_opened.svg` | 913 | `4763252dd6623c8a…` | |
+| `i/folder-git.svg` | `icons/folder_type_git.svg` | 793 | `28a9944d6c36038f…` | |
+| `i/folder-github-open.svg` | `icons/folder_type_github_opened.svg` | 995 | `06cc9f685d3b69ea…` | |
+| `i/folder-github.svg` | `icons/folder_type_github.svg` | 954 | `9d3f220103038ff2…` | |
+| `i/folder-hook.svg` | `icons/folder_type_hook.svg` | 1264 | `b3504e1e888e74e0…` | |
+| `i/folder-images.svg` | `icons/folder_type_images.svg` | 574 | `125145f232532af5…` | |
+| `i/folder-library.svg` | `icons/folder_type_library.svg` | 1498 | `4614ac3efa1a0bde…` | |
+| `i/folder-node-light.svg` | `icons/folder_type_light_node.svg` | 1530 | `5885d0bdde92011e…` | |
+| `i/folder-node-open-light.svg` | `icons/folder_type_light_node_opened.svg` | 1650 | `961a5840606e7c0a…` | |
+| `i/folder-node-open.svg` | `icons/folder_type_node_opened.svg` | 1571 | `06506ce890009bbd…` | |
+| `i/folder-node.svg` | `icons/folder_type_node.svg` | 1451 | `e73bf3e405f21569…` | |
+| `i/folder-open.svg` | `icons/default_folder_opened.svg` | 314 | `28d02bc12111a848…` | |
+| `i/folder-public-open.svg` | `icons/folder_type_public_opened.svg` | 1142 | `b6875fe8382f3cd0…` | |
+| `i/folder-public.svg` | `icons/folder_type_public.svg` | 849 | `6f3917fdeceadfd2…` | |
+| `i/folder-script.svg` | `icons/folder_type_script.svg` | 1785 | `be6b21443ba56a48…` | |
+| `i/folder-services.svg` | `icons/folder_type_services.svg` | 4286 | `c5bcea94c9c6c56d…` | |
+| `i/folder-src-open.svg` | `icons/folder_type_src_opened.svg` | 1150 | `98a53994a5e2dbce…` | |
+| `i/folder-src.svg` | `icons/folder_type_src.svg` | 1030 | `efc5996f692df3f8…` | |
+| `i/folder-test.svg` | `icons/folder_type_test.svg` | 1232 | `b04a2bc050e4406b…` | |
+| `i/folder-tools.svg` | `icons/folder_type_tools.svg` | 1771 | `0f345f49a17ac632…` | |
+| `i/folder-typings.svg` | `icons/folder_type_typings.svg` | 2899 | `d95d641d6670bc10…` | |
+| `i/folder-vscode-open.svg` | `icons/folder_type_vscode_opened.svg` | 1011 | `0c92af907a57f949…` | |
+| `i/folder-vscode.svg` | `icons/folder_type_vscode.svg` | 967 | `d74cce8a5a2c13e1…` | |
+| `i/folder.svg` | `icons/default_folder.svg` | 194 | `2769a1a98b586599…` | |
+| `i/font-light.svg` | `icons/file_type_light_font.svg` | 1514 | `a9603a161c2bff51…` | |
+| `i/font.svg` | `icons/file_type_font.svg` | 1550 | `1e34c2c5c4df5039…` | |
+| `i/fortran.svg` | `icons/file_type_fortran.svg` | 873 | `0bf9788f8806e3fa…` | |
+| `i/fritzing.svg` | `icons/file_type_fritzing.svg` | 514 | `769c71707bd0e2dc…` | |
+| `i/fsharp.svg` | `icons/file_type_fsharp.svg` | 332 | `e4b2839793a1d378…` | |
+| `i/gdscript.svg` | `icons/file_type_gdscript.svg` | 2152 | `724783f215a27a3f…` | |
+| `i/git.svg` | `icons/file_type_git.svg` | 677 | `273a5c8719145b01…` | |
+| `i/gnu.svg` | `icons/file_type_gnu.svg` | 18483 | `b5b3bbd5e2d6e19e…` | |
+| `i/gnuplot.svg` | `icons/file_type_gnuplot.svg` | 1067 | `4e653130fb492109…` | |
+| `i/go_package.svg` | `icons/file_type_go_package.svg` | 3145 | `b6f8ab0781d45133…` | |
+| `i/go.svg` | `icons/file_type_go.svg` | 2092 | `e57833fdb01c3d90…` | |
+| `i/grain.svg` | `icons/file_type_grain.svg` | 461 | `fa2a373b45b513cf…` | |
+| `i/graphql.svg` | `icons/file_type_graphql.svg` | 1656 | `8ce0ceea3882762d…` | |
+| `i/graphviz.svg` | `icons/file_type_graphviz.svg` | 15028 | `5d64e8201f02547c…` | |
+| `i/groovy.svg` | `icons/file_type_groovy.svg` | 6796 | `02154d9c9580417b…` | |
+| `i/handlebars.svg` | `icons/file_type_handlebars.svg` | 1184 | `05e6c7863e616ee2…` | |
+| `i/hashicorp-light.svg` | `icons/file_type_light_hashicorp.svg` | 355 | `1491e9fbe18cbcbd…` | |
+| `i/hashicorp.svg` | `icons/file_type_hashicorp.svg` | 401 | `ddf91643edee43bd…` | |
+| `i/haskell.svg` | `icons/file_type_haskell.svg` | 566 | `3a0b87616c3f033c…` | |
+| `i/html.svg` | `icons/file_type_html.svg` | 1017 | `831b0a8ab1ca3ac0…` | |
+| `i/hy.svg` | `icons/file_type_hy.svg` | 1102 | `f00c0b10491fcd66…` | |
+| `i/image.svg` | `icons/file_type_image.svg` | 506 | `5c893f16ace217a9…` | |
+| `i/ini-light.svg` | `icons/file_type_light_ini.svg` | 940 | `cf5dcf49e053e7e0…` | |
+| `i/ini.svg` | `icons/file_type_ini.svg` | 934 | `11cec1bc5f43d033…` | |
+| `i/io-light.svg` | `icons/file_type_light_io.svg` | 678 | `a14740de6e6585f2…` | |
+| `i/io.svg` | `icons/file_type_io.svg` | 714 | `28978e27b81d1e98…` | |
+| `i/iodine.svg` | `icons/file_type_iodine.svg` | 3384 | `c54918031a8f78d6…` | |
+| `i/java.svg` | `icons/file_type_java.svg` | 1529 | `6883a1fd2c8907f9…` | |
+| `i/jest.svg` | `icons/file_type_jest.svg` | 2132 | `ca40de58dacfabff…` | |
+| `i/jinja.svg` | `icons/file_type_jinja.svg` | 2898 | `e4f4c606b9269b91…` | |
+| `i/js-light.svg` | `icons/file_type_light_js.svg` | 691 | `bab3f23372abacf5…` | |
+| `i/js.svg` | `icons/file_type_js.svg` | 685 | `d68f37e152eda0ce…` | |
+| `i/jsconfig-light.svg` | `icons/file_type_light_jsconfig.svg` | 1514 | `c1ae2affe1c494f1…` | |
+| `i/jsconfig.svg` | `icons/file_type_jsconfig.svg` | 1508 | `57ee55bcf992830c…` | |
+| `i/json-light.svg` | `icons/file_type_light_json.svg` | 1622 | `4715b67680b95e5a…` | |
+| `i/json.svg` | `icons/file_type_json.svg` | 1616 | `89efce449a8e2d62…` | |
+| `i/json5-light.svg` | `icons/file_type_light_json5.svg` | 3589 | `7f72d2a248293e88…` | |
+| `i/json5.svg` | `icons/file_type_json5.svg` | 3601 | `ec84eeb08728638f…` | |
+| `i/julia.svg` | `icons/file_type_julia.svg` | 779 | `15b88ebcfa7e8b1c…` | |
+| `i/jupyter.svg` | `icons/file_type_jupyter.svg` | 688 | `c93552d13d30e18b…` | |
+| `i/just.svg` | `icons/file_type_just.svg` | 242 | `6f0bd02ada377fc8…` | |
+| `i/k.svg` | `icons/file_type_k.svg` | 238 | `351913ef492f6c9e…` | |
+| `i/kivy.svg` | `icons/file_type_kivy.svg` | 1546 | `f4a653c73a9c9796…` | |
+| `i/kos.svg` | `icons/file_type_kos.svg` | 934 | `53fc1d520527dd2f…` | |
+| `i/kotlin.svg` | `icons/file_type_kotlin.svg` | 469 | `6f10e38fa7866a53…` | |
+| `i/less.svg` | `icons/file_type_less.svg` | 4056 | `e26e110eda9d85f9…` | |
+| `i/libreoffice_math.svg` | `icons/file_type_libreoffice_math.svg` | 1569 | `14bf4e407c9a3ba7…` | |
+| `i/libreoffice_writer.svg` | `icons/file_type_libreoffice_writer.svg` | 1374 | `98e2df3641dd66d4…` | |
+| `i/license.svg` | `icons/file_type_license.svg` | 24274 | `3a9ae8fd2077d6cf…` | |
+| `i/lilypond.svg` | `icons/file_type_lilypond.svg` | 3175 | `292fa71e60f590d6…` | |
+| `i/livescript.svg` | `icons/file_type_livescript.svg` | 842 | `7281dd864837ade3…` | |
+| `i/log.svg` | `icons/file_type_log.svg` | 1185 | `33a0fa03488382e9…` | |
+| `i/lua.svg` | `icons/file_type_lua.svg` | 4046 | `1e0db95b1fdd4a88…` | |
+| `i/map.svg` | `icons/file_type_map.svg` | 888 | `a74bde06070180f5…` | |
+| `i/markdown.svg` | `icons/file_type_markdown.svg` | 552 | `fa10b34b3c72cc10…` | |
+| `i/matlab.svg` | `icons/file_type_matlab.svg` | 1758 | `77fa07d213be1ee6…` | |
+| `i/maxscript.svg` | `icons/file_type_maxscript.svg` | 2094 | `2adbdf9ab2ce2a0b…` | |
+| `i/mdx-light.svg` | `icons/file_type_light_mdx.svg` | 359 | `4f192e3c77d066d5…` | |
+| `i/mdx.svg` | `icons/file_type_mdx.svg` | 374 | `11efb27aa0965ae2…` | |
+| `i/metal.svg` | `icons/file_type_metal.svg` | 618 | `4395f323bb356e78…` | |
+| `i/mivascript.svg` | `icons/file_type_mivascript.svg` | 795 | `07d782472ab7ac69…` | |
+| `i/mlang-light.svg` | `icons/file_type_light_mlang.svg` | 526 | `667631ab3f13defd…` | |
+| `i/mlang.svg` | `icons/file_type_mlang.svg` | 541 | `c4facc3870236935…` | |
+| `i/mojolicious.svg` | `icons/file_type_mojolicious.svg` | 1332 | `16ee13fd4de35d6d…` | |
+| `i/mustache-light.svg` | `icons/file_type_light_mustache.svg` | 2476 | `5129acad53096fb9…` | |
+| `i/mustache.svg` | `icons/file_type_mustache.svg` | 1203 | `3b32524f65ef77fd…` | |
+| `i/nearly.svg` | `icons/file_type_nearly.svg` | 1106 | `47fc83fddd55dd9d…` | |
+| `i/nim.svg` | `icons/file_type_nim.svg` | 849 | `cb7b8134985288fb…` | |
+| `i/nix.svg` | `icons/file_type_nix.svg` | 988 | `26366f748ff74dcc…` | |
+| `i/node.svg` | `icons/file_type_node.svg` | 1357 | `5b0f416f52c2da74…` | |
+| `i/npm.svg` | `icons/file_type_npm.svg` | 198 | `ed62774c5d922bad…` | |
+| `i/nunjucks.svg` | `icons/file_type_nunjucks.svg` | 1242 | `8e2d3a7468932f66…` | |
+| `i/objectivec.svg` | `icons/file_type_objectivec.svg` | 996 | `41d414ef86282bd8…` | |
+| `i/objectivecpp.svg` | `icons/file_type_objectivecpp.svg` | 1236 | `fed5ebaab41a9e0f…` | |
+| `i/ocaml.svg` | `icons/file_type_ocaml.svg` | 5159 | `d9ba2571031a5a6e…` | |
+| `i/ogone.svg` | `icons/file_type_ogone.svg` | 2362 | `79e18e72b64df03c…` | |
+| `i/opencl.svg` | `icons/file_type_opencl.svg` | 2981 | `c5dc3f3f242f6588…` | |
+| `i/org.svg` | `icons/file_type_org.svg` | 7252 | `03c1ad724044d247…` | |
+| `i/oxc-light.svg` | `icons/file_type_light_oxc.svg` | 2776 | `cd1894eb6a656347…` | |
+| `i/oxc.svg` | `icons/file_type_oxc.svg` | 2773 | `b1424a399346d5a6…` | |
+| `i/patch.svg` | `icons/file_type_patch.svg` | 22082 | `e61d43b07364b2d4…` | |
+| `i/pawn.svg` | `icons/file_type_pawn.svg` | 1764 | `9fbc4ad23b3fb8b0…` | |
+| `i/pdf.svg` | `icons/file_type_pdf.svg` | 4817 | `f323533915b2665d…` | |
+| `i/perl.svg` | `icons/file_type_perl.svg` | 6293 | `9daf6ab5fbc27d6d…` | |
+| `i/photoshop.svg` | `icons/file_type_photoshop.svg` | 1062 | `21344b4293296bfa…` | |
+| `i/php.svg` | `icons/file_type_php.svg` | 2702 | `084bdb387b71d02c…` | |
+| `i/plantuml.svg` | `icons/file_type_plantuml.svg` | 7375 | `e802e3010a2aafe3…` | |
+| `i/playwright.svg` | `icons/file_type_playwright.svg` | 2364 | `7561ff116a55bf33…` | |
+| `i/pnpm-light.svg` | `icons/file_type_light_pnpm.svg` | 573 | `bf4d29b42975058f…` | |
+| `i/pnpm.svg` | `icons/file_type_pnpm.svg` | 555 | `bea8b556e93ef9e4…` | |
+| `i/poedit.svg` | `icons/file_type_poedit.svg` | 27920 | `9360441e0d058628…` | |
+| `i/postcss.svg` | `icons/file_type_postcss.svg` | 23206 | `17d62613accbfb03…` | |
+| `i/postcssconfig.svg` | `icons/file_type_postcssconfig.svg` | 24112 | `6163e4520ccdd1af…` | |
+| `i/postscript.svg` | `icons/file_type_postscript.svg` | 630 | `21c1991c13269ea3…` | |
+| `i/powerpoint.svg` | `icons/file_type_powerpoint.svg` | 2266 | `77622cd6de9d9512…` | |
+| `i/powershell.svg` | `icons/file_type_powershell.svg` | 1683 | `64cdd0e6586f5f5f…` | |
+| `i/prettier-light.svg` | `icons/file_type_light_prettier.svg` | 916 | `279c2af683b7e1a0…` | |
+| `i/prettier.svg` | `icons/file_type_prettier.svg` | 910 | `b5fe26ca20b98969…` | |
+| `i/prisma-light.svg` | `icons/file_type_light_prisma.svg` | 468 | `ef56ff71d09009ca…` | |
+| `i/prisma.svg` | `icons/file_type_prisma.svg` | 462 | `098bac3fb7e8557b…` | |
+| `i/progress.svg` | `icons/file_type_progress.svg` | 580 | `3ec462dad8c1a220…` | |
+| `i/protobuf.svg` | `icons/file_type_protobuf.svg` | 475 | `943166430066204b…` | |
+| `i/pug.svg` | `icons/file_type_pug.svg` | 6988 | `b1533cdf792a5d54…` | |
+| `i/puppet.svg` | `icons/file_type_puppet.svg` | 316 | `ddda6c531a945a1c…` | |
+| `i/python.svg` | `icons/file_type_python.svg` | 1318 | `6ff4984f20c2edb8…` | |
+| `i/q.svg` | `icons/file_type_q.svg` | 632 | `981eb08b5695241d…` | |
+| `i/r.svg` | `icons/file_type_r.svg` | 1326 | `b8d08c135ed3a5df…` | |
+| `i/react-ts.svg` | `icons/file_type_reactts.svg` | 2108 | `7fe69153e20ef4e0…` | |
+| `i/react.svg` | `icons/file_type_reactjs.svg` | 2108 | `535b1b8579129cd4…` | |
+| `i/rollup.svg` | `icons/file_type_rollup.svg` | 3223 | `7858bfd3b55c0cc9…` | |
+| `i/rst.svg` | `icons/file_type_rest.svg` | 1755 | `702d6e404be73dbd…` | |
+| `i/ruby.svg` | `icons/file_type_ruby.svg` | 7553 | `30fb5a074f1b9b9c…` | |
+| `i/rust-light.svg` | `icons/file_type_light_rust.svg` | 3713 | `c4fec77f64e232c4…` | |
+| `i/rust.svg` | `icons/file_type_rust.svg` | 4236 | `e3b757d00621b208…` | |
+| `i/sass.svg` | `icons/file_type_sass.svg` | 3167 | `9b08e317de8f398b…` | |
+| `i/scala.svg` | `icons/file_type_scala.svg` | 1566 | `b6c14b23e9a01c04…` | |
+| `i/scss.svg` | `icons/file_type_scss.svg` | 1295 | `34d60b741aea31a0…` | |
+| `i/shell.svg` | `icons/file_type_shell.svg` | 446 | `d163b782ad9a6e8a…` | |
+| `i/sketch.svg` | `icons/file_type_sketch.svg` | 868 | `a5f3ca4195509004…` | |
+| `i/solidity-light.svg` | `icons/file_type_light_solidity.svg` | 742 | `9fadea181db428a3…` | |
+| `i/solidity.svg` | `icons/file_type_solidity.svg` | 636 | `70834975a3fb1afa…` | |
+| `i/sql.svg` | `icons/file_type_sql.svg` | 1090 | `62b0eaabf2856133…` | |
+| `i/sqlite.svg` | `icons/file_type_sqlite.svg` | 1673 | `2b4cd8b8912ce200…` | |
+| `i/stata.svg` | `icons/file_type_stata.svg` | 945 | `37723b7cf209d2e4…` | |
+| `i/stylus-light.svg` | `icons/file_type_light_stylus.svg` | 3095 | `6d2287986d9aa206…` | |
+| `i/stylus.svg` | `icons/file_type_stylus.svg` | 3104 | `8ea778f4b20ae127…` | |
+| `i/svelte.svg` | `icons/file_type_svelte.svg` | 1533 | `c027e8621f2d5a8d…` | |
+| `i/svg.svg` | `icons/file_type_svg.svg` | 1824 | `21c503e72ebdf1f6…` | |
+| `i/swift.svg` | `icons/file_type_swift.svg` | 873 | `e6a8891c70dd3d41…` | |
+| `i/systemverilog-light.svg` | `icons/file_type_light_systemverilog.svg` | 3038 | `18c0ae6bb3e90ab1…` | |
+| `i/systemverilog.svg` | `icons/file_type_systemverilog.svg` | 7458 | `473a9feea6a6e2ee…` | |
+| `i/tailwind.svg` | `icons/file_type_tailwind.svg` | 355 | `87eec16432c5136d…` | |
+| `i/terraform.svg` | `icons/file_type_terraform.svg` | 562 | `406d6b8654888a9b…` | |
+| `i/test-js-light.svg` | `icons/file_type_light_testjs.svg` | 1796 | `92b2c160e0c8c981…` | |
+| `i/test-js.svg` | `icons/file_type_testjs.svg` | 1790 | `8c94c49a659d45cb…` | |
+| `i/test-ts.svg` | `icons/file_type_testts.svg` | 2124 | `3c4573102483b221…` | |
+| `i/tex-light.svg` | `icons/file_type_light_tex.svg` | 1125 | `b52d7aa85e8cb1b3…` | |
+| `i/tex.svg` | `icons/file_type_tex.svg` | 1182 | `8a5cc59559a7a185…` | |
+| `i/text.svg` | `icons/file_type_text.svg` | 626 | `2d4d4b3039b6b85a…` | |
+| `i/toml-light.svg` | `icons/file_type_light_toml.svg` | 296 | `8e2b1051c5f403e1…` | |
+| `i/toml.svg` | `icons/file_type_toml.svg` | 311 | `54af3f2d60a54a8a…` | |
+| `i/tsconfig.svg` | `icons/file_type_tsconfig.svg` | 1811 | `3dbfe711ab167111…` | |
+| `i/twig.svg` | `icons/file_type_twig.svg` | 1133 | `2dbcec39ad7daf02…` | |
+| `i/typescript.svg` | `icons/file_type_typescript.svg` | 1015 | `5ebd14bd43aea811…` | |
+| `i/unison.svg` | `icons/file_type_unison.svg` | 1933 | `97a9ebae871179e6…` | |
+| `i/vb.svg` | `icons/file_type_vb.svg` | 549 | `8195af120fae1d9e…` | |
+| `i/video.svg` | `icons/file_type_video.svg` | 4261 | `3e9211489debc391…` | |
+| `i/vite-light.svg` | `icons/file_type_light_vite.svg` | 2864 | `059a4c1bc3fa24e8…` | |
+| `i/vite.svg` | `icons/file_type_vite.svg` | 2861 | `a5ac06154c27d578…` | |
+| `i/vitest-light.svg` | `icons/file_type_light_vitest.svg` | 1365 | `5e1c2a8441e04393…` | |
+| `i/vitest.svg` | `icons/file_type_vitest.svg` | 1362 | `0ec12d7acd115959…` | |
+| `i/vlang.svg` | `icons/file_type_vlang.svg` | 470 | `5cc090c8f7fc4999…` | |
+| `i/vue.svg` | `icons/file_type_vue.svg` | 360 | `00a343b88a4f754e…` | |
+| `i/wasm.svg` | `icons/file_type_wasm.svg` | 470 | `5ae520dc1f59be53…` | |
+| `i/webpack.svg` | `icons/file_type_webpack.svg` | 781 | `8989dcb3784efc58…` | |
+| `i/word.svg` | `icons/file_type_word.svg` | 2039 | `f720754d09468771…` | |
+| `i/xml.svg` | `icons/file_type_xml.svg` | 378 | `df7248047bf4faa5…` | |
+| `i/yaml-light.svg` | `icons/file_type_light_yaml.svg` | 1060 | `85b2966bbb04ff01…` | |
+| `i/yaml.svg` | `icons/file_type_yaml.svg` | 1054 | `312b2f1c58eeaf86…` | |
+| `i/yarn.svg` | `icons/file_type_yarn.svg` | 1011 | `611fae6542752086…` | |
+| `i/zig.svg` | `icons/file_type_zig.svg` | 583 | `45f3754b6139ac98…` | |
+| `i/zip.svg` | `icons/file_type_zip.svg` | 4727 | `9f172503d7d7e9d3…` | |
+## Not imported
+
+Keys whose upstream icon uses markup Orca’s renderer strips (`<use>`, `<style>`, `class`,
+`<filter>`, `<text>`) or is missing at the pinned commit. Those keys fall back to the next
+candidate, so the file gets a different icon instead of a broken one. Affected keys: 2.
+
+- `affinity`
+- `nushell`

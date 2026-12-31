@@ -1,0 +1,30 @@
+{
+  "id": "icons-material",
+  "name": "Material Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "284 file and folder icons for 286 file extensions and 164 file names. Includes 2 variants.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-material",
+        "label": "Material Icons",
+        "path": "icons-material.json"
+      },
+      {
+        "id": "icons-material-light",
+        "label": "Material Icons (Light)",
+        "path": "icons-material-light.json"
+      }
+    ]
+  }
+}

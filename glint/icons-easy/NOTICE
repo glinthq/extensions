@@ -1,0 +1,9 @@
+For the Agda, Hy and Janet artwork from vscode-icons, the icon license is
+Creative Commons Attribution-ShareAlike 4.0 International. The source
+package's general MIT notices are preserved in custom/SOURCES.md.
+
+Copyright the vscode-icons contributors
+https://github.com/vscode-icons/vscode-icons
+https://creativecommons.org/licenses/by-sa/4.0/
+The corresponding icon files retain their upstream terms. The Glint
+conversion changes the file associations, not the drawings.

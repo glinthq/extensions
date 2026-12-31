@@ -1,0 +1,422 @@
+{
+  "iconDefinitions": {
+    "assets/classic/http": {
+      "iconPath": "assets/classic/http.svg"
+    },
+    "assets/new-ui/Csharp": {
+      "iconPath": "assets/new-ui/Csharp.svg"
+    },
+    "assets/new-ui/archive": {
+      "iconPath": "assets/new-ui/archive.svg"
+    },
+    "assets/new-ui/binaryData": {
+      "iconPath": "assets/new-ui/binaryData.svg"
+    },
+    "assets/new-ui/c": {
+      "iconPath": "assets/new-ui/c.svg"
+    },
+    "assets/new-ui/config": {
+      "iconPath": "assets/new-ui/config.svg"
+    },
+    "assets/new-ui/cpp": {
+      "iconPath": "assets/new-ui/cpp.svg"
+    },
+    "assets/new-ui/css": {
+      "iconPath": "assets/new-ui/css.svg"
+    },
+    "assets/new-ui/csv": {
+      "iconPath": "assets/new-ui/csv.svg"
+    },
+    "assets/new-ui/docker": {
+      "iconPath": "assets/new-ui/docker.svg"
+    },
+    "assets/new-ui/editorConfig": {
+      "iconPath": "assets/new-ui/editorConfig.svg"
+    },
+    "assets/new-ui/folder": {
+      "iconPath": "assets/new-ui/folder.svg"
+    },
+    "assets/new-ui/font": {
+      "iconPath": "assets/new-ui/font.svg"
+    },
+    "assets/new-ui/gitignore": {
+      "iconPath": "assets/new-ui/gitignore.svg"
+    },
+    "assets/new-ui/gradle": {
+      "iconPath": "assets/new-ui/gradle.svg"
+    },
+    "assets/new-ui/graphql": {
+      "iconPath": "assets/new-ui/graphql.svg"
+    },
+    "assets/new-ui/groovy": {
+      "iconPath": "assets/new-ui/groovy.svg"
+    },
+    "assets/new-ui/h": {
+      "iconPath": "assets/new-ui/h.svg"
+    },
+    "assets/new-ui/html": {
+      "iconPath": "assets/new-ui/html.svg"
+    },
+    "assets/new-ui/image": {
+      "iconPath": "assets/new-ui/image.svg"
+    },
+    "assets/new-ui/java": {
+      "iconPath": "assets/new-ui/java.svg"
+    },
+    "assets/new-ui/javaScript": {
+      "iconPath": "assets/new-ui/javaScript.svg"
+    },
+    "assets/new-ui/json": {
+      "iconPath": "assets/new-ui/json.svg"
+    },
+    "assets/new-ui/jsp": {
+      "iconPath": "assets/new-ui/jsp.svg"
+    },
+    "assets/new-ui/jspx": {
+      "iconPath": "assets/new-ui/jspx.svg"
+    },
+    "assets/new-ui/jupyter": {
+      "iconPath": "assets/new-ui/jupyter.svg"
+    },
+    "assets/new-ui/manifest": {
+      "iconPath": "assets/new-ui/manifest.svg"
+    },
+    "assets/new-ui/markdown": {
+      "iconPath": "assets/new-ui/markdown.svg"
+    },
+    "assets/new-ui/patch": {
+      "iconPath": "assets/new-ui/patch.svg"
+    },
+    "assets/new-ui/perl": {
+      "iconPath": "assets/new-ui/perl.svg"
+    },
+    "assets/new-ui/regexp": {
+      "iconPath": "assets/new-ui/regexp.svg"
+    },
+    "assets/new-ui/rst": {
+      "iconPath": "assets/new-ui/rst.svg"
+    },
+    "assets/new-ui/shell": {
+      "iconPath": "assets/new-ui/shell.svg"
+    },
+    "assets/new-ui/sql": {
+      "iconPath": "assets/new-ui/sql.svg"
+    },
+    "assets/new-ui/swiftLang": {
+      "iconPath": "assets/new-ui/swiftLang.svg"
+    },
+    "assets/new-ui/terraform": {
+      "iconPath": "assets/new-ui/terraform.svg"
+    },
+    "assets/new-ui/text": {
+      "iconPath": "assets/new-ui/text.svg"
+    },
+    "assets/new-ui/toml": {
+      "iconPath": "assets/new-ui/toml.svg"
+    },
+    "assets/new-ui/typeScript": {
+      "iconPath": "assets/new-ui/typeScript.svg"
+    },
+    "assets/new-ui/unknown": {
+      "iconPath": "assets/new-ui/unknown.svg"
+    },
+    "assets/new-ui/vue": {
+      "iconPath": "assets/new-ui/vue.svg"
+    },
+    "assets/new-ui/wsdl": {
+      "iconPath": "assets/new-ui/wsdl.svg"
+    },
+    "assets/new-ui/xhtml": {
+      "iconPath": "assets/new-ui/xhtml.svg"
+    },
+    "assets/new-ui/xml": {
+      "iconPath": "assets/new-ui/xml.svg"
+    },
+    "assets/new-ui/xsd": {
+      "iconPath": "assets/new-ui/xsd.svg"
+    },
+    "assets/new-ui/yaml": {
+      "iconPath": "assets/new-ui/yaml.svg"
+    },
+    "assets/original/classic-light/go": {
+      "iconPath": "assets/original/classic-light/go.svg"
+    },
+    "assets/original/new-ui-light/code-fallback": {
+      "iconPath": "assets/original/new-ui-light/code-fallback.svg"
+    },
+    "assets/original/new-ui-light/folder-open": {
+      "iconPath": "assets/original/new-ui-light/folder-open.svg"
+    }
+  },
+  "file": "assets/new-ui/unknown",
+  "folder": "assets/new-ui/folder",
+  "folderExpanded": "assets/original/new-ui-light/folder-open",
+  "fileNames": {
+    ".editorconfig": "assets/new-ui/editorConfig",
+    ".env": "assets/new-ui/config",
+    ".env.example": "assets/new-ui/config",
+    ".env.local": "assets/new-ui/config",
+    ".env.production": "assets/new-ui/config",
+    ".eslintrc": "assets/new-ui/config",
+    ".eslintrc.js": "assets/new-ui/javaScript",
+    ".eslintrc.json": "assets/new-ui/json",
+    ".gitattributes": "assets/new-ui/gitignore",
+    ".gitignore": "assets/new-ui/gitignore",
+    ".gitkeep": "assets/new-ui/gitignore",
+    ".gitmodules": "assets/new-ui/gitignore",
+    ".htaccess": "assets/new-ui/unknown",
+    ".htpasswd": "assets/new-ui/config",
+    ".npmrc": "assets/new-ui/config",
+    ".nvmrc": "assets/new-ui/config",
+    ".prettierrc": "assets/new-ui/config",
+    ".prettierrc.json": "assets/new-ui/json",
+    ".yarnrc": "assets/new-ui/config",
+    ".yarnrc.yml": "assets/new-ui/yaml",
+    "agents.md": "assets/new-ui/markdown",
+    "angular.json": "assets/new-ui/json",
+    "biome.json": "assets/new-ui/json",
+    "build.gradle": "assets/new-ui/gradle",
+    "bun.lock": "assets/new-ui/config",
+    "cargo.lock": "assets/new-ui/config",
+    "cargo.toml": "assets/new-ui/toml",
+    "changelog.md": "assets/new-ui/markdown",
+    "claude.md": "assets/new-ui/markdown",
+    "cmakelists.txt": "assets/new-ui/config",
+    "components.json": "assets/new-ui/json",
+    "compose.yaml": "assets/new-ui/yaml",
+    "compose.yml": "assets/new-ui/yaml",
+    "composer.json": "assets/new-ui/json",
+    "config.json": "assets/new-ui/json",
+    "config.yaml": "assets/new-ui/yaml",
+    "config.yml": "assets/new-ui/yaml",
+    "containerfile": "assets/new-ui/docker",
+    "contributing.md": "assets/new-ui/markdown",
+    "copying": "assets/new-ui/text",
+    "deno.json": "assets/new-ui/json",
+    "deno.jsonc": "assets/new-ui/json",
+    "docker-compose.yaml": "assets/new-ui/yaml",
+    "docker-compose.yml": "assets/new-ui/yaml",
+    "dockerfile": "assets/new-ui/docker",
+    "eslint.config.js": "assets/new-ui/javaScript",
+    "eslint.config.mjs": "assets/new-ui/javaScript",
+    "favicon.ico": "assets/new-ui/image",
+    "gemfile": "assets/original/new-ui-light/code-fallback",
+    "gemfile.lock": "assets/new-ui/config",
+    "gnumakefile": "assets/new-ui/config",
+    "go.mod": "assets/original/classic-light/go",
+    "go.sum": "assets/original/classic-light/go",
+    "go.work": "assets/original/classic-light/go",
+    "go.work.sum": "assets/original/classic-light/go",
+    "gradlew": "assets/new-ui/shell",
+    "gradlew.bat": "assets/new-ui/shell",
+    "jenkinsfile": "assets/new-ui/config",
+    "jsconfig.json": "assets/new-ui/json",
+    "justfile": "assets/new-ui/config",
+    "license": "assets/new-ui/text",
+    "license.md": "assets/new-ui/markdown",
+    "license.txt": "assets/new-ui/text",
+    "makefile": "assets/new-ui/config",
+    "manifest.mf": "assets/new-ui/manifest",
+    "modules.xml": "assets/new-ui/xml",
+    "notice": "assets/new-ui/text",
+    "notice.txt": "assets/new-ui/text",
+    "package-lock.json": "assets/new-ui/json",
+    "package.json": "assets/new-ui/json",
+    "pipfile": "assets/new-ui/config",
+    "pipfile.lock": "assets/new-ui/json",
+    "pnpm-lock.yaml": "assets/new-ui/yaml",
+    "poetry.lock": "assets/new-ui/config",
+    "pom.xml": "assets/new-ui/xml",
+    "procfile": "assets/new-ui/config",
+    "pubspec.lock": "assets/new-ui/yaml",
+    "pubspec.yaml": "assets/new-ui/yaml",
+    "pyproject.toml": "assets/new-ui/toml",
+    "rakefile": "assets/original/new-ui-light/code-fallback",
+    "readme": "assets/new-ui/text",
+    "readme.md": "assets/new-ui/markdown",
+    "readme.rst": "assets/new-ui/rst",
+    "requirements.txt": "assets/new-ui/text",
+    "robots.txt": "assets/new-ui/text",
+    "settings.gradle": "assets/new-ui/gradle",
+    "tsconfig.json": "assets/new-ui/json",
+    "workspace.xml": "assets/new-ui/xml",
+    "yarn.lock": "assets/new-ui/config"
+  },
+  "fileExtensions": {
+    "7z": "assets/new-ui/archive",
+    "a": "assets/new-ui/binaryData",
+    "avif": "assets/new-ui/image",
+    "bash": "assets/new-ui/shell",
+    "bat": "assets/new-ui/shell",
+    "bin": "assets/new-ui/binaryData",
+    "bmp": "assets/new-ui/image",
+    "bz2": "assets/new-ui/archive",
+    "c": "assets/new-ui/c",
+    "c++": "assets/new-ui/cpp",
+    "cc": "assets/new-ui/cpp",
+    "cfg": "assets/new-ui/editorConfig",
+    "cjs": "assets/new-ui/javaScript",
+    "class": "assets/new-ui/binaryData",
+    "clj": "assets/original/new-ui-light/code-fallback",
+    "cljc": "assets/original/new-ui-light/code-fallback",
+    "cljs": "assets/original/new-ui-light/code-fallback",
+    "cmd": "assets/new-ui/shell",
+    "cnf": "assets/new-ui/editorConfig",
+    "command": "assets/new-ui/shell",
+    "conf": "assets/new-ui/editorConfig",
+    "config": "assets/new-ui/config",
+    "cpp": "assets/new-ui/cpp",
+    "cs": "assets/new-ui/Csharp",
+    "css": "assets/new-ui/css",
+    "csv": "assets/new-ui/csv",
+    "csx": "assets/new-ui/Csharp",
+    "cts": "assets/new-ui/typeScript",
+    "cxx": "assets/new-ui/cpp",
+    "dart": "assets/original/new-ui-light/code-fallback",
+    "dat": "assets/new-ui/binaryData",
+    "db": "assets/new-ui/binaryData",
+    "ddl": "assets/new-ui/sql",
+    "diff": "assets/new-ui/patch",
+    "dll": "assets/new-ui/binaryData",
+    "dockerfile": "assets/new-ui/docker",
+    "dtd": "assets/new-ui/unknown",
+    "dylib": "assets/new-ui/binaryData",
+    "ear": "assets/new-ui/archive",
+    "edn": "assets/original/new-ui-light/code-fallback",
+    "env": "assets/new-ui/editorConfig",
+    "erl": "assets/original/new-ui-light/code-fallback",
+    "ex": "assets/original/new-ui-light/code-fallback",
+    "exe": "assets/new-ui/binaryData",
+    "exs": "assets/original/new-ui-light/code-fallback",
+    "fish": "assets/new-ui/shell",
+    "fs": "assets/original/new-ui-light/code-fallback",
+    "fsi": "assets/original/new-ui-light/code-fallback",
+    "fsx": "assets/original/new-ui-light/code-fallback",
+    "geojson": "assets/new-ui/json",
+    "gif": "assets/new-ui/image",
+    "go": "assets/original/classic-light/go",
+    "gql": "assets/new-ui/graphql",
+    "gradle": "assets/new-ui/gradle",
+    "graphql": "assets/new-ui/graphql",
+    "groovy": "assets/new-ui/groovy",
+    "gvy": "assets/new-ui/groovy",
+    "gz": "assets/new-ui/archive",
+    "h": "assets/new-ui/h",
+    "heic": "assets/new-ui/image",
+    "hh": "assets/new-ui/cpp",
+    "hpp": "assets/new-ui/cpp",
+    "hrl": "assets/original/new-ui-light/code-fallback",
+    "hs": "assets/original/new-ui-light/code-fallback",
+    "htm": "assets/new-ui/html",
+    "html": "assets/new-ui/html",
+    "http": "assets/classic/http",
+    "hxx": "assets/new-ui/cpp",
+    "icns": "assets/new-ui/image",
+    "ico": "assets/new-ui/image",
+    "ini": "assets/new-ui/editorConfig",
+    "ipynb": "assets/new-ui/jupyter",
+    "ipynb-json": "assets/new-ui/json",
+    "jar": "assets/new-ui/archive",
+    "java": "assets/new-ui/java",
+    "jpeg": "assets/new-ui/image",
+    "jpg": "assets/new-ui/image",
+    "js": "assets/new-ui/javaScript",
+    "json": "assets/new-ui/json",
+    "json5": "assets/new-ui/json",
+    "jsonc": "assets/new-ui/json",
+    "jsp": "assets/new-ui/jsp",
+    "jspx": "assets/new-ui/jspx",
+    "jsx": "assets/new-ui/javaScript",
+    "kt": "assets/original/new-ui-light/code-fallback",
+    "kts": "assets/original/new-ui-light/code-fallback",
+    "less": "assets/new-ui/css",
+    "lhs": "assets/original/new-ui-light/code-fallback",
+    "lib": "assets/new-ui/binaryData",
+    "lock": "assets/new-ui/config",
+    "log": "assets/new-ui/text",
+    "lua": "assets/original/new-ui-light/code-fallback",
+    "map": "assets/new-ui/json",
+    "markdown": "assets/new-ui/markdown",
+    "md": "assets/new-ui/markdown",
+    "mdx": "assets/new-ui/markdown",
+    "mjs": "assets/new-ui/javaScript",
+    "ml": "assets/original/new-ui-light/code-fallback",
+    "mli": "assets/original/new-ui-light/code-fallback",
+    "mts": "assets/new-ui/typeScript",
+    "nfo": "assets/new-ui/text",
+    "nim": "assets/original/new-ui-light/code-fallback",
+    "o": "assets/new-ui/binaryData",
+    "otf": "assets/new-ui/font",
+    "patch": "assets/new-ui/patch",
+    "php": "assets/original/new-ui-light/code-fallback",
+    "phtml": "assets/original/new-ui-light/code-fallback",
+    "pl": "assets/new-ui/perl",
+    "plist": "assets/new-ui/xml",
+    "pm": "assets/new-ui/perl",
+    "png": "assets/new-ui/image",
+    "properties": "assets/new-ui/editorConfig",
+    "proto": "assets/original/new-ui-light/code-fallback",
+    "ps1": "assets/new-ui/shell",
+    "py": "assets/original/new-ui-light/code-fallback",
+    "pyi": "assets/original/new-ui-light/code-fallback",
+    "pyw": "assets/original/new-ui-light/code-fallback",
+    "r": "assets/original/new-ui-light/code-fallback",
+    "rake": "assets/original/new-ui-light/code-fallback",
+    "rar": "assets/new-ui/archive",
+    "rb": "assets/original/new-ui-light/code-fallback",
+    "regex": "assets/new-ui/regexp",
+    "regexp": "assets/new-ui/regexp",
+    "rest": "assets/new-ui/rst",
+    "rest-http": "assets/classic/http",
+    "rs": "assets/original/new-ui-light/code-fallback",
+    "rst": "assets/new-ui/rst",
+    "sass": "assets/new-ui/css",
+    "sc": "assets/original/new-ui-light/code-fallback",
+    "scala": "assets/original/new-ui-light/code-fallback",
+    "scss": "assets/new-ui/css",
+    "settings": "assets/new-ui/config",
+    "sh": "assets/new-ui/shell",
+    "sml": "assets/original/new-ui-light/code-fallback",
+    "so": "assets/new-ui/binaryData",
+    "sol": "assets/original/new-ui-light/code-fallback",
+    "sql": "assets/new-ui/sql",
+    "sqlite": "assets/new-ui/binaryData",
+    "sqlite3": "assets/new-ui/binaryData",
+    "styl": "assets/new-ui/css",
+    "svelte": "assets/original/new-ui-light/code-fallback",
+    "svg": "assets/new-ui/xml",
+    "swift": "assets/new-ui/swiftLang",
+    "tar": "assets/new-ui/archive",
+    "text": "assets/new-ui/text",
+    "tf": "assets/new-ui/terraform",
+    "tfvars": "assets/new-ui/terraform",
+    "tgz": "assets/new-ui/archive",
+    "tif": "assets/new-ui/image",
+    "tiff": "assets/new-ui/image",
+    "toml": "assets/new-ui/toml",
+    "ts": "assets/new-ui/typeScript",
+    "tsv": "assets/new-ui/csv",
+    "tsx": "assets/new-ui/typeScript",
+    "ttf": "assets/new-ui/font",
+    "txt": "assets/new-ui/text",
+    "v": "assets/original/new-ui-light/code-fallback",
+    "vue": "assets/new-ui/vue",
+    "war": "assets/new-ui/archive",
+    "wasm": "assets/new-ui/binaryData",
+    "webp": "assets/new-ui/image",
+    "woff": "assets/new-ui/font",
+    "woff2": "assets/new-ui/font",
+    "wsdl": "assets/new-ui/wsdl",
+    "xaml": "assets/new-ui/xml",
+    "xhtml": "assets/new-ui/xhtml",
+    "xml": "assets/new-ui/xml",
+    "xsd": "assets/new-ui/xsd",
+    "xz": "assets/new-ui/archive",
+    "yaml": "assets/new-ui/yaml",
+    "yml": "assets/new-ui/yaml",
+    "zig": "assets/original/new-ui-light/code-fallback",
+    "zip": "assets/new-ui/archive",
+    "zsh": "assets/new-ui/shell",
+    "zst": "assets/new-ui/archive"
+  }
+}

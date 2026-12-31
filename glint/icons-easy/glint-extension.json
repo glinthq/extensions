@@ -1,0 +1,25 @@
+{
+  "id": "icons-easy",
+  "name": "Easy Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "288 file and folder icons for 307 file extensions and 152 file names.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-easy",
+        "label": "Easy Icons",
+        "path": "icons-easy.json"
+      }
+    ]
+  }
+}

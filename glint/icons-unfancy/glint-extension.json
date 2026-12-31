@@ -1,0 +1,35 @@
+{
+  "id": "icons-unfancy",
+  "name": "Unfancy File Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "141 file and folder icons for 317 file extensions and 188 file names. Includes 3 variants.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-unfancy-octicons",
+        "label": "Unfancy file icons (Octicons)",
+        "path": "icons-unfancy-octicons.json"
+      },
+      {
+        "id": "icons-unfancy-codicons",
+        "label": "Unfancy file icons (Codicons)",
+        "path": "icons-unfancy-codicons.json"
+      },
+      {
+        "id": "icons-unfancy-lucide",
+        "label": "Unfancy file icons (Lucide)",
+        "path": "icons-unfancy-lucide.json"
+      }
+    ]
+  }
+}

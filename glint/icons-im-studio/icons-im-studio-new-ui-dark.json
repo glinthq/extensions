@@ -1,0 +1,422 @@
+{
+  "iconDefinitions": {
+    "assets/classic/http": {
+      "iconPath": "assets/classic/http.svg"
+    },
+    "assets/new-ui/Csharp_dark": {
+      "iconPath": "assets/new-ui/Csharp_dark.svg"
+    },
+    "assets/new-ui/archive_dark": {
+      "iconPath": "assets/new-ui/archive_dark.svg"
+    },
+    "assets/new-ui/binaryData_dark": {
+      "iconPath": "assets/new-ui/binaryData_dark.svg"
+    },
+    "assets/new-ui/c_dark": {
+      "iconPath": "assets/new-ui/c_dark.svg"
+    },
+    "assets/new-ui/config_dark": {
+      "iconPath": "assets/new-ui/config_dark.svg"
+    },
+    "assets/new-ui/cpp_dark": {
+      "iconPath": "assets/new-ui/cpp_dark.svg"
+    },
+    "assets/new-ui/css_dark": {
+      "iconPath": "assets/new-ui/css_dark.svg"
+    },
+    "assets/new-ui/csv_dark": {
+      "iconPath": "assets/new-ui/csv_dark.svg"
+    },
+    "assets/new-ui/docker_dark": {
+      "iconPath": "assets/new-ui/docker_dark.svg"
+    },
+    "assets/new-ui/editorConfig_dark": {
+      "iconPath": "assets/new-ui/editorConfig_dark.svg"
+    },
+    "assets/new-ui/folder_dark": {
+      "iconPath": "assets/new-ui/folder_dark.svg"
+    },
+    "assets/new-ui/font_dark": {
+      "iconPath": "assets/new-ui/font_dark.svg"
+    },
+    "assets/new-ui/gitignore": {
+      "iconPath": "assets/new-ui/gitignore.svg"
+    },
+    "assets/new-ui/gradle_dark": {
+      "iconPath": "assets/new-ui/gradle_dark.svg"
+    },
+    "assets/new-ui/graphql_dark": {
+      "iconPath": "assets/new-ui/graphql_dark.svg"
+    },
+    "assets/new-ui/groovy_dark": {
+      "iconPath": "assets/new-ui/groovy_dark.svg"
+    },
+    "assets/new-ui/h_dark": {
+      "iconPath": "assets/new-ui/h_dark.svg"
+    },
+    "assets/new-ui/html_dark": {
+      "iconPath": "assets/new-ui/html_dark.svg"
+    },
+    "assets/new-ui/image_dark": {
+      "iconPath": "assets/new-ui/image_dark.svg"
+    },
+    "assets/new-ui/javaScript_dark": {
+      "iconPath": "assets/new-ui/javaScript_dark.svg"
+    },
+    "assets/new-ui/java_dark": {
+      "iconPath": "assets/new-ui/java_dark.svg"
+    },
+    "assets/new-ui/json_dark": {
+      "iconPath": "assets/new-ui/json_dark.svg"
+    },
+    "assets/new-ui/jsp_dark": {
+      "iconPath": "assets/new-ui/jsp_dark.svg"
+    },
+    "assets/new-ui/jspx_dark": {
+      "iconPath": "assets/new-ui/jspx_dark.svg"
+    },
+    "assets/new-ui/jupyter_dark": {
+      "iconPath": "assets/new-ui/jupyter_dark.svg"
+    },
+    "assets/new-ui/manifest_dark": {
+      "iconPath": "assets/new-ui/manifest_dark.svg"
+    },
+    "assets/new-ui/markdown_dark": {
+      "iconPath": "assets/new-ui/markdown_dark.svg"
+    },
+    "assets/new-ui/patch_dark": {
+      "iconPath": "assets/new-ui/patch_dark.svg"
+    },
+    "assets/new-ui/perl_dark": {
+      "iconPath": "assets/new-ui/perl_dark.svg"
+    },
+    "assets/new-ui/regexp_dark": {
+      "iconPath": "assets/new-ui/regexp_dark.svg"
+    },
+    "assets/new-ui/rst_dark": {
+      "iconPath": "assets/new-ui/rst_dark.svg"
+    },
+    "assets/new-ui/shell_dark": {
+      "iconPath": "assets/new-ui/shell_dark.svg"
+    },
+    "assets/new-ui/sql_dark": {
+      "iconPath": "assets/new-ui/sql_dark.svg"
+    },
+    "assets/new-ui/swiftLang_dark": {
+      "iconPath": "assets/new-ui/swiftLang_dark.svg"
+    },
+    "assets/new-ui/terraform_dark": {
+      "iconPath": "assets/new-ui/terraform_dark.svg"
+    },
+    "assets/new-ui/text_dark": {
+      "iconPath": "assets/new-ui/text_dark.svg"
+    },
+    "assets/new-ui/toml_dark": {
+      "iconPath": "assets/new-ui/toml_dark.svg"
+    },
+    "assets/new-ui/typeScript_dark": {
+      "iconPath": "assets/new-ui/typeScript_dark.svg"
+    },
+    "assets/new-ui/unknown_dark": {
+      "iconPath": "assets/new-ui/unknown_dark.svg"
+    },
+    "assets/new-ui/vue": {
+      "iconPath": "assets/new-ui/vue.svg"
+    },
+    "assets/new-ui/wsdl_dark": {
+      "iconPath": "assets/new-ui/wsdl_dark.svg"
+    },
+    "assets/new-ui/xhtml_dark": {
+      "iconPath": "assets/new-ui/xhtml_dark.svg"
+    },
+    "assets/new-ui/xml_dark": {
+      "iconPath": "assets/new-ui/xml_dark.svg"
+    },
+    "assets/new-ui/xsd_dark": {
+      "iconPath": "assets/new-ui/xsd_dark.svg"
+    },
+    "assets/new-ui/yaml_dark": {
+      "iconPath": "assets/new-ui/yaml_dark.svg"
+    },
+    "assets/original/classic-dark/go": {
+      "iconPath": "assets/original/classic-dark/go.svg"
+    },
+    "assets/original/new-ui-dark/code-fallback": {
+      "iconPath": "assets/original/new-ui-dark/code-fallback.svg"
+    },
+    "assets/original/new-ui-dark/folder-open": {
+      "iconPath": "assets/original/new-ui-dark/folder-open.svg"
+    }
+  },
+  "file": "assets/new-ui/unknown_dark",
+  "folder": "assets/new-ui/folder_dark",
+  "folderExpanded": "assets/original/new-ui-dark/folder-open",
+  "fileNames": {
+    ".editorconfig": "assets/new-ui/editorConfig_dark",
+    ".env": "assets/new-ui/config_dark",
+    ".env.example": "assets/new-ui/config_dark",
+    ".env.local": "assets/new-ui/config_dark",
+    ".env.production": "assets/new-ui/config_dark",
+    ".eslintrc": "assets/new-ui/config_dark",
+    ".eslintrc.js": "assets/new-ui/javaScript_dark",
+    ".eslintrc.json": "assets/new-ui/json_dark",
+    ".gitattributes": "assets/new-ui/gitignore",
+    ".gitignore": "assets/new-ui/gitignore",
+    ".gitkeep": "assets/new-ui/gitignore",
+    ".gitmodules": "assets/new-ui/gitignore",
+    ".htaccess": "assets/new-ui/unknown_dark",
+    ".htpasswd": "assets/new-ui/config_dark",
+    ".npmrc": "assets/new-ui/config_dark",
+    ".nvmrc": "assets/new-ui/config_dark",
+    ".prettierrc": "assets/new-ui/config_dark",
+    ".prettierrc.json": "assets/new-ui/json_dark",
+    ".yarnrc": "assets/new-ui/config_dark",
+    ".yarnrc.yml": "assets/new-ui/yaml_dark",
+    "agents.md": "assets/new-ui/markdown_dark",
+    "angular.json": "assets/new-ui/json_dark",
+    "biome.json": "assets/new-ui/json_dark",
+    "build.gradle": "assets/new-ui/gradle_dark",
+    "bun.lock": "assets/new-ui/config_dark",
+    "cargo.lock": "assets/new-ui/config_dark",
+    "cargo.toml": "assets/new-ui/toml_dark",
+    "changelog.md": "assets/new-ui/markdown_dark",
+    "claude.md": "assets/new-ui/markdown_dark",
+    "cmakelists.txt": "assets/new-ui/config_dark",
+    "components.json": "assets/new-ui/json_dark",
+    "compose.yaml": "assets/new-ui/yaml_dark",
+    "compose.yml": "assets/new-ui/yaml_dark",
+    "composer.json": "assets/new-ui/json_dark",
+    "config.json": "assets/new-ui/json_dark",
+    "config.yaml": "assets/new-ui/yaml_dark",
+    "config.yml": "assets/new-ui/yaml_dark",
+    "containerfile": "assets/new-ui/docker_dark",
+    "contributing.md": "assets/new-ui/markdown_dark",
+    "copying": "assets/new-ui/text_dark",
+    "deno.json": "assets/new-ui/json_dark",
+    "deno.jsonc": "assets/new-ui/json_dark",
+    "docker-compose.yaml": "assets/new-ui/yaml_dark",
+    "docker-compose.yml": "assets/new-ui/yaml_dark",
+    "dockerfile": "assets/new-ui/docker_dark",
+    "eslint.config.js": "assets/new-ui/javaScript_dark",
+    "eslint.config.mjs": "assets/new-ui/javaScript_dark",
+    "favicon.ico": "assets/new-ui/image_dark",
+    "gemfile": "assets/original/new-ui-dark/code-fallback",
+    "gemfile.lock": "assets/new-ui/config_dark",
+    "gnumakefile": "assets/new-ui/config_dark",
+    "go.mod": "assets/original/classic-dark/go",
+    "go.sum": "assets/original/classic-dark/go",
+    "go.work": "assets/original/classic-dark/go",
+    "go.work.sum": "assets/original/classic-dark/go",
+    "gradlew": "assets/new-ui/shell_dark",
+    "gradlew.bat": "assets/new-ui/shell_dark",
+    "jenkinsfile": "assets/new-ui/config_dark",
+    "jsconfig.json": "assets/new-ui/json_dark",
+    "justfile": "assets/new-ui/config_dark",
+    "license": "assets/new-ui/text_dark",
+    "license.md": "assets/new-ui/markdown_dark",
+    "license.txt": "assets/new-ui/text_dark",
+    "makefile": "assets/new-ui/config_dark",
+    "manifest.mf": "assets/new-ui/manifest_dark",
+    "modules.xml": "assets/new-ui/xml_dark",
+    "notice": "assets/new-ui/text_dark",
+    "notice.txt": "assets/new-ui/text_dark",
+    "package-lock.json": "assets/new-ui/json_dark",
+    "package.json": "assets/new-ui/json_dark",
+    "pipfile": "assets/new-ui/config_dark",
+    "pipfile.lock": "assets/new-ui/json_dark",
+    "pnpm-lock.yaml": "assets/new-ui/yaml_dark",
+    "poetry.lock": "assets/new-ui/config_dark",
+    "pom.xml": "assets/new-ui/xml_dark",
+    "procfile": "assets/new-ui/config_dark",
+    "pubspec.lock": "assets/new-ui/yaml_dark",
+    "pubspec.yaml": "assets/new-ui/yaml_dark",
+    "pyproject.toml": "assets/new-ui/toml_dark",
+    "rakefile": "assets/original/new-ui-dark/code-fallback",
+    "readme": "assets/new-ui/text_dark",
+    "readme.md": "assets/new-ui/markdown_dark",
+    "readme.rst": "assets/new-ui/rst_dark",
+    "requirements.txt": "assets/new-ui/text_dark",
+    "robots.txt": "assets/new-ui/text_dark",
+    "settings.gradle": "assets/new-ui/gradle_dark",
+    "tsconfig.json": "assets/new-ui/json_dark",
+    "workspace.xml": "assets/new-ui/xml_dark",
+    "yarn.lock": "assets/new-ui/config_dark"
+  },
+  "fileExtensions": {
+    "7z": "assets/new-ui/archive_dark",
+    "a": "assets/new-ui/binaryData_dark",
+    "avif": "assets/new-ui/image_dark",
+    "bash": "assets/new-ui/shell_dark",
+    "bat": "assets/new-ui/shell_dark",
+    "bin": "assets/new-ui/binaryData_dark",
+    "bmp": "assets/new-ui/image_dark",
+    "bz2": "assets/new-ui/archive_dark",
+    "c": "assets/new-ui/c_dark",
+    "c++": "assets/new-ui/cpp_dark",
+    "cc": "assets/new-ui/cpp_dark",
+    "cfg": "assets/new-ui/editorConfig_dark",
+    "cjs": "assets/new-ui/javaScript_dark",
+    "class": "assets/new-ui/binaryData_dark",
+    "clj": "assets/original/new-ui-dark/code-fallback",
+    "cljc": "assets/original/new-ui-dark/code-fallback",
+    "cljs": "assets/original/new-ui-dark/code-fallback",
+    "cmd": "assets/new-ui/shell_dark",
+    "cnf": "assets/new-ui/editorConfig_dark",
+    "command": "assets/new-ui/shell_dark",
+    "conf": "assets/new-ui/editorConfig_dark",
+    "config": "assets/new-ui/config_dark",
+    "cpp": "assets/new-ui/cpp_dark",
+    "cs": "assets/new-ui/Csharp_dark",
+    "css": "assets/new-ui/css_dark",
+    "csv": "assets/new-ui/csv_dark",
+    "csx": "assets/new-ui/Csharp_dark",
+    "cts": "assets/new-ui/typeScript_dark",
+    "cxx": "assets/new-ui/cpp_dark",
+    "dart": "assets/original/new-ui-dark/code-fallback",
+    "dat": "assets/new-ui/binaryData_dark",
+    "db": "assets/new-ui/binaryData_dark",
+    "ddl": "assets/new-ui/sql_dark",
+    "diff": "assets/new-ui/patch_dark",
+    "dll": "assets/new-ui/binaryData_dark",
+    "dockerfile": "assets/new-ui/docker_dark",
+    "dtd": "assets/new-ui/unknown_dark",
+    "dylib": "assets/new-ui/binaryData_dark",
+    "ear": "assets/new-ui/archive_dark",
+    "edn": "assets/original/new-ui-dark/code-fallback",
+    "env": "assets/new-ui/editorConfig_dark",
+    "erl": "assets/original/new-ui-dark/code-fallback",
+    "ex": "assets/original/new-ui-dark/code-fallback",
+    "exe": "assets/new-ui/binaryData_dark",
+    "exs": "assets/original/new-ui-dark/code-fallback",
+    "fish": "assets/new-ui/shell_dark",
+    "fs": "assets/original/new-ui-dark/code-fallback",
+    "fsi": "assets/original/new-ui-dark/code-fallback",
+    "fsx": "assets/original/new-ui-dark/code-fallback",
+    "geojson": "assets/new-ui/json_dark",
+    "gif": "assets/new-ui/image_dark",
+    "go": "assets/original/classic-dark/go",
+    "gql": "assets/new-ui/graphql_dark",
+    "gradle": "assets/new-ui/gradle_dark",
+    "graphql": "assets/new-ui/graphql_dark",
+    "groovy": "assets/new-ui/groovy_dark",
+    "gvy": "assets/new-ui/groovy_dark",
+    "gz": "assets/new-ui/archive_dark",
+    "h": "assets/new-ui/h_dark",
+    "heic": "assets/new-ui/image_dark",
+    "hh": "assets/new-ui/cpp_dark",
+    "hpp": "assets/new-ui/cpp_dark",
+    "hrl": "assets/original/new-ui-dark/code-fallback",
+    "hs": "assets/original/new-ui-dark/code-fallback",
+    "htm": "assets/new-ui/html_dark",
+    "html": "assets/new-ui/html_dark",
+    "http": "assets/classic/http",
+    "hxx": "assets/new-ui/cpp_dark",
+    "icns": "assets/new-ui/image_dark",
+    "ico": "assets/new-ui/image_dark",
+    "ini": "assets/new-ui/editorConfig_dark",
+    "ipynb": "assets/new-ui/jupyter_dark",
+    "ipynb-json": "assets/new-ui/json_dark",
+    "jar": "assets/new-ui/archive_dark",
+    "java": "assets/new-ui/java_dark",
+    "jpeg": "assets/new-ui/image_dark",
+    "jpg": "assets/new-ui/image_dark",
+    "js": "assets/new-ui/javaScript_dark",
+    "json": "assets/new-ui/json_dark",
+    "json5": "assets/new-ui/json_dark",
+    "jsonc": "assets/new-ui/json_dark",
+    "jsp": "assets/new-ui/jsp_dark",
+    "jspx": "assets/new-ui/jspx_dark",
+    "jsx": "assets/new-ui/javaScript_dark",
+    "kt": "assets/original/new-ui-dark/code-fallback",
+    "kts": "assets/original/new-ui-dark/code-fallback",
+    "less": "assets/new-ui/css_dark",
+    "lhs": "assets/original/new-ui-dark/code-fallback",
+    "lib": "assets/new-ui/binaryData_dark",
+    "lock": "assets/new-ui/config_dark",
+    "log": "assets/new-ui/text_dark",
+    "lua": "assets/original/new-ui-dark/code-fallback",
+    "map": "assets/new-ui/json_dark",
+    "markdown": "assets/new-ui/markdown_dark",
+    "md": "assets/new-ui/markdown_dark",
+    "mdx": "assets/new-ui/markdown_dark",
+    "mjs": "assets/new-ui/javaScript_dark",
+    "ml": "assets/original/new-ui-dark/code-fallback",
+    "mli": "assets/original/new-ui-dark/code-fallback",
+    "mts": "assets/new-ui/typeScript_dark",
+    "nfo": "assets/new-ui/text_dark",
+    "nim": "assets/original/new-ui-dark/code-fallback",
+    "o": "assets/new-ui/binaryData_dark",
+    "otf": "assets/new-ui/font_dark",
+    "patch": "assets/new-ui/patch_dark",
+    "php": "assets/original/new-ui-dark/code-fallback",
+    "phtml": "assets/original/new-ui-dark/code-fallback",
+    "pl": "assets/new-ui/perl_dark",
+    "plist": "assets/new-ui/xml_dark",
+    "pm": "assets/new-ui/perl_dark",
+    "png": "assets/new-ui/image_dark",
+    "properties": "assets/new-ui/editorConfig_dark",
+    "proto": "assets/original/new-ui-dark/code-fallback",
+    "ps1": "assets/new-ui/shell_dark",
+    "py": "assets/original/new-ui-dark/code-fallback",
+    "pyi": "assets/original/new-ui-dark/code-fallback",
+    "pyw": "assets/original/new-ui-dark/code-fallback",
+    "r": "assets/original/new-ui-dark/code-fallback",
+    "rake": "assets/original/new-ui-dark/code-fallback",
+    "rar": "assets/new-ui/archive_dark",
+    "rb": "assets/original/new-ui-dark/code-fallback",
+    "regex": "assets/new-ui/regexp_dark",
+    "regexp": "assets/new-ui/regexp_dark",
+    "rest": "assets/new-ui/rst_dark",
+    "rest-http": "assets/classic/http",
+    "rs": "assets/original/new-ui-dark/code-fallback",
+    "rst": "assets/new-ui/rst_dark",
+    "sass": "assets/new-ui/css_dark",
+    "sc": "assets/original/new-ui-dark/code-fallback",
+    "scala": "assets/original/new-ui-dark/code-fallback",
+    "scss": "assets/new-ui/css_dark",
+    "settings": "assets/new-ui/config_dark",
+    "sh": "assets/new-ui/shell_dark",
+    "sml": "assets/original/new-ui-dark/code-fallback",
+    "so": "assets/new-ui/binaryData_dark",
+    "sol": "assets/original/new-ui-dark/code-fallback",
+    "sql": "assets/new-ui/sql_dark",
+    "sqlite": "assets/new-ui/binaryData_dark",
+    "sqlite3": "assets/new-ui/binaryData_dark",
+    "styl": "assets/new-ui/css_dark",
+    "svelte": "assets/original/new-ui-dark/code-fallback",
+    "svg": "assets/new-ui/xml_dark",
+    "swift": "assets/new-ui/swiftLang_dark",
+    "tar": "assets/new-ui/archive_dark",
+    "text": "assets/new-ui/text_dark",
+    "tf": "assets/new-ui/terraform_dark",
+    "tfvars": "assets/new-ui/terraform_dark",
+    "tgz": "assets/new-ui/archive_dark",
+    "tif": "assets/new-ui/image_dark",
+    "tiff": "assets/new-ui/image_dark",
+    "toml": "assets/new-ui/toml_dark",
+    "ts": "assets/new-ui/typeScript_dark",
+    "tsv": "assets/new-ui/csv_dark",
+    "tsx": "assets/new-ui/typeScript_dark",
+    "ttf": "assets/new-ui/font_dark",
+    "txt": "assets/new-ui/text_dark",
+    "v": "assets/original/new-ui-dark/code-fallback",
+    "vue": "assets/new-ui/vue",
+    "war": "assets/new-ui/archive_dark",
+    "wasm": "assets/new-ui/binaryData_dark",
+    "webp": "assets/new-ui/image_dark",
+    "woff": "assets/new-ui/font_dark",
+    "woff2": "assets/new-ui/font_dark",
+    "wsdl": "assets/new-ui/wsdl_dark",
+    "xaml": "assets/new-ui/xml_dark",
+    "xhtml": "assets/new-ui/xhtml_dark",
+    "xml": "assets/new-ui/xml_dark",
+    "xsd": "assets/new-ui/xsd_dark",
+    "xz": "assets/new-ui/archive_dark",
+    "yaml": "assets/new-ui/yaml_dark",
+    "yml": "assets/new-ui/yaml_dark",
+    "zig": "assets/original/new-ui-dark/code-fallback",
+    "zip": "assets/new-ui/archive_dark",
+    "zsh": "assets/new-ui/shell_dark",
+    "zst": "assets/new-ui/archive_dark"
+  }
+}

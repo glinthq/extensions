@@ -1,0 +1,30 @@
+{
+  "id": "icons-im-material",
+  "name": "IM Material Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "119 file and folder icons for 175 file extensions and 89 file names. Includes 2 variants.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-im-material-dark",
+        "label": "IM Material Dark",
+        "path": "icons-im-material-dark.json"
+      },
+      {
+        "id": "icons-im-material-light",
+        "label": "IM Material Light",
+        "path": "icons-im-material-light.json"
+      }
+    ]
+  }
+}

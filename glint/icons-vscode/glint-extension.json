@@ -1,0 +1,30 @@
+{
+  "id": "icons-vscode",
+  "name": "VS Code Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "251 file and folder icons for 300 file extensions and 131 file names. Includes 2 variants.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-vscode-dark",
+        "label": "VS Code Icons (Dark)",
+        "path": "icons-vscode-dark.json"
+      },
+      {
+        "id": "icons-vscode-light",
+        "label": "VS Code Icons (Light)",
+        "path": "icons-vscode-light.json"
+      }
+    ]
+  }
+}

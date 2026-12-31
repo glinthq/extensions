@@ -1,0 +1,1511 @@
+{
+  "iconDefinitions": {
+    "icons/mocha/3d": {
+      "iconPath": "icons/mocha/3d.svg"
+    },
+    "icons/mocha/_file": {
+      "iconPath": "icons/mocha/_file.svg"
+    },
+    "icons/mocha/_folder": {
+      "iconPath": "icons/mocha/_folder.svg"
+    },
+    "icons/mocha/_folder_open": {
+      "iconPath": "icons/mocha/_folder_open.svg"
+    },
+    "icons/mocha/adobe-ai": {
+      "iconPath": "icons/mocha/adobe-ai.svg"
+    },
+    "icons/mocha/adobe-ps": {
+      "iconPath": "icons/mocha/adobe-ps.svg"
+    },
+    "icons/mocha/adobe-xd": {
+      "iconPath": "icons/mocha/adobe-xd.svg"
+    },
+    "icons/mocha/android": {
+      "iconPath": "icons/mocha/android.svg"
+    },
+    "icons/mocha/asciidoc": {
+      "iconPath": "icons/mocha/asciidoc.svg"
+    },
+    "icons/mocha/assembly": {
+      "iconPath": "icons/mocha/assembly.svg"
+    },
+    "icons/mocha/astro": {
+      "iconPath": "icons/mocha/astro.svg"
+    },
+    "icons/mocha/astro-config": {
+      "iconPath": "icons/mocha/astro-config.svg"
+    },
+    "icons/mocha/audio": {
+      "iconPath": "icons/mocha/audio.svg"
+    },
+    "icons/mocha/autohotkey": {
+      "iconPath": "icons/mocha/autohotkey.svg"
+    },
+    "icons/mocha/babel": {
+      "iconPath": "icons/mocha/babel.svg"
+    },
+    "icons/mocha/bash": {
+      "iconPath": "icons/mocha/bash.svg"
+    },
+    "icons/mocha/batch": {
+      "iconPath": "icons/mocha/batch.svg"
+    },
+    "icons/mocha/bazel": {
+      "iconPath": "icons/mocha/bazel.svg"
+    },
+    "icons/mocha/bicep": {
+      "iconPath": "icons/mocha/bicep.svg"
+    },
+    "icons/mocha/binary": {
+      "iconPath": "icons/mocha/binary.svg"
+    },
+    "icons/mocha/biome": {
+      "iconPath": "icons/mocha/biome.svg"
+    },
+    "icons/mocha/browserslist": {
+      "iconPath": "icons/mocha/browserslist.svg"
+    },
+    "icons/mocha/bun-lock": {
+      "iconPath": "icons/mocha/bun-lock.svg"
+    },
+    "icons/mocha/c": {
+      "iconPath": "icons/mocha/c.svg"
+    },
+    "icons/mocha/c-header": {
+      "iconPath": "icons/mocha/c-header.svg"
+    },
+    "icons/mocha/cargo": {
+      "iconPath": "icons/mocha/cargo.svg"
+    },
+    "icons/mocha/cargo-lock": {
+      "iconPath": "icons/mocha/cargo-lock.svg"
+    },
+    "icons/mocha/certificate": {
+      "iconPath": "icons/mocha/certificate.svg"
+    },
+    "icons/mocha/changelog": {
+      "iconPath": "icons/mocha/changelog.svg"
+    },
+    "icons/mocha/clojure": {
+      "iconPath": "icons/mocha/clojure.svg"
+    },
+    "icons/mocha/cmake": {
+      "iconPath": "icons/mocha/cmake.svg"
+    },
+    "icons/mocha/cobol": {
+      "iconPath": "icons/mocha/cobol.svg"
+    },
+    "icons/mocha/code-of-conduct": {
+      "iconPath": "icons/mocha/code-of-conduct.svg"
+    },
+    "icons/mocha/codeowners": {
+      "iconPath": "icons/mocha/codeowners.svg"
+    },
+    "icons/mocha/commitlint": {
+      "iconPath": "icons/mocha/commitlint.svg"
+    },
+    "icons/mocha/contributing": {
+      "iconPath": "icons/mocha/contributing.svg"
+    },
+    "icons/mocha/cpp": {
+      "iconPath": "icons/mocha/cpp.svg"
+    },
+    "icons/mocha/cpp-header": {
+      "iconPath": "icons/mocha/cpp-header.svg"
+    },
+    "icons/mocha/csharp": {
+      "iconPath": "icons/mocha/csharp.svg"
+    },
+    "icons/mocha/css": {
+      "iconPath": "icons/mocha/css.svg"
+    },
+    "icons/mocha/css-map": {
+      "iconPath": "icons/mocha/css-map.svg"
+    },
+    "icons/mocha/csv": {
+      "iconPath": "icons/mocha/csv.svg"
+    },
+    "icons/mocha/cuda": {
+      "iconPath": "icons/mocha/cuda.svg"
+    },
+    "icons/mocha/cue": {
+      "iconPath": "icons/mocha/cue.svg"
+    },
+    "icons/mocha/cursor-ignore": {
+      "iconPath": "icons/mocha/cursor-ignore.svg"
+    },
+    "icons/mocha/cypress": {
+      "iconPath": "icons/mocha/cypress.svg"
+    },
+    "icons/mocha/d": {
+      "iconPath": "icons/mocha/d.svg"
+    },
+    "icons/mocha/dart": {
+      "iconPath": "icons/mocha/dart.svg"
+    },
+    "icons/mocha/database": {
+      "iconPath": "icons/mocha/database.svg"
+    },
+    "icons/mocha/deno": {
+      "iconPath": "icons/mocha/deno.svg"
+    },
+    "icons/mocha/deno_lock": {
+      "iconPath": "icons/mocha/deno_lock.svg"
+    },
+    "icons/mocha/dhall": {
+      "iconPath": "icons/mocha/dhall.svg"
+    },
+    "icons/mocha/diff": {
+      "iconPath": "icons/mocha/diff.svg"
+    },
+    "icons/mocha/docker": {
+      "iconPath": "icons/mocha/docker.svg"
+    },
+    "icons/mocha/docker-compose": {
+      "iconPath": "icons/mocha/docker-compose.svg"
+    },
+    "icons/mocha/docker-ignore": {
+      "iconPath": "icons/mocha/docker-ignore.svg"
+    },
+    "icons/mocha/drawio": {
+      "iconPath": "icons/mocha/drawio.svg"
+    },
+    "icons/mocha/editorconfig": {
+      "iconPath": "icons/mocha/editorconfig.svg"
+    },
+    "icons/mocha/ejs": {
+      "iconPath": "icons/mocha/ejs.svg"
+    },
+    "icons/mocha/elixir": {
+      "iconPath": "icons/mocha/elixir.svg"
+    },
+    "icons/mocha/elm": {
+      "iconPath": "icons/mocha/elm.svg"
+    },
+    "icons/mocha/env": {
+      "iconPath": "icons/mocha/env.svg"
+    },
+    "icons/mocha/envrc": {
+      "iconPath": "icons/mocha/envrc.svg"
+    },
+    "icons/mocha/erlang": {
+      "iconPath": "icons/mocha/erlang.svg"
+    },
+    "icons/mocha/eslint": {
+      "iconPath": "icons/mocha/eslint.svg"
+    },
+    "icons/mocha/eslint-ignore": {
+      "iconPath": "icons/mocha/eslint-ignore.svg"
+    },
+    "icons/mocha/exe": {
+      "iconPath": "icons/mocha/exe.svg"
+    },
+    "icons/mocha/favicon": {
+      "iconPath": "icons/mocha/favicon.svg"
+    },
+    "icons/mocha/figma": {
+      "iconPath": "icons/mocha/figma.svg"
+    },
+    "icons/mocha/folder_api": {
+      "iconPath": "icons/mocha/folder_api.svg"
+    },
+    "icons/mocha/folder_api_open": {
+      "iconPath": "icons/mocha/folder_api_open.svg"
+    },
+    "icons/mocha/folder_app": {
+      "iconPath": "icons/mocha/folder_app.svg"
+    },
+    "icons/mocha/folder_app_open": {
+      "iconPath": "icons/mocha/folder_app_open.svg"
+    },
+    "icons/mocha/folder_assets": {
+      "iconPath": "icons/mocha/folder_assets.svg"
+    },
+    "icons/mocha/folder_assets_open": {
+      "iconPath": "icons/mocha/folder_assets_open.svg"
+    },
+    "icons/mocha/folder_client": {
+      "iconPath": "icons/mocha/folder_client.svg"
+    },
+    "icons/mocha/folder_client_open": {
+      "iconPath": "icons/mocha/folder_client_open.svg"
+    },
+    "icons/mocha/folder_components": {
+      "iconPath": "icons/mocha/folder_components.svg"
+    },
+    "icons/mocha/folder_components_open": {
+      "iconPath": "icons/mocha/folder_components_open.svg"
+    },
+    "icons/mocha/folder_config": {
+      "iconPath": "icons/mocha/folder_config.svg"
+    },
+    "icons/mocha/folder_config_open": {
+      "iconPath": "icons/mocha/folder_config_open.svg"
+    },
+    "icons/mocha/folder_controllers": {
+      "iconPath": "icons/mocha/folder_controllers.svg"
+    },
+    "icons/mocha/folder_controllers_open": {
+      "iconPath": "icons/mocha/folder_controllers_open.svg"
+    },
+    "icons/mocha/folder_core": {
+      "iconPath": "icons/mocha/folder_core.svg"
+    },
+    "icons/mocha/folder_core_open": {
+      "iconPath": "icons/mocha/folder_core_open.svg"
+    },
+    "icons/mocha/folder_coverage": {
+      "iconPath": "icons/mocha/folder_coverage.svg"
+    },
+    "icons/mocha/folder_coverage_open": {
+      "iconPath": "icons/mocha/folder_coverage_open.svg"
+    },
+    "icons/mocha/folder_cursor": {
+      "iconPath": "icons/mocha/folder_cursor.svg"
+    },
+    "icons/mocha/folder_cursor_open": {
+      "iconPath": "icons/mocha/folder_cursor_open.svg"
+    },
+    "icons/mocha/folder_database": {
+      "iconPath": "icons/mocha/folder_database.svg"
+    },
+    "icons/mocha/folder_database_open": {
+      "iconPath": "icons/mocha/folder_database_open.svg"
+    },
+    "icons/mocha/folder_devcontainer": {
+      "iconPath": "icons/mocha/folder_devcontainer.svg"
+    },
+    "icons/mocha/folder_devcontainer_open": {
+      "iconPath": "icons/mocha/folder_devcontainer_open.svg"
+    },
+    "icons/mocha/folder_dist": {
+      "iconPath": "icons/mocha/folder_dist.svg"
+    },
+    "icons/mocha/folder_dist_open": {
+      "iconPath": "icons/mocha/folder_dist_open.svg"
+    },
+    "icons/mocha/folder_docker": {
+      "iconPath": "icons/mocha/folder_docker.svg"
+    },
+    "icons/mocha/folder_docker_open": {
+      "iconPath": "icons/mocha/folder_docker_open.svg"
+    },
+    "icons/mocha/folder_docs": {
+      "iconPath": "icons/mocha/folder_docs.svg"
+    },
+    "icons/mocha/folder_docs_open": {
+      "iconPath": "icons/mocha/folder_docs_open.svg"
+    },
+    "icons/mocha/folder_examples": {
+      "iconPath": "icons/mocha/folder_examples.svg"
+    },
+    "icons/mocha/folder_examples_open": {
+      "iconPath": "icons/mocha/folder_examples_open.svg"
+    },
+    "icons/mocha/folder_fonts": {
+      "iconPath": "icons/mocha/folder_fonts.svg"
+    },
+    "icons/mocha/folder_fonts_open": {
+      "iconPath": "icons/mocha/folder_fonts_open.svg"
+    },
+    "icons/mocha/folder_git": {
+      "iconPath": "icons/mocha/folder_git.svg"
+    },
+    "icons/mocha/folder_git_open": {
+      "iconPath": "icons/mocha/folder_git_open.svg"
+    },
+    "icons/mocha/folder_github": {
+      "iconPath": "icons/mocha/folder_github.svg"
+    },
+    "icons/mocha/folder_github_open": {
+      "iconPath": "icons/mocha/folder_github_open.svg"
+    },
+    "icons/mocha/folder_gitlab": {
+      "iconPath": "icons/mocha/folder_gitlab.svg"
+    },
+    "icons/mocha/folder_gitlab_open": {
+      "iconPath": "icons/mocha/folder_gitlab_open.svg"
+    },
+    "icons/mocha/folder_hooks": {
+      "iconPath": "icons/mocha/folder_hooks.svg"
+    },
+    "icons/mocha/folder_hooks_open": {
+      "iconPath": "icons/mocha/folder_hooks_open.svg"
+    },
+    "icons/mocha/folder_husky": {
+      "iconPath": "icons/mocha/folder_husky.svg"
+    },
+    "icons/mocha/folder_husky_open": {
+      "iconPath": "icons/mocha/folder_husky_open.svg"
+    },
+    "icons/mocha/folder_images": {
+      "iconPath": "icons/mocha/folder_images.svg"
+    },
+    "icons/mocha/folder_images_open": {
+      "iconPath": "icons/mocha/folder_images_open.svg"
+    },
+    "icons/mocha/folder_intellij": {
+      "iconPath": "icons/mocha/folder_intellij.svg"
+    },
+    "icons/mocha/folder_intellij_open": {
+      "iconPath": "icons/mocha/folder_intellij_open.svg"
+    },
+    "icons/mocha/folder_kubernetes": {
+      "iconPath": "icons/mocha/folder_kubernetes.svg"
+    },
+    "icons/mocha/folder_kubernetes_open": {
+      "iconPath": "icons/mocha/folder_kubernetes_open.svg"
+    },
+    "icons/mocha/folder_layouts": {
+      "iconPath": "icons/mocha/folder_layouts.svg"
+    },
+    "icons/mocha/folder_layouts_open": {
+      "iconPath": "icons/mocha/folder_layouts_open.svg"
+    },
+    "icons/mocha/folder_lib": {
+      "iconPath": "icons/mocha/folder_lib.svg"
+    },
+    "icons/mocha/folder_lib_open": {
+      "iconPath": "icons/mocha/folder_lib_open.svg"
+    },
+    "icons/mocha/folder_locales": {
+      "iconPath": "icons/mocha/folder_locales.svg"
+    },
+    "icons/mocha/folder_locales_open": {
+      "iconPath": "icons/mocha/folder_locales_open.svg"
+    },
+    "icons/mocha/folder_middleware": {
+      "iconPath": "icons/mocha/folder_middleware.svg"
+    },
+    "icons/mocha/folder_middleware_open": {
+      "iconPath": "icons/mocha/folder_middleware_open.svg"
+    },
+    "icons/mocha/folder_mocks": {
+      "iconPath": "icons/mocha/folder_mocks.svg"
+    },
+    "icons/mocha/folder_mocks_open": {
+      "iconPath": "icons/mocha/folder_mocks_open.svg"
+    },
+    "icons/mocha/folder_node": {
+      "iconPath": "icons/mocha/folder_node.svg"
+    },
+    "icons/mocha/folder_node_open": {
+      "iconPath": "icons/mocha/folder_node_open.svg"
+    },
+    "icons/mocha/folder_packages": {
+      "iconPath": "icons/mocha/folder_packages.svg"
+    },
+    "icons/mocha/folder_packages_open": {
+      "iconPath": "icons/mocha/folder_packages_open.svg"
+    },
+    "icons/mocha/folder_plugins": {
+      "iconPath": "icons/mocha/folder_plugins.svg"
+    },
+    "icons/mocha/folder_plugins_open": {
+      "iconPath": "icons/mocha/folder_plugins_open.svg"
+    },
+    "icons/mocha/folder_public": {
+      "iconPath": "icons/mocha/folder_public.svg"
+    },
+    "icons/mocha/folder_public_open": {
+      "iconPath": "icons/mocha/folder_public_open.svg"
+    },
+    "icons/mocha/folder_routes": {
+      "iconPath": "icons/mocha/folder_routes.svg"
+    },
+    "icons/mocha/folder_routes_open": {
+      "iconPath": "icons/mocha/folder_routes_open.svg"
+    },
+    "icons/mocha/folder_scripts": {
+      "iconPath": "icons/mocha/folder_scripts.svg"
+    },
+    "icons/mocha/folder_scripts_open": {
+      "iconPath": "icons/mocha/folder_scripts_open.svg"
+    },
+    "icons/mocha/folder_server": {
+      "iconPath": "icons/mocha/folder_server.svg"
+    },
+    "icons/mocha/folder_server_open": {
+      "iconPath": "icons/mocha/folder_server_open.svg"
+    },
+    "icons/mocha/folder_shared": {
+      "iconPath": "icons/mocha/folder_shared.svg"
+    },
+    "icons/mocha/folder_shared_open": {
+      "iconPath": "icons/mocha/folder_shared_open.svg"
+    },
+    "icons/mocha/folder_src": {
+      "iconPath": "icons/mocha/folder_src.svg"
+    },
+    "icons/mocha/folder_src_open": {
+      "iconPath": "icons/mocha/folder_src_open.svg"
+    },
+    "icons/mocha/folder_storybook": {
+      "iconPath": "icons/mocha/folder_storybook.svg"
+    },
+    "icons/mocha/folder_storybook_open": {
+      "iconPath": "icons/mocha/folder_storybook_open.svg"
+    },
+    "icons/mocha/folder_styles": {
+      "iconPath": "icons/mocha/folder_styles.svg"
+    },
+    "icons/mocha/folder_styles_open": {
+      "iconPath": "icons/mocha/folder_styles_open.svg"
+    },
+    "icons/mocha/folder_temp": {
+      "iconPath": "icons/mocha/folder_temp.svg"
+    },
+    "icons/mocha/folder_temp_open": {
+      "iconPath": "icons/mocha/folder_temp_open.svg"
+    },
+    "icons/mocha/folder_templates": {
+      "iconPath": "icons/mocha/folder_templates.svg"
+    },
+    "icons/mocha/folder_templates_open": {
+      "iconPath": "icons/mocha/folder_templates_open.svg"
+    },
+    "icons/mocha/folder_tests": {
+      "iconPath": "icons/mocha/folder_tests.svg"
+    },
+    "icons/mocha/folder_tests_open": {
+      "iconPath": "icons/mocha/folder_tests_open.svg"
+    },
+    "icons/mocha/folder_types": {
+      "iconPath": "icons/mocha/folder_types.svg"
+    },
+    "icons/mocha/folder_types_open": {
+      "iconPath": "icons/mocha/folder_types_open.svg"
+    },
+    "icons/mocha/folder_utils": {
+      "iconPath": "icons/mocha/folder_utils.svg"
+    },
+    "icons/mocha/folder_utils_open": {
+      "iconPath": "icons/mocha/folder_utils_open.svg"
+    },
+    "icons/mocha/folder_views": {
+      "iconPath": "icons/mocha/folder_views.svg"
+    },
+    "icons/mocha/folder_views_open": {
+      "iconPath": "icons/mocha/folder_views_open.svg"
+    },
+    "icons/mocha/folder_vscode": {
+      "iconPath": "icons/mocha/folder_vscode.svg"
+    },
+    "icons/mocha/folder_vscode_open": {
+      "iconPath": "icons/mocha/folder_vscode_open.svg"
+    },
+    "icons/mocha/folder_workflows": {
+      "iconPath": "icons/mocha/folder_workflows.svg"
+    },
+    "icons/mocha/folder_workflows_open": {
+      "iconPath": "icons/mocha/folder_workflows_open.svg"
+    },
+    "icons/mocha/font": {
+      "iconPath": "icons/mocha/font.svg"
+    },
+    "icons/mocha/fortran": {
+      "iconPath": "icons/mocha/fortran.svg"
+    },
+    "icons/mocha/fsharp": {
+      "iconPath": "icons/mocha/fsharp.svg"
+    },
+    "icons/mocha/git": {
+      "iconPath": "icons/mocha/git.svg"
+    },
+    "icons/mocha/gitlab": {
+      "iconPath": "icons/mocha/gitlab.svg"
+    },
+    "icons/mocha/gleam": {
+      "iconPath": "icons/mocha/gleam.svg"
+    },
+    "icons/mocha/go": {
+      "iconPath": "icons/mocha/go.svg"
+    },
+    "icons/mocha/go-mod": {
+      "iconPath": "icons/mocha/go-mod.svg"
+    },
+    "icons/mocha/godot": {
+      "iconPath": "icons/mocha/godot.svg"
+    },
+    "icons/mocha/godot-assets": {
+      "iconPath": "icons/mocha/godot-assets.svg"
+    },
+    "icons/mocha/gradle": {
+      "iconPath": "icons/mocha/gradle.svg"
+    },
+    "icons/mocha/graphql": {
+      "iconPath": "icons/mocha/graphql.svg"
+    },
+    "icons/mocha/groovy": {
+      "iconPath": "icons/mocha/groovy.svg"
+    },
+    "icons/mocha/handlebars": {
+      "iconPath": "icons/mocha/handlebars.svg"
+    },
+    "icons/mocha/hare": {
+      "iconPath": "icons/mocha/hare.svg"
+    },
+    "icons/mocha/haskell": {
+      "iconPath": "icons/mocha/haskell.svg"
+    },
+    "icons/mocha/haxe": {
+      "iconPath": "icons/mocha/haxe.svg"
+    },
+    "icons/mocha/html": {
+      "iconPath": "icons/mocha/html.svg"
+    },
+    "icons/mocha/http": {
+      "iconPath": "icons/mocha/http.svg"
+    },
+    "icons/mocha/image": {
+      "iconPath": "icons/mocha/image.svg"
+    },
+    "icons/mocha/java": {
+      "iconPath": "icons/mocha/java.svg"
+    },
+    "icons/mocha/java-class": {
+      "iconPath": "icons/mocha/java-class.svg"
+    },
+    "icons/mocha/java-jar": {
+      "iconPath": "icons/mocha/java-jar.svg"
+    },
+    "icons/mocha/javascript": {
+      "iconPath": "icons/mocha/javascript.svg"
+    },
+    "icons/mocha/javascript-config": {
+      "iconPath": "icons/mocha/javascript-config.svg"
+    },
+    "icons/mocha/javascript-map": {
+      "iconPath": "icons/mocha/javascript-map.svg"
+    },
+    "icons/mocha/javascript-react": {
+      "iconPath": "icons/mocha/javascript-react.svg"
+    },
+    "icons/mocha/javascript-test": {
+      "iconPath": "icons/mocha/javascript-test.svg"
+    },
+    "icons/mocha/jest": {
+      "iconPath": "icons/mocha/jest.svg"
+    },
+    "icons/mocha/json": {
+      "iconPath": "icons/mocha/json.svg"
+    },
+    "icons/mocha/julia": {
+      "iconPath": "icons/mocha/julia.svg"
+    },
+    "icons/mocha/jupyter": {
+      "iconPath": "icons/mocha/jupyter.svg"
+    },
+    "icons/mocha/just": {
+      "iconPath": "icons/mocha/just.svg"
+    },
+    "icons/mocha/kdl": {
+      "iconPath": "icons/mocha/kdl.svg"
+    },
+    "icons/mocha/key": {
+      "iconPath": "icons/mocha/key.svg"
+    },
+    "icons/mocha/kotlin": {
+      "iconPath": "icons/mocha/kotlin.svg"
+    },
+    "icons/mocha/latex": {
+      "iconPath": "icons/mocha/latex.svg"
+    },
+    "icons/mocha/lerna": {
+      "iconPath": "icons/mocha/lerna.svg"
+    },
+    "icons/mocha/less": {
+      "iconPath": "icons/mocha/less.svg"
+    },
+    "icons/mocha/lib": {
+      "iconPath": "icons/mocha/lib.svg"
+    },
+    "icons/mocha/license": {
+      "iconPath": "icons/mocha/license.svg"
+    },
+    "icons/mocha/lint-staged": {
+      "iconPath": "icons/mocha/lint-staged.svg"
+    },
+    "icons/mocha/liquid": {
+      "iconPath": "icons/mocha/liquid.svg"
+    },
+    "icons/mocha/lisp": {
+      "iconPath": "icons/mocha/lisp.svg"
+    },
+    "icons/mocha/lock": {
+      "iconPath": "icons/mocha/lock.svg"
+    },
+    "icons/mocha/log": {
+      "iconPath": "icons/mocha/log.svg"
+    },
+    "icons/mocha/lua": {
+      "iconPath": "icons/mocha/lua.svg"
+    },
+    "icons/mocha/luau": {
+      "iconPath": "icons/mocha/luau.svg"
+    },
+    "icons/mocha/macos": {
+      "iconPath": "icons/mocha/macos.svg"
+    },
+    "icons/mocha/makefile": {
+      "iconPath": "icons/mocha/makefile.svg"
+    },
+    "icons/mocha/markdown": {
+      "iconPath": "icons/mocha/markdown.svg"
+    },
+    "icons/mocha/markdown-mdx": {
+      "iconPath": "icons/mocha/markdown-mdx.svg"
+    },
+    "icons/mocha/marko": {
+      "iconPath": "icons/mocha/marko.svg"
+    },
+    "icons/mocha/matlab": {
+      "iconPath": "icons/mocha/matlab.svg"
+    },
+    "icons/mocha/mermaid": {
+      "iconPath": "icons/mocha/mermaid.svg"
+    },
+    "icons/mocha/midi": {
+      "iconPath": "icons/mocha/midi.svg"
+    },
+    "icons/mocha/ms-excel": {
+      "iconPath": "icons/mocha/ms-excel.svg"
+    },
+    "icons/mocha/ms-powerpoint": {
+      "iconPath": "icons/mocha/ms-powerpoint.svg"
+    },
+    "icons/mocha/ms-word": {
+      "iconPath": "icons/mocha/ms-word.svg"
+    },
+    "icons/mocha/netlify": {
+      "iconPath": "icons/mocha/netlify.svg"
+    },
+    "icons/mocha/next": {
+      "iconPath": "icons/mocha/next.svg"
+    },
+    "icons/mocha/nginx": {
+      "iconPath": "icons/mocha/nginx.svg"
+    },
+    "icons/mocha/nim": {
+      "iconPath": "icons/mocha/nim.svg"
+    },
+    "icons/mocha/ninja": {
+      "iconPath": "icons/mocha/ninja.svg"
+    },
+    "icons/mocha/nix": {
+      "iconPath": "icons/mocha/nix.svg"
+    },
+    "icons/mocha/nix-lock": {
+      "iconPath": "icons/mocha/nix-lock.svg"
+    },
+    "icons/mocha/npm": {
+      "iconPath": "icons/mocha/npm.svg"
+    },
+    "icons/mocha/npm-ignore": {
+      "iconPath": "icons/mocha/npm-ignore.svg"
+    },
+    "icons/mocha/npm-lock": {
+      "iconPath": "icons/mocha/npm-lock.svg"
+    },
+    "icons/mocha/nunjucks": {
+      "iconPath": "icons/mocha/nunjucks.svg"
+    },
+    "icons/mocha/nuxt": {
+      "iconPath": "icons/mocha/nuxt.svg"
+    },
+    "icons/mocha/nx": {
+      "iconPath": "icons/mocha/nx.svg"
+    },
+    "icons/mocha/ocaml": {
+      "iconPath": "icons/mocha/ocaml.svg"
+    },
+    "icons/mocha/odin": {
+      "iconPath": "icons/mocha/odin.svg"
+    },
+    "icons/mocha/org": {
+      "iconPath": "icons/mocha/org.svg"
+    },
+    "icons/mocha/package-json": {
+      "iconPath": "icons/mocha/package-json.svg"
+    },
+    "icons/mocha/pdf": {
+      "iconPath": "icons/mocha/pdf.svg"
+    },
+    "icons/mocha/perl": {
+      "iconPath": "icons/mocha/perl.svg"
+    },
+    "icons/mocha/php": {
+      "iconPath": "icons/mocha/php.svg"
+    },
+    "icons/mocha/plantuml": {
+      "iconPath": "icons/mocha/plantuml.svg"
+    },
+    "icons/mocha/playwright": {
+      "iconPath": "icons/mocha/playwright.svg"
+    },
+    "icons/mocha/pnpm": {
+      "iconPath": "icons/mocha/pnpm.svg"
+    },
+    "icons/mocha/pnpm-lock": {
+      "iconPath": "icons/mocha/pnpm-lock.svg"
+    },
+    "icons/mocha/poetry-lock": {
+      "iconPath": "icons/mocha/poetry-lock.svg"
+    },
+    "icons/mocha/postcss": {
+      "iconPath": "icons/mocha/postcss.svg"
+    },
+    "icons/mocha/powershell": {
+      "iconPath": "icons/mocha/powershell.svg"
+    },
+    "icons/mocha/pre-commit": {
+      "iconPath": "icons/mocha/pre-commit.svg"
+    },
+    "icons/mocha/prettier": {
+      "iconPath": "icons/mocha/prettier.svg"
+    },
+    "icons/mocha/prettier-ignore": {
+      "iconPath": "icons/mocha/prettier-ignore.svg"
+    },
+    "icons/mocha/prisma": {
+      "iconPath": "icons/mocha/prisma.svg"
+    },
+    "icons/mocha/prolog": {
+      "iconPath": "icons/mocha/prolog.svg"
+    },
+    "icons/mocha/properties": {
+      "iconPath": "icons/mocha/properties.svg"
+    },
+    "icons/mocha/proto": {
+      "iconPath": "icons/mocha/proto.svg"
+    },
+    "icons/mocha/pug": {
+      "iconPath": "icons/mocha/pug.svg"
+    },
+    "icons/mocha/puppet": {
+      "iconPath": "icons/mocha/puppet.svg"
+    },
+    "icons/mocha/python": {
+      "iconPath": "icons/mocha/python.svg"
+    },
+    "icons/mocha/python-compiled": {
+      "iconPath": "icons/mocha/python-compiled.svg"
+    },
+    "icons/mocha/python-config": {
+      "iconPath": "icons/mocha/python-config.svg"
+    },
+    "icons/mocha/r": {
+      "iconPath": "icons/mocha/r.svg"
+    },
+    "icons/mocha/racket": {
+      "iconPath": "icons/mocha/racket.svg"
+    },
+    "icons/mocha/readme": {
+      "iconPath": "icons/mocha/readme.svg"
+    },
+    "icons/mocha/reason": {
+      "iconPath": "icons/mocha/reason.svg"
+    },
+    "icons/mocha/renovate": {
+      "iconPath": "icons/mocha/renovate.svg"
+    },
+    "icons/mocha/rescript": {
+      "iconPath": "icons/mocha/rescript.svg"
+    },
+    "icons/mocha/rmd": {
+      "iconPath": "icons/mocha/rmd.svg"
+    },
+    "icons/mocha/robots": {
+      "iconPath": "icons/mocha/robots.svg"
+    },
+    "icons/mocha/rollup": {
+      "iconPath": "icons/mocha/rollup.svg"
+    },
+    "icons/mocha/ruby": {
+      "iconPath": "icons/mocha/ruby.svg"
+    },
+    "icons/mocha/ruby-gem": {
+      "iconPath": "icons/mocha/ruby-gem.svg"
+    },
+    "icons/mocha/ruby-gem-lock": {
+      "iconPath": "icons/mocha/ruby-gem-lock.svg"
+    },
+    "icons/mocha/rust": {
+      "iconPath": "icons/mocha/rust.svg"
+    },
+    "icons/mocha/sass": {
+      "iconPath": "icons/mocha/sass.svg"
+    },
+    "icons/mocha/scala": {
+      "iconPath": "icons/mocha/scala.svg"
+    },
+    "icons/mocha/scheme": {
+      "iconPath": "icons/mocha/scheme.svg"
+    },
+    "icons/mocha/security": {
+      "iconPath": "icons/mocha/security.svg"
+    },
+    "icons/mocha/shader": {
+      "iconPath": "icons/mocha/shader.svg"
+    },
+    "icons/mocha/sketch": {
+      "iconPath": "icons/mocha/sketch.svg"
+    },
+    "icons/mocha/solidity": {
+      "iconPath": "icons/mocha/solidity.svg"
+    },
+    "icons/mocha/stylelint": {
+      "iconPath": "icons/mocha/stylelint.svg"
+    },
+    "icons/mocha/sublime": {
+      "iconPath": "icons/mocha/sublime.svg"
+    },
+    "icons/mocha/super-collider": {
+      "iconPath": "icons/mocha/super-collider.svg"
+    },
+    "icons/mocha/svelte": {
+      "iconPath": "icons/mocha/svelte.svg"
+    },
+    "icons/mocha/svelte-config": {
+      "iconPath": "icons/mocha/svelte-config.svg"
+    },
+    "icons/mocha/svg": {
+      "iconPath": "icons/mocha/svg.svg"
+    },
+    "icons/mocha/swift": {
+      "iconPath": "icons/mocha/swift.svg"
+    },
+    "icons/mocha/tailwind": {
+      "iconPath": "icons/mocha/tailwind.svg"
+    },
+    "icons/mocha/taskfile": {
+      "iconPath": "icons/mocha/taskfile.svg"
+    },
+    "icons/mocha/terraform": {
+      "iconPath": "icons/mocha/terraform.svg"
+    },
+    "icons/mocha/text": {
+      "iconPath": "icons/mocha/text.svg"
+    },
+    "icons/mocha/todo": {
+      "iconPath": "icons/mocha/todo.svg"
+    },
+    "icons/mocha/toml": {
+      "iconPath": "icons/mocha/toml.svg"
+    },
+    "icons/mocha/turbo": {
+      "iconPath": "icons/mocha/turbo.svg"
+    },
+    "icons/mocha/twig": {
+      "iconPath": "icons/mocha/twig.svg"
+    },
+    "icons/mocha/typescript": {
+      "iconPath": "icons/mocha/typescript.svg"
+    },
+    "icons/mocha/typescript-config": {
+      "iconPath": "icons/mocha/typescript-config.svg"
+    },
+    "icons/mocha/typescript-def": {
+      "iconPath": "icons/mocha/typescript-def.svg"
+    },
+    "icons/mocha/typescript-react": {
+      "iconPath": "icons/mocha/typescript-react.svg"
+    },
+    "icons/mocha/typescript-test": {
+      "iconPath": "icons/mocha/typescript-test.svg"
+    },
+    "icons/mocha/typst": {
+      "iconPath": "icons/mocha/typst.svg"
+    },
+    "icons/mocha/unity": {
+      "iconPath": "icons/mocha/unity.svg"
+    },
+    "icons/mocha/url": {
+      "iconPath": "icons/mocha/url.svg"
+    },
+    "icons/mocha/uv": {
+      "iconPath": "icons/mocha/uv.svg"
+    },
+    "icons/mocha/v": {
+      "iconPath": "icons/mocha/v.svg"
+    },
+    "icons/mocha/vala": {
+      "iconPath": "icons/mocha/vala.svg"
+    },
+    "icons/mocha/vercel": {
+      "iconPath": "icons/mocha/vercel.svg"
+    },
+    "icons/mocha/verilog": {
+      "iconPath": "icons/mocha/verilog.svg"
+    },
+    "icons/mocha/vhs": {
+      "iconPath": "icons/mocha/vhs.svg"
+    },
+    "icons/mocha/video": {
+      "iconPath": "icons/mocha/video.svg"
+    },
+    "icons/mocha/vim": {
+      "iconPath": "icons/mocha/vim.svg"
+    },
+    "icons/mocha/visual-studio": {
+      "iconPath": "icons/mocha/visual-studio.svg"
+    },
+    "icons/mocha/vite": {
+      "iconPath": "icons/mocha/vite.svg"
+    },
+    "icons/mocha/vitest": {
+      "iconPath": "icons/mocha/vitest.svg"
+    },
+    "icons/mocha/vscode": {
+      "iconPath": "icons/mocha/vscode.svg"
+    },
+    "icons/mocha/vscode-ignore": {
+      "iconPath": "icons/mocha/vscode-ignore.svg"
+    },
+    "icons/mocha/vue": {
+      "iconPath": "icons/mocha/vue.svg"
+    },
+    "icons/mocha/web-assembly": {
+      "iconPath": "icons/mocha/web-assembly.svg"
+    },
+    "icons/mocha/webpack": {
+      "iconPath": "icons/mocha/webpack.svg"
+    },
+    "icons/mocha/wrangler": {
+      "iconPath": "icons/mocha/wrangler.svg"
+    },
+    "icons/mocha/xaml": {
+      "iconPath": "icons/mocha/xaml.svg"
+    },
+    "icons/mocha/xml": {
+      "iconPath": "icons/mocha/xml.svg"
+    },
+    "icons/mocha/yaml": {
+      "iconPath": "icons/mocha/yaml.svg"
+    },
+    "icons/mocha/yarn": {
+      "iconPath": "icons/mocha/yarn.svg"
+    },
+    "icons/mocha/yarn-lock": {
+      "iconPath": "icons/mocha/yarn-lock.svg"
+    },
+    "icons/mocha/zig": {
+      "iconPath": "icons/mocha/zig.svg"
+    },
+    "icons/mocha/zip": {
+      "iconPath": "icons/mocha/zip.svg"
+    }
+  },
+  "file": "icons/mocha/_file",
+  "folder": "icons/mocha/_folder",
+  "folderExpanded": "icons/mocha/_folder_open",
+  "fileNames": {
+    ".babelrc": "icons/mocha/babel",
+    ".browserslistrc": "icons/mocha/browserslist",
+    ".commitlintrc.json": "icons/mocha/commitlint",
+    ".cursorignore": "icons/mocha/cursor-ignore",
+    ".ds_store": "icons/mocha/macos",
+    ".editorconfig": "icons/mocha/editorconfig",
+    ".envrc": "icons/mocha/envrc",
+    ".eslintignore": "icons/mocha/eslint-ignore",
+    ".eslintrc": "icons/mocha/eslint",
+    ".eslintrc.cjs": "icons/mocha/eslint",
+    ".eslintrc.js": "icons/mocha/eslint",
+    ".eslintrc.json": "icons/mocha/eslint",
+    ".gitattributes": "icons/mocha/git",
+    ".gitignore": "icons/mocha/git",
+    ".gitkeep": "icons/mocha/git",
+    ".gitmodules": "icons/mocha/git",
+    ".lintstagedrc": "icons/mocha/lint-staged",
+    ".npmignore": "icons/mocha/npm-ignore",
+    ".npmrc": "icons/mocha/npm",
+    ".pre-commit-config.yaml": "icons/mocha/pre-commit",
+    ".prettierignore": "icons/mocha/prettier-ignore",
+    ".prettierrc": "icons/mocha/prettier",
+    ".prettierrc.json": "icons/mocha/prettier",
+    ".stylelintrc": "icons/mocha/stylelint",
+    ".vscodeignore": "icons/mocha/vscode-ignore",
+    ".yarnrc.yml": "icons/mocha/yarn",
+    "astro.config.mjs": "icons/mocha/astro-config",
+    "babel.config.js": "icons/mocha/babel",
+    "biome.json": "icons/mocha/biome",
+    "bun.lock": "icons/mocha/bun-lock",
+    "bun.lockb": "icons/mocha/bun-lock",
+    "cargo.lock": "icons/mocha/cargo-lock",
+    "cargo.toml": "icons/mocha/cargo",
+    "changelog.md": "icons/mocha/changelog",
+    "cmakelists.txt": "icons/mocha/cmake",
+    "code_of_conduct.md": "icons/mocha/code-of-conduct",
+    "codeowners": "icons/mocha/codeowners",
+    "commitlint.config.js": "icons/mocha/commitlint",
+    "compose.yaml": "icons/mocha/docker-compose",
+    "compose.yml": "icons/mocha/docker-compose",
+    "contributing.md": "icons/mocha/contributing",
+    "cypress.config.ts": "icons/mocha/cypress",
+    "deno.json": "icons/mocha/deno",
+    "deno.lock": "icons/mocha/deno_lock",
+    "docker-compose.yaml": "icons/mocha/docker-compose",
+    "docker-compose.yml": "icons/mocha/docker-compose",
+    "dockerfile": "icons/mocha/docker",
+    "eslint.config.js": "icons/mocha/eslint",
+    "eslint.config.mjs": "icons/mocha/eslint",
+    "eslint.config.ts": "icons/mocha/eslint",
+    "favicon.ico": "icons/mocha/favicon",
+    "flake.lock": "icons/mocha/nix-lock",
+    "flake.nix": "icons/mocha/nix",
+    "gemfile": "icons/mocha/ruby-gem",
+    "gemfile.lock": "icons/mocha/ruby-gem-lock",
+    "go.mod": "icons/mocha/go-mod",
+    "go.sum": "icons/mocha/go-mod",
+    "gradlew": "icons/mocha/gradle",
+    "jest.config.js": "icons/mocha/jest",
+    "jest.config.ts": "icons/mocha/jest",
+    "jsconfig.json": "icons/mocha/javascript-config",
+    "justfile": "icons/mocha/just",
+    "lerna.json": "icons/mocha/lerna",
+    "license": "icons/mocha/license",
+    "license.md": "icons/mocha/license",
+    "makefile": "icons/mocha/makefile",
+    "netlify.toml": "icons/mocha/netlify",
+    "next.config.js": "icons/mocha/next",
+    "next.config.mjs": "icons/mocha/next",
+    "next.config.ts": "icons/mocha/next",
+    "nuxt.config.ts": "icons/mocha/nuxt",
+    "nx.json": "icons/mocha/nx",
+    "package-lock.json": "icons/mocha/npm-lock",
+    "package.json": "icons/mocha/package-json",
+    "playwright.config.ts": "icons/mocha/playwright",
+    "pnpm-lock.yaml": "icons/mocha/pnpm-lock",
+    "pnpm-workspace.yaml": "icons/mocha/pnpm",
+    "poetry.lock": "icons/mocha/poetry-lock",
+    "postcss.config.js": "icons/mocha/postcss",
+    "prettier.config.js": "icons/mocha/prettier",
+    "pyproject.toml": "icons/mocha/python-config",
+    "readme": "icons/mocha/readme",
+    "readme.md": "icons/mocha/readme",
+    "renovate.json": "icons/mocha/renovate",
+    "requirements.txt": "icons/mocha/python-config",
+    "robots.txt": "icons/mocha/robots",
+    "rollup.config.js": "icons/mocha/rollup",
+    "security.md": "icons/mocha/security",
+    "svelte.config.js": "icons/mocha/svelte-config",
+    "tailwind.config.js": "icons/mocha/tailwind",
+    "tailwind.config.ts": "icons/mocha/tailwind",
+    "taskfile.yml": "icons/mocha/taskfile",
+    "tsconfig.json": "icons/mocha/typescript-config",
+    "turbo.json": "icons/mocha/turbo",
+    "uv.lock": "icons/mocha/uv",
+    "vercel.json": "icons/mocha/vercel",
+    "vite.config.js": "icons/mocha/vite",
+    "vite.config.ts": "icons/mocha/vite",
+    "vitest.config.ts": "icons/mocha/vitest",
+    "webpack.config.js": "icons/mocha/webpack",
+    "wrangler.toml": "icons/mocha/wrangler",
+    "yarn.lock": "icons/mocha/yarn-lock"
+  },
+  "fileExtensions": {
+    "7z": "icons/mocha/zip",
+    "aac": "icons/mocha/audio",
+    "adoc": "icons/mocha/asciidoc",
+    "ahk": "icons/mocha/autohotkey",
+    "ai": "icons/mocha/adobe-ai",
+    "apk": "icons/mocha/android",
+    "asc": "icons/mocha/key",
+    "asm": "icons/mocha/assembly",
+    "astro": "icons/mocha/astro",
+    "avi": "icons/mocha/video",
+    "avif": "icons/mocha/image",
+    "avsc": "icons/mocha/json",
+    "bash": "icons/mocha/bash",
+    "bat": "icons/mocha/batch",
+    "bib": "icons/mocha/lib",
+    "bicep": "icons/mocha/bicep",
+    "bin": "icons/mocha/binary",
+    "bmp": "icons/mocha/image",
+    "bz2": "icons/mocha/zip",
+    "bzl": "icons/mocha/bazel",
+    "c": "icons/mocha/c",
+    "cc": "icons/mocha/cpp",
+    "cer": "icons/mocha/certificate",
+    "cfg": "icons/mocha/properties",
+    "cjs": "icons/mocha/javascript",
+    "class": "icons/mocha/java-class",
+    "clj": "icons/mocha/clojure",
+    "cljs": "icons/mocha/clojure",
+    "cmake": "icons/mocha/cmake",
+    "cmd": "icons/mocha/batch",
+    "cob": "icons/mocha/cobol",
+    "code-workspace": "icons/mocha/vscode",
+    "conf": "icons/mocha/properties",
+    "cpp": "icons/mocha/cpp",
+    "crt": "icons/mocha/certificate",
+    "cs": "icons/mocha/csharp",
+    "csproj": "icons/mocha/visual-studio",
+    "css": "icons/mocha/css",
+    "css.map": "icons/mocha/css-map",
+    "csv": "icons/mocha/csv",
+    "csx": "icons/mocha/csharp",
+    "cts": "icons/mocha/typescript",
+    "cu": "icons/mocha/cuda",
+    "cue": "icons/mocha/cue",
+    "cxx": "icons/mocha/cpp",
+    "d": "icons/mocha/d",
+    "d.ts": "icons/mocha/typescript-def",
+    "dart": "icons/mocha/dart",
+    "db": "icons/mocha/zip",
+    "dhall": "icons/mocha/dhall",
+    "diff": "icons/mocha/diff",
+    "doc": "icons/mocha/ms-word",
+    "dockerfile": "icons/mocha/docker",
+    "dockerignore": "icons/mocha/docker-ignore",
+    "docx": "icons/mocha/ms-word",
+    "drawio": "icons/mocha/drawio",
+    "edn": "icons/mocha/clojure",
+    "ejs": "icons/mocha/ejs",
+    "el": "icons/mocha/lisp",
+    "elm": "icons/mocha/elm",
+    "env": "icons/mocha/env",
+    "eot": "icons/mocha/font",
+    "erb": "icons/mocha/ruby",
+    "erl": "icons/mocha/erlang",
+    "ex": "icons/mocha/elixir",
+    "exe": "icons/mocha/exe",
+    "exs": "icons/mocha/elixir",
+    "f90": "icons/mocha/fortran",
+    "fbx": "icons/mocha/3d",
+    "fig": "icons/mocha/figma",
+    "fish": "icons/mocha/bash",
+    "flac": "icons/mocha/audio",
+    "fs": "icons/mocha/fsharp",
+    "fsx": "icons/mocha/fsharp",
+    "gd": "icons/mocha/godot",
+    "gif": "icons/mocha/image",
+    "gitlab-ci.yml": "icons/mocha/gitlab",
+    "glb": "icons/mocha/3d",
+    "gleam": "icons/mocha/gleam",
+    "glsl": "icons/mocha/shader",
+    "gltf": "icons/mocha/3d",
+    "go": "icons/mocha/go",
+    "gpg": "icons/mocha/key",
+    "gql": "icons/mocha/graphql",
+    "gradle": "icons/mocha/gradle",
+    "graphql": "icons/mocha/graphql",
+    "groovy": "icons/mocha/groovy",
+    "gz": "icons/mocha/zip",
+    "h": "icons/mocha/c-header",
+    "ha": "icons/mocha/hare",
+    "hbs": "icons/mocha/handlebars",
+    "hcl": "icons/mocha/terraform",
+    "heex": "icons/mocha/elixir",
+    "heic": "icons/mocha/image",
+    "hh": "icons/mocha/cpp-header",
+    "hlsl": "icons/mocha/shader",
+    "hpp": "icons/mocha/cpp-header",
+    "hs": "icons/mocha/haskell",
+    "htm": "icons/mocha/html",
+    "html": "icons/mocha/html",
+    "http": "icons/mocha/http",
+    "hx": "icons/mocha/haxe",
+    "hxx": "icons/mocha/cpp-header",
+    "ico": "icons/mocha/image",
+    "ini": "icons/mocha/properties",
+    "ipynb": "icons/mocha/jupyter",
+    "jar": "icons/mocha/java-jar",
+    "java": "icons/mocha/java",
+    "jl": "icons/mocha/julia",
+    "jpeg": "icons/mocha/image",
+    "jpg": "icons/mocha/image",
+    "js": "icons/mocha/javascript",
+    "js.map": "icons/mocha/javascript-map",
+    "json": "icons/mocha/json",
+    "json5": "icons/mocha/json",
+    "jsonc": "icons/mocha/json",
+    "jsx": "icons/mocha/javascript-react",
+    "kdl": "icons/mocha/kdl",
+    "key": "icons/mocha/key",
+    "kt": "icons/mocha/kotlin",
+    "kts": "icons/mocha/kotlin",
+    "less": "icons/mocha/less",
+    "liquid": "icons/mocha/liquid",
+    "lisp": "icons/mocha/lisp",
+    "lock": "icons/mocha/lock",
+    "log": "icons/mocha/log",
+    "lua": "icons/mocha/lua",
+    "luau": "icons/mocha/luau",
+    "m": "icons/mocha/matlab",
+    "m4a": "icons/mocha/audio",
+    "markdown": "icons/mocha/markdown",
+    "marko": "icons/mocha/marko",
+    "mat": "icons/mocha/matlab",
+    "md": "icons/mocha/markdown",
+    "mdx": "icons/mocha/markdown-mdx",
+    "mid": "icons/mocha/midi",
+    "midi": "icons/mocha/midi",
+    "mjs": "icons/mocha/javascript",
+    "mk": "icons/mocha/makefile",
+    "mkv": "icons/mocha/video",
+    "ml": "icons/mocha/ocaml",
+    "mli": "icons/mocha/ocaml",
+    "mmd": "icons/mocha/mermaid",
+    "mov": "icons/mocha/video",
+    "mp3": "icons/mocha/audio",
+    "mp4": "icons/mocha/video",
+    "mts": "icons/mocha/typescript",
+    "nginx": "icons/mocha/nginx",
+    "nim": "icons/mocha/nim",
+    "ninja": "icons/mocha/ninja",
+    "nix": "icons/mocha/nix",
+    "njk": "icons/mocha/nunjucks",
+    "obj": "icons/mocha/3d",
+    "odin": "icons/mocha/odin",
+    "ogg": "icons/mocha/video",
+    "org": "icons/mocha/org",
+    "otf": "icons/mocha/font",
+    "patch": "icons/mocha/git",
+    "pdf": "icons/mocha/pdf",
+    "pem": "icons/mocha/key",
+    "php": "icons/mocha/php",
+    "pl": "icons/mocha/perl",
+    "plist": "icons/mocha/xml",
+    "pm": "icons/mocha/perl",
+    "png": "icons/mocha/image",
+    "pp": "icons/mocha/puppet",
+    "ppt": "icons/mocha/ms-powerpoint",
+    "pptx": "icons/mocha/ms-powerpoint",
+    "prisma": "icons/mocha/prisma",
+    "pro": "icons/mocha/prolog",
+    "properties": "icons/mocha/properties",
+    "proto": "icons/mocha/proto",
+    "ps1": "icons/mocha/powershell",
+    "psd": "icons/mocha/adobe-ps",
+    "psm1": "icons/mocha/powershell",
+    "pub": "icons/mocha/key",
+    "pug": "icons/mocha/pug",
+    "puml": "icons/mocha/plantuml",
+    "py": "icons/mocha/python",
+    "pyc": "icons/mocha/python-compiled",
+    "pyi": "icons/mocha/python",
+    "r": "icons/mocha/r",
+    "rar": "icons/mocha/zip",
+    "rb": "icons/mocha/ruby",
+    "re": "icons/mocha/reason",
+    "res": "icons/mocha/rescript",
+    "rkt": "icons/mocha/racket",
+    "rmd": "icons/mocha/rmd",
+    "rs": "icons/mocha/rust",
+    "rst": "icons/mocha/markdown",
+    "s": "icons/mocha/assembly",
+    "sass": "icons/mocha/sass",
+    "sc": "icons/mocha/super-collider",
+    "scala": "icons/mocha/scala",
+    "scm": "icons/mocha/scheme",
+    "scss": "icons/mocha/sass",
+    "sh": "icons/mocha/bash",
+    "shader": "icons/mocha/shader",
+    "sketch": "icons/mocha/sketch",
+    "sln": "icons/mocha/visual-studio",
+    "sol": "icons/mocha/solidity",
+    "spec.js": "icons/mocha/javascript-test",
+    "spec.jsx": "icons/mocha/javascript-test",
+    "spec.ts": "icons/mocha/typescript-test",
+    "spec.tsx": "icons/mocha/typescript-test",
+    "sql": "icons/mocha/database",
+    "sqlite": "icons/mocha/database",
+    "stl": "icons/mocha/3d",
+    "sublime-project": "icons/mocha/sublime",
+    "sv": "icons/mocha/verilog",
+    "svelte": "icons/mocha/svelte",
+    "svg": "icons/mocha/svg",
+    "swift": "icons/mocha/swift",
+    "tape": "icons/mocha/vhs",
+    "tar": "icons/mocha/zip",
+    "test.js": "icons/mocha/javascript-test",
+    "test.jsx": "icons/mocha/javascript-test",
+    "test.ts": "icons/mocha/typescript-test",
+    "test.tsx": "icons/mocha/typescript-test",
+    "tex": "icons/mocha/latex",
+    "tf": "icons/mocha/terraform",
+    "tfvars": "icons/mocha/terraform",
+    "tgz": "icons/mocha/zip",
+    "tiff": "icons/mocha/image",
+    "todo": "icons/mocha/todo",
+    "toml": "icons/mocha/toml",
+    "ts": "icons/mocha/typescript",
+    "tscn": "icons/mocha/godot-assets",
+    "tsv": "icons/mocha/csv",
+    "tsx": "icons/mocha/typescript-react",
+    "ttf": "icons/mocha/font",
+    "twig": "icons/mocha/twig",
+    "txt": "icons/mocha/text",
+    "typ": "icons/mocha/typst",
+    "unity": "icons/mocha/unity",
+    "url": "icons/mocha/url",
+    "v": "icons/mocha/v",
+    "vala": "icons/mocha/vala",
+    "vb": "icons/mocha/visual-studio",
+    "vhd": "icons/mocha/verilog",
+    "vim": "icons/mocha/vim",
+    "vue": "icons/mocha/vue",
+    "wasm": "icons/mocha/web-assembly",
+    "wat": "icons/mocha/web-assembly",
+    "wav": "icons/mocha/audio",
+    "webm": "icons/mocha/video",
+    "webp": "icons/mocha/image",
+    "wgsl": "icons/mocha/shader",
+    "woff": "icons/mocha/font",
+    "woff2": "icons/mocha/font",
+    "xaml": "icons/mocha/xaml",
+    "xd": "icons/mocha/adobe-xd",
+    "xls": "icons/mocha/ms-excel",
+    "xlsx": "icons/mocha/ms-excel",
+    "xml": "icons/mocha/xml",
+    "xsd": "icons/mocha/xml",
+    "xsl": "icons/mocha/xml",
+    "xz": "icons/mocha/zip",
+    "yaml": "icons/mocha/yaml",
+    "yml": "icons/mocha/yaml",
+    "zig": "icons/mocha/zig",
+    "zip": "icons/mocha/zip",
+    "zsh": "icons/mocha/bash",
+    "zst": "icons/mocha/zip"
+  },
+  "folderNames": {
+    ".cursor": "icons/mocha/folder_cursor",
+    ".devcontainer": "icons/mocha/folder_devcontainer",
+    ".git": "icons/mocha/folder_git",
+    ".github": "icons/mocha/folder_github",
+    ".gitlab": "icons/mocha/folder_gitlab",
+    ".husky": "icons/mocha/folder_husky",
+    ".idea": "icons/mocha/folder_intellij",
+    ".storybook": "icons/mocha/folder_storybook",
+    ".vscode": "icons/mocha/folder_vscode",
+    "@types": "icons/mocha/folder_types",
+    "__mocks__": "icons/mocha/folder_tests",
+    "__tests__": "icons/mocha/folder_tests",
+    "api": "icons/mocha/folder_api",
+    "app": "icons/mocha/folder_app",
+    "apps": "icons/mocha/folder_app",
+    "assets": "icons/mocha/folder_assets",
+    "build": "icons/mocha/folder_dist",
+    "client": "icons/mocha/folder_client",
+    "components": "icons/mocha/folder_components",
+    "config": "icons/mocha/folder_config",
+    "controllers": "icons/mocha/folder_controllers",
+    "core": "icons/mocha/folder_core",
+    "coverage": "icons/mocha/folder_coverage",
+    "css": "icons/mocha/folder_styles",
+    "database": "icons/mocha/folder_database",
+    "db": "icons/mocha/folder_database",
+    "dist": "icons/mocha/folder_dist",
+    "doc": "icons/mocha/folder_docs",
+    "docker": "icons/mocha/folder_docker",
+    "docs": "icons/mocha/folder_docs",
+    "examples": "icons/mocha/folder_examples",
+    "fonts": "icons/mocha/folder_fonts",
+    "hooks": "icons/mocha/folder_hooks",
+    "i18n": "icons/mocha/folder_locales",
+    "icons": "icons/mocha/folder_images",
+    "images": "icons/mocha/folder_images",
+    "img": "icons/mocha/folder_images",
+    "k8s": "icons/mocha/folder_kubernetes",
+    "kubernetes": "icons/mocha/folder_kubernetes",
+    "layouts": "icons/mocha/folder_layouts",
+    "lib": "icons/mocha/folder_lib",
+    "libs": "icons/mocha/folder_lib",
+    "locales": "icons/mocha/folder_locales",
+    "middleware": "icons/mocha/folder_middleware",
+    "mocks": "icons/mocha/folder_mocks",
+    "node_modules": "icons/mocha/folder_node",
+    "out": "icons/mocha/folder_dist",
+    "packages": "icons/mocha/folder_packages",
+    "plugins": "icons/mocha/folder_plugins",
+    "public": "icons/mocha/folder_public",
+    "routes": "icons/mocha/folder_routes",
+    "scripts": "icons/mocha/folder_scripts",
+    "server": "icons/mocha/folder_server",
+    "shared": "icons/mocha/folder_shared",
+    "source": "icons/mocha/folder_src",
+    "spec": "icons/mocha/folder_tests",
+    "src": "icons/mocha/folder_src",
+    "styles": "icons/mocha/folder_styles",
+    "temp": "icons/mocha/folder_temp",
+    "templates": "icons/mocha/folder_templates",
+    "test": "icons/mocha/folder_tests",
+    "tests": "icons/mocha/folder_tests",
+    "tmp": "icons/mocha/folder_temp",
+    "types": "icons/mocha/folder_types",
+    "utils": "icons/mocha/folder_utils",
+    "views": "icons/mocha/folder_views",
+    "workflows": "icons/mocha/folder_workflows"
+  },
+  "folderNamesExpanded": {
+    ".cursor": "icons/mocha/folder_cursor_open",
+    ".devcontainer": "icons/mocha/folder_devcontainer_open",
+    ".git": "icons/mocha/folder_git_open",
+    ".github": "icons/mocha/folder_github_open",
+    ".gitlab": "icons/mocha/folder_gitlab_open",
+    ".husky": "icons/mocha/folder_husky_open",
+    ".idea": "icons/mocha/folder_intellij_open",
+    ".storybook": "icons/mocha/folder_storybook_open",
+    ".vscode": "icons/mocha/folder_vscode_open",
+    "@types": "icons/mocha/folder_types_open",
+    "__mocks__": "icons/mocha/folder_tests_open",
+    "__tests__": "icons/mocha/folder_tests_open",
+    "api": "icons/mocha/folder_api_open",
+    "app": "icons/mocha/folder_app_open",
+    "apps": "icons/mocha/folder_app_open",
+    "assets": "icons/mocha/folder_assets_open",
+    "build": "icons/mocha/folder_dist_open",
+    "client": "icons/mocha/folder_client_open",
+    "components": "icons/mocha/folder_components_open",
+    "config": "icons/mocha/folder_config_open",
+    "controllers": "icons/mocha/folder_controllers_open",
+    "core": "icons/mocha/folder_core_open",
+    "coverage": "icons/mocha/folder_coverage_open",
+    "css": "icons/mocha/folder_styles_open",
+    "database": "icons/mocha/folder_database_open",
+    "db": "icons/mocha/folder_database_open",
+    "dist": "icons/mocha/folder_dist_open",
+    "doc": "icons/mocha/folder_docs_open",
+    "docker": "icons/mocha/folder_docker_open",
+    "docs": "icons/mocha/folder_docs_open",
+    "examples": "icons/mocha/folder_examples_open",
+    "fonts": "icons/mocha/folder_fonts_open",
+    "hooks": "icons/mocha/folder_hooks_open",
+    "i18n": "icons/mocha/folder_locales_open",
+    "icons": "icons/mocha/folder_images_open",
+    "images": "icons/mocha/folder_images_open",
+    "img": "icons/mocha/folder_images_open",
+    "k8s": "icons/mocha/folder_kubernetes_open",
+    "kubernetes": "icons/mocha/folder_kubernetes_open",
+    "layouts": "icons/mocha/folder_layouts_open",
+    "lib": "icons/mocha/folder_lib_open",
+    "libs": "icons/mocha/folder_lib_open",
+    "locales": "icons/mocha/folder_locales_open",
+    "middleware": "icons/mocha/folder_middleware_open",
+    "mocks": "icons/mocha/folder_mocks_open",
+    "node_modules": "icons/mocha/folder_node_open",
+    "out": "icons/mocha/folder_dist_open",
+    "packages": "icons/mocha/folder_packages_open",
+    "plugins": "icons/mocha/folder_plugins_open",
+    "public": "icons/mocha/folder_public_open",
+    "routes": "icons/mocha/folder_routes_open",
+    "scripts": "icons/mocha/folder_scripts_open",
+    "server": "icons/mocha/folder_server_open",
+    "shared": "icons/mocha/folder_shared_open",
+    "source": "icons/mocha/folder_src_open",
+    "spec": "icons/mocha/folder_tests_open",
+    "src": "icons/mocha/folder_src_open",
+    "styles": "icons/mocha/folder_styles_open",
+    "temp": "icons/mocha/folder_temp_open",
+    "templates": "icons/mocha/folder_templates_open",
+    "test": "icons/mocha/folder_tests_open",
+    "tests": "icons/mocha/folder_tests_open",
+    "tmp": "icons/mocha/folder_temp_open",
+    "types": "icons/mocha/folder_types_open",
+    "utils": "icons/mocha/folder_utils_open",
+    "views": "icons/mocha/folder_views_open",
+    "workflows": "icons/mocha/folder_workflows_open"
+  }
+}

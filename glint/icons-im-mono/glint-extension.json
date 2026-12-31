@@ -1,0 +1,30 @@
+{
+  "id": "icons-im-mono",
+  "name": "IM Mono Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "76 file and folder icons for 225 file extensions and 89 file names. Includes 2 variants.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-im-mono-dark",
+        "label": "IM Mono Dark",
+        "path": "icons-im-mono-dark.json"
+      },
+      {
+        "id": "icons-im-mono-light",
+        "label": "IM Mono Light",
+        "path": "icons-im-mono-light.json"
+      }
+    ]
+  }
+}

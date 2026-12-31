@@ -1,0 +1,9 @@
+This extension contains only the file and folder icons below.
+
+File and folder icons under icons/atom-material/ are derived from
+Atom Material Icons 97.0.0 by Elior "Mallowigi" Boukhobza
+(https://github.com/mallowigi/a-file-icon-idea), licensed under the MIT
+License. The full license text is in licenses/Atom-Material-Icons-MIT.txt.
+Only a bounded subset (512 mappings, 314 SVGs) is included to fit Orca's
+icon theme limits; the SVGs are copied from the installed plugin JAR and
+quoted url(#id) references are normalized for Orca's SVG sanitizer.

@@ -1,0 +1,25 @@
+{
+  "id": "icons-lanterns",
+  "name": "New Year Lanterns Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "132 file and folder icons for 221 file extensions and 91 file names.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-lanterns",
+        "label": "New Year Lanterns Icons",
+        "path": "icons-lanterns.json"
+      }
+    ]
+  }
+}

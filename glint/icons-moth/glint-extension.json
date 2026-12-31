@@ -1,0 +1,120 @@
+{
+  "id": "icons-moth",
+  "name": "Moth Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "1318 file and folder icons for 210 file extensions and 154 file names. Includes 20 variants.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-moth-anthracite",
+        "label": "Moth Anthracite",
+        "path": "icons-moth-anthracite.json"
+      },
+      {
+        "id": "icons-moth-graphene",
+        "label": "Moth Graphene",
+        "path": "icons-moth-graphene.json"
+      },
+      {
+        "id": "icons-moth-teal",
+        "label": "Moth Teal",
+        "path": "icons-moth-teal.json"
+      },
+      {
+        "id": "icons-moth-palenight",
+        "label": "Moth Palenight",
+        "path": "icons-moth-palenight.json"
+      },
+      {
+        "id": "icons-moth-ocean",
+        "label": "Moth Ocean",
+        "path": "icons-moth-ocean.json"
+      },
+      {
+        "id": "icons-moth-deepforest",
+        "label": "Moth Deepforest",
+        "path": "icons-moth-deepforest.json"
+      },
+      {
+        "id": "icons-moth-carbon",
+        "label": "Moth Carbon",
+        "path": "icons-moth-carbon.json"
+      },
+      {
+        "id": "icons-moth-montana",
+        "label": "Moth Montana",
+        "path": "icons-moth-montana.json"
+      },
+      {
+        "id": "icons-moth-sand",
+        "label": "Moth Sand",
+        "path": "icons-moth-sand.json"
+      },
+      {
+        "id": "icons-moth-clay",
+        "label": "Moth Clay",
+        "path": "icons-moth-clay.json"
+      },
+      {
+        "id": "icons-moth-anthracite-outline",
+        "label": "Moth Anthracite Outline",
+        "path": "icons-moth-anthracite-outline.json"
+      },
+      {
+        "id": "icons-moth-graphene-outline",
+        "label": "Moth Graphene Outline",
+        "path": "icons-moth-graphene-outline.json"
+      },
+      {
+        "id": "icons-moth-teal-outline",
+        "label": "Moth Teal Outline",
+        "path": "icons-moth-teal-outline.json"
+      },
+      {
+        "id": "icons-moth-palenight-outline",
+        "label": "Moth Palenight Outline",
+        "path": "icons-moth-palenight-outline.json"
+      },
+      {
+        "id": "icons-moth-ocean-outline",
+        "label": "Moth Ocean Outline",
+        "path": "icons-moth-ocean-outline.json"
+      },
+      {
+        "id": "icons-moth-deepforest-outline",
+        "label": "Moth Deepforest Outline",
+        "path": "icons-moth-deepforest-outline.json"
+      },
+      {
+        "id": "icons-moth-carbon-outline",
+        "label": "Moth Carbon Outline",
+        "path": "icons-moth-carbon-outline.json"
+      },
+      {
+        "id": "icons-moth-montana-outline",
+        "label": "Moth Montana Outline",
+        "path": "icons-moth-montana-outline.json"
+      },
+      {
+        "id": "icons-moth-sand-outline",
+        "label": "Moth Sand Outline",
+        "path": "icons-moth-sand-outline.json"
+      },
+      {
+        "id": "icons-moth-clay-outline",
+        "label": "Moth Clay Outline",
+        "path": "icons-moth-clay-outline.json"
+      }
+    ]
+  }
+}

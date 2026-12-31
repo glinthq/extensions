@@ -1,0 +1,40 @@
+{
+  "id": "icons-im-studio",
+  "name": "IM Studio Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "128 file and folder icons for 175 file extensions and 89 file names. Includes 4 variants.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-im-studio-new-ui-dark",
+        "label": "IM Studio New UI Dark",
+        "path": "icons-im-studio-new-ui-dark.json"
+      },
+      {
+        "id": "icons-im-studio-new-ui-light",
+        "label": "IM Studio New UI Light",
+        "path": "icons-im-studio-new-ui-light.json"
+      },
+      {
+        "id": "icons-im-studio-classic-dark",
+        "label": "IM Studio Classic Dark",
+        "path": "icons-im-studio-classic-dark.json"
+      },
+      {
+        "id": "icons-im-studio-classic-light",
+        "label": "IM Studio Classic Light",
+        "path": "icons-im-studio-classic-light.json"
+      }
+    ]
+  }
+}

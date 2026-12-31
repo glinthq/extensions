@@ -1,0 +1,444 @@
+{
+  "iconDefinitions": {
+    "icons/light/Csharp": {
+      "iconPath": "icons/light/Csharp.svg"
+    },
+    "icons/light/actionScript": {
+      "iconPath": "icons/light/actionScript.svg"
+    },
+    "icons/light/archive": {
+      "iconPath": "icons/light/archive.svg"
+    },
+    "icons/light/bazel": {
+      "iconPath": "icons/light/bazel.svg"
+    },
+    "icons/light/binaryData": {
+      "iconPath": "icons/light/binaryData.svg"
+    },
+    "icons/light/c": {
+      "iconPath": "icons/light/c.svg"
+    },
+    "icons/light/compiledClassesFolder": {
+      "iconPath": "icons/light/compiledClassesFolder.svg"
+    },
+    "icons/light/config": {
+      "iconPath": "icons/light/config.svg"
+    },
+    "icons/light/cpp": {
+      "iconPath": "icons/light/cpp.svg"
+    },
+    "icons/light/css": {
+      "iconPath": "icons/light/css.svg"
+    },
+    "icons/light/csv": {
+      "iconPath": "icons/light/csv.svg"
+    },
+    "icons/light/docker": {
+      "iconPath": "icons/light/docker.svg"
+    },
+    "icons/light/editorConfig": {
+      "iconPath": "icons/light/editorConfig.svg"
+    },
+    "icons/light/excludeRoot": {
+      "iconPath": "icons/light/excludeRoot.svg"
+    },
+    "icons/light/folder": {
+      "iconPath": "icons/light/folder.svg"
+    },
+    "icons/light/folderGithub": {
+      "iconPath": "icons/light/folderGithub.svg"
+    },
+    "icons/light/font": {
+      "iconPath": "icons/light/font.svg"
+    },
+    "icons/light/gitignore": {
+      "iconPath": "icons/light/gitignore.svg"
+    },
+    "icons/light/gradle": {
+      "iconPath": "icons/light/gradle.svg"
+    },
+    "icons/light/graphql": {
+      "iconPath": "icons/light/graphql.svg"
+    },
+    "icons/light/groovy": {
+      "iconPath": "icons/light/groovy.svg"
+    },
+    "icons/light/h": {
+      "iconPath": "icons/light/h.svg"
+    },
+    "icons/light/hprof": {
+      "iconPath": "icons/light/hprof.svg"
+    },
+    "icons/light/html": {
+      "iconPath": "icons/light/html.svg"
+    },
+    "icons/light/http": {
+      "iconPath": "icons/light/http.svg"
+    },
+    "icons/light/ideaModule": {
+      "iconPath": "icons/light/ideaModule.svg"
+    },
+    "icons/light/idl": {
+      "iconPath": "icons/light/idl.svg"
+    },
+    "icons/light/image": {
+      "iconPath": "icons/light/image.svg"
+    },
+    "icons/light/java": {
+      "iconPath": "icons/light/java.svg"
+    },
+    "icons/light/javaClass": {
+      "iconPath": "icons/light/javaClass.svg"
+    },
+    "icons/light/javaScript": {
+      "iconPath": "icons/light/javaScript.svg"
+    },
+    "icons/light/jenkins": {
+      "iconPath": "icons/light/jenkins.svg"
+    },
+    "icons/light/jfr": {
+      "iconPath": "icons/light/jfr.svg"
+    },
+    "icons/light/json": {
+      "iconPath": "icons/light/json.svg"
+    },
+    "icons/light/jsonSchema": {
+      "iconPath": "icons/light/jsonSchema.svg"
+    },
+    "icons/light/jsp": {
+      "iconPath": "icons/light/jsp.svg"
+    },
+    "icons/light/jspx": {
+      "iconPath": "icons/light/jspx.svg"
+    },
+    "icons/light/jupyter": {
+      "iconPath": "icons/light/jupyter.svg"
+    },
+    "icons/light/kotlin": {
+      "iconPath": "icons/light/kotlin.svg"
+    },
+    "icons/light/kotlinScript": {
+      "iconPath": "icons/light/kotlinScript.svg"
+    },
+    "icons/light/libraryFolder": {
+      "iconPath": "icons/light/libraryFolder.svg"
+    },
+    "icons/light/logFolder": {
+      "iconPath": "icons/light/logFolder.svg"
+    },
+    "icons/light/manifest": {
+      "iconPath": "icons/light/manifest.svg"
+    },
+    "icons/light/markdown": {
+      "iconPath": "icons/light/markdown.svg"
+    },
+    "icons/light/microsoftWindows": {
+      "iconPath": "icons/light/microsoftWindows.svg"
+    },
+    "icons/light/module": {
+      "iconPath": "icons/light/module.svg"
+    },
+    "icons/light/patch": {
+      "iconPath": "icons/light/patch.svg"
+    },
+    "icons/light/perl": {
+      "iconPath": "icons/light/perl.svg"
+    },
+    "icons/light/php": {
+      "iconPath": "icons/light/php.svg"
+    },
+    "icons/light/properties": {
+      "iconPath": "icons/light/properties.svg"
+    },
+    "icons/light/python": {
+      "iconPath": "icons/light/python.svg"
+    },
+    "icons/light/resourcesRoot": {
+      "iconPath": "icons/light/resourcesRoot.svg"
+    },
+    "icons/light/rst": {
+      "iconPath": "icons/light/rst.svg"
+    },
+    "icons/light/scala": {
+      "iconPath": "icons/light/scala.svg"
+    },
+    "icons/light/shell": {
+      "iconPath": "icons/light/shell.svg"
+    },
+    "icons/light/sourceMap": {
+      "iconPath": "icons/light/sourceMap.svg"
+    },
+    "icons/light/sourceRoot": {
+      "iconPath": "icons/light/sourceRoot.svg"
+    },
+    "icons/light/sql": {
+      "iconPath": "icons/light/sql.svg"
+    },
+    "icons/light/swiftLang": {
+      "iconPath": "icons/light/swiftLang.svg"
+    },
+    "icons/light/terraform": {
+      "iconPath": "icons/light/terraform.svg"
+    },
+    "icons/light/testRoot": {
+      "iconPath": "icons/light/testRoot.svg"
+    },
+    "icons/light/text": {
+      "iconPath": "icons/light/text.svg"
+    },
+    "icons/light/toml": {
+      "iconPath": "icons/light/toml.svg"
+    },
+    "icons/light/typeScript": {
+      "iconPath": "icons/light/typeScript.svg"
+    },
+    "icons/light/unknown": {
+      "iconPath": "icons/light/unknown.svg"
+    },
+    "icons/light/vue": {
+      "iconPath": "icons/light/vue.svg"
+    },
+    "icons/light/webFolder": {
+      "iconPath": "icons/light/webFolder.svg"
+    },
+    "icons/light/wsdl": {
+      "iconPath": "icons/light/wsdl.svg"
+    },
+    "icons/light/xhtml": {
+      "iconPath": "icons/light/xhtml.svg"
+    },
+    "icons/light/xml": {
+      "iconPath": "icons/light/xml.svg"
+    },
+    "icons/light/xsd": {
+      "iconPath": "icons/light/xsd.svg"
+    },
+    "icons/light/yaml": {
+      "iconPath": "icons/light/yaml.svg"
+    }
+  },
+  "file": "icons/light/unknown",
+  "folder": "icons/light/folder",
+  "fileNames": {
+    ".bazelrc": "icons/light/bazel",
+    ".dockerignore": "icons/light/gitignore",
+    ".editorconfig": "icons/light/editorConfig",
+    ".env": "icons/light/config",
+    ".env.example": "icons/light/config",
+    ".env.local": "icons/light/config",
+    ".eslintignore": "icons/light/gitignore",
+    ".eslintrc": "icons/light/config",
+    ".gitattributes": "icons/light/gitignore",
+    ".gitignore": "icons/light/gitignore",
+    ".gitmodules": "icons/light/gitignore",
+    ".npmignore": "icons/light/gitignore",
+    ".npmrc": "icons/light/config",
+    ".nvmrc": "icons/light/config",
+    ".prettierignore": "icons/light/gitignore",
+    ".prettierrc": "icons/light/config",
+    "authors": "icons/light/text",
+    "build": "icons/light/bazel",
+    "build.bazel": "icons/light/bazel",
+    "build.gradle": "icons/light/gradle",
+    "build.gradle.kts": "icons/light/gradle",
+    "cargo.lock": "icons/light/toml",
+    "cmakelists.txt": "icons/light/config",
+    "codeowners": "icons/light/text",
+    "compose.yaml": "icons/light/docker",
+    "compose.yml": "icons/light/docker",
+    "containerfile": "icons/light/docker",
+    "docker-compose.yaml": "icons/light/docker",
+    "docker-compose.yml": "icons/light/docker",
+    "dockerfile": "icons/light/docker",
+    "gnumakefile": "icons/light/config",
+    "go.mod": "icons/light/config",
+    "go.sum": "icons/light/config",
+    "gradle.properties": "icons/light/gradle",
+    "gradlew": "icons/light/gradle",
+    "gradlew.bat": "icons/light/gradle",
+    "jenkinsfile": "icons/light/jenkins",
+    "licence": "icons/light/text",
+    "license": "icons/light/text",
+    "makefile": "icons/light/config",
+    "manifest.mf": "icons/light/manifest",
+    "module.bazel": "icons/light/bazel",
+    "notice": "icons/light/text",
+    "package.json": "icons/light/json",
+    "pipfile": "icons/light/toml",
+    "pom.xml": "icons/light/xml",
+    "requirements.txt": "icons/light/text",
+    "settings.gradle": "icons/light/gradle",
+    "settings.gradle.kts": "icons/light/gradle",
+    "tsconfig.json": "icons/light/json",
+    "workspace": "icons/light/bazel"
+  },
+  "fileExtensions": {
+    "7z": "icons/light/archive",
+    "as": "icons/light/actionScript",
+    "avif": "icons/light/image",
+    "bash": "icons/light/shell",
+    "bat": "icons/light/microsoftWindows",
+    "bazel": "icons/light/bazel",
+    "bin": "icons/light/binaryData",
+    "bmp": "icons/light/image",
+    "bz2": "icons/light/archive",
+    "bzl": "icons/light/bazel",
+    "c": "icons/light/c",
+    "c++": "icons/light/cpp",
+    "cc": "icons/light/cpp",
+    "cfg": "icons/light/config",
+    "cjs": "icons/light/javaScript",
+    "class": "icons/light/javaClass",
+    "cmd": "icons/light/microsoftWindows",
+    "command": "icons/light/shell",
+    "conf": "icons/light/config",
+    "cpp": "icons/light/cpp",
+    "cs": "icons/light/Csharp",
+    "css": "icons/light/css",
+    "csv": "icons/light/csv",
+    "cts": "icons/light/typeScript",
+    "cxx": "icons/light/cpp",
+    "d.ts": "icons/light/typeScript",
+    "dat": "icons/light/binaryData",
+    "diff": "icons/light/patch",
+    "dll": "icons/light/microsoftWindows",
+    "editorconfig": "icons/light/editorConfig",
+    "exe": "icons/light/microsoftWindows",
+    "fish": "icons/light/shell",
+    "gif": "icons/light/image",
+    "gql": "icons/light/graphql",
+    "gradle": "icons/light/gradle",
+    "graphql": "icons/light/graphql",
+    "groovy": "icons/light/groovy",
+    "gvy": "icons/light/groovy",
+    "gz": "icons/light/archive",
+    "h": "icons/light/h",
+    "hcl": "icons/light/terraform",
+    "hh": "icons/light/h",
+    "hpp": "icons/light/h",
+    "hprof": "icons/light/hprof",
+    "htm": "icons/light/html",
+    "html": "icons/light/html",
+    "http": "icons/light/http",
+    "hxx": "icons/light/h",
+    "icns": "icons/light/image",
+    "ico": "icons/light/image",
+    "idl": "icons/light/idl",
+    "iml": "icons/light/ideaModule",
+    "ini": "icons/light/config",
+    "ipynb": "icons/light/jupyter",
+    "jar": "icons/light/archive",
+    "java": "icons/light/java",
+    "jfr": "icons/light/jfr",
+    "jpeg": "icons/light/image",
+    "jpg": "icons/light/image",
+    "js": "icons/light/javaScript",
+    "json": "icons/light/json",
+    "json5": "icons/light/json",
+    "jsonc": "icons/light/json",
+    "jsp": "icons/light/jsp",
+    "jspx": "icons/light/jspx",
+    "jsx": "icons/light/javaScript",
+    "kt": "icons/light/kotlin",
+    "kts": "icons/light/kotlinScript",
+    "less": "icons/light/css",
+    "lock": "icons/light/text",
+    "log": "icons/light/text",
+    "map": "icons/light/sourceMap",
+    "markdown": "icons/light/markdown",
+    "md": "icons/light/markdown",
+    "mdx": "icons/light/markdown",
+    "mjs": "icons/light/javaScript",
+    "mts": "icons/light/typeScript",
+    "otf": "icons/light/font",
+    "patch": "icons/light/patch",
+    "php": "icons/light/php",
+    "pl": "icons/light/perl",
+    "plist": "icons/light/xml",
+    "pm": "icons/light/perl",
+    "png": "icons/light/image",
+    "properties": "icons/light/properties",
+    "ps1": "icons/light/microsoftWindows",
+    "py": "icons/light/python",
+    "pyi": "icons/light/python",
+    "pyw": "icons/light/python",
+    "rar": "icons/light/archive",
+    "rest": "icons/light/http",
+    "rst": "icons/light/rst",
+    "sass": "icons/light/css",
+    "sc": "icons/light/scala",
+    "scala": "icons/light/scala",
+    "schema.json": "icons/light/jsonSchema",
+    "scss": "icons/light/css",
+    "sh": "icons/light/shell",
+    "sql": "icons/light/sql",
+    "svg": "icons/light/image",
+    "swift": "icons/light/swiftLang",
+    "tar": "icons/light/archive",
+    "tf": "icons/light/terraform",
+    "tfvars": "icons/light/terraform",
+    "tgz": "icons/light/archive",
+    "toml": "icons/light/toml",
+    "ts": "icons/light/typeScript",
+    "tsv": "icons/light/csv",
+    "tsx": "icons/light/typeScript",
+    "ttf": "icons/light/font",
+    "txt": "icons/light/text",
+    "vue": "icons/light/vue",
+    "war": "icons/light/archive",
+    "wasm": "icons/light/binaryData",
+    "webp": "icons/light/image",
+    "woff": "icons/light/font",
+    "woff2": "icons/light/font",
+    "wsdl": "icons/light/wsdl",
+    "xhtml": "icons/light/xhtml",
+    "xml": "icons/light/xml",
+    "xsd": "icons/light/xsd",
+    "xz": "icons/light/archive",
+    "yaml": "icons/light/yaml",
+    "yml": "icons/light/yaml",
+    "zip": "icons/light/archive",
+    "zsh": "icons/light/shell"
+  },
+  "folderNames": {
+    ".github": "icons/light/folderGithub",
+    ".gradle": "icons/light/excludeRoot",
+    ".next": "icons/light/excludeRoot",
+    ".nuxt": "icons/light/excludeRoot",
+    ".turbo": "icons/light/excludeRoot",
+    ".venv": "icons/light/excludeRoot",
+    "__pycache__": "icons/light/excludeRoot",
+    "__tests__": "icons/light/testRoot",
+    "apps": "icons/light/module",
+    "assets": "icons/light/resourcesRoot",
+    "bin": "icons/light/compiledClassesFolder",
+    "build": "icons/light/excludeRoot",
+    "classes": "icons/light/compiledClassesFolder",
+    "coverage": "icons/light/excludeRoot",
+    "dist": "icons/light/excludeRoot",
+    "e2e": "icons/light/testRoot",
+    "lib": "icons/light/libraryFolder",
+    "libs": "icons/light/libraryFolder",
+    "log": "icons/light/logFolder",
+    "logs": "icons/light/logFolder",
+    "modules": "icons/light/module",
+    "node_modules": "icons/light/libraryFolder",
+    "out": "icons/light/excludeRoot",
+    "packages": "icons/light/module",
+    "public": "icons/light/webFolder",
+    "res": "icons/light/resourcesRoot",
+    "resources": "icons/light/resourcesRoot",
+    "source": "icons/light/sourceRoot",
+    "sources": "icons/light/sourceRoot",
+    "spec": "icons/light/testRoot",
+    "src": "icons/light/sourceRoot",
+    "static": "icons/light/webFolder",
+    "target": "icons/light/excludeRoot",
+    "test": "icons/light/testRoot",
+    "tests": "icons/light/testRoot",
+    "vendor": "icons/light/libraryFolder",
+    "venv": "icons/light/excludeRoot",
+    "web": "icons/light/webFolder",
+    "www": "icons/light/webFolder"
+  }
+}

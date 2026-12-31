@@ -1,0 +1,30 @@
+{
+  "id": "icons-catppuccin",
+  "name": "Catppuccin Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "664 file and folder icons for 264 file extensions and 102 file names. Includes 2 variants.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-catppuccin-latte",
+        "label": "Catppuccin Latte",
+        "path": "icons-catppuccin-latte.json"
+      },
+      {
+        "id": "icons-catppuccin-mocha",
+        "label": "Catppuccin Mocha",
+        "path": "icons-catppuccin-mocha.json"
+      }
+    ]
+  }
+}

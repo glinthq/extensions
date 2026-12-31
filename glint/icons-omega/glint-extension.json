@@ -1,0 +1,25 @@
+{
+  "id": "icons-omega",
+  "name": "Omega Files",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "64 file and folder icons for 195 file extensions and 48 file names.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-omega",
+        "label": "Omega Files",
+        "path": "icons-omega.json"
+      }
+    ]
+  }
+}

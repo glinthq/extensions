@@ -1,0 +1,35 @@
+{
+  "id": "icons-intellij",
+  "name": "IntelliJ New UI Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "348 file and folder icons for 398 file extensions and 109 file names. Includes 3 variants.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-intellij-dark",
+        "label": "IntelliJ New UI Icons (Dark)",
+        "path": "icons-intellij-dark.json"
+      },
+      {
+        "id": "icons-intellij-light",
+        "label": "IntelliJ New UI Icons (Light)",
+        "path": "icons-intellij-light.json"
+      },
+      {
+        "id": "icons-intellij-symbols",
+        "label": "IntelliJ Symbols",
+        "path": "icons-intellij-symbols.json"
+      }
+    ]
+  }
+}
