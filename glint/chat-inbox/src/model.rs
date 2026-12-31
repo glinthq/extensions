@@ -126,18 +126,23 @@ pub struct Item<'a> {
 }
 
 impl Source {
-    /// Its project's chats or its project's tasks, which Glint reads apart,
-    /// then the project itself: a project with tasks has a list of chats.
-    pub fn places(&self) -> [u64; 2] {
-        let of = |kind| fingerprint([kind, self.project_id.as_str()]);
-        [
-            of(if self.number.is_some() {
-                "tasks"
-            } else {
-                "chats"
-            }),
-            of("chats"),
-        ]
+    fn list(&self, tasks: bool) -> u64 {
+        let kind = if tasks { "tasks" } else { "chats" };
+        fingerprint([kind, self.project_id.as_str()])
+    }
+
+    /// Its project's chats or its project's tasks, which Glint reads apart.
+    pub fn place(&self) -> u64 {
+        self.list(self.number.is_some())
+    }
+
+    /// The lists of its project that were read. An open project always has
+    /// its chats, and with `all` its tasks as well.
+    pub fn places(&self, all: bool) -> impl Iterator<Item = u64> {
+        let tasks = all || self.number.is_some();
+        [Some(self.list(false)), tasks.then(|| self.list(true))]
+            .into_iter()
+            .flatten()
     }
 
     pub fn owner(&self) -> u64 {
@@ -158,8 +163,13 @@ impl Item<'_> {
             let name = self
                 .task
                 .filter(|_| title.is_empty())
-                .map_or(title, |t| t.title.as_str());
-            format!("#{n} {name}")
+                .map_or(title, |t| t.title.trim());
+            // Glint calls a task without a title by its number.
+            let number = format!("#{n}");
+            if name == number {
+                return number;
+            }
+            format!("{number} {name}")
         } else {
             title.to_owned()
         }
@@ -237,18 +247,16 @@ fn item<'a>(
     }
 }
 
-fn family<'a>(chat: &'a Source, by_id: &BTreeMap<&str, &'a Source>) -> Option<&'a Source> {
-    let mut root = chat;
-    for _ in 0..by_id.len() {
-        let Some(parent) = root.parent.as_deref().and_then(|id| by_id.get(id)) else {
-            break;
-        };
-        if parent.project_id != chat.project_id {
-            break;
-        }
-        root = parent;
-    }
-    (root.id != chat.id).then_some(root)
+/// The chat, the one that started it, and so on within its project.
+fn lineage<'a>(
+    chat: &'a Source,
+    by_id: &BTreeMap<&str, &'a Source>,
+) -> impl Iterator<Item = &'a Source> {
+    let parent = |chat: &&'a Source| {
+        let parent = by_id.get(chat.parent.as_deref()?).copied()?;
+        (parent.project_id == chat.project_id).then_some(parent)
+    };
+    std::iter::successors(Some(chat), parent).take(by_id.len() + 1)
 }
 
 pub fn items(input: &Input) -> Vec<Item<'_>> {
@@ -267,13 +275,17 @@ pub fn items(input: &Input) -> Vec<Item<'_>> {
     let mut covered = BTreeSet::new();
     let mut rows = Vec::new();
     for chat in &input.chats {
-        let task = chat
-            .task
-            .as_deref()
+        // Work also waits for the chats that a task's chat started.
+        let (mut root, mut of) = (chat, None);
+        for chat in lineage(chat, &chats) {
+            root = chat;
+            of = of.or(chat.task.as_deref());
+        }
+        let task = of
             .and_then(|id| tasks.get(id))
             .copied()
             .filter(|t| t.project_id == chat.project_id);
-        let family = family(chat, &chats);
+        let family = (root.id != chat.id).then_some(root);
         let questions = !chat.offline && !chat.questions.is_empty();
         let needs = chat.status == "waiting"
             || chat.permission_count > 0
@@ -284,7 +296,9 @@ pub fn items(input: &Input) -> Vec<Item<'_>> {
         if let Some(t) = task
             && (needs
                 || (chat.status == "working" && t.status == "working")
-                || (chat.offline && !matches!(t.status.as_str(), "waiting" | "working")))
+                || (chat.offline
+                    && chat.task.is_some()
+                    && !matches!(t.status.as_str(), "waiting" | "working")))
         {
             covered.insert(&t.id);
         }

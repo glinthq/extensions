@@ -153,7 +153,7 @@ fn reason(row: &Item<'_>, w: Words) -> String {
     String::new()
 }
 
-/// `projects` says that the list has rows of several.
+/// `projects` says that a row has to name its project.
 pub fn render(row: &Item<'_>, clock: Clock, mornings: &[Value], projects: bool) -> Value {
     let w = clock.words;
     let (badge, pulls) = reviews(row, clock);

@@ -724,9 +724,31 @@ fn an_age_nobody_knows_is_not_shown() {
     let v = sync(&mut s, &v);
     s["now"] = json!(NOW + 2 * HOUR);
     let v = sync(&mut s, &v);
-    // It waited before Glint looked, so it is the older one.
+    // It waited before Glint looked, so it is the older one, and nobody
+    // knows how long the longest wait is.
     assert_eq!(targets(&v, "needs"), ["q", "r"]);
     assert_eq!(rows(&v, "needs")[1]["meta"], "• 1h");
+    assert_eq!(v["description"], "");
+}
+
+#[test]
+fn a_task_waits_from_when_it_was_seen_to_stop() {
+    let mut s = snapshot();
+    s["tasks"] = json!([task("t", "working"), task("u", "waiting")]);
+    s["tasks"][0]["updatedAt"] = json!(NOW - 3 * HOUR);
+    s["tasks"][1]["updatedAt"] = json!(NOW - HOUR);
+    let v = view(&s);
+    s["tasks"][0]["status"] = json!("waiting");
+    let v = sync(&mut s, &v);
+    assert_eq!(targets(&v, "needs"), ["u", "t"]);
+    assert_eq!(rows(&v, "needs")[1]["meta"], "• 1m");
+    assert_eq!(v["description"], "Longest wait: 1h");
+    // Glint writes to a task for other reasons too, such as a check of CI.
+    s["now"] = json!(NOW + HOUR);
+    s["tasks"][1]["updatedAt"] = json!(NOW + HOUR);
+    let v = sync(&mut s, &v);
+    assert_eq!(targets(&v, "needs"), ["u", "t"]);
+    assert_eq!(v["description"], "Longest wait: 2h");
 }
 
 #[test]
@@ -801,6 +823,32 @@ fn a_chosen_filter_stays_while_its_chats_rest() {
 }
 
 #[test]
+fn a_chosen_family_stays_as_long_as_its_first_chat() {
+    let mut s = snapshot();
+    s["chats"] = json!([asks("a", "q"), chat("b", "working"), asks("z", "r")]);
+    s["chats"][1]["parent"] = json!("a");
+    let v = view(&s);
+    let v = next(&mut s, &v, json!({"type":"filter","id":"family:a"}));
+    let chosen = |v: &Value| {
+        let mut filters = v["filters"].as_array().unwrap().iter();
+        filters.find(|f| f["selected"] == true).cloned()
+    };
+    assert_eq!(chosen(&v).unwrap()["count"], 1);
+    // The second chat is done, then its tab is closed.
+    s["chats"][1]["status"] = json!("finished");
+    let v = sync(&mut s, &v);
+    assert_eq!(chosen(&v).unwrap()["id"], "family:a");
+    assert_eq!(chosen(&v).unwrap()["count"], 1);
+    s["chats"].as_array_mut().unwrap().remove(1);
+    let v = sync(&mut s, &v);
+    assert_eq!(chosen(&v).unwrap()["id"], "family:a");
+    assert_eq!(targets(&v, "needs"), ["q"]);
+    s["chats"].as_array_mut().unwrap().remove(0);
+    let v = sync(&mut s, &v);
+    assert_eq!(targets(&v, "needs"), ["r"]);
+}
+
+#[test]
 fn a_notice_within_the_hosts_pause_comes_later() {
     let mut s = snapshot();
     s["chats"] = json!([
@@ -858,6 +906,18 @@ fn a_project_opened_again_is_not_news() {
 }
 
 #[test]
+fn the_first_task_of_an_empty_board_is_news() {
+    let mut s = snapshot();
+    s["chats"] = json!([chat("a", "working")]);
+    let v = view(&s);
+    s["tasks"] = json!([task("t", "waiting")]);
+    s["tasks"][0]["updatedAt"] = json!(NOW - 3 * HOUR);
+    let v = sync(&mut s, &v);
+    assert_eq!(v["notify"], "Needs you · #42 Recent files");
+    assert_eq!(row(&v)["meta"], "• 1m");
+}
+
+#[test]
 fn a_board_read_late_is_not_news() {
     let mut s = snapshot();
     s["chats"] = json!([chat("a", "working")]);
@@ -899,8 +959,9 @@ fn one_of_two_permissions_answered_is_no_new_request() {
     assert_eq!(row(&v)["meta"], "1h");
     s["chats"][0]["permissionCount"] = json!(2);
     let v = sync(&mut s, &v);
+    // One more is news, and the first has waited for as long as before.
     assert!(v["notify"].is_string());
-    assert_eq!(row(&v)["meta"], "• 1m");
+    assert_eq!(row(&v)["meta"], "• 1h");
 }
 
 #[test]
@@ -932,12 +993,41 @@ fn a_row_says_each_thing_once() {
 }
 
 #[test]
+fn a_request_names_its_project_while_the_others_rest() {
+    let mut s = snapshot();
+    s["chats"] = json!([
+        asks("a", "q"),
+        chat("b", "finished"),
+        chat("c", "working"),
+        chat("d", "working")
+    ]);
+    s["chats"][1]["projectId"] = json!("p2");
+    s["chats"][3]["agent"] = json!("claude");
+    let v = view(&s);
+    assert_eq!(row(&v)["detail"], "Which file? · Sample");
+    // Every row left by the filter is of one project, there are still two.
+    s["chats"][3]["projectId"] = json!("p2");
+    let v = sync(&mut s, &v);
+    let agent =
+        |f: &Value| f["id"].as_str().unwrap().starts_with("agent:") && f["label"] == "Codex";
+    let codex = v["filters"].as_array().unwrap().iter().find(|f| agent(f));
+    let codex = codex.unwrap()["id"].clone();
+    let v = next(&mut s, &v, json!({"type":"filter","id":codex}));
+    assert_eq!(row(&v)["detail"], "Which file? · Sample");
+    let v = next(&mut s, &v, json!({"type":"filter","id":"project:p1"}));
+    assert_eq!(row(&v)["detail"], "Which file?");
+}
+
+#[test]
 fn the_heading_has_only_what_the_list_does_not() {
     let mut s = snapshot();
     s["tasks"] = json!([task("t", "waiting"), task("u", "waiting")]);
     s["tasks"][0]["updatedAt"] = json!(NOW - 5 * HOUR);
-    s["chats"] = json!([asks("a", "q")]);
+    s["tasks"][1]["updatedAt"] = json!(NOW - HOUR);
+    s["chats"] = json!([chat("a", "working")]);
     let v = view(&s);
+    s["chats"] = json!([asks("a", "q")]);
+    let v = sync(&mut s, &v);
     assert_eq!(v["title"], "Needs you · 3");
     assert_eq!(v["description"], "Longest wait: 5h");
     assert_eq!(v["status"]["tooltip"], "In chats 1 · In tasks 2");
@@ -966,6 +1056,161 @@ fn a_page_button_says_what_it_shows() {
     let v = next(&mut s, &v, press("next"));
     assert_eq!(rows(&v, "needs").len(), 10);
     assert_eq!(labels(&v), ["Back · 31–60", "Show less"]);
+}
+
+#[test]
+fn a_new_list_opens_on_its_first_page() {
+    let mut s = snapshot();
+    let many = |n: usize| (0..n).map(|i| asks(&format!("c{i:02}"), &format!("q{i:02}")));
+    s["chats"] = json!(many(40).collect::<Vec<_>>());
+    let page = |id: &str| json!({"type":"action","owner":"needs","id":id});
+    let second = |s: &mut Value, v: &Value| {
+        let v = next(s, v, page("more"));
+        let v = next(s, &v, page("next"));
+        assert_eq!(rows(&v, "needs").len(), 10);
+        v
+    };
+    let v = view(&s);
+    let v = second(&mut s, &v);
+    s["chats"] = json!([]);
+    let v = sync(&mut s, &v);
+    s["chats"] = json!(many(35).collect::<Vec<_>>());
+    let v = sync(&mut s, &v);
+    assert_eq!(targets(&v, "needs")[0], "q00");
+    // The filter goes with its project, and its page with the filter.
+    s["chats"] = json!(many(80).collect::<Vec<_>>());
+    for i in 40..80 {
+        s["chats"][i]["projectId"] = json!("p2");
+    }
+    let v = sync(&mut s, &v);
+    let v = next(&mut s, &v, json!({"type":"filter","id":"project:p2"}));
+    let v = second(&mut s, &v);
+    s["chats"].as_array_mut().unwrap().truncate(40);
+    let v = sync(&mut s, &v);
+    assert_eq!(targets(&v, "needs")[0], "q00");
+}
+
+#[test]
+fn requests_of_one_chat_keep_their_order() {
+    let mut s = snapshot();
+    s["chats"] = json!([asks("a", "z")]);
+    s["chats"][0]["questions"] = json!([question("z"), question("m"), question("b")]);
+    assert_eq!(targets(&view(&s), "needs"), ["z", "m", "b"]);
+}
+
+#[test]
+fn a_question_of_a_helper_covers_the_task_it_works_on() {
+    let mut s = snapshot();
+    // The main chat started the chat of the task, which started a helper.
+    s["chats"] = json!([chat("m", "finished"), chat("a", "finished"), asks("b", "q")]);
+    s["chats"][1]["parent"] = json!("m");
+    s["chats"][1]["task"] = json!("t");
+    s["chats"][2]["parent"] = json!("a");
+    s["chats"][2]["title"] = json!("Helper");
+    s["tasks"] = json!([task("t", "waiting")]);
+    let v = view(&s);
+    assert_eq!(v["status"]["text"], "Chat Inbox 1");
+    assert_eq!(row(&v)["title"], "#42 Helper");
+    s["chats"][2] = chat("b", "working");
+    s["chats"][2]["parent"] = json!("a");
+    s["tasks"][0]["status"] = json!("working");
+    assert_eq!(targets(&view(&s), "working"), ["b"]);
+    // A helper that lost its connection says nothing about the task.
+    s["chats"][2]["offline"] = json!(true);
+    s["chats"][2]["status"] = json!("idle");
+    s["tasks"][0]["status"] = json!("idle");
+    let v = view(&s);
+    assert_eq!(targets(&v, "waiting"), ["b"]);
+    assert_eq!(targets(&v, "planned"), ["t"]);
+}
+
+#[test]
+fn a_task_without_a_title_has_its_number_once() {
+    let mut s = snapshot();
+    s["tasks"] = json!([task("t", "waiting")]);
+    s["tasks"][0]["title"] = json!("#42");
+    assert_eq!(row(&view(&s))["title"], "#42");
+}
+
+#[test]
+fn an_unread_source_is_not_an_empty_list() {
+    let mut s = snapshot();
+    s["partial"] = json!(true);
+    assert_eq!(view(&s)["empty"], "Some sources are unavailable");
+}
+
+/// One waiting task a day, each in a project that is closed after it.
+fn projects_come_and_go(s: &mut Value, days: std::ops::Range<i64>, mut v: Value) -> Value {
+    for day in days {
+        s["now"] = json!(NOW + day * DAY);
+        s["tasks"] = json!([task(&format!("old{day}"), "waiting")]);
+        s["tasks"][0]["projectId"] = json!(format!("old{day}"));
+        v = sync(s, &v);
+    }
+    v
+}
+
+#[test]
+fn a_snooze_in_a_closed_project_outlives_many_marks() {
+    for mine in 0..20 {
+        let mut s = snapshot();
+        let mut board: Vec<_> = (0..250)
+            .map(|i| task(&format!("a{i}"), "waiting"))
+            .collect();
+        board[0]["id"] = json!(format!("0{mine}"));
+        s["tasks"] = json!(board);
+        let v = view(&s);
+        let shown = rows(&v, "needs")[0].clone();
+        let option = shown["actions"][0]["options"].as_array().unwrap().last();
+        let v = next(
+            &mut s,
+            &v,
+            json!({"type":"action","owner":shown["id"],"id":"snooze","option":option.unwrap()["id"]}),
+        );
+        assert_eq!(v["status"]["text"], "Chat Inbox 249");
+        let other = (0..275).map(|i| {
+            let mut t = task(&format!("b{i}"), "waiting");
+            t["projectId"] = json!("p2");
+            t
+        });
+        s["tasks"] = json!(other.collect::<Vec<_>>());
+        let v = sync(&mut s, &v);
+        s["tasks"] = json!(board);
+        assert_eq!(sync(&mut s, &v)["status"]["text"], "Chat Inbox 249");
+    }
+}
+
+#[test]
+fn marks_of_what_is_long_gone_are_dropped() {
+    let mut s = snapshot();
+    let v = projects_come_and_go(&mut s, 0..200, Value::Null);
+    let kept = v["state"]["marks"].as_object().unwrap().len();
+    assert!((60..=62).contains(&kept), "{kept}");
+}
+
+#[test]
+fn what_waited_at_the_first_look_stays_read_on_a_huge_board() {
+    let mut s = snapshot();
+    let board = (0..512).map(|i| task(&format!("t{i}"), "waiting"));
+    s["tasks"] = json!(board.collect::<Vec<_>>());
+    let v = view(&s);
+    let v = sync(&mut s, &v);
+    let dots = |v: &Value| {
+        let shown = rows(v, "needs");
+        shown
+            .iter()
+            .filter(|r| r["meta"].as_str().unwrap().contains('•'))
+            .count()
+    };
+    let page = |id: &str| json!({"type":"action","owner":"needs","id":id});
+    let mut v = next(&mut s, &v, page("more"));
+    for _ in 0..18 {
+        assert_eq!(dots(&v), 0);
+        v = next(&mut s, &v, page("next"));
+    }
+    s["memory"] = Value::Null;
+    s["event"] = json!({"type":"open"});
+    assert_eq!(dots(&view(&s)), 0);
 }
 
 #[test]

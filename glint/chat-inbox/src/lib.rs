@@ -58,10 +58,16 @@ fn update(input: &str, language: &str, notifications: bool) -> Result<String, St
     rows.retain(|r| filters::matches(r, &memory.filter));
     let filtered = memory.filter != "all";
     let (title, description) = heading(&rows, clock, filtered, input.partial);
-    let sections = sections(&rows, clock, &mut memory, &changes.saved.folds);
+    let projects = !memory.filter.starts_with("project:") && several_projects(&input);
+    let sections = sections(&rows, clock, projects, &mut memory, &changes.saved.folds);
+    let empty = match (input.partial, filtered) {
+        (true, _) => w.partial(),
+        (_, true) => w.empty_here(),
+        _ => w.empty(),
+    };
     let result = json!({
         "title":title,"description":description,
-        "empty":if filtered {w.empty_here()} else {w.empty()},
+        "empty":empty,
         "status":status,"filters":filters,"actions":actions,"sections":sections,
         "state":changes.saved,"memory":memory,"wakeAt":changes.wake_at,"notify":changes.notify
     });
@@ -106,9 +112,21 @@ fn heading(rows: &[Item<'_>], clock: Clock, filtered: bool, partial: bool) -> (S
         0 => w.all_clear().to_owned(),
         count => format!("{} · {count}{}", w.needs(), suffix(partial)),
     };
-    let oldest = needing(rows).filter_map(|row| row.since).min();
+    // What waited before the first look has no age, and is the oldest.
+    let oldest = needing(rows).map(|row| row.since).min().flatten();
     let description = oldest.map(|at| format!("{}: {}", w.longest(), clock.age(at)));
     (title, description.unwrap_or_default())
+}
+
+/// Whether several projects are open, also when only one has rows.
+fn several_projects(input: &Input) -> bool {
+    let mut ids = input
+        .chats
+        .iter()
+        .chain(&input.tasks)
+        .map(|s| &s.project_id);
+    let first = ids.next();
+    ids.any(|id| Some(id) != first)
 }
 
 // A small first page leaves the other headings within reach. Larger lists
@@ -118,14 +136,12 @@ const PAGE: usize = 30;
 fn sections(
     rows: &[Item<'_>],
     clock: Clock,
+    projects: bool,
     memory: &mut Memory,
     folds: &BTreeMap<String, bool>,
 ) -> Vec<Value> {
     let w = clock.words;
     let mornings = clock.mornings();
-    let projects = rows
-        .iter()
-        .any(|row| row.source.project_id != rows[0].source.project_id);
     let mut sections = Vec::new();
     for section in Section::ALL {
         let mut group = rows
@@ -133,17 +149,19 @@ fn sections(
             .filter(|r| r.section == section)
             .collect::<Vec<_>>();
         if group.is_empty() {
+            memory.page.remove(section.id());
             continue;
         }
         // An agent stands still until its question is answered, a task can
-        // wait. What has no time was there before the first look.
+        // wait. What has no time was there before the first look. Requests
+        // of one chat stay as Glint has them, the oldest first.
         group.sort_by_key(|row| {
             (
                 row.until,
                 row.source.number.is_some(),
                 row.since,
                 row.task.and_then(|t| t.number),
-                row.target(),
+                &row.source.id,
             )
         });
         let count = group.len();

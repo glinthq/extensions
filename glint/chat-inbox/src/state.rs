@@ -3,7 +3,7 @@
 //! live chats that have no stable session.
 use crate::{
     calendar::Clock,
-    model::{Input, Item, Section, Source, fingerprint},
+    model::{Input, Item, Section, fingerprint},
 };
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
@@ -18,6 +18,10 @@ const LIMIT: usize = 400;
 /// The most places (a project's chats or its tasks) a record names.
 const PLACES: usize = 256;
 
+/// How long the mark of something that is no longer there is kept: its
+/// project can be opened again, a chat closed with its question cannot.
+const KEPT: i64 = 60;
+
 /// Glint drops a notice that comes within 30 seconds of the last one.
 const PAUSE: i64 = 35_000;
 
@@ -27,9 +31,20 @@ pub struct Saved {
     /// What was looked at in some session. A decision that is new there
     /// since then is unread. The first look at a project starts as read.
     places: BTreeSet<u64>,
-    marks: BTreeMap<u64, (u64, i64)>,
+    marks: BTreeMap<u64, Kept>,
     /// The sections the person opened or closed.
     pub folds: BTreeMap<String, bool>,
+}
+
+/// The mark of a decision and the day it was last there.
+#[derive(Clone, Copy, Deserialize, Serialize)]
+struct Kept {
+    #[serde(rename = "o")]
+    owner: u64,
+    #[serde(rename = "m")]
+    mark: i64,
+    #[serde(rename = "d", default)]
+    day: i64,
 }
 
 /// One decision of this run. The short names keep the memory small.
@@ -135,6 +150,9 @@ pub fn reconcile(
     {
         saved.folds.insert(section.id().into(), open);
     }
+    let day = clock.now.div_euclid(86_400_000);
+    // With a full record nobody can tell what is new from what had no room.
+    let full = memory.overflow || saved.marks.len() >= LIMIT;
     memory.expanded.retain(|id| {
         rows.iter()
             .any(|row| row.id == *id && row.question.is_some())
@@ -167,27 +185,27 @@ pub fn reconcile(
             None => (source.permission_count, source.form_count),
         };
         // The person allowed one of two permissions: the other is no news.
-        let rest = || {
-            let before = old_asks.get(&owner).copied();
-            before.filter(|r| asks != (0, 0) && asks.0 <= r.asks.0 && asks.1 <= r.asks.1)
-        };
-        let last = previous.get(&live).or_else(rest);
+        // One more is, and the first still waits for as long as before.
+        let before = old_asks.get(&owner).copied().filter(|_| asks != (0, 0));
+        let fewer = before.filter(|r| asks.0 <= r.asks.0 && asks.1 <= r.asks.1);
+        let more = before.filter(|r| asks.0 >= r.asks.0 && asks.1 >= r.asks.1);
+        let last = previous.get(&live).or(fewer);
         // What waited before the first look is neither news nor of a known
         // age. In a project seen for the first time only a request of a
         // turn that began after the last look is known to be new. A memory
         // that could not hold every decision knows neither.
-        let [place, _] = source.places();
+        let place = source.place();
         let new = last.is_none()
             && !memory.overflow
             && (memory.places.contains(&place)
                 || source
                     .started_at
                     .is_some_and(|start| memory.at.is_some_and(|looked| start >= looked)));
-        if source.number.is_none() {
-            row.since = match last {
-                Some(record) => record.since,
-                None => new.then_some(clock.now),
-            };
+        // A task that waited before keeps the time of its last change.
+        if let Some(record) = last.or(more) {
+            row.since = record.since;
+        } else if new {
+            row.since = Some(clock.now);
         }
         // Never restore a persisted preference to a replacement ticket
         // or to one of several indistinguishable questions.
@@ -196,10 +214,10 @@ pub fn reconcile(
             record.mark
         } else if row.persistent
             && !old_owners.contains(&owner)
-            && let Some((_, mark)) = stored
+            && let Some(kept) = stored
         {
-            mark
-        } else if new || saved.places.contains(&place) {
+            kept.mark
+        } else if new || (!full && saved.places.contains(&place)) {
             UNREAD
         } else {
             SEEN
@@ -242,18 +260,15 @@ pub fn reconcile(
             unsaid: tell && (arrived || last.is_some_and(|r| r.unsaid)),
         };
         if record.unsaid {
-            unsaid.push(crate::rows::label(&row.title(), 320));
+            unsaid.push((live, crate::rows::label(&row.title(), 320)));
         }
         memory.known.insert(live, record);
         if row.persistent && mark >= SEEN {
-            active.insert(key, (owner, mark));
+            active.insert(key, Kept { owner, mark, day });
         }
     }
     if input.partial {
         for (live, record) in previous {
-            if memory.known.len() >= LIMIT {
-                break;
-            }
             if !owners.contains(&record.owner) {
                 memory.known.entry(live).or_insert(record);
             }
@@ -261,20 +276,18 @@ pub fn reconcile(
     }
     // A visible chat that has moved on invalidates old decisions.
     // A closed project may still have a snooze when it reopens.
-    saved.marks.retain(|_, (owner, _)| !owners.contains(owner));
-    for (key, mark) in saved.marks {
-        if active.len() >= LIMIT {
-            break;
-        }
-        active.insert(key, mark);
-    }
-    saved.marks = bounded(active, |(_, mark)| *mark);
+    saved.marks.retain(|_, kept| {
+        !owners.contains(&kept.owner)
+            && (kept.mark > 0 && clock.utc(kept.mark) > clock.now || day - kept.day <= KEPT)
+    });
+    active.append(&mut saved.marks);
+    // A snooze goes before a read mark, and what was there last before the rest.
+    saved.marks = bounded(active, |kept| (kept.mark, kept.day));
     memory.at = Some(clock.now);
-    let places: BTreeSet<_> = input
-        .chats
-        .iter()
-        .chain(&input.tasks)
-        .flat_map(Source::places)
+    let sources = input.chats.iter().chain(&input.tasks);
+    // Glint says when it has not read a list yet. Else it is empty.
+    let places: BTreeSet<_> = sources
+        .flat_map(|source| source.places(!input.partial))
         .collect();
     memory.places = places.into_iter().take(PLACES).collect();
     let earlier = std::mem::take(&mut saved.places);
@@ -295,8 +308,10 @@ pub fn reconcile(
         } else {
             notify = Some(notice(&unsaid, clock));
             memory.said = Some(clock.now);
-            for record in memory.known.values_mut() {
-                record.unsaid = false;
+            for (live, _) in unsaid {
+                if let Some(record) = memory.known.get_mut(&live) {
+                    record.unsaid = false;
+                }
             }
         }
     }
@@ -308,21 +323,21 @@ pub fn reconcile(
 }
 
 /// One decision is named by its title, several are counted.
-fn notice(titles: &[String], clock: Clock) -> String {
-    let what = match titles {
-        [title] if !title.is_empty() => title.clone(),
-        _ => titles.len().to_string(),
+fn notice(unsaid: &[(u64, String)], clock: Clock) -> String {
+    let what = match unsaid {
+        [(_, title)] if !title.is_empty() => title.clone(),
+        _ => unsaid.len().to_string(),
     };
     format!("{} · {what}", clock.words.needs())
 }
 
-/// Prefer a snooze to a read mark when many decisions share the space.
-fn bounded<T>(entries: BTreeMap<u64, T>, mark: impl Fn(&T) -> i64) -> BTreeMap<u64, T> {
+/// The entries of the highest rank when many decisions share the space.
+fn bounded<T, R: Ord>(entries: BTreeMap<u64, T>, rank: impl Fn(&T) -> R) -> BTreeMap<u64, T> {
     if entries.len() <= LIMIT {
         return entries;
     }
     let mut entries = entries.into_iter().collect::<Vec<_>>();
-    entries.sort_by_key(|(_, entry)| std::cmp::Reverse(mark(entry)));
+    entries.sort_by_key(|(_, entry)| std::cmp::Reverse(rank(entry)));
     entries.truncate(LIMIT);
     entries.into_iter().collect()
 }

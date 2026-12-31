@@ -65,8 +65,8 @@ fn family<'a>(root: &Source, w: Words) -> Facet<'a> {
     }
 }
 
-/// The filter the person chose while its chats rest: it has no rows, and is
-/// still what they chose. Nothing when its source left Glint.
+/// The filter the person chose while its chats rest: the list can be empty,
+/// and it is still what they chose. Nothing when its source left Glint.
 fn at_rest<'a>(filter: &str, input: &'a Input, w: Words) -> Option<Facet<'a>> {
     let (kind, id) = filter.split_once(':')?;
     match kind {
@@ -80,10 +80,8 @@ fn at_rest<'a>(filter: &str, input: &'a Input, w: Words) -> Option<Facet<'a>> {
             sources.find(|s| s.project_id == id).map(project)
         }
         "family" => {
-            let root = input.chats.iter().find(|s| s.id == id)?;
             let mut chats = input.chats.iter();
-            let more = chats.any(|s| s.parent.as_deref() == Some(id));
-            more.then(|| family(root, w))
+            chats.find(|s| s.id == id).map(|root| family(root, w))
         }
         _ => None,
     }
@@ -112,6 +110,11 @@ pub fn choices(
             facet.needs += usize::from(item.section == Section::Needs);
         }
     }
+    if !facets.contains_key(&memory.filter)
+        && let Some(facet) = at_rest(&memory.filter, input, w)
+    {
+        facets.insert(memory.filter.clone(), facet);
+    }
     // The first chat of a family has no parent to be counted by.
     for item in rows {
         if let Some(family) = facets.get_mut(&format!("family:{}", item.source.id)) {
@@ -119,13 +122,9 @@ pub fn choices(
             family.needs += usize::from(item.section == Section::Needs);
         }
     }
-    if !facets.contains_key(&memory.filter)
-        && let Some(facet) = at_rest(&memory.filter, input, w)
-    {
-        facets.insert(memory.filter.clone(), facet);
-    }
-    if !facets.contains_key(&memory.filter) {
+    if memory.filter != "all" && !facets.contains_key(&memory.filter) {
         memory.filter = "all".into();
+        memory.page.clear();
     }
     let alone = |priority| facets.values().filter(|f| f.priority == priority).count() < 2;
     let (one_agent, one_project) = (alone(0), alone(1));
