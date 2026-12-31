@@ -48,7 +48,8 @@ fn state(pr: &Pull, w: Words) -> (u8, &'static str, &'static str) {
     }
 }
 
-fn reviews(row: &Item<'_>, clock: Clock) -> (Value, Vec<Value>) {
+/// The row's badge, and a line for each pull request.
+fn reviews(row: &Item<'_>, clock: Clock) -> (Value, Vec<String>) {
     let w = clock.words;
     let mut pulls: Vec<_> = row
         .task
@@ -61,59 +62,50 @@ fn reviews(row: &Item<'_>, clock: Clock) -> (Value, Vec<Value>) {
         pulls.push(p);
     }
     pulls.sort_by_key(|p| state(p, w).0);
-    let mut details = Vec::new();
-    for p in &pulls {
-        let (_, name, _) = state(p, w);
-        let checks = &p.checks;
-        let summary = if let Some(n) = checks["failing"].as_u64() {
-            format!("{} · {n}", w.failed())
-        } else if let (Some(passed), Some(total)) = (
-            checks["done"]["passed"].as_u64(),
-            checks["done"]["total"].as_u64(),
-        ) {
-            format!("CI · {passed}/{total}")
-        } else {
-            name.into()
-        };
-        details.push(json!({"title":format!("PR #{} · {name}",p.number),"text":summary}));
-    }
+    let lines = pulls.iter().map(|p| {
+        let done = &p.checks["done"];
+        let mut line = format!("PR #{} · {}", p.number, state(p, w).1);
+        if let Some(n) = p.checks["failing"].as_u64() {
+            line += &format!(" · {n}");
+        } else if let (Some(passed), Some(total)) =
+            (done["passed"].as_u64(), done["total"].as_u64())
+        {
+            line += &format!(" · CI {passed}/{total}");
+        }
+        line
+    });
     let badge = if let Some(local) = row.until {
-        json!({"text":clock.wake_label(local),"tooltip":format!("{} 09:00",clock.wake_label(local))})
-    } else if let Some(due) = &row.due
-        && (due.overdue || pulls.first().is_none_or(|p| state(p, w).0 != 0))
-    {
-        json!({"text":due.label,"tone":if due.overdue {"danger"} else {"neutral"},"tooltip":clock.date(due.date)})
+        let day = clock.wake_label(local);
+        json!({"text":day,"tooltip":format!("{day} 09:00")})
     } else if let Some(pr) = pulls.first() {
         let (_, name, tone) = state(pr, w);
         json!({"text":name,"tone":tone,"tooltip":format!("PR #{} · {name}",pr.number)})
     } else {
         Value::Null
     };
-    (badge, details)
+    (badge, lines.collect())
 }
 
-fn context(row: &Item<'_>, w: Words) -> String {
+/// Where the chat belongs. Its agent is not said: Glint draws the mark.
+fn context(row: &Item<'_>, w: Words, projects: bool) -> Vec<String> {
     let s = row.source;
-    let mut parts = vec![];
-    if !s.agent.is_empty() {
-        parts.push(s.agent.as_str());
-    }
+    let mut parts = Vec::new();
     if let Some(family) = row.family {
-        parts.push(family.title.as_str());
+        parts.push(format!("↳ {}", family.title));
     }
-    if s.main {
-        parts.push(w.main());
+    for (is, word) in [
+        (s.main, w.main()),
+        (s.terminal, w.terminal()),
+        (s.machine.is_some(), w.remote()),
+    ] {
+        if is {
+            parts.push(word.into());
+        }
     }
-    if s.terminal {
-        parts.push(w.terminal());
+    if projects && !s.project.is_empty() {
+        parts.push(s.project.clone());
     }
-    if s.machine.is_some() {
-        parts.push(w.remote());
-    }
-    if !s.project.is_empty() {
-        parts.push(&s.project);
-    }
-    parts.join(" / ")
+    parts
 }
 
 fn reason(row: &Item<'_>, w: Words) -> String {
@@ -129,93 +121,77 @@ fn reason(row: &Item<'_>, w: Words) -> String {
     if s.offline {
         return w.offline().into();
     }
-    if s.permission_count > 0 || s.form_count > 0 {
-        let mut actions = Vec::new();
-        if s.permission_count > 0 {
-            actions.push(format!("{} ×{}", w.permission(), s.permission_count));
-        }
-        if s.form_count > 0 {
-            actions.push(format!("{} ×{}", w.form(), s.form_count));
-        }
-        return actions.join(" · ");
+    let asks: Vec<_> = [
+        (w.permission(), s.permission_count),
+        (w.form(), s.form_count),
+    ]
+    .into_iter()
+    .filter(|(_, n)| *n > 0)
+    .map(|(name, n)| match n {
+        1 => name.to_owned(),
+        _ => format!("{name} ×{n}"),
+    })
+    .collect();
+    if !asks.is_empty() {
+        return asks.join(" · ");
     }
     if matches!(row.section, Section::Needs | Section::Snoozed) {
         return match s.stage.as_str() {
             "review" if s.reviewed => w.merge(),
             "review" => w.review(),
             "plan" if s.ready => w.plan(),
-            _ if s.number.is_some() => w.task(),
+            // Its agent stopped, its rounds are used up or a step failed:
+            // Glint does not say which.
+            _ if s.number.is_some() => w.stuck(),
             _ => w.answer(),
         }
         .into();
     }
+    if s.status == "queued" {
+        return w.queued().into();
+    }
     String::new()
 }
 
-pub fn render(row: &Item<'_>, clock: Clock, options: &[Value]) -> Value {
+/// `projects` says that the list has rows of several.
+pub fn render(row: &Item<'_>, clock: Clock, mornings: &[Value], projects: bool) -> Value {
     let w = clock.words;
-    let (badge, mut details) = reviews(row, clock);
-    let context = context(row, w);
-    let reason = reason(row, w);
+    let (badge, pulls) = reviews(row, clock);
     let title = label(&row.title(), 384);
-    let age = clock.age(row.since);
-    let meta = if row.unseen {
-        format!("• {age}")
-    } else {
-        age
+    let age = row.since.map(|at| clock.age(at));
+    let meta = match (row.unseen, age) {
+        (true, Some(age)) => format!("• {age}"),
+        (true, None) => "•".into(),
+        (false, age) => age.unwrap_or_default(),
     };
-    let detail = if reason.is_empty() {
-        context.clone()
-    } else if context.is_empty() {
-        reason.clone()
-    } else {
-        format!("{reason} · {context}")
-    };
+    let mut detail = vec![reason(row, w)];
+    detail.extend(context(row, w, projects));
+    detail.retain(|part| !part.trim().is_empty());
+    let mut body = Vec::new();
     if let Some(task) = row.task
         && task.id != row.source.id
+        && !title.ends_with(task.title.trim())
     {
-        details.insert(0,json!({"title":format!("{} #{}",w.task(),task.number.unwrap_or_default()),"text":label(&task.title,480)}));
+        body.push(format!("{}: {}", w.task(), label(&task.title, 480)));
     }
+    body.extend(pulls);
     let mut result = json!({
         "id":row.id, "target":row.target(),
         "title":if title.is_empty(){w.inbox()}else{&title},
-        "detail":label(&detail,640),"meta":meta,"badge":badge,
-        "details":details
+        "detail":label(&detail.join(" · "),640),"meta":meta,"badge":badge,
+        "body":body.join("\n")
     });
-    if let Some(group) = row.question {
+    if row.question.is_some() {
         result["reply"] = json!({"undoMs":4000});
-        let suggestions = group
-            .items
-            .iter()
-            .enumerate()
-            .filter_map(|(i, p)| {
-                let recommended = p.choices.get(p.recommended?)?;
-                let prefix = if group.items.len() > 1 {
-                    format!("{} · ", i + 1)
-                } else {
-                    String::new()
-                };
-                Some(format!("{prefix}★ {recommended}"))
-            })
-            .collect::<Vec<_>>()
-            .join(" · ");
-        let body = if suggestions.is_empty() {
-            context
-        } else {
-            format!("{context} · {suggestions}")
-        };
-        result["body"] = json!(label(&body, 384));
-    } else {
-        result["body"] = json!(label(&detail, 640));
     }
     match row.section {
         Section::Needs => {
-            result["actions"] = json!([
-                {"id":"tomorrow","label":w.tomorrow(),"key":"r"},
-                {"id":"snooze","label":w.snooze(),"options":options}
-            ])
+            result["actions"] =
+                json!([{"id":"snooze","label":w.snooze(),"icon":"clock","options":mornings}])
         }
-        Section::Snoozed => result["actions"] = json!([{"id":"restore","label":w.restore()}]),
+        Section::Snoozed => {
+            result["actions"] = json!([{"id":"restore","label":w.restore(),"icon":"undo"}])
+        }
         _ => {}
     }
     result

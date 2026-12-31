@@ -1,9 +1,6 @@
 //! Keep one row per independent decision. Work reports a chat waiting
 //! for its owner as a task waiting for the same owner.
-use crate::{
-    calendar::{Clock, Deadline},
-    words::Words,
-};
+use crate::words::Words;
 use serde::Deserialize;
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
@@ -72,7 +69,6 @@ pub struct Prompt {
     pub text: String,
     #[serde(default)]
     pub choices: Vec<String>,
-    pub recommended: Option<usize>,
 }
 
 #[derive(PartialEq, Eq, PartialOrd, Ord, Clone, Copy, Debug)]
@@ -106,7 +102,7 @@ impl Section {
         match self {
             Self::Needs => w.needs(),
             Self::Working => w.working(),
-            Self::Waiting => w.waiting(),
+            Self::Waiting => w.idle(),
             Self::Planned => w.planned(),
             Self::Snoozed => w.snoozed(),
         }
@@ -119,8 +115,9 @@ pub struct Item<'a> {
     pub family: Option<&'a Source>,
     pub question: Option<&'a Group>,
     pub section: Section,
+    /// When it began to wait or to work. A chat's request has no time of its
+    /// own: `state` knows when it was first seen.
     pub since: Option<i64>,
-    pub due: Option<Deadline>,
     pub unseen: bool,
     pub until: Option<i64>,
     pub key: u64,
@@ -129,6 +126,20 @@ pub struct Item<'a> {
 }
 
 impl Source {
+    /// Its project's chats or its project's tasks, which Glint reads apart,
+    /// then the project itself: a project with tasks has a list of chats.
+    pub fn places(&self) -> [u64; 2] {
+        let of = |kind| fingerprint([kind, self.project_id.as_str()]);
+        [
+            of(if self.number.is_some() {
+                "tasks"
+            } else {
+                "chats"
+            }),
+            of("chats"),
+        ]
+    }
+
     pub fn owner(&self) -> u64 {
         fingerprint([
             self.project_id.as_str(),
@@ -174,7 +185,13 @@ fn item<'a>(
     question: Option<&'a Group>,
     section: Section,
 ) -> Item<'a> {
-    let since = source.started_at.or(source.updated_at);
+    // A turn starts long before it comes to a question, and the time of a
+    // chat in Glint's list is only its place there.
+    let since = match section {
+        _ if source.number.is_some() => source.updated_at,
+        Section::Working => source.started_at,
+        _ => None,
+    };
     let key = if source.number.is_some() {
         fingerprint([
             &*source.id,
@@ -210,7 +227,6 @@ fn item<'a>(
         question,
         section,
         since,
-        due: None,
         unseen: false,
         until: None,
         key,
@@ -235,7 +251,7 @@ fn family<'a>(chat: &'a Source, by_id: &BTreeMap<&str, &'a Source>) -> Option<&'
     (root.id != chat.id).then_some(root)
 }
 
-pub fn items(input: &Input, clock: Clock) -> Vec<Item<'_>> {
+pub fn items(input: &Input) -> Vec<Item<'_>> {
     use Section::*;
     let tasks: BTreeMap<_, _> = input
         .tasks
@@ -263,8 +279,12 @@ pub fn items(input: &Input, clock: Clock) -> Vec<Item<'_>> {
             || chat.permission_count > 0
             || chat.form_count > 0
             || questions;
+        // One row for a chat and its task, unless the task says more: it
+        // waits for the person, or works while the chat has no connection.
         if let Some(t) = task
-            && (needs || (chat.status == "working" && t.status == "working"))
+            && (needs
+                || (chat.status == "working" && t.status == "working")
+                || (chat.offline && !matches!(t.status.as_str(), "waiting" | "working")))
         {
             covered.insert(&t.id);
         }
@@ -314,50 +334,5 @@ pub fn items(input: &Input, clock: Clock) -> Vec<Item<'_>> {
             row.persistent = false;
         }
     }
-    dates(&mut rows, clock);
     rows
-}
-
-// Long questions can occupy almost the entire 3 MiB snapshot. Leave
-// time in the host's two-second budget to draw and handle a gesture.
-// If all texts do not fit, scan a prefix of each rather than ignoring
-// whole projects at the end of the list.
-fn dates(rows: &mut [Item<'_>], clock: Clock) {
-    fn texts<'a>(row: &'a Item<'_>) -> impl Iterator<Item = &'a str> {
-        std::iter::once(row.source.title.as_str())
-            .chain(
-                row.task
-                    .filter(|t| t.id != row.source.id)
-                    .map(|t| t.title.as_str()),
-            )
-            .chain(
-                row.question
-                    .into_iter()
-                    .flat_map(|q| q.items.iter().map(|p| p.text.as_str())),
-            )
-    }
-    const BUDGET: usize = 196_608;
-    let (size, count) = rows
-        .iter()
-        .flat_map(texts)
-        .fold((0, 0), |(size, count), s| (size + s.len(), count + 1));
-    let limit = if size > BUDGET {
-        BUDGET / count.max(1)
-    } else {
-        BUDGET
-    };
-    for row in rows {
-        let due = texts(row).find_map(|text| {
-            let prefix = &text[..text.floor_char_boundary(limit.min(text.len()))];
-            let prefix = if prefix.len() < text.len() {
-                prefix
-                    .rsplit_once(char::is_whitespace)
-                    .map_or("", |(complete, _)| complete)
-            } else {
-                prefix
-            };
-            clock.deadline(prefix, row.since)
-        });
-        row.due = due;
-    }
 }

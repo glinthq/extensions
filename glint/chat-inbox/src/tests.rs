@@ -41,6 +41,55 @@ fn row(output: &Value) -> &Value {
     &output["sections"][0]["rows"][0]
 }
 
+fn sync(input: &mut Value, previous: &Value) -> Value {
+    next(input, previous, json!({"type":"sync"}))
+}
+
+/// The event of a row's snooze menu, with its first choice: tomorrow.
+fn tomorrow(row: &Value) -> Value {
+    let action = &row["actions"][0];
+    assert_eq!(action["id"], "snooze");
+    json!({"type":"action","owner":row["id"],"id":"snooze","option":action["options"][0]["id"]})
+}
+
+fn rows<'a>(output: &'a Value, section: &str) -> Vec<&'a Value> {
+    output["sections"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|s| s["id"] == section)
+        .flat_map(|s| s["rows"].as_array().unwrap())
+        .collect()
+}
+
+fn targets(output: &Value, section: &str) -> Vec<String> {
+    rows(output, section)
+        .iter()
+        .map(|r| r["target"].as_str().unwrap().to_owned())
+        .collect()
+}
+
+fn filters(output: &Value) -> Vec<(String, bool)> {
+    let of = |f: &Value| (f["id"].as_str().unwrap().into(), f["selected"] == true);
+    output["filters"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(of)
+        .collect()
+}
+
+fn asks(id: &str, question_id: &str) -> Value {
+    let mut c = chat(id, "waiting");
+    c["questions"] = json!([question(question_id)]);
+    c
+}
+
+const NOW: i64 = 1_795_608_000_000;
+const MINUTE: i64 = 60_000;
+const HOUR: i64 = 60 * MINUTE;
+const DAY: i64 = 24 * HOUR;
+
 #[test]
 fn sources_keep_the_gate_but_not_a_copy_of_the_chats_request() {
     let mut s = snapshot();
@@ -62,7 +111,7 @@ fn sources_keep_the_gate_but_not_a_copy_of_the_chats_request() {
     assert_eq!(v["status"]["text"], "Chat Inbox 2");
     let groups = v["sections"].as_array().unwrap();
     assert_eq!(groups.len(), 4);
-    for (i, name) in ["Needs you", "In progress", "Waiting", "Planned"]
+    for (i, name) in ["Needs you", "In progress", "Idle", "Planned"]
         .iter()
         .enumerate()
     {
@@ -103,7 +152,6 @@ fn questions_only_native_forms_can_answer() {
         let r = rows.iter().find(|r| r["target"] == id).unwrap();
         if id.starts_with('q') {
             assert_eq!(r["reply"], json!({"undoMs":4000}));
-            assert!(r["body"].as_str().unwrap().contains("Second"));
         } else {
             assert!(r["reply"].is_null());
         }
@@ -116,61 +164,6 @@ fn questions_only_native_forms_can_answer() {
             .iter()
             .all(|r| r["reply"].is_null())
     );
-}
-
-#[test]
-fn calendar_cues_rollover_and_fresh_relative_dates() {
-    let mut s = snapshot();
-    s["chats"] = json!([chat("a", "waiting")]);
-    for (title, expected) in [
-        ("before Nov. 20th", "Overdue"),
-        ("until 25/11", "Today"),
-        ("1er décembre", "Dec 1"),
-        ("by 2026-11-20", "Overdue"),
-        ("avant le 24/11/26", "Overdue"),
-        ("3rd of Jan", "Jan 3"),
-        ("demain", "Tomorrow"),
-        ("à rendre vendredi", "Friday"),
-        ("до 26 ноября", "Nov 26"),
-        ("nearby 24/11", ""),
-        ("v1.2.3, 2/13", ""),
-        ("31/02", ""),
-    ] {
-        s["chats"][0]["title"] = json!(title);
-        let v = view(&s);
-        let label = row(&v)["badge"]["text"].as_str().unwrap_or("");
-        if expected.is_empty() {
-            assert_eq!(label, "", "{title}");
-        } else {
-            assert!(label.contains(expected), "{title} → {label}");
-        }
-    }
-    s["chats"][0]["title"] = json!("tomorrow");
-    s["now"] = json!(1795608000000_u64 + 3 * 86400000);
-    assert!(row(&view(&s))["badge"].is_null());
-}
-
-#[test]
-fn review_chip_and_deadline_priority() {
-    let mut s = snapshot();
-    s["tasks"] = json!([task("a", "waiting"), task("b", "waiting")]);
-    s["tasks"][0]["title"] = json!("ship 1 Dec");
-    s["tasks"][1]["title"] = json!("ship 29/11");
-    s["tasks"][1]["pullRequest"] = json!({"number":7,"state":"open","checks":{"failing":1}});
-    let v = view(&s);
-    assert_eq!(row(&v)["target"], "b");
-    assert_eq!(row(&v)["badge"]["tone"], "danger");
-    s["tasks"][1]["title"] = json!("before 20/11");
-    assert!(
-        row(&view(&s))["badge"]["text"]
-            .as_str()
-            .unwrap()
-            .contains("Overdue")
-    );
-    s["tasks"][1]["title"] = json!("Check");
-    s["tasks"][1]["pullRequest"]["checks"] = json!({"done":{"passed":1,"total":2}});
-    let v = view(&s);
-    assert_ne!(v["sections"][0]["rows"][1]["badge"]["tone"], "success");
 }
 
 #[test]
@@ -201,7 +194,7 @@ fn filters_child_family_and_global_status() {
 }
 
 #[test]
-fn display_paging_help_and_locales() {
+fn display_paging_and_locales() {
     let mut s = snapshot();
     s["chats"] = Value::Array((0..17).map(|i| chat(&format!("c{i}"), "waiting")).collect());
     let v = view(&s);
@@ -213,8 +206,6 @@ fn display_paging_help_and_locales() {
         json!({"type":"action","owner":group["id"],"id":"more"}),
     );
     assert_eq!(v["sections"][0]["rows"].as_array().unwrap().len(), 17);
-    let v = next(&mut s, &v, json!({"type":"action","owner":"","id":"help"}));
-    assert!(v["description"].as_str().unwrap().contains("J"));
     s["locale"] = json!("ru");
     assert_eq!(view(&s)["sections"][0]["title"], "Ждут вас");
     for language in ["ko", "zh-TW", "fr"] {
@@ -227,6 +218,7 @@ fn display_paging_help_and_locales() {
 fn state_arrivals_snooze_restore_and_return() {
     let mut s = snapshot();
     s["offsetSeconds"] = json!(18000);
+    s["chats"] = json!([chat("a", "working")]);
     let v = view(&s);
     s["chats"] = json!([chat("a", "waiting")]);
     s["chats"][0]["questions"] = json!([question("q")]);
@@ -236,11 +228,7 @@ fn state_arrivals_snooze_restore_and_return() {
     let v = next(&mut s, &v, json!({"type":"expand","id":row(&v)["id"]}));
     assert!(!row(&v)["meta"].as_str().unwrap().contains('•'));
     let until = 1795608000000_u64 + 16 * 3600000;
-    let v = next(
-        &mut s,
-        &v,
-        json!({"type":"action","id":"tomorrow","owner":row(&v)["id"]}),
-    );
+    let v = next(&mut s, &v, tomorrow(row(&v)));
     assert_eq!(v["status"]["text"], "Chat Inbox 0");
     assert_eq!(v["sections"][0]["title"], "Snoozed");
     assert!(!v["state"].to_string().contains("Picker"));
@@ -275,11 +263,7 @@ fn state_partial_and_changed_requests() {
     let v = view(&s);
     assert!(v["notify"].is_null());
     assert!(!row(&v)["meta"].as_str().unwrap().contains('•'));
-    let v = next(
-        &mut s,
-        &v,
-        json!({"type":"action","id":"tomorrow","owner":row(&v)["id"]}),
-    );
+    let v = next(&mut s, &v, tomorrow(row(&v)));
     let chats = s["chats"].take();
     s["chats"] = json!([]);
     s["partial"] = json!(true);
@@ -298,23 +282,49 @@ fn state_partial_and_changed_requests() {
 #[test]
 fn limits_keep_even_large_boards_usable() {
     let mut s = snapshot();
-    s["chats"] = Value::Array(
-        (0..1024)
-            .map(|i| {
-                let mut item = chat(&format!("c{i}"), "waiting");
-                item["title"] = json!("\n📂".repeat(120));
-                item
-            })
-            .collect(),
-    );
+    let all = |waiting: bool| {
+        let one = |i: usize| {
+            let mut item = chat(&format!("chat-42949{i:05}"), "working");
+            item["title"] = json!("\n📂".repeat(120));
+            item["projectId"] = json!(format!("p{i}"));
+            item["agent"] = json!(format!("agent {}/{i}", "é".repeat(100)));
+            if waiting {
+                item["status"] = json!("waiting");
+                item["permissionCount"] = json!(4000);
+                item["formCount"] = json!(4000);
+            }
+            item
+        };
+        Value::Array((0..1024).map(one).collect())
+    };
+    s["chats"] = all(false);
     let v = view(&s);
-    assert_eq!(v["sections"][0]["count"], 1024);
-    assert!(v["filters"].as_array().unwrap().len() <= 64);
-    for field in ["memory", "state"] {
-        assert!(v[field].to_string().len() <= 65536);
+    s["chats"] = all(true);
+    s["now"] = json!(NOW + MINUTE);
+    for chat in s["chats"].as_array_mut().unwrap() {
+        chat["startedAt"] = json!(NOW + 1);
     }
-    assert!(v.to_string().len() <= 1048576);
-    assert!(!row(&v)["title"].as_str().unwrap().contains('\n'));
+    let mut v = sync(&mut s, &v);
+    for action in ["more", "next", "next"] {
+        for field in ["memory", "state"] {
+            assert!(v[field].to_string().len() <= 65536);
+        }
+        assert!(v.to_string().len() <= 1048576);
+        assert_eq!(v["sections"][0]["count"], 1024);
+        assert!(!row(&v)["title"].as_str().unwrap().contains('\n'));
+        let shown = v["filters"].as_array().unwrap();
+        assert!(shown.len() <= 64);
+        for f in shown {
+            let id = f["id"].as_str().unwrap();
+            assert!(
+                id.bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b"._:-".contains(&b))
+            );
+            assert!(f["label"].as_str().unwrap().len() <= 512);
+        }
+        let press = json!({"type":"action","owner":"needs","id":action});
+        v = next(&mut s, &v, press);
+    }
 }
 
 #[test]
@@ -323,11 +333,7 @@ fn state_a_new_request_after_work_never_inherits_a_snooze() {
     s["chats"] = json!([chat("c", "waiting")]);
     s["chats"][0]["questions"] = json!([question("one")]);
     let v = view(&s);
-    let v = next(
-        &mut s,
-        &v,
-        json!({"type":"action","owner":row(&v)["id"],"id":"tomorrow"}),
-    );
+    let v = next(&mut s, &v, tomorrow(row(&v)));
     s["chats"][0] = chat("c", "working");
     let v = next(&mut s, &v, json!({"type":"sync"}));
     s["chats"][0] = chat("c", "waiting");
@@ -344,11 +350,7 @@ fn state_identical_prompts_keep_separate_marks() {
     s["chats"] = json!([chat("c", "waiting")]);
     s["chats"][0]["questions"] = json!([question("one")]);
     let v = view(&s);
-    let v = next(
-        &mut s,
-        &v,
-        json!({"type":"action","owner":row(&v)["id"],"id":"tomorrow"}),
-    );
+    let v = next(&mut s, &v, tomorrow(row(&v)));
     s["chats"][0]["questions"] = json!([question("one"), question("two")]);
     let v = next(&mut s, &v, json!({"type":"sync"}));
     assert_eq!(v["status"]["text"], "Chat Inbox 1");
@@ -357,6 +359,7 @@ fn state_identical_prompts_keep_separate_marks() {
     s["chats"][0]["questions"] = json!([question("one")]);
     let v = next(&mut s, &v, json!({"type":"sync"}));
     assert_eq!(v["status"]["text"], "Chat Inbox 0");
+    s["now"] = json!(NOW + MINUTE);
     s["chats"][0]["questions"] = json!([question("three")]);
     let v = next(&mut s, &v, json!({"type":"sync"}));
     assert!(v["notify"].is_string());
@@ -368,22 +371,14 @@ fn state_a_delayed_action_cannot_hide_a_different_gate() {
     s["tasks"] = json!([task("t", "waiting")]);
     let v = view(&s);
     s["tasks"][0]["stage"] = json!("review");
-    let v = next(
-        &mut s,
-        &v,
-        json!({"type":"action","owner":row(&v)["id"],"id":"tomorrow"}),
-    );
+    let v = next(&mut s, &v, tomorrow(row(&v)));
     assert_eq!(v["sections"][0]["id"], "needs");
     s["tasks"] = json!([]);
     s["chats"] = json!([chat("c", "waiting")]);
     s["chats"][0]["permissionCount"] = json!(1);
     let v = view(&s);
     s["chats"][0]["permissionCount"] = json!(2);
-    let v = next(
-        &mut s,
-        &v,
-        json!({"type":"action","owner":row(&v)["id"],"id":"tomorrow"}),
-    );
+    let v = next(&mut s, &v, tomorrow(row(&v)));
     assert_eq!(v["sections"][0]["id"], "needs");
 }
 
@@ -402,9 +397,10 @@ fn display_a_draft_survives_an_arrival_at_the_page_boundary() {
     let v = view(&s);
     let id = &v["sections"][0]["rows"][9]["id"];
     let v = next(&mut s, &v, json!({"type":"expand","id":id}));
-    let mut urgent = chat("urgent", "waiting");
-    urgent["title"] = json!("Due today");
-    s["chats"].as_array_mut().unwrap().push(urgent);
+    s["chats"]
+        .as_array_mut()
+        .unwrap()
+        .insert(0, chat("a-first", "waiting"));
     let v = next(&mut s, &v, json!({"type":"sync"}));
     assert!(
         v["sections"][0]["rows"]
@@ -462,6 +458,7 @@ fn random_snooze_and_seen_match_a_plain_list() {
     for seed in start..start + seeds {
         let mut random = seed;
         let mut s = snapshot();
+        s["chats"] = Value::Array((0..5).map(|j| chat(&format!("c{j}"), "working")).collect());
         let mut v = view(&s);
         let mut active = [false; 5];
         let mut snoozed = [false; 5];
@@ -483,7 +480,9 @@ fn random_snooze_and_seen_match_a_plain_list() {
                 1 if active[i] => {
                     snoozed[i] = true;
                     unread[i] = false;
-                    e = json!({"type":"action","owner":id,"id":"tomorrow"});
+                    let day = s["now"].as_i64().unwrap() / DAY + 1;
+                    let morning = (day * DAY + 9 * HOUR).to_string();
+                    e = json!({"type":"action","owner":id,"id":"snooze","option":morning});
                 }
                 2 if snoozed[i] => {
                     snoozed[i] = false;
@@ -548,31 +547,13 @@ fn random_snooze_and_seen_match_a_plain_list() {
 }
 
 #[test]
-fn limits_long_prompts_do_not_hide_a_deadline_in_another_chat() {
-    let mut s = snapshot();
-    s["chats"] = Value::Array(
-        (0..660)
-            .map(|i| {
-                let mut c = chat(&format!("c{i}"), "waiting");
-                c["questions"] = json!([question(&format!("q{i}"))]);
-                c["questions"][0]["items"][0]["text"] = json!("д ".repeat(1300));
-                c
-            })
-            .collect(),
-    );
-    s["chats"][659]["title"] = json!("Before Nov 20");
-    let v = view(&s);
-    assert_eq!(row(&v)["target"], "q659");
-    assert_eq!(row(&v)["badge"]["tone"], "danger");
-}
-
-#[test]
 fn state_notifications_follow_opt_in_and_name_the_waiting_item() {
     let mut s = snapshot();
     let off = |s: &Value| {
         serde_json::from_str::<Value>(&super::update(&s.to_string(), "auto", false).unwrap())
             .unwrap()
     };
+    s["chats"] = json!([chat("c", "working")]);
     let v = off(&s);
     s["state"] = v["state"].clone();
     s["memory"] = v["memory"].clone();
@@ -592,34 +573,11 @@ fn state_notifications_follow_opt_in_and_name_the_waiting_item() {
 }
 
 #[test]
-fn display_row_buttons_explain_their_action() {
-    let mut s = snapshot();
-    s["chats"] = json!([chat("c", "waiting")]);
-    let v = view(&s);
-    let actions = row(&v)["actions"].as_array().unwrap();
-    assert!(
-        actions
-            .iter()
-            .any(|a| a["key"] == "r" && a["label"].as_str().unwrap().contains("Tomorrow"))
-    );
-    assert!(
-        v["actions"][0]["label"]
-            .as_str()
-            .unwrap()
-            .contains("Shortcuts")
-    );
-}
-
-#[test]
 fn state_expired_snoozes_are_not_lost_when_a_folder_is_absent() {
     let mut s = snapshot();
     s["tasks"] = json!([task("t", "waiting")]);
     let v = view(&s);
-    let v = next(
-        &mut s,
-        &v,
-        json!({"type":"action","owner":row(&v)["id"],"id":"tomorrow"}),
-    );
+    let v = next(&mut s, &v, tomorrow(row(&v)));
     s["tasks"] = json!([]);
     s["now"] = json!(1795608000000_i64 + 86400000);
     let v = next(&mut s, &v, json!({"type":"sync"}));
@@ -647,9 +605,10 @@ fn display_latest_draft_survives_many_expansions_and_unrelated_paging() {
     for i in 0..10 {
         v = next(&mut s, &v, json!({"type":"expand","id":format!("q{i}")}));
     }
-    let mut urgent = chat("urgent", "waiting");
-    urgent["title"] = json!("Due today");
-    s["chats"].as_array_mut().unwrap().push(urgent);
+    s["chats"]
+        .as_array_mut()
+        .unwrap()
+        .insert(0, chat("a-first", "waiting"));
     for event in [
         json!({"type":"sync"}),
         json!({"type":"action","owner":"planned","id":"more"}),
@@ -671,11 +630,7 @@ fn state_partial_only_preserves_sources_not_observed() {
     s["tasks"] = json!([task("t", "waiting"), task("u", "waiting")]);
     let mut v = view(&s);
     for _ in 0..2 {
-        v = next(
-            &mut s,
-            &v,
-            json!({"type":"action","owner":row(&v)["id"],"id":"tomorrow"}),
-        );
+        v = next(&mut s, &v, tomorrow(row(&v)));
     }
     s["tasks"] = json!([task("t", "working")]);
     s["partial"] = json!(true);
@@ -686,4 +641,491 @@ fn state_partial_only_preserves_sources_not_observed() {
     assert_eq!(v["status"]["text"], "Chat Inbox 1");
     assert_eq!(row(&v)["target"], "t");
     assert_eq!(v["sections"][1]["rows"][0]["target"], "u");
+}
+
+#[test]
+fn a_date_in_a_title_is_only_text() {
+    let mut s = snapshot();
+    s["tasks"] = json!([task("old", "waiting"), task("new", "waiting")]);
+    s["tasks"][0]["updatedAt"] = json!(NOW - 2 * DAY);
+    s["tasks"][1]["updatedAt"] = json!(NOW - HOUR);
+    for title in [
+        "Docker step 5/9 fails",
+        "Support 24/7 monitoring",
+        "Broken since Friday",
+        "CI fails today",
+        "Send the report by Dec 30",
+        "Сдать до 15.12",
+    ] {
+        s["tasks"][1]["title"] = json!(title);
+        let v = view(&s);
+        assert_eq!(targets(&v, "needs"), ["old", "new"], "{title}");
+        assert!(rows(&v, "needs")[1]["badge"].is_null(), "{title}");
+    }
+}
+
+#[test]
+fn a_badge_shows_the_pull_request_and_its_checks() {
+    let mut s = snapshot();
+    s["tasks"] = json!([task("a", "waiting")]);
+    for (state, checks, text, tone) in [
+        ("open", json!({"failing":1}), "CI failed", "danger"),
+        ("open", json!("running"), "CI running", "neutral"),
+        (
+            "open",
+            json!({"done":{"passed":1,"total":2}}),
+            "PR open",
+            "neutral",
+        ),
+        (
+            "open",
+            json!({"done":{"passed":2,"total":2}}),
+            "CI passed",
+            "success",
+        ),
+        ("merged", json!(null), "PR merged", "success"),
+    ] {
+        s["tasks"][0]["pullRequest"] = json!({"number":7,"state":state,"checks":checks});
+        let v = view(&s);
+        assert_eq!(row(&v)["badge"]["text"], text);
+        assert_eq!(row(&v)["badge"]["tone"], tone);
+        assert!(row(&v)["body"].as_str().unwrap().contains("PR #7"));
+    }
+}
+
+#[test]
+fn a_question_is_as_old_as_itself_not_as_the_agents_work() {
+    let mut s = snapshot();
+    s["chats"] = json!([chat("a", "working")]);
+    s["chats"][0]["startedAt"] = json!(NOW - 3 * HOUR);
+    let v = view(&s);
+    assert_eq!(rows(&v, "working")[0]["meta"], "3h");
+    s["now"] = json!(NOW + MINUTE);
+    s["chats"][0] = asks("a", "q");
+    s["chats"][0]["startedAt"] = json!(NOW - 3 * HOUR);
+    let v = sync(&mut s, &v);
+    assert_eq!(row(&v)["meta"], "• 1m");
+    s["now"] = json!(NOW + MINUTE + 2 * HOUR);
+    let v = sync(&mut s, &v);
+    assert_eq!(row(&v)["meta"], "• 2h");
+    assert!(v["description"].as_str().unwrap().contains("2h"));
+}
+
+#[test]
+fn an_age_nobody_knows_is_not_shown() {
+    let mut s = snapshot();
+    s["chats"] = json!([asks("a", "q"), chat("b", "working")]);
+    s["chats"][0]["startedAt"] = json!(NOW - 3 * HOUR);
+    let v = view(&s);
+    assert_eq!(row(&v)["meta"], "");
+    assert_eq!(v["description"], "");
+    s["now"] = json!(NOW + HOUR);
+    s["chats"][1] = asks("b", "r");
+    let v = sync(&mut s, &v);
+    s["now"] = json!(NOW + 2 * HOUR);
+    let v = sync(&mut s, &v);
+    // It waited before Glint looked, so it is the older one.
+    assert_eq!(targets(&v, "needs"), ["q", "r"]);
+    assert_eq!(rows(&v, "needs")[1]["meta"], "• 1h");
+}
+
+#[test]
+fn a_question_stands_above_tasks_that_wait_longer() {
+    let mut s = snapshot();
+    let old = |i: i64| {
+        let mut t = task(&format!("t{i}"), "waiting");
+        t["updatedAt"] = json!(NOW - i * DAY);
+        t
+    };
+    s["tasks"] = Value::Array((1..13).map(old).collect());
+    s["chats"] = json!([chat("a", "working")]);
+    let v = view(&s);
+    assert_eq!(targets(&v, "needs")[..2], ["t12", "t11"]);
+    s["chats"] = json!([asks("a", "q")]);
+    let v = sync(&mut s, &v);
+    assert_eq!(targets(&v, "needs")[..2], ["q", "t12"]);
+}
+
+#[test]
+fn one_filter_for_an_agent_with_its_number() {
+    let mut s = snapshot();
+    s["chats"] = json!([asks("a", "q"), chat("b", "working"), asks("c", "r")]);
+    for c in [0, 1] {
+        s["chats"][c]["agent"] = json!("claude");
+    }
+    let v = view(&s);
+    let shown = v["filters"].as_array().unwrap();
+    assert_eq!(shown.len(), 3);
+    assert_eq!(shown[0]["id"], "all");
+    let claude = shown.iter().find(|f| f["label"] == "Claude").unwrap();
+    assert_eq!(claude["count"], 1);
+    assert!(["a", "b"].contains(&claude["target"].as_str().unwrap()));
+    let v = next(&mut s, &v, json!({"type":"filter","id":claude["id"]}));
+    assert_eq!(targets(&v, "needs"), ["q"]);
+    assert_eq!(targets(&v, "working"), ["b"]);
+    assert_eq!(v["status"]["text"], "Chat Inbox 2");
+}
+
+#[test]
+fn a_filter_that_keeps_everything_is_not_offered() {
+    let mut s = snapshot();
+    s["chats"] = json!([chat("a", "working"), chat("b", "waiting")]);
+    s["chats"][1]["parent"] = json!("a");
+    assert_eq!(view(&s)["filters"], json!([]));
+    s["chats"][1]["projectId"] = json!("p2");
+    s["chats"][1]["project"] = json!("Other");
+    let ids: Vec<_> = filters(&view(&s)).into_iter().map(|f| f.0).collect();
+    assert_eq!(ids, ["all", "project:p2", "project:p1"]);
+}
+
+#[test]
+fn a_chosen_filter_stays_while_its_chats_rest() {
+    let mut s = snapshot();
+    s["chats"] = json!([chat("a", "working"), chat("b", "waiting")]);
+    s["chats"][1]["projectId"] = json!("p2");
+    let v = view(&s);
+    let v = next(&mut s, &v, json!({"type":"filter","id":"project:p1"}));
+    s["chats"][0]["status"] = json!("finished");
+    let v = sync(&mut s, &v);
+    assert!(filters(&v).contains(&("project:p1".into(), true)));
+    assert_eq!(v["sections"], json!([]));
+    assert_ne!(v["title"], "All caught up");
+    assert_ne!(v["empty"], "No active chats or tasks");
+    s["chats"][0]["status"] = json!("working");
+    let v = sync(&mut s, &v);
+    assert_eq!(targets(&v, "working"), ["a"]);
+    // The project was closed: there is nothing left to come back.
+    s["chats"].as_array_mut().unwrap().remove(0);
+    let v = sync(&mut s, &v);
+    assert_eq!(targets(&v, "needs"), ["b"]);
+}
+
+#[test]
+fn a_notice_within_the_hosts_pause_comes_later() {
+    let mut s = snapshot();
+    s["chats"] = json!([
+        chat("a", "working"),
+        chat("b", "working"),
+        chat("c", "working")
+    ]);
+    let v = view(&s);
+    s["chats"][0] = asks("a", "q");
+    let v = sync(&mut s, &v);
+    assert!(v["notify"].is_string());
+    s["now"] = json!(NOW + 5_000);
+    s["chats"][1] = asks("b", "r");
+    s["chats"][1]["title"] = json!("Second");
+    let v = sync(&mut s, &v);
+    assert!(v["notify"].is_null());
+    let at = v["wakeAt"].as_i64().unwrap();
+    assert!((NOW + 30_001..=NOW + 40_000).contains(&at));
+    s["now"] = json!(at);
+    let v = next(&mut s, &v, json!({"type":"timer"}));
+    assert!(v["notify"].as_str().unwrap().contains("Second"));
+    // What the person opened meanwhile needs no notice.
+    s["chats"][2] = asks("c", "t");
+    let v = sync(&mut s, &v);
+    let v = next(&mut s, &v, json!({"type":"expand","id":"t"}));
+    s["now"] = json!(at + 2 * MINUTE);
+    let v = next(&mut s, &v, json!({"type":"timer"}));
+    assert!(v["notify"].is_null());
+}
+
+#[test]
+fn a_project_opened_again_is_not_news() {
+    let mut s = snapshot();
+    s["tasks"] = json!([task("t", "waiting")]);
+    let v = view(&s);
+    let v = next(&mut s, &v, json!({"type":"expand","id":row(&v)["id"]}));
+    let tasks = s["tasks"].take();
+    s["tasks"] = json!([]);
+    let v = sync(&mut s, &v);
+    s["tasks"] = tasks;
+    let v = sync(&mut s, &v);
+    assert!(v["notify"].is_null());
+    assert!(!row(&v)["meta"].as_str().unwrap().contains('•'));
+    // Nor is what waited in a project that was never open here.
+    s["tasks"]
+        .as_array_mut()
+        .unwrap()
+        .push(task("u", "waiting"));
+    s["tasks"][1]["projectId"] = json!("p2");
+    let v = sync(&mut s, &v);
+    assert!(v["notify"].is_null());
+    for r in rows(&v, "needs") {
+        assert!(!r["meta"].as_str().unwrap().contains('•'));
+    }
+}
+
+#[test]
+fn a_board_read_late_is_not_news() {
+    let mut s = snapshot();
+    s["chats"] = json!([chat("a", "working")]);
+    s["partial"] = json!(true);
+    let v = view(&s);
+    s["partial"] = json!(false);
+    s["tasks"] = json!([task("t", "waiting")]);
+    let v = sync(&mut s, &v);
+    assert!(v["notify"].is_null());
+    assert!(!row(&v)["meta"].as_str().unwrap().contains('•'));
+}
+
+#[test]
+fn the_first_chat_of_a_project_can_be_news() {
+    let mut s = snapshot();
+    let v = view(&s);
+    s["now"] = json!(NOW + MINUTE);
+    s["chats"] = json!([asks("a", "q")]);
+    s["chats"][0]["startedAt"] = json!(NOW + MINUTE / 2);
+    let v = sync(&mut s, &v);
+    assert!(v["notify"].is_string());
+    assert_eq!(row(&v)["meta"], "• 1m");
+}
+
+#[test]
+fn one_of_two_permissions_answered_is_no_new_request() {
+    let mut s = snapshot();
+    s["chats"] = json!([chat("a", "working")]);
+    let v = view(&s);
+    s["chats"] = json!([chat("a", "waiting")]);
+    s["chats"][0]["permissionCount"] = json!(2);
+    let v = sync(&mut s, &v);
+    assert!(v["notify"].is_string());
+    let v = next(&mut s, &v, json!({"type":"expand","id":row(&v)["id"]}));
+    s["now"] = json!(NOW + HOUR);
+    s["chats"][0]["permissionCount"] = json!(1);
+    let v = sync(&mut s, &v);
+    assert!(v["notify"].is_null());
+    assert_eq!(row(&v)["meta"], "1h");
+    s["chats"][0]["permissionCount"] = json!(2);
+    let v = sync(&mut s, &v);
+    assert!(v["notify"].is_string());
+    assert_eq!(row(&v)["meta"], "• 1m");
+}
+
+#[test]
+fn a_row_says_each_thing_once() {
+    let mut s = snapshot();
+    s["chats"] = json!([asks("a", "q"), chat("b", "waiting"), chat("c", "waiting")]);
+    s["chats"][1]["permissionCount"] = json!(1);
+    s["chats"][2]["permissionCount"] = json!(3);
+    s["chats"][0]["task"] = json!("t");
+    s["tasks"] = json!([task("t", "waiting")]);
+    let v = view(&s);
+    let of = |v: &Value, target: &str| {
+        let found = rows(v, "needs").into_iter().find(|r| r["target"] == target);
+        found.unwrap().clone()
+    };
+    let q = of(&v, "q");
+    assert_eq!(q["title"], "#42 Picker");
+    assert_eq!(q["detail"], "Which file?");
+    assert!(q["body"].as_str().unwrap().contains("Recent files"));
+    assert!(q["details"].is_null());
+    assert_eq!(of(&v, "b")["detail"], "Permission in chat");
+    assert_eq!(of(&v, "c")["detail"], "Permission in chat ×3");
+    // The project matters once there are two.
+    s["chats"][1]["projectId"] = json!("p2");
+    s["chats"][1]["project"] = json!("Other");
+    let v = view(&s);
+    assert_eq!(of(&v, "q")["detail"], "Which file? · Sample");
+    assert_eq!(of(&v, "b")["detail"], "Permission in chat · Other");
+}
+
+#[test]
+fn the_heading_has_only_what_the_list_does_not() {
+    let mut s = snapshot();
+    s["tasks"] = json!([task("t", "waiting"), task("u", "waiting")]);
+    s["tasks"][0]["updatedAt"] = json!(NOW - 5 * HOUR);
+    s["chats"] = json!([asks("a", "q")]);
+    let v = view(&s);
+    assert_eq!(v["title"], "Needs you · 3");
+    assert_eq!(v["description"], "Longest wait: 5h");
+    assert_eq!(v["status"]["tooltip"], "In chats 1 · In tasks 2");
+    assert_eq!(v["actions"], json!([]));
+    assert_eq!(v["sections"][0]["tone"], "warning");
+}
+
+#[test]
+fn a_page_button_says_what_it_shows() {
+    let mut s = snapshot();
+    s["chats"] = Value::Array((0..70).map(|i| chat(&format!("c{i}"), "waiting")).collect());
+    let labels = |v: &Value| -> Vec<String> {
+        let actions = v["sections"][0]["actions"].as_array().unwrap();
+        actions
+            .iter()
+            .map(|a| a["label"].as_str().unwrap().into())
+            .collect()
+    };
+    let press = |id: &str| json!({"type":"action","owner":"needs","id":id});
+    let v = view(&s);
+    assert_eq!(labels(&v), ["Show more · 20"]);
+    let v = next(&mut s, &v, press("more"));
+    assert_eq!(rows(&v, "needs").len(), 30);
+    assert_eq!(labels(&v), ["Next · 31–60", "Show less"]);
+    let v = next(&mut s, &v, press("next"));
+    let v = next(&mut s, &v, press("next"));
+    assert_eq!(rows(&v, "needs").len(), 10);
+    assert_eq!(labels(&v), ["Back · 31–60", "Show less"]);
+}
+
+#[test]
+fn a_chat_without_a_connection_covers_its_queued_task() {
+    let mut s = snapshot();
+    s["chats"] = json!([chat("a", "idle")]);
+    s["chats"][0]["offline"] = json!(true);
+    s["chats"][0]["task"] = json!("t");
+    s["tasks"] = json!([task("t", "queued")]);
+    let v = view(&s);
+    assert_eq!(targets(&v, "waiting"), ["a"]);
+    // A task that waits for the person is not hidden by it.
+    s["tasks"] = json!([task("t", "waiting")]);
+    assert_eq!(targets(&view(&s), "needs"), ["t"]);
+}
+
+#[test]
+fn a_task_says_why_it_is_in_its_group() {
+    let mut s = snapshot();
+    s["tasks"] = json!([task("t", "waiting"), task("q", "queued"), task("i", "idle")]);
+    for i in 0..3 {
+        s["tasks"][i]["stage"] = json!("in-progress");
+    }
+    let v = view(&s);
+    assert_eq!(row(&v)["detail"], "Can’t go on without you");
+    let details: Vec<_> = rows(&v, "waiting").iter().map(|r| &r["detail"]).collect();
+    assert!(details.contains(&&json!("Queued")));
+    assert!(!details.contains(&&json!("Task")));
+}
+
+#[test]
+fn a_fold_is_kept_over_a_restart() {
+    let mut s = snapshot();
+    s["tasks"] = json!([task("p", "idle"), task("w", "working")]);
+    let v = view(&s);
+    let v = next(
+        &mut s,
+        &v,
+        json!({"type":"section","id":"planned","open":true}),
+    );
+    let v = next(
+        &mut s,
+        &v,
+        json!({"type":"section","id":"working","open":false}),
+    );
+    s["memory"] = Value::Null;
+    s["state"] = v["state"].clone();
+    s["event"] = json!({"type":"open"});
+    let v = view(&s);
+    assert_eq!(v["sections"][0]["id"], "working");
+    assert_eq!(v["sections"][0]["collapsed"], true);
+    assert_eq!(v["sections"][1]["collapsed"], false);
+}
+
+#[test]
+fn a_snooze_is_one_menu_with_a_key_for_tomorrow() {
+    let mut s = snapshot();
+    s["chats"] = json!([chat("c", "waiting")]);
+    let v = view(&s);
+    let actions = row(&v)["actions"].as_array().unwrap();
+    assert_eq!(actions.len(), 1);
+    assert_eq!(actions[0]["icon"], "clock");
+    let first = &actions[0]["options"][0];
+    assert_eq!(first["key"], "r");
+    assert!(first["label"].as_str().unwrap().contains("Tomorrow"));
+    let v = next(&mut s, &v, tomorrow(row(&v)));
+    assert_eq!(row(&v)["actions"][0]["id"], "restore");
+    assert_eq!(row(&v)["actions"][0]["icon"], "undo");
+}
+
+#[test]
+fn russian_names_are_the_ones_of_glint() {
+    let mut s = snapshot();
+    s["locale"] = json!("ru");
+    s["chats"] = json!([chat("a", "waiting")]);
+    s["chats"][0]["main"] = json!(true);
+    s["tasks"] = json!([task("q", "queued")]);
+    s["tasks"][0]["updatedAt"] = json!(NOW - 2 * DAY);
+    let v = view(&s);
+    assert_eq!(v["status"]["text"], "Входящие 1");
+    assert!(row(&v)["detail"].as_str().unwrap().contains("Главный чат"));
+    assert_eq!(v["sections"][1]["title"], "Простаивают");
+    assert_eq!(rows(&v, "waiting")[0]["detail"], "В очереди");
+    assert_eq!(rows(&v, "waiting")[0]["meta"], "2 д");
+}
+
+#[test]
+fn a_status_fits_the_status_bar_in_every_language() {
+    let mut s = snapshot();
+    s["partial"] = json!(true);
+    s["chats"] = Value::Array((0..99).map(|i| chat(&format!("c{i}"), "waiting")).collect());
+    for language in ["en", "ru", "fr", "ko", "zh-TW"] {
+        let out = super::update(&s.to_string(), language, false).unwrap();
+        let v: Value = serde_json::from_str(&out).unwrap();
+        // Glint cuts a status at 24 letters.
+        assert!(v["status"]["text"].as_str().unwrap().chars().count() <= 24);
+    }
+}
+
+/// Each arrival is told once, never twice within the host's pause, and only
+/// while the person has not opened it.
+#[test]
+fn random_notices_match_a_plain_list() {
+    for seed in 0..40_u64 {
+        let mut random = seed;
+        let mut s = snapshot();
+        let mut open = [false; 4];
+        let show = |open: &[bool; 4], round: &[u32; 4]| {
+            let one = |j: usize| match open[j] {
+                true => asks(&format!("c{j}"), &format!("q{j}-{}", round[j])),
+                false => chat(&format!("c{j}"), "working"),
+            };
+            Value::Array((0..4).map(one).collect())
+        };
+        let mut round = [0; 4];
+        s["chats"] = show(&open, &round);
+        let mut v = view(&s);
+        let mut unsaid = std::collections::BTreeSet::new();
+        let mut last = i64::MIN / 2;
+        let mut now = NOW;
+        for step in 0..80 {
+            random = random.wrapping_mul(6364136223846793005).wrapping_add(1);
+            let i = usize::try_from((random >> 32) % 4).unwrap();
+            let mut event = json!({"type":"sync"});
+            match (random >> 16) % 4 {
+                0 | 1 => {
+                    open[i] = !open[i];
+                    round[i] += 1;
+                    unsaid.remove(&i);
+                    if open[i] {
+                        unsaid.insert(i);
+                    }
+                }
+                2 if open[i] => {
+                    unsaid.remove(&i);
+                    event = json!({"type":"expand","id":format!("q{i}-{}", round[i])});
+                }
+                _ => {}
+            }
+            now += i64::try_from((random >> 40) % 25_000).unwrap();
+            s["now"] = json!(now);
+            s["chats"] = show(&open, &round);
+            v = next(&mut s, &v, event);
+            if let Some(text) = v["notify"].as_str() {
+                assert!(now - last > 30_000, "seed {seed}, step {step}");
+                let told = if text.contains("Picker") {
+                    1
+                } else {
+                    text.rsplit(' ').next().unwrap().parse().unwrap()
+                };
+                assert_eq!(told, unsaid.len(), "seed {seed}, step {step}: {text}");
+                unsaid.clear();
+                last = now;
+            } else if !unsaid.is_empty() {
+                assert!(
+                    now - last < 40_000,
+                    "seed {seed}, step {step}: nobody was told"
+                );
+                assert!(v["wakeAt"].as_i64().unwrap() <= last + 40_000);
+            }
+        }
+    }
 }

@@ -6,14 +6,14 @@
   "description": "See which chats and tasks need you, answer questions and snooze decisions in one panel.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
-  "glint": ">=0.12.0",
+  "glint": ">=0.13.0",
   "keywords": ["chat", "inbox", "work", "questions", "review"],
   "code": { "wasm": "extension.wasm", "api": "0.2" },
   "contributes": {
     "panels": [{
       "id": "chat-inbox.show",
       "title": "Chat Inbox",
-      "l10n": { "ru": { "title": "Входящие чатов" } },
+      "l10n": { "ru": { "title": "Входящие" } },
       "statusBar": true,
       "access": ["chats", "tasks", "reply", "storage", "notifications"]
     }],

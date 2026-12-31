@@ -16,6 +16,7 @@ use calendar::Clock;
 use model::{Input, Item, Section};
 use serde_json::{Value, json};
 use state::Memory;
+use std::collections::BTreeMap;
 use words::Words;
 
 mod guest {
@@ -47,82 +48,84 @@ fn update(input: &str, language: &str, notifications: bool) -> Result<String, St
     }
     let w = Words::new(language, &input.locale);
     let clock = Clock::new(input.now, input.offset_seconds, w);
-    let mut rows = model::items(&input, clock);
+    let mut rows = model::items(&input);
     let mut memory = state::controls(&input);
     let changes = state::reconcile(&input, &mut rows, clock, &mut memory, notifications);
-    let mut actions = vec![json!({"id":"help","label":format!("{}  ?",w.keys()),"key":"?"})];
-    let filters = filters::choices(&rows, w, &mut memory, &mut actions);
-    let count = rows
-        .iter()
-        .filter(|row| row.section == Section::Needs)
-        .count();
-    let suffix = if input.partial { "+" } else { "" };
-    let tone = if count == 0 { "neutral" } else { "warning" };
-    let tooltip = if input.partial {
-        w.partial()
-    } else if count == 0 {
-        w.all_clear()
-    } else {
-        w.needs()
-    };
+    let mut actions = Vec::new();
+    let filters = filters::choices(&input, &rows, w, &mut memory, &mut actions);
+    // The status bar counts everything, whatever the filter is.
+    let status = status(&rows, w, input.partial);
     rows.retain(|r| filters::matches(r, &memory.filter));
-    let (title, description) = summary(&rows, clock, memory.help, input.partial);
-    let sections = sections(&rows, clock, &mut memory);
+    let filtered = memory.filter != "all";
+    let (title, description) = heading(&rows, clock, filtered, input.partial);
+    let sections = sections(&rows, clock, &mut memory, &changes.saved.folds);
     let result = json!({
-        "title":title,"description":description,"empty":w.empty(),
-        "status":{"text":format!("{} {count}{suffix}",w.inbox()),"tone":tone,"tooltip":tooltip},
-        "filters":filters,"actions":actions,"sections":sections,
+        "title":title,"description":description,
+        "empty":if filtered {w.empty_here()} else {w.empty()},
+        "status":status,"filters":filters,"actions":actions,"sections":sections,
         "state":changes.saved,"memory":memory,"wakeAt":changes.wake_at,"notify":changes.notify
     });
     Ok(result.to_string())
 }
 
-fn summary(rows: &[Item<'_>], clock: Clock, help: bool, partial: bool) -> (String, String) {
-    let w = clock.words;
-    let mut chats = std::collections::BTreeSet::new();
-    let (mut count, mut unread) = (0, 0);
-    let mut oldest = None;
-    for row in rows.iter().filter(|r| r.section == Section::Needs) {
-        count += 1;
-        unread += usize::from(row.unseen);
-        if row.source.number.is_none() {
-            chats.insert(&row.source.id);
-        }
-        if let Some(at) = row.since {
-            oldest = Some(oldest.unwrap_or(at).min(at));
-        }
-    }
-    let title = if count == 0 && !partial {
-        w.all_clear().to_owned()
-    } else {
-        format!("{} · {count}{}", w.needs(), if partial { "+" } else { "" })
-    };
-    let mut details = Vec::new();
-    if partial {
-        details.push(w.partial().into());
-    }
-    if chats.len() > 1 {
-        details.push(format!("{} {}", w.chats(), chats.len()));
-    }
-    if count > 0 {
-        details.push(format!("{} {unread}", w.unread()));
-    }
-    if oldest.is_some() {
-        details.push(format!("{} {}", w.oldest(), clock.age(oldest)));
-    }
-    if help {
-        details.push(w.help().into());
-    }
-    (title, details.join(" · "))
+fn needing<'a>(rows: &'a [Item<'a>]) -> impl Iterator<Item = &'a Item<'a>> {
+    rows.iter().filter(|row| row.section == Section::Needs)
 }
 
-fn sections(rows: &[Item<'_>], clock: Clock, memory: &mut Memory) -> Vec<Value> {
-    let w = clock.words;
-    let choices: Vec<_> = clock
-        .mornings()
+/// A plus after a number: Glint could not read every source.
+fn suffix(partial: bool) -> &'static str {
+    if partial { "+" } else { "" }
+}
+
+fn status(rows: &[Item<'_>], w: Words, partial: bool) -> Value {
+    let tasks = needing(rows).filter(|r| r.source.number.is_some()).count();
+    let count = needing(rows).count();
+    let mut tooltip = [(w.in_chats(), count - tasks), (w.in_tasks(), tasks)]
         .into_iter()
-        .map(|(_, option)| option)
-        .collect();
+        .filter(|(_, n)| *n > 0)
+        .map(|(place, n)| format!("{place} {n}"))
+        .collect::<Vec<_>>();
+    if partial {
+        tooltip.push(w.partial().into());
+    } else if count == 0 {
+        tooltip.push(w.all_clear().into());
+    }
+    json!({
+        "text":format!("{} {count}{}",w.inbox(),suffix(partial)),
+        "tone":if count == 0 {"neutral"} else {"warning"},
+        "tooltip":tooltip.join(" · ")
+    })
+}
+
+fn heading(rows: &[Item<'_>], clock: Clock, filtered: bool, partial: bool) -> (String, String) {
+    let w = clock.words;
+    let title = match needing(rows).count() {
+        // Neither "0" nor "all caught up" is known. Glint says what is missing.
+        0 if partial => String::new(),
+        0 if filtered => w.clear_here().to_owned(),
+        0 => w.all_clear().to_owned(),
+        count => format!("{} · {count}{}", w.needs(), suffix(partial)),
+    };
+    let oldest = needing(rows).filter_map(|row| row.since).min();
+    let description = oldest.map(|at| format!("{}: {}", w.longest(), clock.age(at)));
+    (title, description.unwrap_or_default())
+}
+
+// A small first page leaves the other headings within reach. Larger lists
+// need paging to stay below the host's byte limit.
+const PAGE: usize = 30;
+
+fn sections(
+    rows: &[Item<'_>],
+    clock: Clock,
+    memory: &mut Memory,
+    folds: &BTreeMap<String, bool>,
+) -> Vec<Value> {
+    let w = clock.words;
+    let mornings = clock.mornings();
+    let projects = rows
+        .iter()
+        .any(|row| row.source.project_id != rows[0].source.project_id);
     let mut sections = Vec::new();
     for section in Section::ALL {
         let mut group = rows
@@ -132,11 +135,13 @@ fn sections(rows: &[Item<'_>], clock: Clock, memory: &mut Memory) -> Vec<Value> 
         if group.is_empty() {
             continue;
         }
+        // An agent stands still until its question is answered, a task can
+        // wait. What has no time was there before the first look.
         group.sort_by_key(|row| {
             (
                 row.until,
-                row.due.as_ref().map_or(chrono::NaiveDate::MAX, |d| d.date),
-                row.since.unwrap_or(i64::MAX),
+                row.source.number.is_some(),
+                row.since,
                 row.task.and_then(|t| t.number),
                 row.target(),
             )
@@ -144,9 +149,6 @@ fn sections(rows: &[Item<'_>], clock: Clock, memory: &mut Memory) -> Vec<Value> 
         let count = group.len();
         let id = section.id();
         let cap = if section == Section::Needs { 10 } else { 6 };
-        // A small first page leaves the other headings within reach.
-        // Larger lists need paging to stay below the host's byte limit.
-        const PAGE: usize = 30;
         let page = memory.page.entry(id.into()).or_default();
         *page = if count <= cap {
             0
@@ -157,29 +159,39 @@ fn sections(rows: &[Item<'_>], clock: Clock, memory: &mut Memory) -> Vec<Value> 
         let take = if *page == 0 { cap } else { PAGE };
         let mut actions = Vec::new();
         if *page == 0 && count > cap {
-            actions.push(json!({"id":"more","label":format!("{} · {}",w.more(),count-cap)}));
+            let adds = count.min(PAGE) - cap;
+            actions.push(json!({"id":"more","label":format!("{} · {adds}",w.more())}));
         }
         if *page > 1 {
-            actions.push(json!({"id":"back","label":w.back()}));
+            let label = format!("{} · {}–{start}", w.back(), start + 1 - PAGE);
+            actions.push(json!({"id":"back","label":label}));
         }
         if *page > 0 {
-            if start + take < count {
-                actions.push(json!({"id":"next","label":w.next()}));
+            let (from, to) = (start + take + 1, count.min(start + 2 * take));
+            if from <= count {
+                let label = format!("{} · {from}–{to}", w.next());
+                actions.push(json!({"id":"next","label":label}));
             }
             actions.push(json!({"id":"less","label":w.less()}));
         }
         // Glint keeps a draft only while its form stays in the view.
-        // A new deadline can push an open row past the end of its page.
+        // A new request can push an open row past the end of its page.
         let entries = group
             .into_iter()
             .enumerate()
             .filter(|(i, row)| {
                 (start..start + take).contains(i) || memory.expanded.contains(&row.id)
             })
-            .map(|(_, row)| rows::render(row, clock, &choices))
+            .map(|(_, row)| rows::render(row, clock, &mornings, projects))
             .collect::<Vec<_>>();
-        sections.push(json!({"id":id,"title":section.title(w),"count":count,
-            "collapsed":!matches!(section,Section::Needs|Section::Working),"rows":entries,"actions":actions}));
+        let open = folds.get(id).copied();
+        let open = open.unwrap_or(matches!(section, Section::Needs | Section::Working));
+        let mut group = json!({"id":id,"title":section.title(w),"count":count,
+            "collapsed":!open,"rows":entries,"actions":actions});
+        if section == Section::Needs {
+            group["tone"] = json!("warning");
+        }
+        sections.push(group);
     }
     sections
 }
