@@ -13,7 +13,7 @@ glint-extension-api = { path = "../../api", features = ["v0_3"] }
 excalidraw-core = { path = "excalidraw-core" }
 excalidraw-svg = { path = "excalidraw-svg" }
 serde = { version = "1.0.229", features = ["derive"] }
-serde_json = { version = "=1.0.154", features = ["raw_value"] }
+serde_json = { version = "=1.0.154", features = ["raw_value", "float_roundtrip"] }
 ryu-js = "=1.0.4"
 
 [dev-dependencies]

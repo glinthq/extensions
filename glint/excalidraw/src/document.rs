@@ -211,7 +211,11 @@ fn changes(raw: &str, old: &Element, new: Option<&Element>) -> serde_json::Resul
                 }
                 let mut v = after[key].clone();
                 preserve_extra(key, &original[key], &mut v);
-                fields.insert(key.clone(), v);
+                // Recomputing a binding can return the same value that
+                // the file already spells. Do not bump a revision for it.
+                if json(&v)? != json(&original[key])? {
+                    fields.insert(key.clone(), v);
+                }
             }
         }
         if fields.is_empty() {
