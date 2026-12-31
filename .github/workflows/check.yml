@@ -23,7 +23,7 @@ permissions:
 env:
   # The store's tool for linux-x86_64, from the release `tools` (README.md, "The first switch").
   # Its SHA-256 is pinned here.
-  GLINT_STORE_SHA256: a9caab576ce58fbf80c8b4e2cd2f8f66f2cb7f838fa11ee41b71e51ba6c97110
+  GLINT_STORE_SHA256: f70beacc61ec216774ec51080f47fe16cc2731bd2516800bd6f7383b8af25923
 
 jobs:
   code:
