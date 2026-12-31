@@ -306,3 +306,41 @@ fn escaped_table_headers_count_towards_the_budget() {
         Err(Error::Large)
     ));
 }
+
+#[test]
+fn yaml_integer_bases_preserve_types() {
+    for prefix in ["0x", "-0o", "+0b"] {
+        let number = format!("{prefix}1{}", "0".repeat(130));
+        fails("yamlToJson", &format!("id: {number}"), "integer");
+        fails("yamlToToml", &format!("{number}: value"), "integer");
+        let text = run("yamlToJson", &format!("id: !!str {number}"));
+        assert_eq!(
+            serde_json::from_str::<serde_json::Value>(&text).unwrap()["id"],
+            number
+        );
+    }
+    let text = run(
+        "yamlToJson",
+        "[0xFF, -0o20, +0b11, -0x8000000000000000, 0x12y]",
+    );
+    assert_eq!(
+        serde_json::from_str::<serde_json::Value>(&text).unwrap(),
+        json!([255, -16, 3, i64::MIN, "0x12y"])
+    );
+}
+
+#[test]
+fn extreme_exponents_are_not_reinterpreted() {
+    fails("yamlToJson", "x: 1e999", "range");
+    fails("jsonToYaml", "[1e-999]", "range");
+    fails("tomlToJson", "v = -1.0e-999", "range");
+    assert_eq!(run("yamlToJson", "0e-999"), "0.0");
+}
+
+#[test]
+fn explicit_yaml_types_keep_the_same_guards() {
+    fails("yamlToJson", "x: !!float 1e-999", "range");
+    fails("yamlToJson", "x: !list [1,2]", "tag");
+    fails("yamlToToml", "x: !obj {id: sample}", "tag");
+    assert_eq!(run("yamlToJson", "!!str 1e-999"), r#""1e-999""#);
+}

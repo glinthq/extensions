@@ -27,6 +27,8 @@ pub(super) enum Error {
     Alias,
     #[error("The integer is outside the supported 64-bit range.")]
     Integer,
+    #[error("The number is outside the range of double precision.")]
+    FloatRange,
     #[error("Each YAML mapping key must be a string.")]
     Key,
     #[error("This YAML tag cannot be converted.")]
@@ -76,7 +78,7 @@ pub(super) fn convert(input: &str, from: Format, to: Format) -> Result<String, c
             let value = serde_json::from_str(input).map_err(Error::Json)?;
             // serde_json otherwise falls back to f64 when an integer overflows.
             for token in crate::json::tokens(input) {
-                check_integer(token)?;
+                check_number(token)?;
             }
             value
         }
@@ -104,16 +106,38 @@ pub(super) fn convert(input: &str, from: Format, to: Format) -> Result<String, c
     })
 }
 
-fn check_integer(text: &str) -> Result<(), Error> {
-    let digits = text.strip_prefix(['-', '+']).unwrap_or(text);
-    // YAML treats plain values like 0012 as strings.
-    if digits.len() >= 19
-        && !digits.starts_with('0')
-        && digits.bytes().all(|b| b.is_ascii_digit())
-        && text.parse::<i64>().is_err()
-        && text.parse::<u64>().is_err()
-    {
-        return Err(Error::Integer);
+fn check_number(text: &str) -> Result<(), Error> {
+    let unsigned = text.strip_prefix(['-', '+']).unwrap_or(text);
+    let (digits, base) = if let Some(digits) = unsigned.strip_prefix("0x") {
+        (digits, 16)
+    } else if let Some(digits) = unsigned.strip_prefix("0o") {
+        (digits, 8)
+    } else if let Some(digits) = unsigned.strip_prefix("0b") {
+        (digits, 2)
+    } else if unsigned.contains(['.', 'e', 'E']) {
+        if let Ok(n) = text.parse::<f64>() {
+            check_float(text, n)?;
+        }
+        return Ok(());
+    } else if unsigned.starts_with('0') {
+        // YAML treats plain values like 0012 as strings.
+        return Ok(());
+    } else {
+        (unsigned, 10)
+    };
+    if !digits.is_empty() && digits.chars().all(|c| c.is_digit(base)) {
+        let magnitude = u64::from_str_radix(digits, base).map_err(|_| Error::Integer)?;
+        if text.starts_with('-') && magnitude > i64::MIN.unsigned_abs() {
+            return Err(Error::Integer);
+        }
+    }
+    Ok(())
+}
+
+fn check_float(text: &str, n: f64) -> Result<(), Error> {
+    let mantissa = text.split_once(['e', 'E']).map_or(text, |(part, _)| part);
+    if n.is_infinite() || (n == 0.0 && mantissa.bytes().any(|b| matches!(b, b'1'..=b'9'))) {
+        return Err(Error::FloatRange);
     }
     Ok(())
 }
@@ -128,15 +152,17 @@ fn check_yaml(input: &str) -> Result<(), crate::Error> {
         let (event, _) = event.map_err(|err| Error::Scan(Box::new(err)))?;
         match event {
             Event::Alias(_) => return Err(Error::Alias.into()),
-            Event::Scalar(text, ScalarStyle::Plain, _, None) => check_integer(&text)?,
-            Event::Scalar(_, _, _, Some(tag))
-                if !matches!(
-                    tag.core_suffix(),
-                    Some("str" | "int" | "float" | "bool" | "null")
-                ) =>
-            {
-                return Err(Error::Tag.into());
-            }
+            Event::Scalar(text, ScalarStyle::Plain, _, None) => check_number(&text)?,
+            Event::Scalar(text, _, _, Some(tag)) => match tag.core_suffix() {
+                Some("float") => {
+                    if let Ok(n) = text.parse::<f64>() {
+                        check_float(&text, n)?;
+                    }
+                }
+                Some("int") => check_number(&text)?,
+                Some("str" | "bool" | "null") => {}
+                _ => return Err(Error::Tag.into()),
+            },
             Event::MappingStart(_, _, Some(tag)) if tag.core_suffix() != Some("map") => {
                 return Err(Error::Tag.into());
             }
@@ -217,7 +243,11 @@ fn from_toml(value: DeValue<'_>) -> Result<Value, Error> {
             Value::Number(n.into())
         }
         DeValue::Float(n) => {
-            let n = n.as_str().parse::<f64>().map_err(Error::ReadFloat)?;
+            let text = n.as_str();
+            let n = text.parse::<f64>().map_err(Error::ReadFloat)?;
+            if n.is_finite() {
+                check_float(text, n)?;
+            }
             Value::Number(n.into())
         }
         DeValue::Boolean(b) => Value::Bool(b),
