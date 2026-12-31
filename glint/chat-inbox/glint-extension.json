@@ -1,0 +1,34 @@
+{
+  "id": "chat-inbox",
+  "name": "Chat Inbox",
+  "version": "0.1.0",
+  "publisher": "glint",
+  "description": "See which chats and tasks need you, answer questions and snooze decisions in one panel.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.12.0",
+  "keywords": ["chat", "inbox", "work", "questions", "review"],
+  "code": { "wasm": "extension.wasm", "api": "0.2" },
+  "contributes": {
+    "panels": [{
+      "id": "chat-inbox.show",
+      "title": "Chat Inbox",
+      "l10n": { "ru": { "title": "Входящие чатов" } },
+      "statusBar": true,
+      "access": ["chats", "tasks", "reply", "storage", "notifications"]
+    }],
+    "configuration": {
+      "chat-inbox.notifications": {
+        "type": "boolean",
+        "default": false,
+        "description": "Notify me in Glint when an item needs me or its snooze ends."
+      },
+      "chat-inbox.language": {
+        "type": "string",
+        "enum": ["auto", "en", "ru", "fr", "ko", "zh-TW"],
+        "default": "auto",
+        "description": "Language for Chat Inbox labels. Auto follows Glint."
+      }
+    }
+  }
+}

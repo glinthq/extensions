@@ -76,7 +76,7 @@ The input is a JSON snapshot with an event. Return the next view as JSON or a sh
 error message. Each call has a fresh instance and two seconds of guest time. The host
 draws the view, owns the controls and checks every target.
 
-See the [Chat Inbox](../glint/chat-inbox) for filters, a status item, local state and
+See [Chat Inbox](../glint/chat-inbox) for filters, a status item, local state and
 questions, [word-count](../examples/word-count) for a command and
 [server-hook](../examples/server-hook) for a language server. Glint's
 `docs/EXTENSIONS.md` describes the data format and each permission.
