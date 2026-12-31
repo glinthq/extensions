@@ -1,5 +1,5 @@
 {
-  "name": "fishbone Oyster",
+  "name": "Fishbone Oyster",
   "type": "light",
   "colors": {
     "foreground": "#373b42",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#872f31",
     "gitDecoration.untrackedResourceForeground": "#18581f",
     "gitDecoration.ignoredResourceForeground": "#575c65",
-    "gitDecoration.conflictingResourceForeground": "#704b03",
+    "gitDecoration.conflictingResourceForeground": "#814275",
     "editorError.foreground": "#872f31",
     "editorWarning.foreground": "#704b03",
     "editorInfo.foreground": "#1d5b93",
@@ -73,10 +73,10 @@
     "terminal.ansiBrightCyan": "#014e55",
     "terminal.ansiWhite": "#babcbe",
     "terminal.ansiBrightWhite": "#ebecec",
-    "diffEditor.insertedLineBackground": "#18581f0e",
-    "diffEditor.insertedTextBackground": "#18581f42",
-    "diffEditor.removedLineBackground": "#872f310e",
-    "diffEditor.removedTextBackground": "#872f3142"
+    "diffEditor.insertedLineBackground": "#18581f29",
+    "diffEditor.insertedTextBackground": "#18581f38",
+    "diffEditor.removedLineBackground": "#872f3129",
+    "diffEditor.removedTextBackground": "#872f3135"
   },
   "tokenColors": [
     {

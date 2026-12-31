@@ -1,5 +1,5 @@
 {
-  "name": "Claude Paper · 素宣",
+  "name": "Claude Paper Light",
   "type": "light",
   "colors": {
     "foreground": "#262522",
@@ -32,7 +32,7 @@
     "editorCursor.foreground": "#ac4b2b",
     "editor.selectionBackground": "#ac4b2b29",
     "editor.inactiveSelectionBackground": "#ecdbd499",
-    "editor.wordHighlightBackground": "#ac4b2b24",
+    "editor.wordHighlightBackground": "#ac4b2b18",
     "editor.findMatchHighlightBackground": "#83591138",
     "editor.findMatchBackground": "#83591161",
     "editorBracketMatch.background": "#ac4b2b38",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#a6383c",
     "gitDecoration.untrackedResourceForeground": "#416a33",
     "gitDecoration.ignoredResourceForeground": "#7c7972",
-    "gitDecoration.conflictingResourceForeground": "#835911",
+    "gitDecoration.conflictingResourceForeground": "#785288",
     "editorError.foreground": "#a6383c",
     "editorWarning.foreground": "#835911",
     "editorInfo.foreground": "#356890",

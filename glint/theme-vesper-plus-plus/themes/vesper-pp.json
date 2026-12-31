@@ -1,5 +1,5 @@
 {
-  "name": "Vesper++",
+  "name": "Vesper++ (Glint)",
   "type": "dark",
   "colors": {
     "foreground": "#a0a0a0",
@@ -47,10 +47,10 @@
     "gitDecoration.deletedResourceForeground": "#ff8080",
     "gitDecoration.untrackedResourceForeground": "#99ffe4",
     "gitDecoration.ignoredResourceForeground": "#6b6b6b",
-    "gitDecoration.conflictingResourceForeground": "#ffc799",
+    "gitDecoration.conflictingResourceForeground": "#fbadff",
     "editorError.foreground": "#ff8080",
     "editorWarning.foreground": "#ffc799",
-    "editorInfo.foreground": "#ffc799",
+    "editorInfo.foreground": "#99ffe4",
     "editorHint.foreground": "#99ffe4",
     "testing.iconPassed": "#99ffe4",
     "terminal.background": "#000000",

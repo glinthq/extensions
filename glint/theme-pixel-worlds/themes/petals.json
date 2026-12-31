@@ -1,5 +1,5 @@
 {
-  "name": "Sakura",
+  "name": "Sakura (Pixel Worlds)",
   "type": "dark",
   "colors": {
     "foreground": "#e7e7fc",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ff899e",
     "gitDecoration.untrackedResourceForeground": "#74e6bd",
     "gitDecoration.ignoredResourceForeground": "#abb2d2",
-    "gitDecoration.conflictingResourceForeground": "#ffd58f",
+    "gitDecoration.conflictingResourceForeground": "#b98cff",
     "editorError.foreground": "#ff899e",
     "editorWarning.foreground": "#ffd58f",
     "editorInfo.foreground": "#b0c1e2",

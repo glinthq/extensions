@@ -1,5 +1,5 @@
 {
-  "name": "Yotei Ghost Light",
+  "name": "Yotei Ghost Light (Glint)",
   "type": "light",
   "colors": {
     "foreground": "#3d372c",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#a3293a",
     "gitDecoration.untrackedResourceForeground": "#5a6420",
     "gitDecoration.ignoredResourceForeground": "#747782",
-    "gitDecoration.conflictingResourceForeground": "#8c5b26",
+    "gitDecoration.conflictingResourceForeground": "#5f4388",
     "editorError.foreground": "#a3293a",
     "editorWarning.foreground": "#8c5b26",
     "editorInfo.foreground": "#3a6b8f",
@@ -73,9 +73,9 @@
     "terminal.ansiBrightCyan": "#35817d",
     "terminal.ansiWhite": "#e6ddd1",
     "terminal.ansiBrightWhite": "#f9f9f3",
-    "diffEditor.insertedLineBackground": "#5a642021",
+    "diffEditor.insertedLineBackground": "#5a642029",
     "diffEditor.insertedTextBackground": "#5a642042",
-    "diffEditor.removedLineBackground": "#a3293a21",
+    "diffEditor.removedLineBackground": "#a3293a29",
     "diffEditor.removedTextBackground": "#a3293a42"
   },
   "tokenColors": [

@@ -3,36 +3,34 @@
   "name": "Catppuccin",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "Catppuccin Mocha, Catppuccin Macchiato, Catppuccin Frappé and Catppuccin Latte.",
+  "description": "Pastel code with mauve accents, in three darks and one light. A port of Catppuccin.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
     "dark",
-    "light",
-    "terminal"
+    "light"
   ],
   "contributes": {
     "themes": [
       {
-        "label": "Catppuccin Mocha",
+        "label": "Catppuccin Mocha (Glint)",
         "uiTheme": "vs-dark",
         "path": "themes/catppuccin-mocha.json"
       },
       {
-        "label": "Catppuccin Macchiato",
+        "label": "Catppuccin Macchiato (Glint)",
         "uiTheme": "vs-dark",
         "path": "themes/catppuccin-macchiato.json"
       },
       {
-        "label": "Catppuccin Frappé",
+        "label": "Catppuccin Frappé (Glint)",
         "uiTheme": "vs-dark",
         "path": "themes/catppuccin-frappe.json"
       },
       {
-        "label": "Catppuccin Latte",
+        "label": "Catppuccin Latte (Glint)",
         "uiTheme": "vs",
         "path": "themes/catppuccin-latte.json"
       }

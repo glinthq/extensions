@@ -1,5 +1,5 @@
 {
-  "name": "fishbone Bluefin",
+  "name": "Fishbone Bluefin",
   "type": "dark",
   "colors": {
     "foreground": "#c3cddd",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ffa09c",
     "gitDecoration.untrackedResourceForeground": "#88c98a",
     "gitDecoration.ignoredResourceForeground": "#8b9ebe",
-    "gitDecoration.conflictingResourceForeground": "#dca95e",
+    "gitDecoration.conflictingResourceForeground": "#d08bc1",
     "editorError.foreground": "#ffa09c",
     "editorWarning.foreground": "#dca95e",
     "editorInfo.foreground": "#69a5e3",
@@ -73,10 +73,10 @@
     "terminal.ansiBrightCyan": "#39ccda",
     "terminal.ansiWhite": "#bfc3c9",
     "terminal.ansiBrightWhite": "#e6eefe",
-    "diffEditor.insertedLineBackground": "#88c98a0e",
-    "diffEditor.insertedTextBackground": "#88c98a42",
-    "diffEditor.removedLineBackground": "#ffa09c0e",
-    "diffEditor.removedTextBackground": "#ffa09c42"
+    "diffEditor.insertedLineBackground": "#88c98a23",
+    "diffEditor.insertedTextBackground": "#88c98a26",
+    "diffEditor.removedLineBackground": "#ffa09c23",
+    "diffEditor.removedTextBackground": "#ffa09c28"
   },
   "tokenColors": [
     {

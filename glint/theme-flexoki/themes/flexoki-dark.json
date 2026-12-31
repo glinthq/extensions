@@ -1,5 +1,5 @@
 {
-  "name": "Flexoki Dark",
+  "name": "Flexoki Dark (Glint)",
   "type": "dark",
   "colors": {
     "foreground": "#cecdc3",
@@ -47,10 +47,10 @@
     "gitDecoration.deletedResourceForeground": "#d14d41",
     "gitDecoration.untrackedResourceForeground": "#3aa99f",
     "gitDecoration.ignoredResourceForeground": "#878580",
-    "gitDecoration.conflictingResourceForeground": "#d0a215",
+    "gitDecoration.conflictingResourceForeground": "#a8417b",
     "editorError.foreground": "#d14d41",
     "editorWarning.foreground": "#d0a215",
-    "editorInfo.foreground": "#2260a7",
+    "editorInfo.foreground": "#2d68ab",
     "editorHint.foreground": "#24837b",
     "testing.iconPassed": "#879a39",
     "terminal.background": "#100f0f",

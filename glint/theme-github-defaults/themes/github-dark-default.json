@@ -1,5 +1,5 @@
 {
-  "name": "GitHub Dark Default",
+  "name": "GitHub Dark Default (unofficial)",
   "type": "dark",
   "colors": {
     "foreground": "#e6edf3",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ff7b72",
     "gitDecoration.untrackedResourceForeground": "#3fb950",
     "gitDecoration.ignoredResourceForeground": "#7d8590",
-    "gitDecoration.conflictingResourceForeground": "#d29922",
+    "gitDecoration.conflictingResourceForeground": "#bc8cff",
     "editorError.foreground": "#ff7b72",
     "editorWarning.foreground": "#d29922",
     "editorInfo.foreground": "#58a6ff",

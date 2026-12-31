@@ -1,5 +1,5 @@
 {
-  "name": "fishbone Steelhead",
+  "name": "Fishbone Steelhead",
   "type": "dark",
   "colors": {
     "foreground": "#c8cdd5",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ffa09c",
     "gitDecoration.untrackedResourceForeground": "#88c98a",
     "gitDecoration.ignoredResourceForeground": "#989ea7",
-    "gitDecoration.conflictingResourceForeground": "#dda95f",
+    "gitDecoration.conflictingResourceForeground": "#d08bc1",
     "editorError.foreground": "#ffa09c",
     "editorWarning.foreground": "#dda95f",
     "editorInfo.foreground": "#69a6e3",
@@ -73,10 +73,10 @@
     "terminal.ansiBrightCyan": "#39ccda",
     "terminal.ansiWhite": "#bfc3c9",
     "terminal.ansiBrightWhite": "#ededef",
-    "diffEditor.insertedLineBackground": "#88c98a0e",
-    "diffEditor.insertedTextBackground": "#88c98a42",
-    "diffEditor.removedLineBackground": "#ffa09c0e",
-    "diffEditor.removedTextBackground": "#ffa09c42"
+    "diffEditor.insertedLineBackground": "#88c98a21",
+    "diffEditor.insertedTextBackground": "#88c98a28",
+    "diffEditor.removedLineBackground": "#ffa09c21",
+    "diffEditor.removedTextBackground": "#ffa09c29"
   },
   "tokenColors": [
     {

@@ -1,18 +1,16 @@
 {
   "id": "theme-intellij-new-ui",
-  "name": "IntelliJ New UI",
+  "name": "IntelliJ New UI (unofficial)",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "IntelliJ New UI Dark, IntelliJ New UI Light, IntelliJ Islands Dark and IntelliJ Islands Light.",
+  "description": "Orange and green on dark gray, or blue and green on white. By xiaocLoveMoney. Unofficial, not made by JetBrains.",
   "license": "Apache-2.0",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
     "dark",
-    "light",
-    "terminal"
+    "light"
   ],
   "contributes": {
     "themes": [

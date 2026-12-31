@@ -1,5 +1,5 @@
 {
-  "name": "Solarized Light",
+  "name": "Solarized Light (Glint)",
   "type": "light",
   "colors": {
     "foreground": "#435b63",
@@ -30,8 +30,8 @@
     "editorLineNumber.activeForeground": "#566c73",
     "editor.lineHighlightBackground": "#566c730b",
     "editorCursor.foreground": "#2073ae",
-    "editor.selectionBackground": "#2073ae45",
-    "editor.inactiveSelectionBackground": "#c1d3d599",
+    "editor.selectionBackground": "#eee8d5",
+    "editor.inactiveSelectionBackground": "#eee8d5d7",
     "editor.wordHighlightBackground": "#2073ae24",
     "editor.findMatchHighlightBackground": "#a87f0038",
     "editor.findMatchBackground": "#a87f0061",
@@ -46,8 +46,8 @@
     "gitDecoration.modifiedResourceForeground": "#a87f00",
     "gitDecoration.deletedResourceForeground": "#dc322f",
     "gitDecoration.untrackedResourceForeground": "#7a8d00",
-    "gitDecoration.ignoredResourceForeground": "#435b63",
-    "gitDecoration.conflictingResourceForeground": "#a87f00",
+    "gitDecoration.ignoredResourceForeground": "#929994",
+    "gitDecoration.conflictingResourceForeground": "#d33682",
     "editorError.foreground": "#dc322f",
     "editorWarning.foreground": "#a87f00",
     "editorInfo.foreground": "#268bd2",
@@ -74,9 +74,9 @@
     "terminal.ansiWhite": "#eee8d5",
     "terminal.ansiBrightWhite": "#fdf6e3",
     "diffEditor.insertedLineBackground": "#7a8d0021",
-    "diffEditor.insertedTextBackground": "#7a8d0042",
+    "diffEditor.insertedTextBackground": "#7a8d0024",
     "diffEditor.removedLineBackground": "#dc322f21",
-    "diffEditor.removedTextBackground": "#dc322f42"
+    "diffEditor.removedTextBackground": "#dc322f24"
   },
   "tokenColors": [
     {

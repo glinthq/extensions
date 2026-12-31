@@ -1,17 +1,15 @@
 {
   "id": "theme-opencode",
-  "name": "OpenCode",
+  "name": "OpenCode (unofficial)",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "OpenCode New Dark and OpenCode Classic Dark.",
+  "description": "Muted pastels on near-black, with blue accents or orange accents. By Jian Zhang. Unofficial, not made by OpenCode.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
-    "dark",
-    "terminal"
+    "dark"
   ],
   "contributes": {
     "themes": [

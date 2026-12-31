@@ -3,16 +3,14 @@
   "name": "Gruvbox",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "Gruvbox Dark and Gruvbox Light.",
+  "description": "Warm dark gray or cream, with earthy red, yellow, green and aqua. A port of Gruvbox by Pavel Pertsev.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
     "dark",
-    "light",
-    "terminal"
+    "light"
   ],
   "contributes": {
     "themes": [

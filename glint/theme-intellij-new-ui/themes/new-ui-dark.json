@@ -44,12 +44,12 @@
     "scrollbarSlider.hoverBackground": "#dfe1e557",
     "gitDecoration.addedResourceForeground": "#73bd79",
     "gitDecoration.modifiedResourceForeground": "#70aeff",
-    "gitDecoration.deletedResourceForeground": "#868a91",
+    "gitDecoration.deletedResourceForeground": "#f0524f",
     "gitDecoration.untrackedResourceForeground": "#e88f89",
     "gitDecoration.ignoredResourceForeground": "#d69a6b",
-    "gitDecoration.conflictingResourceForeground": "#70aeff",
-    "editorError.foreground": "#868a91",
-    "editorWarning.foreground": "#70aeff",
+    "gitDecoration.conflictingResourceForeground": "#a771bf",
+    "editorError.foreground": "#f0524f",
+    "editorWarning.foreground": "#a68a0d",
     "editorInfo.foreground": "#3993d4",
     "editorHint.foreground": "#00a3a3",
     "testing.iconPassed": "#73bd79",
@@ -73,10 +73,10 @@
     "terminal.ansiBrightCyan": "#00e5e5",
     "terminal.ansiWhite": "#808080",
     "terminal.ansiBrightWhite": "#ffffff",
-    "diffEditor.insertedLineBackground": "#294436",
-    "diffEditor.insertedTextBackground": "#375239",
-    "diffEditor.removedLineBackground": "#323438",
-    "diffEditor.removedTextBackground": "#43454a"
+    "diffEditor.insertedLineBackground": "#73bd7921",
+    "diffEditor.insertedTextBackground": "#73bd7942",
+    "diffEditor.removedLineBackground": "#f0524f21",
+    "diffEditor.removedTextBackground": "#f0524f42"
   },
   "tokenColors": [
     {

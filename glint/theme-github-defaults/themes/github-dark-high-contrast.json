@@ -1,5 +1,5 @@
 {
-  "name": "GitHub Dark High Contrast",
+  "name": "GitHub Dark High Contrast (unofficial)",
   "type": "dark",
   "colors": {
     "foreground": "#f0f3f6",
@@ -46,8 +46,8 @@
     "gitDecoration.modifiedResourceForeground": "#f0b72f",
     "gitDecoration.deletedResourceForeground": "#ff9492",
     "gitDecoration.untrackedResourceForeground": "#26cd4d",
-    "gitDecoration.ignoredResourceForeground": "#f0f3f6",
-    "gitDecoration.conflictingResourceForeground": "#f0b72f",
+    "gitDecoration.ignoredResourceForeground": "#787c80",
+    "gitDecoration.conflictingResourceForeground": "#cb9eff",
     "editorError.foreground": "#ff9492",
     "editorWarning.foreground": "#f0b72f",
     "editorInfo.foreground": "#71b7ff",
@@ -56,7 +56,7 @@
     "terminal.background": "#010409",
     "terminal.foreground": "#f0f3f6",
     "terminalCursor.foreground": "#71b7ff",
-    "terminal.selectionBackground": "#ffffff",
+    "terminal.selectionBackground": "#09b43a45",
     "terminal.ansiBlack": "#7a828e",
     "terminal.ansiBrightBlack": "#9ea7b3",
     "terminal.ansiRed": "#ff9492",

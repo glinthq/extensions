@@ -1,5 +1,5 @@
 {
-  "name": "Frost Dark（霜雪）",
+  "name": "Frost Dark",
   "type": "dark",
   "colors": {
     "foreground": "#d7dde8",
@@ -13,7 +13,7 @@
     "activityBar.background": "#000000",
     "editorWidget.background": "#0e1015",
     "editorWidget.border": "#20242e",
-    "input.border": "#090a0d",
+    "input.border": "#2f3034",
     "focusBorder": "#bfd8ff",
     "activityBarBadge.background": "#dce9ff",
     "button.background": "#dce9ff",
@@ -47,9 +47,9 @@
     "gitDecoration.deletedResourceForeground": "#f4768c",
     "gitDecoration.untrackedResourceForeground": "#9eefd7",
     "gitDecoration.ignoredResourceForeground": "#616a7a",
-    "gitDecoration.conflictingResourceForeground": "#bfd8ff",
+    "gitDecoration.conflictingResourceForeground": "#c5b4ff",
     "editorError.foreground": "#f4768c",
-    "editorWarning.foreground": "#bfd8ff",
+    "editorWarning.foreground": "#e8bc76",
     "editorInfo.foreground": "#9cd6ff",
     "editorHint.foreground": "#8adbf2",
     "testing.iconPassed": "#7ce8c8",

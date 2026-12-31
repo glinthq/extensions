@@ -3,15 +3,13 @@
   "name": "Win 2000 Sky",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "Win 2000 Sky colors for the editor, interface and terminal.",
+  "description": "Ivory editor, warm gray panels, sky-blue accents and a navy terminal. By hexmyn. Unofficial, not made by Microsoft.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
-    "light",
-    "terminal"
+    "light"
   ],
   "contributes": {
     "themes": [

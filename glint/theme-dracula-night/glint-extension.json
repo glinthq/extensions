@@ -3,15 +3,13 @@
   "name": "Dracula Night",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "Dracula Night colors for the editor, interface and terminal.",
+  "description": "Deep indigo with bright pink, purple, cyan, green and yellow. By Loc Nguyen, after Dracula. Not made by the Dracula project.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
-    "dark",
-    "terminal"
+    "dark"
   ],
   "contributes": {
     "themes": [

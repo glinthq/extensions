@@ -1,5 +1,5 @@
 {
-  "name": "Orca OLED",
+  "name": "OLED Dark",
   "type": "dark",
   "colors": {
     "foreground": "#e6e6e6",
@@ -30,8 +30,8 @@
     "editorLineNumber.activeForeground": "#e6e6e6",
     "editor.lineHighlightBackground": "#e6e6e60b",
     "editorCursor.foreground": "#e6e6e6",
-    "editor.selectionBackground": "#e6e6e645",
-    "editor.inactiveSelectionBackground": "#3e3e3e99",
+    "editor.selectionBackground": "#3a3a3a",
+    "editor.inactiveSelectionBackground": "#3a3a3a99",
     "editor.wordHighlightBackground": "#e6e6e624",
     "editor.findMatchHighlightBackground": "#f2c94c38",
     "editor.findMatchBackground": "#f2c94c61",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ff6b6b",
     "gitDecoration.untrackedResourceForeground": "#5fd38d",
     "gitDecoration.ignoredResourceForeground": "#a3a3a3",
-    "gitDecoration.conflictingResourceForeground": "#f2c94c",
+    "gitDecoration.conflictingResourceForeground": "#d68cff",
     "editorError.foreground": "#ff6b6b",
     "editorWarning.foreground": "#f2c94c",
     "editorInfo.foreground": "#6cb6ff",

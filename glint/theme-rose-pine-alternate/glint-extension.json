@@ -3,16 +3,14 @@
   "name": "Rosé Pine Alternate",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "Rosé Pine (Alternate), Rosé Pine Moon (Alternate) and Rosé Pine Dawn (Alternate).",
+  "description": "Muted purple-navy darks and a cream light, with rose, gold and teal. Another port of Rosé Pine, by Loc Nguyen.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
     "dark",
-    "light",
-    "terminal"
+    "light"
   ],
   "contributes": {
     "themes": [

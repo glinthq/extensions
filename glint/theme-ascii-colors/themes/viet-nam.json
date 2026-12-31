@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ff6b5f",
     "gitDecoration.untrackedResourceForeground": "#7fe0a8",
     "gitDecoration.ignoredResourceForeground": "#a9c4d8",
-    "gitDecoration.conflictingResourceForeground": "#ffd34a",
+    "gitDecoration.conflictingResourceForeground": "#e08fc0",
     "editorError.foreground": "#ff6b5f",
     "editorWarning.foreground": "#ffd34a",
     "editorInfo.foreground": "#8fb4ff",

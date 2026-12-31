@@ -1,5 +1,5 @@
 {
-  "name": "Dracula",
+  "name": "Dracula (Glint)",
   "type": "dark",
   "colors": {
     "foreground": "#f8f8f2",
@@ -30,8 +30,8 @@
     "editorLineNumber.activeForeground": "#f8f8f2",
     "editor.lineHighlightBackground": "#f8f8f20b",
     "editorCursor.foreground": "#bd93f9",
-    "editor.selectionBackground": "#bd93f945",
-    "editor.inactiveSelectionBackground": "#50466b99",
+    "editor.selectionBackground": "#44475a",
+    "editor.inactiveSelectionBackground": "#44475a99",
     "editor.wordHighlightBackground": "#bd93f924",
     "editor.findMatchHighlightBackground": "#f1fa8c38",
     "editor.findMatchBackground": "#f1fa8c61",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ff5555",
     "gitDecoration.untrackedResourceForeground": "#50fa7b",
     "gitDecoration.ignoredResourceForeground": "#a5adce",
-    "gitDecoration.conflictingResourceForeground": "#f1fa8c",
+    "gitDecoration.conflictingResourceForeground": "#ff79c6",
     "editorError.foreground": "#ff5555",
     "editorWarning.foreground": "#f1fa8c",
     "editorInfo.foreground": "#bd93f9",

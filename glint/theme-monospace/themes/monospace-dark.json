@@ -1,5 +1,5 @@
 {
-  "name": "Monospace Dark",
+  "name": "Monospace Dark (Glint)",
   "type": "dark",
   "colors": {
     "foreground": "#d9dfe7",
@@ -30,8 +30,8 @@
     "editorLineNumber.activeForeground": "#d9dfe7",
     "editor.lineHighlightBackground": "#d9dfe70b",
     "editorCursor.foreground": "#a87ffb",
-    "editor.selectionBackground": "#a87ffb45",
-    "editor.inactiveSelectionBackground": "#3e396399",
+    "editor.selectionBackground": "#1b3174",
+    "editor.inactiveSelectionBackground": "#1b317499",
     "editor.wordHighlightBackground": "#a87ffb24",
     "editor.findMatchHighlightBackground": "#ffa23e38",
     "editor.findMatchBackground": "#ffa23e61",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#f76769",
     "gitDecoration.untrackedResourceForeground": "#17b877",
     "gitDecoration.ignoredResourceForeground": "#8b98a9",
-    "gitDecoration.conflictingResourceForeground": "#ffa23e",
+    "gitDecoration.conflictingResourceForeground": "#a87ffb",
     "editorError.foreground": "#f76769",
     "editorWarning.foreground": "#ffa23e",
     "editorInfo.foreground": "#708fff",

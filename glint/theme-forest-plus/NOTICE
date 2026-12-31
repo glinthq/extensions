@@ -1,0 +1,37 @@
+Forest Plus for Orca, an Orca theme plugin
+Copyright (c) 2026 davidtobonm
+
+Forest Plus for Orca is under the MIT License (LICENSE). It started as the Orca port of
+herdr-glass-plus (https://github.com/davidtobonm/glass-plus), a layout for the Herdr app.
+
+Its colors started from Herdr Glass (https://github.com/noah4520/herdr-glass), Copyright (c)
+2026 Noah Chen, MIT License (licenses/herdr-glass-MIT.txt): the accent and the terminal
+palette, since shifted toward forest tones.
+
+Forest Plus for Orca is a community plugin, not affiliated with or endorsed by Orca,
+Stably AI or Herdr.
+
+licenses/herdr-glass-MIT.txt
+============================
+
+MIT License
+
+Copyright (c) 2026 Noah Chen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

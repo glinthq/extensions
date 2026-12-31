@@ -1,5 +1,5 @@
 {
-  "name": "黑客帝国 · 单色矩阵",
+  "name": "Matrix Monochrome",
   "type": "dark",
   "colors": {
     "foreground": "#c0e0c8",
@@ -47,9 +47,9 @@
     "gitDecoration.deletedResourceForeground": "#c87878",
     "gitDecoration.untrackedResourceForeground": "#78c890",
     "gitDecoration.ignoredResourceForeground": "#5a8868",
-    "gitDecoration.conflictingResourceForeground": "#a8e8b8",
+    "gitDecoration.conflictingResourceForeground": "#fb923c",
     "editorError.foreground": "#c87878",
-    "editorWarning.foreground": "#a8e8b8",
+    "editorWarning.foreground": "#ffd978",
     "editorInfo.foreground": "#40e8ff",
     "editorHint.foreground": "#52f0ff",
     "testing.iconPassed": "#5cff8a",

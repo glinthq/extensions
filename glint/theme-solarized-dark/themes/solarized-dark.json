@@ -1,5 +1,5 @@
 {
-  "name": "Solarized Dark",
+  "name": "Solarized Dark (Glint)",
   "type": "dark",
   "colors": {
     "foreground": "#839496",
@@ -30,8 +30,8 @@
     "editorLineNumber.activeForeground": "#839496",
     "editor.lineHighlightBackground": "#8394960b",
     "editorCursor.foreground": "#cb4b16",
-    "editor.selectionBackground": "#cb4b1645",
-    "editor.inactiveSelectionBackground": "#37342d99",
+    "editor.selectionBackground": "#073642",
+    "editor.inactiveSelectionBackground": "#073642da",
     "editor.wordHighlightBackground": "#cb4b1624",
     "editor.findMatchHighlightBackground": "#b5890038",
     "editor.findMatchBackground": "#b5890061",
@@ -46,8 +46,8 @@
     "gitDecoration.modifiedResourceForeground": "#b58900",
     "gitDecoration.deletedResourceForeground": "#dc322f",
     "gitDecoration.untrackedResourceForeground": "#859900",
-    "gitDecoration.ignoredResourceForeground": "#839496",
-    "gitDecoration.conflictingResourceForeground": "#b58900",
+    "gitDecoration.ignoredResourceForeground": "#48656b",
+    "gitDecoration.conflictingResourceForeground": "#d33682",
     "editorError.foreground": "#dc322f",
     "editorWarning.foreground": "#b58900",
     "editorInfo.foreground": "#268bd2",
@@ -56,9 +56,9 @@
     "terminal.background": "#002b36",
     "terminal.foreground": "#839496",
     "terminalCursor.foreground": "#2aa198",
-    "terminal.selectionBackground": "#586e75",
+    "terminal.selectionBackground": "#073642",
     "terminal.ansiBlack": "#073642",
-    "terminal.ansiBrightBlack": "#002b36",
+    "terminal.ansiBrightBlack": "#586e75",
     "terminal.ansiRed": "#dc322f",
     "terminal.ansiBrightRed": "#cb4b16",
     "terminal.ansiGreen": "#859900",
@@ -74,9 +74,9 @@
     "terminal.ansiWhite": "#eee8d5",
     "terminal.ansiBrightWhite": "#fdf6e3",
     "diffEditor.insertedLineBackground": "#85990021",
-    "diffEditor.insertedTextBackground": "#85990042",
+    "diffEditor.insertedTextBackground": "#85990024",
     "diffEditor.removedLineBackground": "#dc322f21",
-    "diffEditor.removedTextBackground": "#dc322f42"
+    "diffEditor.removedTextBackground": "#dc322f24"
   },
   "tokenColors": [
     {

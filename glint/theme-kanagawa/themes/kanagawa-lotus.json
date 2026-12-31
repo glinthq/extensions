@@ -1,5 +1,5 @@
 {
-  "name": "Kanagawa Lotus",
+  "name": "Kanagawa Lotus (Glint)",
   "type": "light",
   "colors": {
     "foreground": "#545464",
@@ -30,8 +30,8 @@
     "editorLineNumber.activeForeground": "#545464",
     "editor.lineHighlightBackground": "#5454640b",
     "editorCursor.foreground": "#4d699b",
-    "editor.selectionBackground": "#4d699b45",
-    "editor.inactiveSelectionBackground": "#c5c9b399",
+    "editor.selectionBackground": "#c7d7e0",
+    "editor.inactiveSelectionBackground": "#c7d7e099",
     "editor.wordHighlightBackground": "#4d699b24",
     "editor.findMatchHighlightBackground": "#836f4a38",
     "editor.findMatchBackground": "#836f4a61",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#d7474b",
     "gitDecoration.untrackedResourceForeground": "#597b75",
     "gitDecoration.ignoredResourceForeground": "#716e61",
-    "gitDecoration.conflictingResourceForeground": "#836f4a",
+    "gitDecoration.conflictingResourceForeground": "#b35b79",
     "editorError.foreground": "#d7474b",
     "editorWarning.foreground": "#836f4a",
     "editorInfo.foreground": "#4d699b",
@@ -73,10 +73,10 @@
     "terminal.ansiBrightCyan": "#5e857a",
     "terminal.ansiWhite": "#545464",
     "terminal.ansiBrightWhite": "#43436c",
-    "diffEditor.insertedLineBackground": "#597b7521",
-    "diffEditor.insertedTextBackground": "#597b7542",
-    "diffEditor.removedLineBackground": "#d7474b21",
-    "diffEditor.removedTextBackground": "#d7474b42"
+    "diffEditor.insertedLineBackground": "#597b7527",
+    "diffEditor.insertedTextBackground": "#597b7525",
+    "diffEditor.removedLineBackground": "#d7474b27",
+    "diffEditor.removedTextBackground": "#d7474b24"
   },
   "tokenColors": [
     {

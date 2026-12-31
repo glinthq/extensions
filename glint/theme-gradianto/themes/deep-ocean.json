@@ -13,7 +13,7 @@
     "activityBar.background": "#1b2639",
     "editorWidget.background": "#243145",
     "editorWidget.border": "#2b3858cc",
-    "input.border": "#1c2739",
+    "input.border": "#323b4b",
     "focusBorder": "#5eb3ff",
     "activityBarBadge.background": "#5eb3ff",
     "button.background": "#5eb3ff",
@@ -44,12 +44,12 @@
     "scrollbarSlider.hoverBackground": "#c1c1c157",
     "gitDecoration.addedResourceForeground": "#83d68d",
     "gitDecoration.modifiedResourceForeground": "#5eb3ff",
-    "gitDecoration.deletedResourceForeground": "#7f838b",
-    "gitDecoration.untrackedResourceForeground": "#f1778e",
+    "gitDecoration.deletedResourceForeground": "#ef5f7a",
+    "gitDecoration.untrackedResourceForeground": "#83d68d",
     "gitDecoration.ignoredResourceForeground": "#937c32",
-    "gitDecoration.conflictingResourceForeground": "#5eb3ff",
-    "editorError.foreground": "#7f838b",
-    "editorWarning.foreground": "#5eb3ff",
+    "gitDecoration.conflictingResourceForeground": "#c675b9",
+    "editorError.foreground": "#c74e39",
+    "editorWarning.foreground": "#c6c45e",
     "editorInfo.foreground": "#8ec1ff",
     "editorHint.foreground": "#6aa59f",
     "testing.iconPassed": "#83d68d",
@@ -75,8 +75,8 @@
     "terminal.ansiBrightWhite": "#e5e5e5",
     "diffEditor.insertedLineBackground": "#1f3931",
     "diffEditor.insertedTextBackground": "#345033",
-    "diffEditor.removedLineBackground": "#342f45",
-    "diffEditor.removedTextBackground": "#7f838b42"
+    "diffEditor.removedLineBackground": "#ef5f7a21",
+    "diffEditor.removedTextBackground": "#ef5f7a42"
   },
   "tokenColors": [
     {

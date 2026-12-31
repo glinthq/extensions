@@ -1,5 +1,5 @@
 {
-  "name": "Catppuccin Macchiato",
+  "name": "Catppuccin Macchiato (Glint)",
   "type": "dark",
   "colors": {
     "foreground": "#cad3f5",
@@ -46,8 +46,8 @@
     "gitDecoration.modifiedResourceForeground": "#eed49f",
     "gitDecoration.deletedResourceForeground": "#ed8796",
     "gitDecoration.untrackedResourceForeground": "#a6da95",
-    "gitDecoration.ignoredResourceForeground": "#b8c0e0",
-    "gitDecoration.conflictingResourceForeground": "#eed49f",
+    "gitDecoration.ignoredResourceForeground": "#747a92",
+    "gitDecoration.conflictingResourceForeground": "#f5bde6",
     "editorError.foreground": "#ed8796",
     "editorWarning.foreground": "#eed49f",
     "editorInfo.foreground": "#8aadf4",
@@ -74,7 +74,7 @@
     "terminal.ansiWhite": "#a5adcb",
     "terminal.ansiBrightWhite": "#b8c0e0",
     "diffEditor.insertedLineBackground": "#a6da9521",
-    "diffEditor.insertedTextBackground": "#a6da9542",
+    "diffEditor.insertedTextBackground": "#a6da9537",
     "diffEditor.removedLineBackground": "#ed879621",
     "diffEditor.removedTextBackground": "#ed879642"
   },

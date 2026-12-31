@@ -1,5 +1,5 @@
 {
-  "name": "Claude Light",
+  "name": "Claude Light (unofficial)",
   "type": "light",
   "colors": {
     "foreground": "#2a2925",
@@ -32,7 +32,7 @@
     "editorCursor.foreground": "#a3442b",
     "editor.selectionBackground": "#a3442b26",
     "editor.inactiveSelectionBackground": "#eedfd999",
-    "editor.wordHighlightBackground": "#a3442b24",
+    "editor.wordHighlightBackground": "#a3442b16",
     "editor.findMatchHighlightBackground": "#805d2238",
     "editor.findMatchBackground": "#805d2261",
     "editorBracketMatch.background": "#a3442b38",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#a33e34",
     "gitDecoration.untrackedResourceForeground": "#456832",
     "gitDecoration.ignoredResourceForeground": "#625d55",
-    "gitDecoration.conflictingResourceForeground": "#805d22",
+    "gitDecoration.conflictingResourceForeground": "#7a4c8a",
     "editorError.foreground": "#a33e34",
     "editorWarning.foreground": "#805d22",
     "editorInfo.foreground": "#365c80",

@@ -1,5 +1,5 @@
 {
-  "name": "One Dark Pro Darker",
+  "name": "One Dark Pro Darker (Glint)",
   "type": "dark",
   "colors": {
     "foreground": "#abb2bf",
@@ -22,7 +22,7 @@
     "list.inactiveSelectionBackground": "#2c313ac4",
     "list.hoverBackground": "#abb2bf11",
     "list.focusBackground": "#2c313a",
-    "list.highlightForeground": "#747982",
+    "list.highlightForeground": "#757a83",
     "editor.background": "#23272e",
     "editor.foreground": "#abb2bf",
     "editorGutter.background": "#23272e",
@@ -30,8 +30,8 @@
     "editorLineNumber.activeForeground": "#abb2bf",
     "editor.lineHighlightBackground": "#abb2bf0b",
     "editorCursor.foreground": "#6c717b",
-    "editor.selectionBackground": "#40475445",
-    "editor.inactiveSelectionBackground": "#2b303899",
+    "editor.selectionBackground": "#3d4149",
+    "editor.inactiveSelectionBackground": "#3d414999",
     "editor.wordHighlightBackground": "#666c7624",
     "editor.findMatchHighlightBackground": "#d18f5238",
     "editor.findMatchBackground": "#d18f5261",
@@ -46,8 +46,8 @@
     "gitDecoration.modifiedResourceForeground": "#d18f52",
     "gitDecoration.deletedResourceForeground": "#e05561",
     "gitDecoration.untrackedResourceForeground": "#8cc265",
-    "gitDecoration.ignoredResourceForeground": "#abb2bf",
-    "gitDecoration.conflictingResourceForeground": "#d18f52",
+    "gitDecoration.ignoredResourceForeground": "#646a73",
+    "gitDecoration.conflictingResourceForeground": "#c162de",
     "editorError.foreground": "#e05561",
     "editorWarning.foreground": "#d18f52",
     "editorInfo.foreground": "#4aa5f0",
@@ -74,9 +74,9 @@
     "terminal.ansiWhite": "#d7dae0",
     "terminal.ansiBrightWhite": "#e6e6e6",
     "diffEditor.insertedLineBackground": "#8cc26521",
-    "diffEditor.insertedTextBackground": "#8cc26542",
+    "diffEditor.insertedTextBackground": "#8cc26524",
     "diffEditor.removedLineBackground": "#e0556121",
-    "diffEditor.removedTextBackground": "#e0556142"
+    "diffEditor.removedTextBackground": "#e0556141"
   },
   "tokenColors": [
     {

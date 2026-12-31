@@ -1,5 +1,5 @@
 {
-  "name": "Cyberpunk",
+  "name": "Cyberpunk (Glint)",
   "type": "dark",
   "colors": {
     "foreground": "#a5a7f9",
@@ -13,7 +13,7 @@
     "activityBar.background": "#372963",
     "editorWidget.background": "#032216",
     "editorWidget.border": "#2b3e5a",
-    "input.border": "#2b3e5a",
+    "input.border": "#374964",
     "focusBorder": "#00ff6a",
     "activityBarBadge.background": "#00ff9c",
     "button.background": "#00ff9c",
@@ -47,9 +47,9 @@
     "gitDecoration.deletedResourceForeground": "#ff004c",
     "gitDecoration.untrackedResourceForeground": "#00ff6a",
     "gitDecoration.ignoredResourceForeground": "#9965ca",
-    "gitDecoration.conflictingResourceForeground": "#00c3ff",
+    "gitDecoration.conflictingResourceForeground": "#d57bff",
     "editorError.foreground": "#ff004c",
-    "editorWarning.foreground": "#00c3ff",
+    "editorWarning.foreground": "#ff9100",
     "editorInfo.foreground": "#3d81fe",
     "editorHint.foreground": "#00c3ff",
     "testing.iconPassed": "#00ff6a",

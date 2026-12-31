@@ -1,13 +1,26 @@
 # Dusk and Ember
 
-Select a palette with **Preferences: Color Theme...** in Glint.
+Pink and lilac on deep violet, and rust and brown on warm cream. By Stably AI.
 
-- Dusk
-- Ember
+Choose it with **Preferences: Color Theme...** in Glint:
 
-## Source
+- Dusk (Glint)
+- Ember (Glint)
 
-Adapted from [the Orca theme package, version 1.1.0](https://github.com/stablyai/orca-plugins/tree/07590d2c7bdc8c6c9299123106b9e0525656a411/plugins/dusk-ember) on 2026-12-31.
-The interface palette maps to Glint color roles. The editor uses TextMate scopes and the terminal uses ANSI colors.
+## Authors
 
-See [LICENSE](LICENSE) for the original terms.
+These themes were made for the Orca editor by [Stably AI](https://github.com/stablyai/orca-plugins/tree/main/plugins/dusk-ember). Glint's version is adapted from [version 1.1.0 of that package](https://github.com/stablyai/orca-plugins/tree/07590d2c7bdc8c6c9299123106b9e0525656a411/plugins/dusk-ember).
+
+Glint's team made this version. The authors named here did not make it and do not endorse it.
+
+## What was changed
+
+Changed by Glint's team on 2026-12-31:
+
+- The Orca package's interface, code and terminal colors became the keys of a VS Code color theme, which Glint reads.
+- The Orca package has no colors for errors, warnings, passed tests, the backgrounds of changed lines and the states of files in Git. Glint's team chose them, from the theme's own palette where it has ones that fit.
+- Selected text in the editor has the color that the author gives it in the terminal. The Orca package has none for the editor.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

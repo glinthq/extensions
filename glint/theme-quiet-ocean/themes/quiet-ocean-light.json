@@ -1,5 +1,5 @@
 {
-  "name": "T3 Ocean Light",
+  "name": "Quiet Ocean Light",
   "type": "light",
   "colors": {
     "foreground": "#241523",
@@ -32,7 +32,7 @@
     "editorCursor.foreground": "#2672af",
     "editor.selectionBackground": "#bed4e5a6",
     "editor.inactiveSelectionBackground": "#d1e0ec99",
-    "editor.wordHighlightBackground": "#2672af24",
+    "editor.wordHighlightBackground": "#2672af1b",
     "editor.findMatchHighlightBackground": "#8a5d1038",
     "editor.findMatchBackground": "#8a5d1061",
     "editorBracketMatch.background": "#2672af38",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#b52b47",
     "gitDecoration.untrackedResourceForeground": "#2a782b",
     "gitDecoration.ignoredResourceForeground": "#6f6873",
-    "gitDecoration.conflictingResourceForeground": "#8a5d10",
+    "gitDecoration.conflictingResourceForeground": "#90519b",
     "editorError.foreground": "#b52b47",
     "editorWarning.foreground": "#8a5d10",
     "editorInfo.foreground": "#2672af",

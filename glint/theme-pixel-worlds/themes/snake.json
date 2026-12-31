@@ -1,5 +1,5 @@
 {
-  "name": "SnakeIt",
+  "name": "SnakeIt (Pixel Worlds)",
   "type": "dark",
   "colors": {
     "foreground": "#e5e8ff",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ff899e",
     "gitDecoration.untrackedResourceForeground": "#74e6bd",
     "gitDecoration.ignoredResourceForeground": "#a9b2d5",
-    "gitDecoration.conflictingResourceForeground": "#ffd58f",
+    "gitDecoration.conflictingResourceForeground": "#b98cff",
     "editorError.foreground": "#ff899e",
     "editorWarning.foreground": "#ffd58f",
     "editorInfo.foreground": "#87c4ee",

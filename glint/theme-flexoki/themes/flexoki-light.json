@@ -1,5 +1,5 @@
 {
-  "name": "Flexoki Light",
+  "name": "Flexoki Light (Glint)",
   "type": "light",
   "colors": {
     "foreground": "#100f0f",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#af3029",
     "gitDecoration.untrackedResourceForeground": "#24837b",
     "gitDecoration.ignoredResourceForeground": "#878580",
-    "gitDecoration.conflictingResourceForeground": "#ad8301",
+    "gitDecoration.conflictingResourceForeground": "#a02f6f",
     "editorError.foreground": "#af3029",
     "editorWarning.foreground": "#ad8301",
     "editorInfo.foreground": "#205ea6",

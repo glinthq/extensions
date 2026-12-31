@@ -3,26 +3,24 @@
   "name": "Armada",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "Armada and Armada Light.",
+  "description": "Near-black and white variants, with blue accents and teal keywords. By David Septimus.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
     "dark",
-    "light",
-    "terminal"
+    "light"
   ],
   "contributes": {
     "themes": [
       {
-        "label": "Armada",
+        "label": "Armada (Glint)",
         "uiTheme": "vs-dark",
         "path": "themes/armada-dark.json"
       },
       {
-        "label": "Armada Light",
+        "label": "Armada Light (Glint)",
         "uiTheme": "vs",
         "path": "themes/armada-light.json"
       }

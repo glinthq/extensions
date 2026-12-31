@@ -1,5 +1,5 @@
 {
-  "name": "Tokyo Night Storm",
+  "name": "Tokyo Night Storm (Glint)",
   "type": "dark",
   "colors": {
     "foreground": "#8089b3",
@@ -13,7 +13,7 @@
     "activityBar.background": "#1f2335",
     "editorWidget.background": "#1f2335",
     "editorWidget.border": "#1b1e2e",
-    "input.border": "#282e44",
+    "input.border": "#343b52",
     "focusBorder": "#656878",
     "activityBarBadge.background": "#586ca3",
     "button.background": "#3a5293",
@@ -30,8 +30,8 @@
     "editorLineNumber.activeForeground": "#a9b1d6",
     "editor.lineHighlightBackground": "#a9b1d60b",
     "editorCursor.foreground": "#5d71a6",
-    "editor.selectionBackground": "#3a529345",
-    "editor.inactiveSelectionBackground": "#2a335399",
+    "editor.selectionBackground": "#333955",
+    "editor.inactiveSelectionBackground": "#3339557f",
     "editor.wordHighlightBackground": "#586ca324",
     "editor.findMatchHighlightBackground": "#e0af6838",
     "editor.findMatchBackground": "#e0af6861",
@@ -46,8 +46,8 @@
     "gitDecoration.modifiedResourceForeground": "#e0af68",
     "gitDecoration.deletedResourceForeground": "#f7768e",
     "gitDecoration.untrackedResourceForeground": "#73daca",
-    "gitDecoration.ignoredResourceForeground": "#898fa6",
-    "gitDecoration.conflictingResourceForeground": "#e0af68",
+    "gitDecoration.ignoredResourceForeground": "#646a86",
+    "gitDecoration.conflictingResourceForeground": "#bb9af7",
     "editorError.foreground": "#f7768e",
     "editorWarning.foreground": "#e0af68",
     "editorInfo.foreground": "#7aa2f7",
@@ -58,7 +58,7 @@
     "terminalCursor.foreground": "#c0caf5",
     "terminal.selectionBackground": "#333955",
     "terminal.ansiBlack": "#414868",
-    "terminal.ansiBrightBlack": "#414868",
+    "terminal.ansiBrightBlack": "#4a516f",
     "terminal.ansiRed": "#f7768e",
     "terminal.ansiBrightRed": "#f7768e",
     "terminal.ansiGreen": "#73daca",
@@ -74,9 +74,9 @@
     "terminal.ansiWhite": "#8089b3",
     "terminal.ansiBrightWhite": "#a9b1d6",
     "diffEditor.insertedLineBackground": "#73daca21",
-    "diffEditor.insertedTextBackground": "#73daca42",
+    "diffEditor.insertedTextBackground": "#73daca24",
     "diffEditor.removedLineBackground": "#f7768e21",
-    "diffEditor.removedTextBackground": "#f7768e42"
+    "diffEditor.removedTextBackground": "#f7768e26"
   },
   "tokenColors": [
     {

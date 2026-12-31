@@ -1,5 +1,5 @@
 {
-  "name": "Obsidian Prism · 极光湾 (Aurora)",
+  "name": "Obsidian Prism · Aurora",
   "type": "dark",
   "colors": {
     "foreground": "#c4cae0",
@@ -13,7 +13,7 @@
     "activityBar.background": "#080a10",
     "editorWidget.background": "#1b1b21",
     "editorWidget.border": "#1d212e",
-    "input.border": "#1d212e",
+    "input.border": "#2d313e",
     "focusBorder": "#7ad4e5",
     "activityBarBadge.background": "#7ad4e5",
     "button.background": "#7ad4e5",
@@ -47,9 +47,9 @@
     "gitDecoration.deletedResourceForeground": "#e5534b",
     "gitDecoration.untrackedResourceForeground": "#7cc9a0",
     "gitDecoration.ignoredResourceForeground": "#646d87",
-    "gitDecoration.conflictingResourceForeground": "#669df6",
+    "gitDecoration.conflictingResourceForeground": "#98a8eb",
     "editorError.foreground": "#e5534b",
-    "editorWarning.foreground": "#669df6",
+    "editorWarning.foreground": "#f2b84b",
     "editorInfo.foreground": "#7ad4e5",
     "editorHint.foreground": "#9fd0f0",
     "testing.iconPassed": "#50a37b",

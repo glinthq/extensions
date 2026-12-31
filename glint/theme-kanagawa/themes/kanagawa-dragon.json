@@ -1,5 +1,5 @@
 {
-  "name": "Kanagawa Dragon",
+  "name": "Kanagawa Dragon (Glint)",
   "type": "dark",
   "colors": {
     "foreground": "#c5c9c5",
@@ -30,8 +30,8 @@
     "editorLineNumber.activeForeground": "#c5c9c5",
     "editor.lineHighlightBackground": "#c5c9c50b",
     "editorCursor.foreground": "#8ba4b0",
-    "editor.selectionBackground": "#8ba4b045",
-    "editor.inactiveSelectionBackground": "#373c4099",
+    "editor.selectionBackground": "#223249",
+    "editor.inactiveSelectionBackground": "#22324999",
     "editor.wordHighlightBackground": "#8ba4b024",
     "editor.findMatchHighlightBackground": "#dca56138",
     "editor.findMatchBackground": "#dca56161",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#c34043",
     "gitDecoration.untrackedResourceForeground": "#76946a",
     "gitDecoration.ignoredResourceForeground": "#a6a69c",
-    "gitDecoration.conflictingResourceForeground": "#dca561",
+    "gitDecoration.conflictingResourceForeground": "#938aa9",
     "editorError.foreground": "#c34043",
     "editorWarning.foreground": "#dca561",
     "editorInfo.foreground": "#8ba4b0",

@@ -3,16 +3,14 @@
   "name": "Nord Midnight",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "Nord Midnight and Nord Midnight Light.",
+  "description": "Near-black gray or pale blue-gray with muted blue accents. By Marco Calderon, after Nord.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
     "dark",
-    "light",
-    "terminal"
+    "light"
   ],
   "contributes": {
     "themes": [

@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#f39a8a",
     "gitDecoration.untrackedResourceForeground": "#9fd8b8",
     "gitDecoration.ignoredResourceForeground": "#adc0d4",
-    "gitDecoration.conflictingResourceForeground": "#ffbf6b",
+    "gitDecoration.conflictingResourceForeground": "#d4b0e8",
     "editorError.foreground": "#f39a8a",
     "editorWarning.foreground": "#ffbf6b",
     "editorInfo.foreground": "#9cc4ec",
@@ -73,9 +73,9 @@
     "terminal.ansiBrightCyan": "#b9e6f0",
     "terminal.ansiWhite": "#eef5fc",
     "terminal.ansiBrightWhite": "#f1f7fd",
-    "diffEditor.insertedLineBackground": "#9fd8b821",
+    "diffEditor.insertedLineBackground": "#9fd8b823",
     "diffEditor.insertedTextBackground": "#9fd8b842",
-    "diffEditor.removedLineBackground": "#f39a8a21",
+    "diffEditor.removedLineBackground": "#f39a8a23",
     "diffEditor.removedTextBackground": "#f39a8a42"
   },
   "tokenColors": [

@@ -1,5 +1,5 @@
 {
-  "name": "fishbone Shoal",
+  "name": "Fishbone Shoal",
   "type": "dark",
   "colors": {
     "foreground": "#c2cfda",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ffa09d",
     "gitDecoration.untrackedResourceForeground": "#88c98a",
     "gitDecoration.ignoredResourceForeground": "#89a0b4",
-    "gitDecoration.conflictingResourceForeground": "#dda95f",
+    "gitDecoration.conflictingResourceForeground": "#d08bc1",
     "editorError.foreground": "#ffa09d",
     "editorWarning.foreground": "#dda95f",
     "editorInfo.foreground": "#69a6e3",
@@ -73,10 +73,10 @@
     "terminal.ansiBrightCyan": "#3acddb",
     "terminal.ansiWhite": "#bec4c9",
     "terminal.ansiBrightWhite": "#e6eff7",
-    "diffEditor.insertedLineBackground": "#88c98a0e",
-    "diffEditor.insertedTextBackground": "#88c98a42",
-    "diffEditor.removedLineBackground": "#ffa09d0e",
-    "diffEditor.removedTextBackground": "#ffa09d42"
+    "diffEditor.insertedLineBackground": "#88c98a23",
+    "diffEditor.insertedTextBackground": "#88c98a26",
+    "diffEditor.removedLineBackground": "#ffa09d23",
+    "diffEditor.removedTextBackground": "#ffa09d29"
   },
   "tokenColors": [
     {

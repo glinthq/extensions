@@ -1,5 +1,5 @@
 {
-  "name": "雪夜来信 · Christmas Aurora",
+  "name": "Christmas Aurora",
   "type": "dark",
   "colors": {
     "foreground": "#dbebf7",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ff8a99",
     "gitDecoration.untrackedResourceForeground": "#85d9ce",
     "gitDecoration.ignoredResourceForeground": "#7d9db4",
-    "gitDecoration.conflictingResourceForeground": "#f3c686",
+    "gitDecoration.conflictingResourceForeground": "#c3a9f0",
     "editorError.foreground": "#ff8a99",
     "editorWarning.foreground": "#f3c686",
     "editorInfo.foreground": "#91cafd",

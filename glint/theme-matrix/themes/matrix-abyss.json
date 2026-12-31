@@ -1,5 +1,5 @@
 {
-  "name": "黑客帝国 · 幽影量子",
+  "name": "Matrix Shadow Quantum",
   "type": "dark",
   "colors": {
     "foreground": "#d4f5e6",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ff3870",
     "gitDecoration.untrackedResourceForeground": "#7de6c3",
     "gitDecoration.ignoredResourceForeground": "#5a9a82",
-    "gitDecoration.conflictingResourceForeground": "#e0b872",
+    "gitDecoration.conflictingResourceForeground": "#fb923c",
     "editorError.foreground": "#ff3870",
     "editorWarning.foreground": "#e0b872",
     "editorInfo.foreground": "#4de8ff",

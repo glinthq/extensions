@@ -1,5 +1,5 @@
 {
-  "name": "黑客帝国 · 全息青",
+  "name": "Matrix Holographic Cyan",
   "type": "dark",
   "colors": {
     "foreground": "#d8f2fc",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ff2a6d",
     "gitDecoration.untrackedResourceForeground": "#5ce1ff",
     "gitDecoration.ignoredResourceForeground": "#5a98b0",
-    "gitDecoration.conflictingResourceForeground": "#ffd166",
+    "gitDecoration.conflictingResourceForeground": "#fb923c",
     "editorError.foreground": "#ff2a6d",
     "editorWarning.foreground": "#ffd166",
     "editorInfo.foreground": "#68f0ff",

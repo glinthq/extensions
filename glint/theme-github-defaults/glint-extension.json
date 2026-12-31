@@ -1,43 +1,41 @@
 {
   "id": "theme-github-defaults",
-  "name": "GitHub Defaults",
+  "name": "GitHub Defaults (unofficial)",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "5 dark and light variants of GitHub Defaults for the editor, interface and terminal.",
+  "description": "White, near-black or slate with red, blue and purple code colors. A port of GitHub's theme by Primer. Unofficial, not made by GitHub.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
     "dark",
-    "light",
-    "terminal"
+    "light"
   ],
   "contributes": {
     "themes": [
       {
-        "label": "GitHub Light Default",
+        "label": "GitHub Light Default (unofficial)",
         "uiTheme": "vs",
         "path": "themes/github-light-default.json"
       },
       {
-        "label": "GitHub Light High Contrast",
+        "label": "GitHub Light High Contrast (unofficial)",
         "uiTheme": "hc-light",
         "path": "themes/github-light-high-contrast.json"
       },
       {
-        "label": "GitHub Dark Default",
+        "label": "GitHub Dark Default (unofficial)",
         "uiTheme": "vs-dark",
         "path": "themes/github-dark-default.json"
       },
       {
-        "label": "GitHub Dark High Contrast",
+        "label": "GitHub Dark High Contrast (unofficial)",
         "uiTheme": "hc-black",
         "path": "themes/github-dark-high-contrast.json"
       },
       {
-        "label": "GitHub Dark Dimmed",
+        "label": "GitHub Dark Dimmed (unofficial)",
         "uiTheme": "vs-dark",
         "path": "themes/github-dark-dimmed.json"
       }

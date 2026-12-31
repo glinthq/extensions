@@ -1,5 +1,5 @@
 {
-  "name": "Graphite",
+  "name": "Graphite (Glint)",
   "type": "dark",
   "colors": {
     "foreground": "#d2d6dc",
@@ -32,7 +32,7 @@
     "editorCursor.foreground": "#8db4d0",
     "editor.selectionBackground": "#2e333b",
     "editor.inactiveSelectionBackground": "#2e333b99",
-    "editor.wordHighlightBackground": "#8db4d024",
+    "editor.wordHighlightBackground": "#8db4d017",
     "editor.findMatchHighlightBackground": "#cec59d38",
     "editor.findMatchBackground": "#cec59d61",
     "editorBracketMatch.background": "#8db4d038",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#e58888",
     "gitDecoration.untrackedResourceForeground": "#a8c6d4",
     "gitDecoration.ignoredResourceForeground": "#7e8590",
-    "gitDecoration.conflictingResourceForeground": "#cec59d",
+    "gitDecoration.conflictingResourceForeground": "#baabcb",
     "editorError.foreground": "#e58888",
     "editorWarning.foreground": "#cec59d",
     "editorInfo.foreground": "#8db4d0",

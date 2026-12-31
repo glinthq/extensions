@@ -1,5 +1,5 @@
 {
-  "name": "黑客帝国 · 赛博科技",
+  "name": "Matrix Cyber Tech",
   "type": "dark",
   "colors": {
     "foreground": "#dfffea",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ff2a6d",
     "gitDecoration.untrackedResourceForeground": "#5ce1ff",
     "gitDecoration.ignoredResourceForeground": "#62b896",
-    "gitDecoration.conflictingResourceForeground": "#ffd166",
+    "gitDecoration.conflictingResourceForeground": "#2bd9b0",
     "editorError.foreground": "#ff2a6d",
     "editorWarning.foreground": "#ffd166",
     "editorInfo.foreground": "#40e8ff",

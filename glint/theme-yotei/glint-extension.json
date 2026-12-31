@@ -3,41 +3,39 @@
   "name": "Yotei",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "5 dark and light variants of Yotei for the editor, interface and terminal.",
+  "description": "Plum or pale pink with violet; ink black or paper white with crimson. By bzenky.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
     "dark",
-    "light",
-    "terminal"
+    "light"
   ],
   "contributes": {
     "themes": [
       {
-        "label": "Yotei",
+        "label": "Yotei (Glint)",
         "uiTheme": "vs-dark",
         "path": "themes/yotei.json"
       },
       {
-        "label": "Yotei Midnight",
+        "label": "Yotei Midnight (Glint)",
         "uiTheme": "vs-dark",
         "path": "themes/yotei-midnight.json"
       },
       {
-        "label": "Yotei Dawn",
+        "label": "Yotei Dawn (Glint)",
         "uiTheme": "vs",
         "path": "themes/yotei-dawn.json"
       },
       {
-        "label": "Yotei Ghost",
+        "label": "Yotei Ghost (Glint)",
         "uiTheme": "vs-dark",
         "path": "themes/yotei-ghost.json"
       },
       {
-        "label": "Yotei Ghost Light",
+        "label": "Yotei Ghost Light (Glint)",
         "uiTheme": "vs",
         "path": "themes/yotei-ghost-light.json"
       }

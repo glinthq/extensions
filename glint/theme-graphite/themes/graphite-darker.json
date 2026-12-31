@@ -1,5 +1,5 @@
 {
-  "name": "Graphite Darker",
+  "name": "Graphite Darker (Glint)",
   "type": "dark",
   "colors": {
     "foreground": "#d2d6dc",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#e58888",
     "gitDecoration.untrackedResourceForeground": "#a8c6d4",
     "gitDecoration.ignoredResourceForeground": "#7e8590",
-    "gitDecoration.conflictingResourceForeground": "#cec59d",
+    "gitDecoration.conflictingResourceForeground": "#baabcb",
     "editorError.foreground": "#e58888",
     "editorWarning.foreground": "#cec59d",
     "editorInfo.foreground": "#8db4d0",

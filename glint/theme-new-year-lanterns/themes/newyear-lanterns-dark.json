@@ -1,5 +1,5 @@
 {
-  "name": "岁夜灯火 · New Year Lanterns",
+  "name": "New Year Lanterns",
   "type": "dark",
   "colors": {
     "foreground": "#e6e4ee",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ff998a",
     "gitDecoration.untrackedResourceForeground": "#97e9de",
     "gitDecoration.ignoredResourceForeground": "#b9bdd7",
-    "gitDecoration.conflictingResourceForeground": "#ffca79",
+    "gitDecoration.conflictingResourceForeground": "#e6acf3",
     "editorError.foreground": "#ff998a",
     "editorWarning.foreground": "#ffca79",
     "editorInfo.foreground": "#9bbfff",

@@ -30,8 +30,8 @@
     "editorLineNumber.activeForeground": "#ebdbb2",
     "editor.lineHighlightBackground": "#ebdbb20b",
     "editorCursor.foreground": "#fabd2f",
-    "editor.selectionBackground": "#fabd2f45",
-    "editor.inactiveSelectionBackground": "#61502a99",
+    "editor.selectionBackground": "#504945",
+    "editor.inactiveSelectionBackground": "#50494599",
     "editor.wordHighlightBackground": "#fabd2f24",
     "editor.findMatchHighlightBackground": "#d7992138",
     "editor.findMatchBackground": "#d7992161",
@@ -44,10 +44,10 @@
     "scrollbarSlider.hoverBackground": "#ebdbb257",
     "gitDecoration.addedResourceForeground": "#98971a",
     "gitDecoration.modifiedResourceForeground": "#d79921",
-    "gitDecoration.deletedResourceForeground": "#cd261f",
+    "gitDecoration.deletedResourceForeground": "#d13730",
     "gitDecoration.untrackedResourceForeground": "#98971a",
     "gitDecoration.ignoredResourceForeground": "#a89984",
-    "gitDecoration.conflictingResourceForeground": "#d79921",
+    "gitDecoration.conflictingResourceForeground": "#b16286",
     "editorError.foreground": "#d13731",
     "editorWarning.foreground": "#d79921",
     "editorInfo.foreground": "#458588",
@@ -75,8 +75,8 @@
     "terminal.ansiBrightWhite": "#ebdbb2",
     "diffEditor.insertedLineBackground": "#98971a21",
     "diffEditor.insertedTextBackground": "#98971a42",
-    "diffEditor.removedLineBackground": "#cd261f21",
-    "diffEditor.removedTextBackground": "#cd261f42"
+    "diffEditor.removedLineBackground": "#d1373021",
+    "diffEditor.removedTextBackground": "#d1373042"
   },
   "tokenColors": [
     {

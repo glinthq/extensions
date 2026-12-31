@@ -1,5 +1,5 @@
 {
-  "name": "Tokyo Night Light",
+  "name": "Tokyo Night Light (Glint)",
   "type": "light",
   "colors": {
     "foreground": "#363c4d",
@@ -30,8 +30,8 @@
     "editorLineNumber.activeForeground": "#343b59",
     "editor.lineHighlightBackground": "#343b590b",
     "editorCursor.foreground": "#426cb3",
-    "editor.selectionBackground": "#426cb345",
-    "editor.inactiveSelectionBackground": "#bac6dd99",
+    "editor.selectionBackground": "#cbced7",
+    "editor.inactiveSelectionBackground": "#bfc3cf99",
     "editor.wordHighlightBackground": "#426cb324",
     "editor.findMatchHighlightBackground": "#8f5e1538",
     "editor.findMatchBackground": "#8f5e1561",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#8c4351",
     "gitDecoration.untrackedResourceForeground": "#33635c",
     "gitDecoration.ignoredResourceForeground": "#656773",
-    "gitDecoration.conflictingResourceForeground": "#8f5e15",
+    "gitDecoration.conflictingResourceForeground": "#7b43ba",
     "editorError.foreground": "#8c4351",
     "editorWarning.foreground": "#8f5e15",
     "editorInfo.foreground": "#2959aa",
@@ -73,9 +73,9 @@
     "terminal.ansiBrightCyan": "#006c86",
     "terminal.ansiWhite": "#707280",
     "terminal.ansiBrightWhite": "#707280",
-    "diffEditor.insertedLineBackground": "#33635c21",
+    "diffEditor.insertedLineBackground": "#33635c39",
     "diffEditor.insertedTextBackground": "#33635c42",
-    "diffEditor.removedLineBackground": "#8c435121",
+    "diffEditor.removedLineBackground": "#8c435139",
     "diffEditor.removedTextBackground": "#8c435142"
   },
   "tokenColors": [

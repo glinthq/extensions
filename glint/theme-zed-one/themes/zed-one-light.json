@@ -1,5 +1,5 @@
 {
-  "name": "ZED One Light",
+  "name": "Zed One Light",
   "type": "light",
   "colors": {
     "foreground": "#383a42",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ac3c44",
     "gitDecoration.untrackedResourceForeground": "#236f76",
     "gitDecoration.ignoredResourceForeground": "#707580",
-    "gitDecoration.conflictingResourceForeground": "#875818",
+    "gitDecoration.conflictingResourceForeground": "#97479e",
     "editorError.foreground": "#ac3c44",
     "editorWarning.foreground": "#875818",
     "editorInfo.foreground": "#3d5fc3",

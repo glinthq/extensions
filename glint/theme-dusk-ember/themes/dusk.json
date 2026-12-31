@@ -1,5 +1,5 @@
 {
-  "name": "Dusk",
+  "name": "Dusk (Glint)",
   "type": "dark",
   "colors": {
     "foreground": "#e8e0ff",
@@ -30,8 +30,8 @@
     "editorLineNumber.activeForeground": "#e8e0ff",
     "editor.lineHighlightBackground": "#e8e0ff0b",
     "editorCursor.foreground": "#c38bff",
-    "editor.selectionBackground": "#c38bff45",
-    "editor.inactiveSelectionBackground": "#48346899",
+    "editor.selectionBackground": "#3a1f6e",
+    "editor.inactiveSelectionBackground": "#3a1f6e99",
     "editor.wordHighlightBackground": "#c38bff24",
     "editor.findMatchHighlightBackground": "#ffd47938",
     "editor.findMatchBackground": "#ffd47961",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ff6b8b",
     "gitDecoration.untrackedResourceForeground": "#7ee0a8",
     "gitDecoration.ignoredResourceForeground": "#b9aee0",
-    "gitDecoration.conflictingResourceForeground": "#ffd479",
+    "gitDecoration.conflictingResourceForeground": "#d29bff",
     "editorError.foreground": "#ff6b8b",
     "editorWarning.foreground": "#ffd479",
     "editorInfo.foreground": "#8fb8ff",

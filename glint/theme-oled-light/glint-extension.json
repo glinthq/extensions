@@ -3,15 +3,13 @@
   "name": "OLED Light",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "OLED Light colors for the editor, interface and terminal.",
+  "description": "Near-black text on pure white with purple, green and blue code. A light pair to Stably AI's OLED Dark. The package does not name its author.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
-    "light",
-    "terminal"
+    "light"
   ],
   "contributes": {
     "themes": [

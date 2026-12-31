@@ -1,5 +1,5 @@
 {
-  "name": "GitHub Dark",
+  "name": "GitHub Dark (unofficial)",
   "type": "dark",
   "colors": {
     "foreground": "#e6e6e6",
@@ -30,8 +30,8 @@
     "editorLineNumber.activeForeground": "#e6e6e6",
     "editor.lineHighlightBackground": "#e6e6e60b",
     "editorCursor.foreground": "#1f6feb",
-    "editor.selectionBackground": "#1f6feb45",
-    "editor.inactiveSelectionBackground": "#1e345599",
+    "editor.selectionBackground": "#404040",
+    "editor.inactiveSelectionBackground": "#40404099",
     "editor.wordHighlightBackground": "#1f6feb24",
     "editor.findMatchHighlightBackground": "#d2992238",
     "editor.findMatchBackground": "#d2992261",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ff7b72",
     "gitDecoration.untrackedResourceForeground": "#3fb950",
     "gitDecoration.ignoredResourceForeground": "#6e7681",
-    "gitDecoration.conflictingResourceForeground": "#d29922",
+    "gitDecoration.conflictingResourceForeground": "#bc8cff",
     "editorError.foreground": "#ff7b72",
     "editorWarning.foreground": "#d29922",
     "editorInfo.foreground": "#58a6ff",

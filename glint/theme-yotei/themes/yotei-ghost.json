@@ -1,5 +1,5 @@
 {
-  "name": "Yotei Ghost",
+  "name": "Yotei Ghost (Glint)",
   "type": "dark",
   "colors": {
     "foreground": "#f4f0e8",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#d4505f",
     "gitDecoration.untrackedResourceForeground": "#98a653",
     "gitDecoration.ignoredResourceForeground": "#8d919a",
-    "gitDecoration.conflictingResourceForeground": "#dc991c",
+    "gitDecoration.conflictingResourceForeground": "#9a80cb",
     "editorError.foreground": "#d4505f",
     "editorWarning.foreground": "#dc991c",
     "editorInfo.foreground": "#518dad",

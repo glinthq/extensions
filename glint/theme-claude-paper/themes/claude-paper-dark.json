@@ -1,5 +1,5 @@
 {
-  "name": "Claude Paper · 松烟",
+  "name": "Claude Paper Dark",
   "type": "dark",
   "colors": {
     "foreground": "#e4e1d9",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ea8c8d",
     "gitDecoration.untrackedResourceForeground": "#a0c98b",
     "gitDecoration.ignoredResourceForeground": "#8a8780",
-    "gitDecoration.conflictingResourceForeground": "#deb870",
+    "gitDecoration.conflictingResourceForeground": "#c6aadc",
     "editorError.foreground": "#ea8c8d",
     "editorWarning.foreground": "#deb870",
     "editorInfo.foreground": "#8db5e0",

@@ -30,8 +30,8 @@
     "editorLineNumber.activeForeground": "#5c6166",
     "editor.lineHighlightBackground": "#5c61660b",
     "editorCursor.foreground": "#ce8014",
-    "editor.selectionBackground": "#f2971845",
-    "editor.inactiveSelectionBackground": "#f9e1be99",
+    "editor.selectionBackground": "#d7e4f6",
+    "editor.inactiveSelectionBackground": "#d7e4f699",
     "editor.wordHighlightBackground": "#cb7f1424",
     "editor.findMatchHighlightBackground": "#be850038",
     "editor.findMatchBackground": "#be850061",
@@ -47,10 +47,10 @@
     "gitDecoration.deletedResourceForeground": "#e46b6b",
     "gitDecoration.untrackedResourceForeground": "#759c00",
     "gitDecoration.ignoredResourceForeground": "#657387",
-    "gitDecoration.conflictingResourceForeground": "#be8500",
+    "gitDecoration.conflictingResourceForeground": "#a37acc",
     "editorError.foreground": "#e46b6b",
     "editorWarning.foreground": "#be8500",
-    "editorInfo.foreground": "#209ad8",
+    "editorInfo.foreground": "#2098d6",
     "editorHint.foreground": "#41a282",
     "testing.iconPassed": "#759c00",
     "terminal.background": "#fcfcfc",
@@ -74,9 +74,9 @@
     "terminal.ansiWhite": "#adaeb1",
     "terminal.ansiBrightWhite": "#c5c5c8",
     "diffEditor.insertedLineBackground": "#759c0021",
-    "diffEditor.insertedTextBackground": "#759c0042",
+    "diffEditor.insertedTextBackground": "#759c002f",
     "diffEditor.removedLineBackground": "#e46b6b21",
-    "diffEditor.removedTextBackground": "#e46b6b42"
+    "diffEditor.removedTextBackground": "#e46b6b2d"
   },
   "tokenColors": [
     {

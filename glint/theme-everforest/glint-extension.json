@@ -3,16 +3,14 @@
   "name": "Everforest",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "6 dark and light variants of Everforest for the editor, interface and terminal.",
+  "description": "Soft greens and beige on dark slate or on cream, in three contrasts. A port of Everforest by sainnhe.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
     "dark",
-    "light",
-    "terminal"
+    "light"
   ],
   "contributes": {
     "themes": [

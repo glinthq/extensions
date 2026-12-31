@@ -3,16 +3,14 @@
   "name": "Jinja Colors",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "6 dark and light variants of Jinja Colors for the editor, interface and terminal.",
+  "description": "Six classic palettes, four dark and two light, with vivid code colors. By Álvaro Vega.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
     "dark",
-    "light",
-    "terminal"
+    "light"
   ],
   "contributes": {
     "themes": [

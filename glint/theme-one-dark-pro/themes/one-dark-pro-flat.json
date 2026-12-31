@@ -1,5 +1,5 @@
 {
-  "name": "One Dark Pro Flat",
+  "name": "One Dark Pro Flat (Glint)",
   "type": "dark",
   "colors": {
     "foreground": "#969aa4",
@@ -18,10 +18,10 @@
     "activityBarBadge.background": "#70757f",
     "button.background": "#404754",
     "button.foreground": "#b4b5b8",
-    "list.activeSelectionBackground": "#2c313a",
-    "list.inactiveSelectionBackground": "#2c313ac4",
+    "list.activeSelectionBackground": "#2e333c",
+    "list.inactiveSelectionBackground": "#2e333cc4",
     "list.hoverBackground": "#abb2bf11",
-    "list.focusBackground": "#2c313a",
+    "list.focusBackground": "#2e333c",
     "list.highlightForeground": "#7e838c",
     "editor.background": "#282c34",
     "editor.foreground": "#abb2bf",
@@ -30,8 +30,8 @@
     "editorLineNumber.activeForeground": "#abb2bf",
     "editor.lineHighlightBackground": "#abb2bf0b",
     "editorCursor.foreground": "#70757f",
-    "editor.selectionBackground": "#40475445",
-    "editor.inactiveSelectionBackground": "#2e333d99",
+    "editor.selectionBackground": "#41454e",
+    "editor.inactiveSelectionBackground": "#41454e99",
     "editor.wordHighlightBackground": "#70757f24",
     "editor.findMatchHighlightBackground": "#d18f5238",
     "editor.findMatchBackground": "#d18f5261",
@@ -46,8 +46,8 @@
     "gitDecoration.modifiedResourceForeground": "#d18f52",
     "gitDecoration.deletedResourceForeground": "#e05561",
     "gitDecoration.untrackedResourceForeground": "#8cc265",
-    "gitDecoration.ignoredResourceForeground": "#abb2bf",
-    "gitDecoration.conflictingResourceForeground": "#d18f52",
+    "gitDecoration.ignoredResourceForeground": "#6a6f7a",
+    "gitDecoration.conflictingResourceForeground": "#c162de",
     "editorError.foreground": "#e05561",
     "editorWarning.foreground": "#d18f52",
     "editorInfo.foreground": "#4aa5f0",
@@ -58,7 +58,7 @@
     "terminalCursor.foreground": "#f0f0f0",
     "terminal.selectionBackground": "#41454e",
     "terminal.ansiBlack": "#3f4451",
-    "terminal.ansiBrightBlack": "#4f5666",
+    "terminal.ansiBrightBlack": "#535969",
     "terminal.ansiRed": "#e05561",
     "terminal.ansiBrightRed": "#ff616e",
     "terminal.ansiGreen": "#8cc265",
@@ -74,9 +74,9 @@
     "terminal.ansiWhite": "#d7dae0",
     "terminal.ansiBrightWhite": "#e6e6e6",
     "diffEditor.insertedLineBackground": "#8cc26521",
-    "diffEditor.insertedTextBackground": "#8cc26542",
+    "diffEditor.insertedTextBackground": "#8cc26524",
     "diffEditor.removedLineBackground": "#e0556121",
-    "diffEditor.removedTextBackground": "#e0556142"
+    "diffEditor.removedTextBackground": "#e0556137"
   },
   "tokenColors": [
     {

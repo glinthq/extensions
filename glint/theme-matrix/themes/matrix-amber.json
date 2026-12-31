@@ -1,5 +1,5 @@
 {
-  "name": "黑客帝国 · 琥珀终端",
+  "name": "Matrix Amber Terminal",
   "type": "dark",
   "colors": {
     "foreground": "#f5e8d0",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ff6b5a",
     "gitDecoration.untrackedResourceForeground": "#c8e8a0",
     "gitDecoration.ignoredResourceForeground": "#a89468",
-    "gitDecoration.conflictingResourceForeground": "#ffb84d",
+    "gitDecoration.conflictingResourceForeground": "#d0b080",
     "editorError.foreground": "#ff6b5a",
     "editorWarning.foreground": "#ffb84d",
     "editorInfo.foreground": "#88c8f0",

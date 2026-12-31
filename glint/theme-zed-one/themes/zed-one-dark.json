@@ -1,5 +1,5 @@
 {
-  "name": "ZED One Dark",
+  "name": "Zed One Dark",
   "type": "dark",
   "colors": {
     "foreground": "#c2c9d4",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#e48b90",
     "gitDecoration.untrackedResourceForeground": "#79c4c8",
     "gitDecoration.ignoredResourceForeground": "#8a93a3",
-    "gitDecoration.conflictingResourceForeground": "#dfc184",
+    "gitDecoration.conflictingResourceForeground": "#c58ada",
     "editorError.foreground": "#e48b90",
     "editorWarning.foreground": "#dfc184",
     "editorInfo.foreground": "#74ade8",

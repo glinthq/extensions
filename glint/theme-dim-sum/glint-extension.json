@@ -3,16 +3,14 @@
   "name": "Dim Sum",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "7 dark and light variants of Dim Sum for the editor, interface and terminal.",
+  "description": "Muted colors on near-black or warm paper, plus two gray variants. By Dawid Sokół.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
     "dark",
-    "light",
-    "terminal"
+    "light"
   ],
   "contributes": {
     "themes": [

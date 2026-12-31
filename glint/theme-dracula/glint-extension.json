@@ -3,20 +3,18 @@
   "name": "Dracula",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "Dracula colors for the editor, interface and terminal.",
+  "description": "Dark blue-gray with bright pink, purple, green and yellow. A port of Dracula.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
-    "dark",
-    "terminal"
+    "dark"
   ],
   "contributes": {
     "themes": [
       {
-        "label": "Dracula",
+        "label": "Dracula (Glint)",
         "uiTheme": "vs-dark",
         "path": "themes/dracula.json"
       }

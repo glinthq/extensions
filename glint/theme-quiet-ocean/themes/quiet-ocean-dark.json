@@ -1,5 +1,5 @@
 {
-  "name": "T3 Ocean Dark",
+  "name": "Quiet Ocean Dark",
   "type": "dark",
   "colors": {
     "foreground": "#fffaff",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ee6b79",
     "gitDecoration.untrackedResourceForeground": "#95c879",
     "gitDecoration.ignoredResourceForeground": "#969ca6",
-    "gitDecoration.conflictingResourceForeground": "#edc472",
+    "gitDecoration.conflictingResourceForeground": "#c19ae5",
     "editorError.foreground": "#ee6b79",
     "editorWarning.foreground": "#edc472",
     "editorInfo.foreground": "#70b9ee",

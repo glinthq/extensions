@@ -1,5 +1,5 @@
 {
-  "name": "Vesper",
+  "name": "Vesper (Glint)",
   "type": "dark",
   "colors": {
     "foreground": "#ffffff",
@@ -30,8 +30,8 @@
     "editorLineNumber.activeForeground": "#ffffff",
     "editor.lineHighlightBackground": "#ffffff0b",
     "editorCursor.foreground": "#ffc799",
-    "editor.selectionBackground": "#ffc79945",
-    "editor.inactiveSelectionBackground": "#51423599",
+    "editor.selectionBackground": "#3a3a3a",
+    "editor.inactiveSelectionBackground": "#3a3a3a99",
     "editor.wordHighlightBackground": "#ffc79924",
     "editor.findMatchHighlightBackground": "#ffc79938",
     "editor.findMatchBackground": "#ffc79961",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ff8080",
     "gitDecoration.untrackedResourceForeground": "#99ffe4",
     "gitDecoration.ignoredResourceForeground": "#707070",
-    "gitDecoration.conflictingResourceForeground": "#ffc799",
+    "gitDecoration.conflictingResourceForeground": "#e29eca",
     "editorError.foreground": "#ff8080",
     "editorWarning.foreground": "#ffc799",
     "editorInfo.foreground": "#aca1cf",

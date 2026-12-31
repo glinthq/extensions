@@ -1,5 +1,5 @@
 {
-  "name": "Arctic Night",
+  "name": "Arctic Night (Glint)",
   "type": "dark",
   "colors": {
     "foreground": "#f0f6fc",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#bf7e78",
     "gitDecoration.untrackedResourceForeground": "#7fa684",
     "gitDecoration.ignoredResourceForeground": "#7d8590",
-    "gitDecoration.conflictingResourceForeground": "#bfa673",
+    "gitDecoration.conflictingResourceForeground": "#bc8cff",
     "editorError.foreground": "#bf7e78",
     "editorWarning.foreground": "#bfa673",
     "editorInfo.foreground": "#7fa1c4",
@@ -73,9 +73,9 @@
     "terminal.ansiBrightCyan": "#80b0b5",
     "terminal.ansiWhite": "#b1bac4",
     "terminal.ansiBrightWhite": "#f0f6fc",
-    "diffEditor.insertedLineBackground": "#7fa68421",
+    "diffEditor.insertedLineBackground": "#7fa68431",
     "diffEditor.insertedTextBackground": "#7fa68442",
-    "diffEditor.removedLineBackground": "#bf7e7821",
+    "diffEditor.removedLineBackground": "#bf7e7831",
     "diffEditor.removedTextBackground": "#bf7e7842"
   },
   "tokenColors": [

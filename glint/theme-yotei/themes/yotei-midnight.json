@@ -1,5 +1,5 @@
 {
-  "name": "Yotei Midnight",
+  "name": "Yotei Midnight (Glint)",
   "type": "dark",
   "colors": {
     "foreground": "#fef7ff",
@@ -42,17 +42,17 @@
     "editorInlayHint.foreground": "#b2a7b8",
     "scrollbarSlider.background": "#fef7ff30",
     "scrollbarSlider.hoverBackground": "#fef7ff57",
-    "gitDecoration.addedResourceForeground": "#fd4200",
-    "gitDecoration.modifiedResourceForeground": "#77cdff",
-    "gitDecoration.deletedResourceForeground": "#ea51b2",
-    "gitDecoration.untrackedResourceForeground": "#fd4200",
-    "gitDecoration.ignoredResourceForeground": "#3ffce8",
-    "gitDecoration.conflictingResourceForeground": "#77cdff",
-    "editorError.foreground": "#ea51b2",
-    "editorWarning.foreground": "#77cdff",
+    "gitDecoration.addedResourceForeground": "#c3e88d",
+    "gitDecoration.modifiedResourceForeground": "#ffc147",
+    "gitDecoration.deletedResourceForeground": "#ff5370",
+    "gitDecoration.untrackedResourceForeground": "#c3e88d",
+    "gitDecoration.ignoredResourceForeground": "#868088",
+    "gitDecoration.conflictingResourceForeground": "#de71ff",
+    "editorError.foreground": "#ff5370",
+    "editorWarning.foreground": "#ffc147",
     "editorInfo.foreground": "#62d6e8",
     "editorHint.foreground": "#18baa3",
-    "testing.iconPassed": "#fd4200",
+    "testing.iconPassed": "#c3e88d",
     "terminal.background": "#120d15",
     "terminal.foreground": "#f2f2f2",
     "terminalCursor.foreground": "#e9e9f4",
@@ -73,10 +73,10 @@
     "terminal.ansiBrightCyan": "#a1efe4",
     "terminal.ansiWhite": "#e9e9f4",
     "terminal.ansiBrightWhite": "#f7f7fb",
-    "diffEditor.insertedLineBackground": "#fd420021",
-    "diffEditor.insertedTextBackground": "#fd420042",
-    "diffEditor.removedLineBackground": "#ea51b221",
-    "diffEditor.removedTextBackground": "#ea51b242"
+    "diffEditor.insertedLineBackground": "#c3e88d21",
+    "diffEditor.insertedTextBackground": "#c3e88d42",
+    "diffEditor.removedLineBackground": "#ff537021",
+    "diffEditor.removedTextBackground": "#ff537042"
   },
   "tokenColors": [
     {

@@ -1,5 +1,5 @@
 {
-  "name": "Kanagawa Wave",
+  "name": "Kanagawa Wave (Glint)",
   "type": "dark",
   "colors": {
     "foreground": "#dcd7ba",
@@ -30,9 +30,9 @@
     "editorLineNumber.activeForeground": "#dcd7ba",
     "editor.lineHighlightBackground": "#dcd7ba0b",
     "editorCursor.foreground": "#7e9cd8",
-    "editor.selectionBackground": "#7e9cd845",
-    "editor.inactiveSelectionBackground": "#39415899",
-    "editor.wordHighlightBackground": "#7e9cd824",
+    "editor.selectionBackground": "#223249",
+    "editor.inactiveSelectionBackground": "#22324999",
+    "editor.wordHighlightBackground": "#7e9cd819",
     "editor.findMatchHighlightBackground": "#dca56138",
     "editor.findMatchBackground": "#dca56161",
     "editorBracketMatch.background": "#7e9cd838",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#c34043",
     "gitDecoration.untrackedResourceForeground": "#76946a",
     "gitDecoration.ignoredResourceForeground": "#c8c093",
-    "gitDecoration.conflictingResourceForeground": "#dca561",
+    "gitDecoration.conflictingResourceForeground": "#957fb8",
     "editorError.foreground": "#c34043",
     "editorWarning.foreground": "#dca561",
     "editorInfo.foreground": "#7e9cd8",

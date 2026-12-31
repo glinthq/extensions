@@ -1,5 +1,5 @@
 {
-  "name": "Claude Dark (Midnight OLED)",
+  "name": "Claude Dark Midnight OLED (unofficial)",
   "type": "dark",
   "colors": {
     "foreground": "#e8e4dc",
@@ -32,7 +32,7 @@
     "editorCursor.foreground": "#d97757",
     "editor.selectionBackground": "#d9775726",
     "editor.inactiveSelectionBackground": "#2b1c1699",
-    "editor.wordHighlightBackground": "#d9775724",
+    "editor.wordHighlightBackground": "#d9775719",
     "editor.findMatchHighlightBackground": "#d6b57538",
     "editor.findMatchBackground": "#d6b57561",
     "editorBracketMatch.background": "#d9775738",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#e6a08b",
     "gitDecoration.untrackedResourceForeground": "#a4bf88",
     "gitDecoration.ignoredResourceForeground": "#66645e",
-    "gitDecoration.conflictingResourceForeground": "#d6b575",
+    "gitDecoration.conflictingResourceForeground": "#c5acd4",
     "editorError.foreground": "#e6a08b",
     "editorWarning.foreground": "#d6b575",
     "editorInfo.foreground": "#9fbbd1",

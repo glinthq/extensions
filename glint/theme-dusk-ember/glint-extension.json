@@ -3,26 +3,24 @@
   "name": "Dusk and Ember",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "Dusk and Ember.",
+  "description": "Pink and lilac on deep violet, and rust and brown on warm cream. By Stably AI.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
     "dark",
-    "light",
-    "terminal"
+    "light"
   ],
   "contributes": {
     "themes": [
       {
-        "label": "Dusk",
+        "label": "Dusk (Glint)",
         "uiTheme": "vs-dark",
         "path": "themes/dusk.json"
       },
       {
-        "label": "Ember",
+        "label": "Ember (Glint)",
         "uiTheme": "vs",
         "path": "themes/ember.json"
       }

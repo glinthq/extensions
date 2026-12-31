@@ -1,5 +1,5 @@
 {
-  "name": "GitHub Dark Dimmed",
+  "name": "GitHub Dark Dimmed (unofficial)",
   "type": "dark",
   "colors": {
     "foreground": "#adbac7",
@@ -22,7 +22,7 @@
     "list.inactiveSelectionBackground": "#292e36c4",
     "list.hoverBackground": "#adbac711",
     "list.focusBackground": "#292e36",
-    "list.highlightForeground": "#428647",
+    "list.highlightForeground": "#539bf5",
     "editor.background": "#22272e",
     "editor.foreground": "#adbac7",
     "editorGutter.background": "#22272e",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#f47067",
     "gitDecoration.untrackedResourceForeground": "#57ab5a",
     "gitDecoration.ignoredResourceForeground": "#848f9b",
-    "gitDecoration.conflictingResourceForeground": "#c69026",
+    "gitDecoration.conflictingResourceForeground": "#b083f0",
     "editorError.foreground": "#f47067",
     "editorWarning.foreground": "#c69026",
     "editorInfo.foreground": "#539bf5",
@@ -74,9 +74,9 @@
     "terminal.ansiWhite": "#909dab",
     "terminal.ansiBrightWhite": "#cdd9e5",
     "diffEditor.insertedLineBackground": "#57ab5a21",
-    "diffEditor.insertedTextBackground": "#57ab5a42",
+    "diffEditor.insertedTextBackground": "#57ab5a35",
     "diffEditor.removedLineBackground": "#f4706721",
-    "diffEditor.removedTextBackground": "#f4706742"
+    "diffEditor.removedTextBackground": "#f470673a"
   },
   "tokenColors": [
     {

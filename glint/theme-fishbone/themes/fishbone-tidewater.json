@@ -1,5 +1,5 @@
 {
-  "name": "fishbone Tidewater",
+  "name": "Fishbone Tidewater",
   "type": "light",
   "colors": {
     "foreground": "#303e3d",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#872f32",
     "gitDecoration.untrackedResourceForeground": "#185920",
     "gitDecoration.ignoredResourceForeground": "#48605e",
-    "gitDecoration.conflictingResourceForeground": "#704b03",
+    "gitDecoration.conflictingResourceForeground": "#814275",
     "editorError.foreground": "#872f32",
     "editorWarning.foreground": "#704b03",
     "editorInfo.foreground": "#1e5b94",
@@ -73,10 +73,10 @@
     "terminal.ansiBrightCyan": "#014e55",
     "terminal.ansiWhite": "#aec0be",
     "terminal.ansiBrightWhite": "#e4eeed",
-    "diffEditor.insertedLineBackground": "#1859200e",
-    "diffEditor.insertedTextBackground": "#18592042",
-    "diffEditor.removedLineBackground": "#872f320e",
-    "diffEditor.removedTextBackground": "#872f3242"
+    "diffEditor.insertedLineBackground": "#1859202b",
+    "diffEditor.insertedTextBackground": "#18592036",
+    "diffEditor.removedLineBackground": "#872f322b",
+    "diffEditor.removedTextBackground": "#872f3231"
   },
   "tokenColors": [
     {

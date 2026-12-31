@@ -1,5 +1,5 @@
 {
-  "name": "Obsidian Prism · 碧湖 (Lagoon)",
+  "name": "Obsidian Prism · Lagoon",
   "type": "light",
   "colors": {
     "foreground": "#3b4258",
@@ -13,7 +13,7 @@
     "activityBar.background": "#eff1f7",
     "editorWidget.background": "#ffffff",
     "editorWidget.border": "#dcdfe8",
-    "input.border": "#dcdfe8",
+    "input.border": "#d0d3dc",
     "focusBorder": "#156f81",
     "activityBarBadge.background": "#156f81",
     "button.background": "#156f81",
@@ -47,9 +47,9 @@
     "gitDecoration.deletedResourceForeground": "#dc2626",
     "gitDecoration.untrackedResourceForeground": "#0d9488",
     "gitDecoration.ignoredResourceForeground": "#656d85",
-    "gitDecoration.conflictingResourceForeground": "#3b78e7",
+    "gitDecoration.conflictingResourceForeground": "#1e3db8",
     "editorError.foreground": "#dc2626",
-    "editorWarning.foreground": "#3b78e7",
+    "editorWarning.foreground": "#90601b",
     "editorInfo.foreground": "#156f81",
     "editorHint.foreground": "#1c5f86",
     "testing.iconPassed": "#059669",

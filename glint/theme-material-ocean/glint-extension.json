@@ -3,15 +3,13 @@
   "name": "Material Ocean",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "Material Ocean colors for the editor, interface and terminal.",
+  "description": "Near-black navy with lavender-gray text, teal and pastel accents. A port of Material Theme Ocean by Mattia Astorino.",
   "license": "Apache-2.0",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
-    "dark",
-    "terminal"
+    "dark"
   ],
   "contributes": {
     "themes": [

@@ -3,16 +3,14 @@
   "name": "Neo Brutalism",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "11 dark and light variants of Neo Brutalism for the editor, interface and terminal.",
+  "description": "White with cream or yellow panels, or dark gray, each with one bright accent. By feifeifeimoon.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
     "dark",
-    "light",
-    "terminal"
+    "light"
   ],
   "contributes": {
     "themes": [

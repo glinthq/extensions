@@ -1,17 +1,15 @@
 {
   "id": "theme-cursor-dark",
-  "name": "Cursor Dark",
+  "name": "Cursor Dark (unofficial)",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "Cursor Dark colors for the editor, interface and terminal.",
+  "description": "Near-black gray with teal keywords, orange types and pink strings. By Shea Patrick Sexton. Unofficial, not made by Cursor.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
-    "dark",
-    "terminal"
+    "dark"
   ],
   "contributes": {
     "themes": [

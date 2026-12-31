@@ -1,5 +1,5 @@
 {
-  "name": "Obsidian Prism · 棱镜流光 (Prism-Spectrum)",
+  "name": "Obsidian Prism · Spectrum",
   "type": "dark",
   "colors": {
     "foreground": "#c4c4ce",
@@ -13,7 +13,7 @@
     "activityBar.background": "#09090b",
     "editorWidget.background": "#16171d",
     "editorWidget.border": "#18191d",
-    "input.border": "#1c1c21",
+    "input.border": "#313135",
     "focusBorder": "#7ec1e2",
     "activityBarBadge.background": "#7ec1e2",
     "button.background": "#7ec1e2",
@@ -47,9 +47,9 @@
     "gitDecoration.deletedResourceForeground": "#e5534b",
     "gitDecoration.untrackedResourceForeground": "#7cc9a0",
     "gitDecoration.ignoredResourceForeground": "#626270",
-    "gitDecoration.conflictingResourceForeground": "#669df6",
+    "gitDecoration.conflictingResourceForeground": "#a8abec",
     "editorError.foreground": "#e5534b",
-    "editorWarning.foreground": "#669df6",
+    "editorWarning.foreground": "#f2b84b",
     "editorInfo.foreground": "#7ec1e2",
     "editorHint.foreground": "#9fd0f0",
     "testing.iconPassed": "#50a37b",

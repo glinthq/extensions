@@ -3,15 +3,13 @@
   "name": "Quiet Pastel",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "Quiet Pastel Moonlit and Quiet Pastel Hush.",
+  "description": "Pale pastels on a near-black blue, in a brighter and a dimmer variant. By hadi.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
-    "dark",
-    "terminal"
+    "dark"
   ],
   "contributes": {
     "themes": [

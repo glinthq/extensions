@@ -3,25 +3,23 @@
   "name": "Graphite",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "Graphite and Graphite Darker.",
+  "description": "Soft gray on dark graphite with muted pastels, plus a darker variant. By Peter Urban.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
-    "dark",
-    "terminal"
+    "dark"
   ],
   "contributes": {
     "themes": [
       {
-        "label": "Graphite",
+        "label": "Graphite (Glint)",
         "uiTheme": "vs-dark",
         "path": "themes/graphite.json"
       },
       {
-        "label": "Graphite Darker",
+        "label": "Graphite Darker (Glint)",
         "uiTheme": "vs-dark",
         "path": "themes/graphite-darker.json"
       }

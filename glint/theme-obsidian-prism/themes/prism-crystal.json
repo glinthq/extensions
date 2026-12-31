@@ -1,5 +1,5 @@
 {
-  "name": "Obsidian Prism · 白昼冷晶 (Daylight Crystal)",
+  "name": "Obsidian Prism · Daylight Crystal",
   "type": "light",
   "colors": {
     "foreground": "#334155",
@@ -47,9 +47,9 @@
     "gitDecoration.deletedResourceForeground": "#dc2626",
     "gitDecoration.untrackedResourceForeground": "#0d9488",
     "gitDecoration.ignoredResourceForeground": "#637389",
-    "gitDecoration.conflictingResourceForeground": "#2563eb",
+    "gitDecoration.conflictingResourceForeground": "#6a3fb8",
     "editorError.foreground": "#dc2626",
-    "editorWarning.foreground": "#2563eb",
+    "editorWarning.foreground": "#a05c10",
     "editorInfo.foreground": "#2563eb",
     "editorHint.foreground": "#1c5f86",
     "testing.iconPassed": "#059669",

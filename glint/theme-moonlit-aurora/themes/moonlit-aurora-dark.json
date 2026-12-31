@@ -1,5 +1,5 @@
 {
-  "name": "Moonlit Aurora Dark（夜光）",
+  "name": "Moonlit Aurora Dark",
   "type": "dark",
   "colors": {
     "foreground": "#d7ddf0",
@@ -13,7 +13,7 @@
     "activityBar.background": "#080b12",
     "editorWidget.background": "#161b2b",
     "editorWidget.border": "#21283e",
-    "input.border": "#111522",
+    "input.border": "#2a2e3a",
     "focusBorder": "#95a4ff",
     "activityBarBadge.background": "#95a4ff",
     "button.background": "#95a4ff",
@@ -47,9 +47,9 @@
     "gitDecoration.deletedResourceForeground": "#f0718a",
     "gitDecoration.untrackedResourceForeground": "#89f7d8",
     "gitDecoration.ignoredResourceForeground": "#646d8a",
-    "gitDecoration.conflictingResourceForeground": "#95a4ff",
+    "gitDecoration.conflictingResourceForeground": "#ce94ff",
     "editorError.foreground": "#f0718a",
-    "editorWarning.foreground": "#95a4ff",
+    "editorWarning.foreground": "#e6b873",
     "editorInfo.foreground": "#95a4ff",
     "editorHint.foreground": "#7dd3e8",
     "testing.iconPassed": "#64f0c8",

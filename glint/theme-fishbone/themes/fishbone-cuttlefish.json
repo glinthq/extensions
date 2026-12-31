@@ -1,5 +1,5 @@
 {
-  "name": "fishbone Cuttlefish",
+  "name": "Fishbone Cuttlefish",
   "type": "dark",
   "colors": {
     "foreground": "#d7cac4",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ffa09c",
     "gitDecoration.untrackedResourceForeground": "#88c98a",
     "gitDecoration.ignoredResourceForeground": "#ad998f",
-    "gitDecoration.conflictingResourceForeground": "#dca95e",
+    "gitDecoration.conflictingResourceForeground": "#d08bc1",
     "editorError.foreground": "#ffa09c",
     "editorWarning.foreground": "#dca95e",
     "editorInfo.foreground": "#69a6e3",
@@ -73,10 +73,10 @@
     "terminal.ansiBrightCyan": "#39ccdb",
     "terminal.ansiWhite": "#c9c1be",
     "terminal.ansiBrightWhite": "#f3ece9",
-    "diffEditor.insertedLineBackground": "#88c98a0e",
-    "diffEditor.insertedTextBackground": "#88c98a42",
-    "diffEditor.removedLineBackground": "#ffa09c0e",
-    "diffEditor.removedTextBackground": "#ffa09c42"
+    "diffEditor.insertedLineBackground": "#88c98a21",
+    "diffEditor.insertedTextBackground": "#88c98a28",
+    "diffEditor.removedLineBackground": "#ffa09c21",
+    "diffEditor.removedTextBackground": "#ffa09c27"
   },
   "tokenColors": [
     {

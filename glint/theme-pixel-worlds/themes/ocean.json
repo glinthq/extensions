@@ -1,5 +1,5 @@
 {
-  "name": "Ocean Dreams",
+  "name": "Ocean Dreams (Pixel Worlds)",
   "type": "dark",
   "colors": {
     "foreground": "#e2eaff",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ff899e",
     "gitDecoration.untrackedResourceForeground": "#74e6bd",
     "gitDecoration.ignoredResourceForeground": "#a5b5d5",
-    "gitDecoration.conflictingResourceForeground": "#ffd58f",
+    "gitDecoration.conflictingResourceForeground": "#b98cff",
     "editorError.foreground": "#ff899e",
     "editorWarning.foreground": "#ffd58f",
     "editorInfo.foreground": "#b0bee3",

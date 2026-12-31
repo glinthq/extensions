@@ -1,5 +1,5 @@
 {
-  "name": "Ayu Light",
+  "name": "Ayu Light (Glint)",
   "type": "light",
   "colors": {
     "foreground": "#5c6166",
@@ -30,8 +30,8 @@
     "editorLineNumber.activeForeground": "#5c6166",
     "editor.lineHighlightBackground": "#5c61660b",
     "editorCursor.foreground": "#ce8014",
-    "editor.selectionBackground": "#f2971845",
-    "editor.inactiveSelectionBackground": "#f9e1be99",
+    "editor.selectionBackground": "#d3e1f5",
+    "editor.inactiveSelectionBackground": "#d3e1f599",
     "editor.wordHighlightBackground": "#cb7f1424",
     "editor.findMatchHighlightBackground": "#bd840038",
     "editor.findMatchBackground": "#bd840061",
@@ -47,10 +47,10 @@
     "gitDecoration.deletedResourceForeground": "#e66768",
     "gitDecoration.untrackedResourceForeground": "#5ba038",
     "gitDecoration.ignoredResourceForeground": "#6b7482",
-    "gitDecoration.conflictingResourceForeground": "#bd8400",
+    "gitDecoration.conflictingResourceForeground": "#a176cb",
     "editorError.foreground": "#e66768",
     "editorWarning.foreground": "#bd8400",
-    "editorInfo.foreground": "#209bd9",
+    "editorInfo.foreground": "#2099d7",
     "editorHint.foreground": "#40a281",
     "testing.iconPassed": "#5ba038",
     "terminal.background": "#f8f9fa",
@@ -74,9 +74,9 @@
     "terminal.ansiWhite": "#c7c7c7",
     "terminal.ansiBrightWhite": "#d1d1d1",
     "diffEditor.insertedLineBackground": "#5ba03821",
-    "diffEditor.insertedTextBackground": "#5ba03842",
+    "diffEditor.insertedTextBackground": "#5ba03830",
     "diffEditor.removedLineBackground": "#e6676821",
-    "diffEditor.removedTextBackground": "#e6676842"
+    "diffEditor.removedTextBackground": "#e667682b"
   },
   "tokenColors": [
     {

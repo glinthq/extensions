@@ -1,5 +1,5 @@
 {
-  "name": "Ayu Mirage",
+  "name": "Ayu Mirage (Glint)",
   "type": "dark",
   "colors": {
     "foreground": "#cccac2",
@@ -30,8 +30,8 @@
     "editorLineNumber.activeForeground": "#cccac2",
     "editor.lineHighlightBackground": "#cccac20b",
     "editorCursor.foreground": "#ffcc66",
-    "editor.selectionBackground": "#ffcc6645",
-    "editor.inactiveSelectionBackground": "#5f554399",
+    "editor.selectionBackground": "#274364",
+    "editor.inactiveSelectionBackground": "#27436499",
     "editor.wordHighlightBackground": "#ffcc6624",
     "editor.findMatchHighlightBackground": "#fcca6038",
     "editor.findMatchBackground": "#fcca6061",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#f28273",
     "gitDecoration.untrackedResourceForeground": "#87d96c",
     "gitDecoration.ignoredResourceForeground": "#8891a0",
-    "gitDecoration.conflictingResourceForeground": "#fcca60",
+    "gitDecoration.conflictingResourceForeground": "#ddbbff",
     "editorError.foreground": "#f28273",
     "editorWarning.foreground": "#fcca60",
     "editorInfo.foreground": "#6acdff",
@@ -74,7 +74,7 @@
     "terminal.ansiWhite": "#c7c7c7",
     "terminal.ansiBrightWhite": "#ffffff",
     "diffEditor.insertedLineBackground": "#87d96c21",
-    "diffEditor.insertedTextBackground": "#87d96c42",
+    "diffEditor.insertedTextBackground": "#87d96c2f",
     "diffEditor.removedLineBackground": "#f2827321",
     "diffEditor.removedTextBackground": "#f2827342"
   },

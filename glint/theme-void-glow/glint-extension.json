@@ -3,15 +3,13 @@
   "name": "Void Glow",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "Void Glow, Void Glow (dark sidebar), Void Glow (slate sidebar) and Void Glow OLED (pure black).",
+  "description": "Pale text on near-black or pure black, with violet accents. By duck1eee.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
-    "dark",
-    "terminal"
+    "dark"
   ],
   "contributes": {
     "themes": [

@@ -1,83 +1,81 @@
 {
   "id": "theme-obsidian-prism",
-  "name": "Obsidian Prism",
+  "name": "Obsidian Prism (unofficial)",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "13 dark and light variants of Obsidian Prism for the editor, interface and terminal.",
+  "description": "Near-black or near-white with blue, violet, pink, orange or teal accents. By ChibaRie, after Obsidian Prism by RMvdesi.",
   "license": "GPL-3.0-only",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
     "dark",
-    "light",
-    "terminal"
+    "light"
   ],
   "contributes": {
     "themes": [
       {
-        "label": "Obsidian Prism · 深空黑曜 (Obsidian Dark)",
+        "label": "Obsidian Prism · Obsidian Dark",
         "uiTheme": "vs-dark",
         "path": "themes/prism-obsidian.json"
       },
       {
-        "label": "Obsidian Prism · 暖炭玄岩 (Warm Charcoal)",
+        "label": "Obsidian Prism · Warm Charcoal",
         "uiTheme": "vs-dark",
         "path": "themes/prism-warm.json"
       },
       {
-        "label": "Obsidian Prism · 钛晶深蓝 (Titanium Dark)",
+        "label": "Obsidian Prism · Titanium Dark",
         "uiTheme": "vs-dark",
         "path": "themes/prism-titanium.json"
       },
       {
-        "label": "Obsidian Prism · 白昼冷晶 (Daylight Crystal)",
+        "label": "Obsidian Prism · Daylight Crystal",
         "uiTheme": "vs",
         "path": "themes/prism-crystal.json"
       },
       {
-        "label": "Obsidian Prism · 暖白画册 (Warm Alabaster)",
+        "label": "Obsidian Prism · Warm Alabaster",
         "uiTheme": "vs",
         "path": "themes/prism-alabaster.json"
       },
       {
-        "label": "Obsidian Prism · 星云钛白 (Titanium Nebula)",
+        "label": "Obsidian Prism · Titanium Nebula",
         "uiTheme": "vs",
         "path": "themes/prism-nebula.json"
       },
       {
-        "label": "Obsidian Prism · 极光湾 (Aurora)",
+        "label": "Obsidian Prism · Aurora",
         "uiTheme": "vs-dark",
         "path": "themes/prism-aurora.json"
       },
       {
-        "label": "Obsidian Prism · 晚霞 (Afterglow)",
+        "label": "Obsidian Prism · Afterglow",
         "uiTheme": "vs-dark",
         "path": "themes/prism-ember.json"
       },
       {
-        "label": "Obsidian Prism · 月海 (Moonrise)",
+        "label": "Obsidian Prism · Moonrise",
         "uiTheme": "vs-dark",
         "path": "themes/prism-moon.json"
       },
       {
-        "label": "Obsidian Prism · 雾岚 (Haze)",
+        "label": "Obsidian Prism · Haze",
         "uiTheme": "vs",
         "path": "themes/prism-mist.json"
       },
       {
-        "label": "Obsidian Prism · 暖沙 (Dunes)",
+        "label": "Obsidian Prism · Dunes",
         "uiTheme": "vs",
         "path": "themes/prism-dune.json"
       },
       {
-        "label": "Obsidian Prism · 碧湖 (Lagoon)",
+        "label": "Obsidian Prism · Lagoon",
         "uiTheme": "vs",
         "path": "themes/prism-lagoon.json"
       },
       {
-        "label": "Obsidian Prism · 棱镜流光 (Prism-Spectrum)",
+        "label": "Obsidian Prism · Spectrum",
         "uiTheme": "vs-dark",
         "path": "themes/prism-spectrum.json"
       }

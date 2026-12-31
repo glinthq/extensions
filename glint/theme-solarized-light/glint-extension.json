@@ -3,20 +3,18 @@
   "name": "Solarized Light",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "Solarized Light colors for the editor, interface and terminal.",
+  "description": "Gray-blue text on warm cream with olive, teal and blue code. A port of Solarized by Ethan Schoonover.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
-    "light",
-    "terminal"
+    "light"
   ],
   "contributes": {
     "themes": [
       {
-        "label": "Solarized Light",
+        "label": "Solarized Light (Glint)",
         "uiTheme": "vs",
         "path": "themes/solarized-light.json"
       }

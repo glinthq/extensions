@@ -1,5 +1,5 @@
 {
-  "name": "Ember",
+  "name": "Ember (Glint)",
   "type": "light",
   "colors": {
     "foreground": "#3b1d0a",
@@ -30,8 +30,8 @@
     "editorLineNumber.activeForeground": "#3b1d0a",
     "editor.lineHighlightBackground": "#3b1d0a0b",
     "editorCursor.foreground": "#b4410f",
-    "editor.selectionBackground": "#b4410f45",
-    "editor.inactiveSelectionBackground": "#ebc6b399",
+    "editor.selectionBackground": "#fde3c8",
+    "editor.inactiveSelectionBackground": "#fde3c8a5",
     "editor.wordHighlightBackground": "#b4410f24",
     "editor.findMatchHighlightBackground": "#9a670038",
     "editor.findMatchBackground": "#9a670061",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#b42318",
     "gitDecoration.untrackedResourceForeground": "#3f7d20",
     "gitDecoration.ignoredResourceForeground": "#6b3c1c",
-    "gitDecoration.conflictingResourceForeground": "#9a6700",
+    "gitDecoration.conflictingResourceForeground": "#a3368f",
     "editorError.foreground": "#b42318",
     "editorWarning.foreground": "#9a6700",
     "editorInfo.foreground": "#1f5fbf",

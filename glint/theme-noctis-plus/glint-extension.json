@@ -1,18 +1,16 @@
 {
   "id": "theme-noctis-plus",
-  "name": "Noctis Plus",
+  "name": "Noctis+",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "18 dark and light variants of Noctis Plus for the editor, interface and terminal.",
+  "description": "Dark teal, navy and plum, and ten pale tints, with pink keywords. By aiueokaki0, after Noctis by Liviu Schera.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
     "dark",
-    "light",
-    "terminal"
+    "light"
   ],
   "contributes": {
     "themes": [

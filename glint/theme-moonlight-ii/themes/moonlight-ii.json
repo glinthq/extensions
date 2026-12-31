@@ -1,5 +1,5 @@
 {
-  "name": "Moonlight II",
+  "name": "Moonlight II (Glint)",
   "type": "dark",
   "colors": {
     "foreground": "#a9b8e8",
@@ -47,9 +47,9 @@
     "gitDecoration.deletedResourceForeground": "#ff5370",
     "gitDecoration.untrackedResourceForeground": "#7af8ca",
     "gitDecoration.ignoredResourceForeground": "#777fab",
-    "gitDecoration.conflictingResourceForeground": "#7cafff",
+    "gitDecoration.conflictingResourceForeground": "#fca7ea",
     "editorError.foreground": "#ff5370",
-    "editorWarning.foreground": "#7cafff",
+    "editorWarning.foreground": "#ffc777",
     "editorInfo.foreground": "#7cafff",
     "editorHint.foreground": "#78dbff",
     "testing.iconPassed": "#c3e88d",
@@ -74,7 +74,7 @@
     "terminal.ansiWhite": "#c8d3f5",
     "terminal.ansiBrightWhite": "#c8d3f5",
     "diffEditor.insertedLineBackground": "#c3e88d21",
-    "diffEditor.insertedTextBackground": "#c3e88d42",
+    "diffEditor.insertedTextBackground": "#c3e88d32",
     "diffEditor.removedLineBackground": "#ff537021",
     "diffEditor.removedTextBackground": "#ff537042"
   },

@@ -3,16 +3,14 @@
   "name": "ASCII Colors",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "24 dark and light variants of ASCII Colors for the editor, interface and terminal.",
+  "description": "19 dark palettes in navy, teal and plum, and 5 pale, mostly warm ones. By dohaidang.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
     "dark",
-    "light",
-    "terminal"
+    "light"
   ],
   "contributes": {
     "themes": [

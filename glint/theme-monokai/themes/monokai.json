@@ -1,5 +1,5 @@
 {
-  "name": "Monokai",
+  "name": "Monokai (Glint)",
   "type": "dark",
   "colors": {
     "foreground": "#f8f8f2",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#f92672",
     "gitDecoration.untrackedResourceForeground": "#a6e22e",
     "gitDecoration.ignoredResourceForeground": "#90908a",
-    "gitDecoration.conflictingResourceForeground": "#f4bf75",
+    "gitDecoration.conflictingResourceForeground": "#ae81ff",
     "editorError.foreground": "#f92672",
     "editorWarning.foreground": "#f4bf75",
     "editorInfo.foreground": "#66d9ef",

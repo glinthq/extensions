@@ -1,5 +1,5 @@
 {
-  "name": "Cyberpunk Umbra",
+  "name": "Cyberpunk Umbra (Glint)",
   "type": "dark",
   "colors": {
     "foreground": "#b4baff",
@@ -47,9 +47,9 @@
     "gitDecoration.deletedResourceForeground": "#ff004c",
     "gitDecoration.untrackedResourceForeground": "#00ff6a",
     "gitDecoration.ignoredResourceForeground": "#516aae",
-    "gitDecoration.conflictingResourceForeground": "#00c3ff",
+    "gitDecoration.conflictingResourceForeground": "#d57bff",
     "editorError.foreground": "#ff004c",
-    "editorWarning.foreground": "#00c3ff",
+    "editorWarning.foreground": "#ff9100",
     "editorInfo.foreground": "#00b0ff",
     "editorHint.foreground": "#00ffc8",
     "testing.iconPassed": "#00ff6a",

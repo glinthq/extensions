@@ -1,5 +1,5 @@
 {
-  "name": "Obsidian Prism · 暖炭玄岩 (Warm Charcoal)",
+  "name": "Obsidian Prism · Warm Charcoal",
   "type": "dark",
   "colors": {
     "foreground": "#cec8bc",
@@ -13,7 +13,7 @@
     "activityBar.background": "#10100f",
     "editorWidget.background": "#191816",
     "editorWidget.border": "#20201f",
-    "input.border": "#262524",
+    "input.border": "#323130",
     "focusBorder": "#d97757",
     "activityBarBadge.background": "#d97757",
     "button.background": "#d97757",
@@ -47,10 +47,10 @@
     "gitDecoration.deletedResourceForeground": "#e5534b",
     "gitDecoration.untrackedResourceForeground": "#70c4b0",
     "gitDecoration.ignoredResourceForeground": "#6e6a61",
-    "gitDecoration.conflictingResourceForeground": "#e59377",
+    "gitDecoration.conflictingResourceForeground": "#d4a9f0",
     "editorError.foreground": "#e5534b",
     "editorWarning.foreground": "#e59377",
-    "editorInfo.foreground": "#d97757",
+    "editorInfo.foreground": "#70c4b0",
     "editorHint.foreground": "#f0be82",
     "testing.iconPassed": "#56a87e",
     "terminal.background": "#0f0f0e",

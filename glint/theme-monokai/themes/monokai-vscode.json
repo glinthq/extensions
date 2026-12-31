@@ -1,5 +1,5 @@
 {
-  "name": "Monokai (VS Code)",
+  "name": "Monokai VS Code (Glint)",
   "type": "dark",
   "colors": {
     "foreground": "#f8f8f2",
@@ -44,10 +44,10 @@
     "scrollbarSlider.hoverBackground": "#f8f8f257",
     "gitDecoration.addedResourceForeground": "#a6e22e",
     "gitDecoration.modifiedResourceForeground": "#b3b42b",
-    "gitDecoration.deletedResourceForeground": "#c52860",
-    "gitDecoration.untrackedResourceForeground": "#86b42b",
+    "gitDecoration.deletedResourceForeground": "#c9396c",
+    "gitDecoration.untrackedResourceForeground": "#a6e22e",
     "gitDecoration.ignoredResourceForeground": "#90908a",
-    "gitDecoration.conflictingResourceForeground": "#b3b42b",
+    "gitDecoration.conflictingResourceForeground": "#8c6bc8",
     "editorError.foreground": "#c9376b",
     "editorWarning.foreground": "#b3b42b",
     "editorInfo.foreground": "#6a7ec8",
@@ -76,7 +76,7 @@
     "diffEditor.insertedLineBackground": "#4b661680",
     "diffEditor.insertedTextBackground": "#a6e22e42",
     "diffEditor.removedLineBackground": "#90274a70",
-    "diffEditor.removedTextBackground": "#c5286042"
+    "diffEditor.removedTextBackground": "#c9396c42"
   },
   "tokenColors": [
     {

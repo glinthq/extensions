@@ -3,15 +3,13 @@
   "name": "Phosphor Green",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "Phosphor Green colors for the editor, interface and terminal.",
+  "description": "Shades of bright green on near-black. By Anton Shtern.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
-    "dark",
-    "terminal"
+    "dark"
   ],
   "contributes": {
     "themes": [

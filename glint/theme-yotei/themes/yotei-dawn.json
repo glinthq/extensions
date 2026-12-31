@@ -1,5 +1,5 @@
 {
-  "name": "Yotei Dawn",
+  "name": "Yotei Dawn (Glint)",
   "type": "light",
   "colors": {
     "foreground": "#4b3a52",
@@ -44,11 +44,11 @@
     "scrollbarSlider.hoverBackground": "#35263d57",
     "gitDecoration.addedResourceForeground": "#5d7f16",
     "gitDecoration.modifiedResourceForeground": "#9a4a00",
-    "gitDecoration.deletedResourceForeground": "#b13a85",
+    "gitDecoration.deletedResourceForeground": "#a93f55",
     "gitDecoration.untrackedResourceForeground": "#5d7f16",
     "gitDecoration.ignoredResourceForeground": "#5d7f76",
-    "gitDecoration.conflictingResourceForeground": "#9a4a00",
-    "editorError.foreground": "#b13a85",
+    "gitDecoration.conflictingResourceForeground": "#8117c7",
+    "editorError.foreground": "#a93f55",
     "editorWarning.foreground": "#9a4a00",
     "editorInfo.foreground": "#256d85",
     "editorHint.foreground": "#347f73",
@@ -73,10 +73,10 @@
     "terminal.ansiBrightCyan": "#2a8c7a",
     "terminal.ansiWhite": "#f2ddeb",
     "terminal.ansiBrightWhite": "#fff7fb",
-    "diffEditor.insertedLineBackground": "#5d7f1621",
+    "diffEditor.insertedLineBackground": "#5d7f1623",
     "diffEditor.insertedTextBackground": "#5d7f1642",
-    "diffEditor.removedLineBackground": "#b13a8521",
-    "diffEditor.removedTextBackground": "#b13a8542"
+    "diffEditor.removedLineBackground": "#a93f5523",
+    "diffEditor.removedTextBackground": "#a93f5542"
   },
   "tokenColors": [
     {

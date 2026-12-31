@@ -1,5 +1,5 @@
 {
-  "name": "Monospace Light",
+  "name": "Monospace Light (Glint)",
   "type": "light",
   "colors": {
     "foreground": "#475365",
@@ -30,8 +30,8 @@
     "editorLineNumber.activeForeground": "#1f2939",
     "editor.lineHighlightBackground": "#1f29390b",
     "editorCursor.foreground": "#6f4cde",
-    "editor.selectionBackground": "#6f4cde45",
-    "editor.inactiveSelectionBackground": "#d8cff699",
+    "editor.selectionBackground": "#d9e1fe",
+    "editor.inactiveSelectionBackground": "#d9e1fe99",
     "editor.wordHighlightBackground": "#6f4cde24",
     "editor.findMatchHighlightBackground": "#a6592138",
     "editor.findMatchBackground": "#a6592161",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#d03941",
     "gitDecoration.untrackedResourceForeground": "#007b49",
     "gitDecoration.ignoredResourceForeground": "#5d6a7d",
-    "gitDecoration.conflictingResourceForeground": "#a65921",
+    "gitDecoration.conflictingResourceForeground": "#6f4cde",
     "editorError.foreground": "#d03941",
     "editorWarning.foreground": "#a65921",
     "editorInfo.foreground": "#3c60dd",

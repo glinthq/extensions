@@ -3,15 +3,13 @@
   "name": "Palenight",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "Palenight colors for the editor, interface and terminal.",
+  "description": "Muted blue-violet background with purple, green and yellow code. By Andrei Mrakoff, after Material Palenight.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
-    "dark",
-    "terminal"
+    "dark"
   ],
   "contributes": {
     "themes": [

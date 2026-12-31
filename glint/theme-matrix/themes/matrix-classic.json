@@ -1,5 +1,5 @@
 {
-  "name": "黑客帝国 · 经典纯绿",
+  "name": "Matrix Classic Green",
   "type": "dark",
   "colors": {
     "foreground": "#b8f0c4",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ff3b3b",
     "gitDecoration.untrackedResourceForeground": "#66ff8a",
     "gitDecoration.ignoredResourceForeground": "#4fbf6e",
-    "gitDecoration.conflictingResourceForeground": "#c6ff3d",
+    "gitDecoration.conflictingResourceForeground": "#2bd9b0",
     "editorError.foreground": "#ff3b3b",
     "editorWarning.foreground": "#c6ff3d",
     "editorInfo.foreground": "#40e8ff",

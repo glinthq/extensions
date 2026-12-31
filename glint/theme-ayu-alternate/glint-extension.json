@@ -3,16 +3,14 @@
   "name": "Ayu Alternate",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "Ayu Dark (Alternate), Ayu Mirage (Alternate) and Ayu Light (Alternate).",
+  "description": "Near-black, slate or near-white with gold accents and orange keywords. Another port of Ayu, by LKGilgamesh.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
     "dark",
-    "light",
-    "terminal"
+    "light"
   ],
   "contributes": {
     "themes": [

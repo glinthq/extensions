@@ -1,22 +1,20 @@
 {
   "id": "theme-github-light",
-  "name": "GitHub Light",
+  "name": "GitHub Light (unofficial)",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "GitHub Light colors for the editor, interface and terminal.",
+  "description": "Red, purple and blue code on white with light gray panels. A port of GitHub's theme by Primer. Unofficial, not made by GitHub.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
-    "light",
-    "terminal"
+    "light"
   ],
   "contributes": {
     "themes": [
       {
-        "label": "GitHub Light",
+        "label": "GitHub Light (unofficial)",
         "uiTheme": "vs",
         "path": "themes/github-light.json"
       }

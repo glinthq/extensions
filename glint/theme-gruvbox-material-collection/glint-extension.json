@@ -3,16 +3,14 @@
   "name": "Gruvbox Material Collection",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "18 dark and light variants of Gruvbox Material Collection for the editor, interface and terminal.",
+  "description": "Warm earthy colors on dark gray or cream, in three contrast levels. Every variant of Gruvbox Material by sainnhe, ported by Zhou Fang.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
     "dark",
-    "light",
-    "terminal"
+    "light"
   ],
   "contributes": {
     "themes": [

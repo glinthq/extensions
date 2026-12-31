@@ -1,5 +1,5 @@
 {
-  "name": "fishbone Sandbar",
+  "name": "Fishbone Sandbar",
   "type": "light",
   "colors": {
     "foreground": "#403a2f",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#862f31",
     "gitDecoration.untrackedResourceForeground": "#18581f",
     "gitDecoration.ignoredResourceForeground": "#655a44",
-    "gitDecoration.conflictingResourceForeground": "#704a03",
+    "gitDecoration.conflictingResourceForeground": "#814274",
     "editorError.foreground": "#862f31",
     "editorWarning.foreground": "#704a03",
     "editorInfo.foreground": "#1d5b92",
@@ -73,10 +73,10 @@
     "terminal.ansiBrightCyan": "#014e55",
     "terminal.ansiWhite": "#c4bba8",
     "terminal.ansiBrightWhite": "#f0ebe1",
-    "diffEditor.insertedLineBackground": "#18581f0e",
-    "diffEditor.insertedTextBackground": "#18581f42",
-    "diffEditor.removedLineBackground": "#862f310e",
-    "diffEditor.removedTextBackground": "#862f3142"
+    "diffEditor.insertedLineBackground": "#18581f29",
+    "diffEditor.insertedTextBackground": "#18581f38",
+    "diffEditor.removedLineBackground": "#862f3129",
+    "diffEditor.removedTextBackground": "#862f3136"
   },
   "tokenColors": [
     {

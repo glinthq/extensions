@@ -1,5 +1,5 @@
 {
-  "name": "fishbone Harbor Fog",
+  "name": "Fishbone Harbor Fog",
   "type": "light",
   "colors": {
     "foreground": "#333c46",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#872f32",
     "gitDecoration.untrackedResourceForeground": "#18581f",
     "gitDecoration.ignoredResourceForeground": "#4c5e6f",
-    "gitDecoration.conflictingResourceForeground": "#704b03",
+    "gitDecoration.conflictingResourceForeground": "#814275",
     "editorError.foreground": "#872f32",
     "editorWarning.foreground": "#704b03",
     "editorInfo.foreground": "#1e5b93",
@@ -73,10 +73,10 @@
     "terminal.ansiBrightCyan": "#014e55",
     "terminal.ansiWhite": "#aebecd",
     "terminal.ansiBrightWhite": "#e5edf4",
-    "diffEditor.insertedLineBackground": "#18581f0e",
-    "diffEditor.insertedTextBackground": "#18581f42",
-    "diffEditor.removedLineBackground": "#872f320e",
-    "diffEditor.removedTextBackground": "#872f3242"
+    "diffEditor.insertedLineBackground": "#18581f2b",
+    "diffEditor.insertedTextBackground": "#18581f36",
+    "diffEditor.removedLineBackground": "#872f322b",
+    "diffEditor.removedTextBackground": "#872f3232"
   },
   "tokenColors": [
     {

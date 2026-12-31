@@ -3,25 +3,23 @@
   "name": "Monokai",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "Monokai and Monokai (VS Code).",
+  "description": "Pink, lime and yellow on dark olive; one variant has a muted terminal. By ehart004, after the classic Monokai and the one built into VS Code.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
-    "dark",
-    "terminal"
+    "dark"
   ],
   "contributes": {
     "themes": [
       {
-        "label": "Monokai",
+        "label": "Monokai (Glint)",
         "uiTheme": "vs-dark",
         "path": "themes/monokai.json"
       },
       {
-        "label": "Monokai (VS Code)",
+        "label": "Monokai VS Code (Glint)",
         "uiTheme": "vs-dark",
         "path": "themes/monokai-vscode.json"
       }

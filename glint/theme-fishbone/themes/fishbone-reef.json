@@ -1,5 +1,5 @@
 {
-  "name": "fishbone Reef",
+  "name": "Fishbone Reef",
   "type": "dark",
   "colors": {
     "foreground": "#bed0c9",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#ff9f9c",
     "gitDecoration.untrackedResourceForeground": "#88c98a",
     "gitDecoration.ignoredResourceForeground": "#83a498",
-    "gitDecoration.conflictingResourceForeground": "#dca95e",
+    "gitDecoration.conflictingResourceForeground": "#d08ac1",
     "editorError.foreground": "#ff9f9c",
     "editorWarning.foreground": "#dca95e",
     "editorInfo.foreground": "#69a5e2",
@@ -73,10 +73,10 @@
     "terminal.ansiBrightCyan": "#39ccda",
     "terminal.ansiWhite": "#bcc4c1",
     "terminal.ansiBrightWhite": "#e4f1ec",
-    "diffEditor.insertedLineBackground": "#88c98a0e",
-    "diffEditor.insertedTextBackground": "#88c98a42",
-    "diffEditor.removedLineBackground": "#ff9f9c0e",
-    "diffEditor.removedTextBackground": "#ff9f9c42"
+    "diffEditor.insertedLineBackground": "#88c98a23",
+    "diffEditor.insertedTextBackground": "#88c98a25",
+    "diffEditor.removedLineBackground": "#ff9f9c23",
+    "diffEditor.removedTextBackground": "#ff9f9c29"
   },
   "tokenColors": [
     {

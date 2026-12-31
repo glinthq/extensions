@@ -1,5 +1,5 @@
 {
-  "name": "fishbone Abyss",
+  "name": "Fishbone Abyss",
   "type": "dark",
   "colors": {
     "foreground": "#bbd0d6",
@@ -47,7 +47,7 @@
     "gitDecoration.deletedResourceForeground": "#fe9f9c",
     "gitDecoration.untrackedResourceForeground": "#87c889",
     "gitDecoration.ignoredResourceForeground": "#79a3af",
-    "gitDecoration.conflictingResourceForeground": "#dca85e",
+    "gitDecoration.conflictingResourceForeground": "#d08ac1",
     "editorError.foreground": "#fe9f9c",
     "editorWarning.foreground": "#dca85e",
     "editorInfo.foreground": "#69a5e2",
@@ -73,10 +73,10 @@
     "terminal.ansiBrightCyan": "#39ccda",
     "terminal.ansiWhite": "#bbc4c6",
     "terminal.ansiBrightWhite": "#dff1f6",
-    "diffEditor.insertedLineBackground": "#87c8890e",
-    "diffEditor.insertedTextBackground": "#87c88942",
-    "diffEditor.removedLineBackground": "#fe9f9c0e",
-    "diffEditor.removedTextBackground": "#fe9f9c42"
+    "diffEditor.insertedLineBackground": "#87c88927",
+    "diffEditor.insertedTextBackground": "#87c88924",
+    "diffEditor.removedLineBackground": "#fe9f9c27",
+    "diffEditor.removedTextBackground": "#fe9f9c28"
   },
   "tokenColors": [
     {

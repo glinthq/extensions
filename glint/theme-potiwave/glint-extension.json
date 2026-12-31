@@ -3,16 +3,14 @@
   "name": "PotiWave",
   "version": "1.0.0",
   "publisher": "glint",
-  "description": "PotiWave and PotiWave Light.",
+  "description": "Neon pink, yellow and cyan on near-black, or deep tones on lavender. By eliomelo, after SynthWave '84 by Robb Owen.",
   "license": "MIT",
   "repository": "https://github.com/glinthq/extensions",
   "glint": ">=0.5.0",
   "keywords": [
     "theme",
-    "colors",
     "dark",
-    "light",
-    "terminal"
+    "light"
   ],
   "contributes": {
     "themes": [
