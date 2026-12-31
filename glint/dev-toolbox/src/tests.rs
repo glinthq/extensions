@@ -17,6 +17,7 @@ fn run(command: &str, input: &str) -> String {
 fn fails(command: &str, input: &str, reason: &str) {
     let error = transform(&format!("dev-toolbox.{command}"), input)
         .unwrap_err()
+        .error
         .to_string();
     assert!(error.contains(reason), "{command} returned {error:?}");
 }
@@ -217,7 +218,192 @@ fn log_controls() {
     assert_eq!(run("stripAnsi", log), "é\tok\r\nlink\n");
     assert_eq!(run("stripAnsi", "\u{9b}34mblue\u{9b}m\x1b[?25h"), "blue");
     assert_eq!(run("stripAnsi", "\\x1b[31m remains"), "\\x1b[31m remains");
-    fails("stripAnsi", "keep\x1b]unfinished", "ANSI");
+}
+
+#[test]
+fn a_broken_log_control_does_not_stop_the_rest() {
+    // Cut short by the end of the text, a line end or another control.
+    assert_eq!(
+        run("stripAnsi", "\x1b[32mok\x1b[0m\ncut \x1b[3"),
+        "ok\ncut "
+    );
+    assert_eq!(
+        run("stripAnsi", "a\x1b[31;\nb\x1b\x1b[1mc\x1b(\td\x1b"),
+        "a\nbc\td"
+    );
+    // Not certainly a control: nothing of the text is lost.
+    for text in [
+        "keep\x1b]0;unfinished\nnext",
+        "keep\x1bP1;unfinished",
+        "\x1b[31é",
+        "\x1bé",
+        // Quotes, a letter and a dash of UTF-8 read as Latin-1.
+        "\u{e2}\u{80}\u{9d} KEEP \u{e2}\u{80}\u{9c}\u{d0}\u{9b}\u{d0}\u{be} \u{d0}\u{9b} a",
+        "a\u{85}b",
+    ] {
+        assert_eq!(run("stripAnsi", text), text);
+    }
+    assert_eq!(run("stripAnsi", "\x1b]0;a\nb\x1b[1m c"), "\x1b]0;a\nb c");
+}
+
+fn selected(command: &str, text: &str, part: &str) -> String {
+    let start = text.find(part).unwrap();
+    let doc = document(text, &[(start as u64, (start + part.len()) as u64)]);
+    let mut result = text.to_string();
+    for edit in edits(&format!("dev-toolbox.{command}"), &doc).unwrap() {
+        result.replace_range(edit.start as usize..edit.end as usize, &edit.text);
+    }
+    result
+}
+
+#[test]
+fn neighboring_lines_stay_on_their_own() {
+    for (command, body, result) in [
+        ("formatJson", "[1]", "[\n  1\n]"),
+        ("minifyJson", "[ 1 ]", "[1]"),
+        ("jsonToYaml", r#"{"a":1}"#, "a: 1"),
+        ("jsonToToml", r#"{"a":1}"#, "a = 1"),
+        ("yamlToJson", "[]", "[]"),
+        ("tomlToYaml", "a = 1", "a: 1"),
+        ("decodeBase64", "YQ==", "a"),
+    ] {
+        let text = format!("before\n{body}\n  after\n");
+        let wanted = format!("before\n{result}\n  after\n");
+        for part in [
+            body.to_string(),
+            format!("{body}\n"),
+            format!("{body}\n  "),
+            format!("\n{body}"),
+            format!("\n{body}\n"),
+        ] {
+            assert_eq!(
+                selected(command, &text, &part),
+                wanted,
+                "{command} {part:?}"
+            );
+        }
+    }
+    // A whole file keeps its last line end, and YAML and TOML have one.
+    assert_eq!(selected("minifyJson", "[ 1 ]\n\n", "[ 1 ]\n\n"), "[1]\n");
+    assert_eq!(selected("minifyJson", "[ 1 ]", "[ 1 ]"), "[1]");
+    assert_eq!(selected("jsonToYaml", "[1]", "[1]"), "- 1\n");
+    // The text of a last block stays what it was.
+    let yaml = selected("jsonToYaml", "[\"a\\n\\n\"]\nnext", "[\"a\\n\\n\"]\n");
+    assert_eq!(yaml, "- |+\n  a\n\nnext");
+    // These work on every selected byte.
+    assert_eq!(selected("encodeBase64", "a\nb", "a\n"), "YQo=b");
+    assert_eq!(selected("encodeUrl", "a\nb", "a\n"), "a%0Ab");
+}
+
+#[test]
+fn errors_name_the_line_of_the_document() {
+    let error = |command: &str, body: &str| {
+        let text = format!("é1\n2\n{body}\n");
+        let doc = document(&text, &[(6, 6 + body.len() as u64)]);
+        edits(&format!("dev-toolbox.{command}"), &doc)
+            .unwrap_err()
+            .to_string()
+    };
+    for (command, body, line, column) in [
+        ("formatJson", "{\n\"é\": x}", 4, 6),
+        ("jsonToYaml", "{\"a\":\n1,}", 4, 3),
+        ("jsonToYaml", "[1,\n 18446744073709551616]", 4, 2),
+        ("jsonToYaml", "[\"é\", 1e-999]", 3, 7),
+        ("jsonToToml", "{\"é\": {\"b\": [1,\n null]}}", 4, 2),
+        (
+            "jsonToToml",
+            "{\"a\": 1, \"b\": 18446744073709551615}",
+            3,
+            15,
+        ),
+        ("yamlToJson", "a: é\né: b: c", 4, 5),
+        ("yamlToJson", "é: 1\nb: 2\né: 3", 5, 1),
+        ("yamlToJson", "a:\n  é: 1\n  b: 2\n  b: 3", 6, 3),
+        ("yamlToJson", "a: é\nb: *c", 4, 4),
+        ("yamlToJson", "a: é\nb: !c d", 4, 4),
+        ("yamlToJson", "é: 1\nb: !!bool d", 4, 4),
+        ("yamlToJson", "a: é\nb: .inf", 4, 4),
+        ("yamlToJson", "é: {b: [c, d]}\n200: ok", 4, 1),
+        ("yamlToJson", "a: é\n---\nb: 1", 4, 1),
+        ("yamlToToml", "é: 1\nb: ~", 4, 4),
+        (
+            "yamlToJson",
+            "- {a: 1, é: [a, a], ? [b] : a, b: {a: 1}}\n- {b: 1, a: b,\n b: 2}",
+            5,
+            2,
+        ),
+        ("tomlToJson", "a = 1\né = ,", 4, 5),
+        ("tomlToJson", "'é' = [1,\n inf]", 4, 2),
+        ("tomlToJson", "a = 1\nb = 9223372036854775808", 4, 5),
+        ("tomlToJson", "a = 1\nb = 1e999", 4, 5),
+        ("decodeBase64", "YWJj\n YW#j", 4, 4),
+        ("decodeUrl", "é%20\né%zz", 4, 2),
+    ] {
+        let message = error(command, body);
+        let place = format!("Line {line}, column {column}. ");
+        assert!(message.starts_with(&place), "{command} {body:?}: {message}");
+    }
+    // Nothing to point at.
+    for (command, body) in [
+        ("jsonToToml", "[]"),
+        ("decodeBase64", "YQ"),
+        ("decodeBase64", "/w=="),
+    ] {
+        assert!(!error(command, body).starts_with("Line"));
+    }
+    let doc = document("[1]\n[}", &[(0, 3), (4, 6)]);
+    let error = edits("dev-toolbox.formatJson", &doc).unwrap_err();
+    assert_eq!(
+        error.to_string(),
+        "Selection 2 failed. Line 2, column 2. Invalid JSON. Check syntax and duplicate keys."
+    );
+}
+
+#[test]
+fn yaml_strings_stay_strings_for_older_readers() {
+    // What PyYAML 6 and Ruby's Psych take for a boolean, a number, a date or a merge key.
+    for text in [
+        "no",
+        "Yes",
+        "ON",
+        "off",
+        "y",
+        "N",
+        "=",
+        "<<",
+        "12:30:45",
+        "8080:80",
+        "-1:30",
+        "1_000",
+        "1,000",
+        "+1_0.5",
+        "0x1_F",
+        "0b1_0",
+        "0_7",
+        "9e58369",
+        "-e+3",
+        "2026-12-31",
+        "2026-1-2 03:04:05 +05:00",
+        "2026-12-31T00:00:00Z",
+    ] {
+        let json = format!(r#"{{"{text}":["{text}"]}}"#);
+        let yaml = format!("'{text}':\n- '{text}'\n");
+        assert_eq!(run("jsonToYaml", &json), yaml);
+        let back: serde_json::Value = serde_json::from_str(&run("yamlToJson", &yaml)).unwrap();
+        assert_eq!(back, json!({ text: [text] }));
+    }
+    assert_eq!(run("tomlToYaml", "a = 2026-12-31"), "a: '2026-12-31'\n");
+    // A date with a colon and a space after it, and what only starts as a date.
+    for (text, yaml) in [
+        ("2026-12-31: ", "'2026-12-31: '\n"),
+        ("2026-12-31 'new'", "2026-12-31 'new'\n"),
+    ] {
+        assert_eq!(run("jsonToYaml", &format!("\"{text}\"")), yaml);
+    }
+    // Ordinary text gets no quotes, and a character of the private area is only text.
+    let plain = "- north\n- yes, sir\n- 1.2.3\n- 10.0.0.1\n- .\n- -f\n- 10-20\n- 3d\n- https://example.org:80/\n- \u{e000}\n- 'no'\n";
+    let json = run("yamlToJson", plain);
+    assert_eq!(run("jsonToYaml", &json), plain);
 }
 
 #[test]
@@ -231,6 +417,7 @@ fn bounds_and_diagnostics() {
     ] {
         let msg = transform(&format!("dev-toolbox.{cmd}"), text)
             .unwrap_err()
+            .error
             .to_string();
         assert!(!msg.contains("private-value"));
     }
@@ -289,7 +476,7 @@ fn huge_integers_never_turn_into_floats() {
 fn repeating_a_long_table_path_is_bounded() {
     let input = format!(r#"{{"{}":[{}{{}}]}}"#, "a".repeat(8192), "{},".repeat(2048));
     assert!(matches!(
-        transform("dev-toolbox.jsonToToml", &input),
+        transform("dev-toolbox.jsonToToml", &input).map_err(|problem| problem.error),
         Err(Error::Large)
     ));
 }
@@ -302,7 +489,7 @@ fn escaped_table_headers_count_towards_the_budget() {
         "{},".repeat(1600)
     );
     assert!(matches!(
-        transform("dev-toolbox.jsonToToml", &input),
+        transform("dev-toolbox.jsonToToml", &input).map_err(|problem| problem.error),
         Err(Error::Large)
     ));
 }

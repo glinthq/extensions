@@ -12,7 +12,8 @@ trusted folder with Smart Mode on.
   double precision. Mapping keys must be strings. TOML needs a top-level object,
   signed 64-bit integers and no null values. Expand YAML aliases before converting.
   Custom tags, non-finite numbers and integers outside the supported 64-bit
-  range cause an error.
+  range cause an error. YAML output puts quotes around strings that older readers
+  take for something else, such as `no`, `12:30:45` and `2026-12-31`.
 - **Encode as Base64** and **Decode Base64** use standard Base64 with padding.
   The decoder ignores ASCII whitespace and requires UTF-8 text.
 - **Encode URL Component** escapes UTF-8 bytes, including slashes and plus signs.
@@ -20,10 +21,17 @@ trusted folder with Smart Mode on.
   plus. A space encodes as `%20`.
 - **Strip ANSI Escape Sequences** removes terminal controls such as colors,
   cursor movements and hyperlink wrappers. It keeps link labels, tabs and line breaks.
+  A sequence cut short by the end of a line goes too. What is not certainly a
+  control stays in the text, such as a window title without its end.
 
 Each command transforms all nonempty selections together. One Undo restores
-the original text. If a conversion fails, Glint shows the reason and leaves the
-whole document alone. A caret by itself never selects the entire file.
+the original text. If a conversion fails, Glint shows the reason with the line and
+column in the document, when one place is to blame, and leaves the whole document
+alone. A caret by itself never selects the entire file: Glint asks for a selection.
+
+Selecting whole lines is safe for the lines around them. The result ends with a
+line break when the selection did. The two encoders are exact instead: they
+encode every selected byte, and that includes the line break.
 
 The component runs locally in Glint's sandbox. It reads the active document
 through API 0.1 and requests no file, program or download permissions.
