@@ -38,7 +38,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  GLINT_STORE_SHA256: c81be127dbf4f703fb4f4d709c7f0203427c71dd31aa38808966dee87ffc3da6
+  GLINT_STORE_SHA256: a9caab576ce58fbf80c8b4e2cd2f8f66f2cb7f838fa11ee41b71e51ba6c97110
 
 jobs:
   code:
