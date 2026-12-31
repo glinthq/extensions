@@ -77,8 +77,10 @@ fn composed(text: &str) -> Cow<'_, str> {
     let mut whole = String::with_capacity(text.len());
     let mut rest = text;
     while let Some(at) = rest.bytes().position(|byte| !byte.is_ascii()) {
-        // The letter before may be the one the first mark belongs to.
-        let (before, from) = rest.split_at(at.saturating_sub(1));
+        // The letter before may be the one the first mark belongs to. Not the end of an escape: a line
+        // break is written `\n`, and the `n` of it is no letter.
+        let is_letter = at > 0 && !ends_in_escape(&rest.as_bytes()[..at]);
+        let (before, from) = rest.split_at(if is_letter { at - 1 } else { at });
         let skipped = at - before.len();
         let end = from
             .bytes()
@@ -94,6 +96,19 @@ fn composed(text: &str) -> Cow<'_, str> {
     Cow::Owned(whole)
 }
 
+/// Whether the JSON `text`, which is ASCII, ends in an escape such as `\n` or `\u0438`.
+fn ends_in_escape(text: &[u8]) -> bool {
+    let escapes_at = |place: usize| {
+        let backslashes = text[..place]
+            .iter()
+            .rev()
+            .take_while(|byte| **byte == b'\\');
+        backslashes.count() % 2 == 1
+    };
+    let last = text.len().saturating_sub(1);
+    escapes_at(last) || (text.len() > 5 && text[last - 4] == b'u' && escapes_at(last - 4))
+}
+
 /// What the person is told when `text` was not read as a drawing.
 fn why(text: &str, error: &SceneParseError) -> String {
     let reason = match (error.code(), error.json_pointer()) {
@@ -104,7 +119,7 @@ fn why(text: &str, error: &SceneParseError) -> String {
                 Ok(_) => error.to_string(),
             }
         }
-        (ErrorCode::SCENE_UNSUPPORTED_INPUT, _) if text.contains("excalidrawlib") => {
+        (ErrorCode::SCENE_UNSUPPORTED_INPUT, _) if error.to_string().contains("excalidrawlib") => {
             "it is a library of shapes".to_owned()
         }
         (ErrorCode::SCENE_UNSUPPORTED_INPUT, Some("/type")) => {

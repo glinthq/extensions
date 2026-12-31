@@ -448,9 +448,8 @@ pub(super) fn validate_static_png(bytes: &[u8]) -> Result<(u32, u32, PngSemantic
         source_height,
         semantics.orientation.unwrap_or(1),
     );
-    // Glint: this decoder is the only one that unpacks the picture. The crate did it once more, to refuse
-    // a file with more in it than its size says.
-    validate_png_stream(bytes, source_width, source_height)?;
+    // Glint: the crate went on to unpack the whole picture, twice, to see that it can be. Each chunk's
+    // checksum was looked at above, and Glint unpacks the picture to draw it.
     Ok((width, height, semantics))
 }
 
@@ -611,69 +610,6 @@ impl io::Seek for PngFrameReader<'_> {
             _ => Err(io::Error::from(io::ErrorKind::Unsupported)),
         }
     }
-}
-
-fn validate_png_stream(bytes: &[u8], width: u32, height: u32) -> Result<(), ResolveError> {
-    let mut decoder = png::Decoder::new(PngFrameReader::new(bytes));
-    decoder.set_transformations(png::Transformations::IDENTITY);
-    let logical_bytes = 1_048_576_u64
-        .checked_add(32_u64.saturating_mul(u64::from(width.max(height))))
-        .ok_or(ResolveError::Memory)?;
-    decoder.set_limits(png::Limits {
-        bytes: usize::try_from(logical_bytes).map_err(|_| ResolveError::Memory)?,
-    });
-    let mut reader = decoder
-        .read_info()
-        .map_err(|_| ResolveError::DecodeFailed)?;
-    let default_image_is_separate =
-        reader.info().frame_control.is_none() && reader.info().animation_control.is_some();
-    let frame_count = reader.info().animation_control.map_or(1, |animation| {
-        animation
-            .num_frames
-            .saturating_add(u32::from(default_image_is_separate))
-    });
-    let frame_size = reader.output_buffer_size().ok_or(ResolveError::Memory)?;
-    let mut frame = Vec::new();
-    frame
-        .try_reserve_exact(frame_size)
-        .map_err(|_| ResolveError::Memory)?;
-    frame.resize(frame_size, 0);
-    for _ in 0..frame_count {
-        let output = reader
-            .next_frame(&mut frame)
-            .map_err(|_| ResolveError::DecodeFailed)?;
-        if output.color_type == png::ColorType::Indexed {
-            let entries = reader
-                .info()
-                .palette
-                .as_ref()
-                .ok_or(ResolveError::DecodeFailed)?
-                .len()
-                / 3;
-            let depth = output.bit_depth as usize;
-            let row_bytes = (output.width as usize * depth).div_ceil(8);
-            let stride = if reader.info().interlaced {
-                reader.output_line_size(width).ok_or(ResolveError::Memory)?
-            } else {
-                row_bytes
-            };
-            for y in 0..output.height as usize {
-                let start = y.checked_mul(stride).ok_or(ResolveError::DecodeFailed)?;
-                let end = start
-                    .checked_add(row_bytes)
-                    .ok_or(ResolveError::DecodeFailed)?;
-                let row = frame.get(start..end).ok_or(ResolveError::DecodeFailed)?;
-                for x in 0..output.width as usize {
-                    let index = (row[x * depth / 8] >> (8 - depth - x * depth % 8))
-                        & ((1_u16 << depth) - 1) as u8;
-                    if usize::from(index) >= entries {
-                        return Err(ResolveError::DecodeFailed);
-                    }
-                }
-            }
-        }
-    }
-    reader.finish().map_err(|_| ResolveError::DecodeFailed)
 }
 
 fn check_sequence(data: &[u8], expected: &mut u32) -> Result<(), ResolveError> {

@@ -226,9 +226,10 @@ fn push_lines<W: SvgSink + ?Sized>(
             if part.by != DrawnBy::Own {
                 svg.push_str("\" font-family=\"");
                 svg.push_str(other_family);
-                // The system's font may be wider or narrower than the room the part has: its letters
-                // are fitted into it. Not emoji, whose shape is their own.
-                if part.by != DrawnBy::Emoji && part.width > 0.0 {
+                // The system's font may be wider or narrower than Liberation Sans, which gave these
+                // letters their room: they are fitted into it. For the other letters the room is a guess,
+                // and fitting would change their shape: a dot would become a dash.
+                if part.by == DrawnBy::System && part.width > 0.0 {
                     svg.push_str("\" lengthAdjust=\"spacingAndGlyphs\" textLength=\"");
                     push_svg_number(svg, part.width, "SVG text part width")?;
                 }

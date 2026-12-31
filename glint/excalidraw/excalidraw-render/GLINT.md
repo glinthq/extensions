@@ -18,8 +18,11 @@ stops a drawing after ten seconds.
   such letters are in a `<tspan>` of their own that asks for the system's font, as a browser would take
   it. How wide they are is told by Liberation Sans, whose widths are those of Arial and Helvetica, or,
   among monospace fonts, by their usual width. The system's font may be wider, so the `<tspan>` says how
-  long it is (`textLength`), and the letters are fitted into it. Only emoji keep their own width, and an
-  emoji of several characters stays in one piece.
+  long it is (`textLength`), and the letters are fitted into it. For letters that Liberation Sans lacks
+  too the width is a guess: they keep their shape, and what follows them may stand further off than in
+  a browser. An emoji of several characters stays in one piece.
+- **A mark without a glyph stops nothing** (`text.rs`): a lone U+200F in Nunito, or U+FFFF in a frame's
+  name, failed the whole drawing.
 - **No Xiaolai** (`text.rs`): the hand-drawn font for Chinese, Japanese and Korean is 12 MB. Without
   this change a drawing with such letters failed when the feature `cjk` is off.
 - **A character that XML forbids becomes a space** (`svg/write.rs`), as the line break that comes from
@@ -37,15 +40,18 @@ stops a drawing after ten seconds.
 - **Unpacked fonts are kept** from one drawing to the next (`fonts.rs`), and their checksums are looked
   at only in a debug build. The two took more than half the time of a drawing with many texts.
 - **A picture's data** is gone through fewer times: its base64 is checked and written in large pieces
-  (`asset/payload.rs`, `svg/sink.rs`), a PNG is unpacked once and not twice (`asset/png.rs`), the
-  start is enough to tell an SVG (`asset/svg.rs`), and what tells two pictures apart in one drawing is
-  a fast hash and not SHA-256 (`asset.rs`). A drawing with a photo of 3.5 MB took 6.5 s and takes 1.6 s.
+  (`asset/payload.rs`, `svg/sink.rs`), the start is enough to tell an SVG (`asset/svg.rs`), and what
+  tells two pictures apart in one drawing is a fast hash and not SHA-256 (`asset.rs`).
+- **A PNG or WebP is not unpacked to see that it can be** (`asset/png.rs`, `asset/webp.rs`). Its size, its
+  chunks and, in a PNG, their checksums are still looked at. So a picture that is damaged inside a chunk
+  of a WebP is an empty place, without a line in the log. With these two a drawing with a photo of
+  3.5 MB, which took 6.5 s, takes 0.9 s.
 - **The place in the JSON** that an error names is put together only for an error (`scene/json.rs`).
 
 ## Files
 
-- **Any `version`, or none, and no `elements`** are read (`scene.rs`), as Excalidraw itself does: it looks
-  only at `type`, and at `elements` being a list if they are there.
+- **Any `version`, or none, and no `elements`** are read (`scene.rs`), as Excalidraw itself does, and
+  `null` in the place of `elements`, `appState` or `files`.
 - **`Cargo.toml`**: `excalidraw-render-fonts` is taken from the folder beside this one.
 
 ## Known differences from a browser

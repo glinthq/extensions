@@ -303,6 +303,27 @@ fn marks_apart() {
             .iter()
             .all(|(_, family)| family.as_deref() == Some("Virgil"))
     );
+    // In the file the line break before a mark is the letter `n` after a backslash: no letter to join.
+    let file = one_text("a\n\u{301}b \\n\u{303}", 1, "left");
+    assert!(file.contains("a\\n\u{301}b"));
+    drawn(&file, false);
+}
+
+/// Letters whose width is only guessed at keep their shape, and an emoji its own.
+#[test]
+fn only_known_letters_are_fitted() {
+    let fitted = |text: &str| {
+        let svg = drawn(&one_text(text, 1, "left"), false).svg;
+        svg.matches("textLength").count()
+    };
+    assert_eq!(
+        fitted("a\u{22c5}b"),
+        0,
+        "a dot is not drawn out into a dash"
+    );
+    assert_eq!(fitted("x हिन्दी |end"), 0);
+    assert_eq!(fitted("ok 1\u{fe0f}\u{20e3} \u{1f680} \u{1f525} done"), 0);
+    assert_eq!(fitted("Ωμέγα |end"), 1);
 }
 
 /// A line of two fonts stands where a line of one does.
@@ -394,6 +415,7 @@ fn what_is_not_a_drawing() {
         // Excalidraw opens these as empty too.
         r#"{"type":"excalidraw","elements":null}"#,
         r#"{"type":"excalidraw","version":3}"#,
+        r#"{"type":"excalidraw","elements":[],"appState":null,"files":null}"#,
     ] {
         for dark in [false, true] {
             let picture = drawn(empty, dark);
@@ -425,7 +447,7 @@ fn what_is_not_a_drawing() {
             "it is a library of shapes",
         ),
         (
-            r#"{"type":"excalidraw/clipboard"}"#,
+            r#"{"type":"excalidraw/clipboard","elements":["excalidrawlib"]}"#,
             "it is a copy of shapes from the clipboard",
         ),
         (
@@ -463,10 +485,18 @@ fn a_short_file() {
 /// A character that XML has no place for, as the line break that comes from slides.
 #[test]
 fn characters_xml_forbids() {
-    for odd in ['\u{b}', '\u{1}', '\u{0}', '\u{fffe}'] {
+    for odd in ['\u{b}', '\u{1}', '\u{0}', '\u{fffe}', '\u{ffff}'] {
         let svg = drawn(&one_text(&format!("up{odd}down"), 5, "left"), false).svg;
         assert_eq!(letters(&svg).len(), "up down".len(), "{odd:?}");
+        drawn(&one_text(&odd.to_string(), 6, "left"), false);
+        drawn(
+            &json!({ "type": "excalidraw", "elements": [{ "type": "frame", "id": "frame",
+                "x": 0, "y": 0, "width": 200, "height": 100, "name": format!("up{odd}down") }] })
+            .to_string(),
+            false,
+        );
     }
+    drawn(&one_text("\u{200f}", 6, "left"), false);
 }
 
 /// A picture that is not in the file, or that Glint cannot read, leaves a sign and a line in the log.

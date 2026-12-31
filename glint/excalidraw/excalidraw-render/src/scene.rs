@@ -885,6 +885,7 @@ fn validate_envelope(root: &JsonValue) -> Result<(), SceneParseError> {
         false,
         |value| matches!(value, JsonValue::Array(_) | JsonValue::Null),
     )?;
+    // Glint: the same for `null` in the place of either of the two below.
     // Excalidraw's load path restores an absent `appState` to its defaults
     // and an absent `files` to an empty map, and older excalidraw.com exports
     // omit `files`; either may be absent, but not another kind.
@@ -894,10 +895,10 @@ fn validate_envelope(root: &JsonValue) -> Result<(), SceneParseError> {
         "/appState",
         "an object",
         false,
-        |value| matches!(value, JsonValue::Object(_)),
+        |value| matches!(value, JsonValue::Object(_) | JsonValue::Null),
     )?;
     require_container(members, "files", "/files", "an object", false, |value| {
-        matches!(value, JsonValue::Object(_))
+        matches!(value, JsonValue::Object(_) | JsonValue::Null)
     })?;
     Ok(())
 }

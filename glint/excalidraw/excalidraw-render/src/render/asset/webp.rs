@@ -370,20 +370,14 @@ fn read_webp_u24(bytes: &[u8]) -> Result<u32, ResolveError> {
 pub(super) fn validate_webp(bytes: &[u8]) -> Result<(u32, u32, WebPSemantics), ResolveError> {
     let bytes = canonical_webp(bytes)?;
     let bytes = bytes.as_ref();
-    let mut decoder = webp_decoder(bytes)?;
+    // Glint: the crate went on to unpack the whole picture, only to see that it can be. In Glint's
+    // interpreter this took over a second for a photo.
+    let decoder = webp_decoder(bytes)?;
     let (width, height) = decoder.dimensions();
     let animation_frames = decoder.num_frames().max(1);
     if decoder.is_animated() {
         scan_webp_animation(bytes, (width, height))?;
         validate_webp_animation_frames(bytes)?;
-    } else {
-        let output_size = decoder.output_buffer_size().ok_or(ResolveError::Memory)?;
-        let mut output = Vec::new();
-        output
-            .try_reserve_exact(output_size)
-            .map_err(|_| ResolveError::Memory)?;
-        output.resize(output_size, 0);
-        decoder.read_image(&mut output).map_err(map_webp_error)?;
     }
     Ok((width, height, WebPSemantics { animation_frames }))
 }
@@ -402,17 +396,11 @@ fn validate_webp_animation_frames(bytes: &[u8]) -> Result<(), ResolveError> {
 
 fn validate_webp_animation_frame(frame: &[u8]) -> Result<(), ResolveError> {
     let (standalone, width, height) = standalone_webp_frame(frame)?;
-    let mut decoder = webp_decoder(&standalone)?;
+    let decoder = webp_decoder(&standalone)?;
     if decoder.dimensions() != (width, height) || decoder.is_animated() {
         return Err(ResolveError::WebPDecodeFailed);
     }
-    let output_size = decoder.output_buffer_size().ok_or(ResolveError::Memory)?;
-    let mut output = Vec::new();
-    output
-        .try_reserve_exact(output_size)
-        .map_err(|_| ResolveError::Memory)?;
-    output.resize(output_size, 0);
-    decoder.read_image(&mut output).map_err(map_webp_error)
+    Ok(())
 }
 
 fn standalone_webp_frame(frame: &[u8]) -> Result<(Vec<u8>, u32, u32), ResolveError> {

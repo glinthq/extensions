@@ -152,10 +152,26 @@ fn unknown_advance(letter: char) -> f64 {
         | '\u{ff00}'..='\u{ff60}'
         | '\u{ffe0}'..='\u{ffe6}'
         | '\u{20000}'..='\u{3fffd}' => 1.0,
+        // Dots, the sign of a ratio, bars.
+        '\u{2219}' | '\u{2223}' | '\u{2236}' | '\u{22c5}' | '\u{22ee}' => 0.3,
         // Arrows, signs of mathematics, ticks.
         '\u{2190}'..='\u{2bff}' | '\u{1f000}'.. => 0.8,
         _ => 0.6,
     }
+}
+
+/// Glint: whether `letter`, one of the crate's font of emoji, is drawn as an emoji without being asked to:
+/// Unicode's `Emoji_Presentation`. The others, such as ✔ and ▶, are signs in a font of text.
+fn is_shown_as_emoji(letter: char) -> bool {
+    matches!(letter,
+        '\u{231a}'..='\u{231b}' | '\u{23e9}'..='\u{23ec}' | '\u{23f0}' | '\u{23f3}'
+        | '\u{25fd}'..='\u{25fe}' | '\u{2614}'..='\u{2615}' | '\u{2648}'..='\u{2653}'
+        | '\u{267f}' | '\u{2693}' | '\u{26a1}' | '\u{26aa}'..='\u{26ab}'
+        | '\u{26bd}'..='\u{26be}' | '\u{26c4}'..='\u{26c5}' | '\u{26ce}' | '\u{26d4}'
+        | '\u{26ea}' | '\u{26f2}'..='\u{26f3}' | '\u{26f5}' | '\u{26fa}' | '\u{26fd}'
+        | '\u{2705}' | '\u{270a}'..='\u{270b}' | '\u{2728}' | '\u{274c}' | '\u{274e}'
+        | '\u{2753}'..='\u{2755}' | '\u{2757}' | '\u{2795}'..='\u{2797}' | '\u{27b0}'
+        | '\u{27bf}' | '\u{2b1b}'..='\u{2b1c}' | '\u{2b50}' | '\u{2b55}' | '\u{1f000}'..)
 }
 
 impl ResolvedLabel {
@@ -189,9 +205,14 @@ impl ResolvedLabel {
         let drawn_by = |at: usize| {
             let (letter, index, emoji) = letters.get(at).copied()?;
             let mut after = letters.iter().skip(at + 1).map(|(letter, ..)| *letter);
+            let asked = letters.get(at + 1).is_some_and(|(next, ..)| *next == '\u{fe0f}');
             let next = after.find(|letter| *letter != '\u{fe0f}');
-            Some(if emoji || (next == Some(KEYCAP) && letter != ' ') {
+            Some(if letter == ' ' {
+                DrawnBy::Own
+            } else if next == Some(KEYCAP) || emoji && (asked || is_shown_as_emoji(letter)) {
                 DrawnBy::Emoji
+            } else if emoji {
+                DrawnBy::Any
             } else if system.binary_search(&letter).is_err() {
                 DrawnBy::Own
             } else if self.glyphs.get(index).is_some_and(|glyph| glyph.id == 0) {
@@ -207,17 +228,23 @@ impl ResolvedLabel {
         let mut last = None;
         let mut joined = false;
         for (at, &(letter, index, _)) in letters.iter().enumerate() {
-            let glyph = self.glyphs.get(index)?;
+            let Some(glyph) = self.glyphs.get(index) else {
+                parts.last_mut()?.text.push(letter);
+                continue;
+            };
             let before = parts.last().map(|part| part.by);
             let follows = is_default_ignorable(letter) || letter == KEYCAP;
-            // A space between two words of the system's font is of that font too.
+            // A space between two words of the system's font is of that font too. Not between two emoji:
+            // their font has a space as wide as an emoji, or none.
             let between = || {
                 let word = letters.iter().skip(at).position(|(next, ..)| *next != ' ');
                 word.and_then(|word| drawn_by(at + word)) == before
             };
             let by = match before {
                 Some(before) if follows => before,
-                Some(before) if letter == ' ' && before != DrawnBy::Own && between() => before,
+                Some(before @ (DrawnBy::System | DrawnBy::Any)) if letter == ' ' && between() => {
+                    before
+                }
                 _ => drawn_by(at)?,
             };
             if before != Some(by) || by != DrawnBy::Own {
@@ -690,7 +717,9 @@ fn fallback_display_text(
     display_text.try_reserve_exact(text.len())?;
     let mut missing_codepoints = Vec::new();
     for character in text.chars() {
-        if is_default_ignorable(character) || face.glyph_index(character).is_some() {
+        // Glint: a font's table ends with U+FFFF, which has no letter there. It stopped the drawing.
+        let has_glyph = face.glyph_index(character).is_some_and(|glyph| glyph.0 != 0);
+        if is_default_ignorable(character) || has_glyph {
             display_text.push(character);
         } else {
             display_text.push('?');
@@ -1703,15 +1732,16 @@ fn logical_glyph_indexes(
             cluster = cluster.end..end;
             mapped = 0;
         }
-        let (.., index) = ordered
+        // Glint: a mark that draws nothing may have no glyph at all, as a lone U+200F in Nunito. It
+        // stopped the drawing.
+        let glyph = ordered
             .get(
                 cluster
                     .start
                     .saturating_add(mapped.min(cluster.len().saturating_sub(1))),
             )
-            .filter(|_| !cluster.is_empty())
-            .ok_or(LabelError::InvalidFont)?;
-        indexes.push(index.saturating_add(first_index));
+            .filter(|_| !cluster.is_empty());
+        indexes.push(glyph.map_or(usize::MAX, |(.., index)| index.saturating_add(first_index)));
         mapped = mapped.saturating_add(1);
     }
     Ok(indexes)
