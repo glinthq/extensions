@@ -108,15 +108,12 @@ fn context(row: &Item<'_>, w: Words, projects: bool) -> Vec<String> {
     parts
 }
 
+/// Why the row waits. Glint writes the question of a chat itself: before the
+/// detail of a closed row, above the choices of an open one.
 fn reason(row: &Item<'_>, w: Words) -> String {
     let s = row.source;
-    if let Some(group) = row.question {
-        return group
-            .items
-            .iter()
-            .map(|p| p.text.as_str())
-            .collect::<Vec<_>>()
-            .join(" · ");
+    if row.question.is_some() {
+        return String::new();
     }
     if s.offline {
         return w.offline().into();

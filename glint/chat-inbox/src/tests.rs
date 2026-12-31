@@ -979,7 +979,8 @@ fn a_row_says_each_thing_once() {
     };
     let q = of(&v, "q");
     assert_eq!(q["title"], "#42 Picker");
-    assert_eq!(q["detail"], "Which file?");
+    // Glint writes the question there, before the detail.
+    assert_eq!(q["detail"], "");
     assert!(q["body"].as_str().unwrap().contains("Recent files"));
     assert!(q["details"].is_null());
     assert_eq!(of(&v, "b")["detail"], "Permission in chat");
@@ -988,7 +989,7 @@ fn a_row_says_each_thing_once() {
     s["chats"][1]["projectId"] = json!("p2");
     s["chats"][1]["project"] = json!("Other");
     let v = view(&s);
-    assert_eq!(of(&v, "q")["detail"], "Which file? · Sample");
+    assert_eq!(of(&v, "q")["detail"], "Sample");
     assert_eq!(of(&v, "b")["detail"], "Permission in chat · Other");
 }
 
@@ -1004,7 +1005,7 @@ fn a_request_names_its_project_while_the_others_rest() {
     s["chats"][1]["projectId"] = json!("p2");
     s["chats"][3]["agent"] = json!("claude");
     let v = view(&s);
-    assert_eq!(row(&v)["detail"], "Which file? · Sample");
+    assert_eq!(row(&v)["detail"], "Sample");
     // Every row left by the filter is of one project, there are still two.
     s["chats"][3]["projectId"] = json!("p2");
     let v = sync(&mut s, &v);
@@ -1013,9 +1014,9 @@ fn a_request_names_its_project_while_the_others_rest() {
     let codex = v["filters"].as_array().unwrap().iter().find(|f| agent(f));
     let codex = codex.unwrap()["id"].clone();
     let v = next(&mut s, &v, json!({"type":"filter","id":codex}));
-    assert_eq!(row(&v)["detail"], "Which file? · Sample");
+    assert_eq!(row(&v)["detail"], "Sample");
     let v = next(&mut s, &v, json!({"type":"filter","id":"project:p1"}));
-    assert_eq!(row(&v)["detail"], "Which file?");
+    assert_eq!(row(&v)["detail"], "");
 }
 
 #[test]
