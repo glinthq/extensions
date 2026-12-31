@@ -1,21 +1,36 @@
-// glint-extension.json — the Excalidraw extension: shows a drawing, asks for nothing
+// glint-extension.json — the Excalidraw extension: a drawing in its own editor
 {
   "id": "excalidraw",
   "name": "Excalidraw",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "glint",
-  "description": "Shows Excalidraw files as drawings.",
+  "description": "View and edit Excalidraw drawings.",
   "license": "Apache-2.0",
   "repository": "https://github.com/glinthq/extensions",
-  // the first Glint where an extension can show a file
-  "glint": ">=0.12.0",
+  // The first Glint with editable views (provisional until release).
+  "glint": ">=0.13.0",
   "keywords": ["excalidraw", "drawing", "diagram", "whiteboard", "sketch"],
-  "code": { "wasm": "extension.wasm", "api": "0.2" },
+  "code": { "wasm": "extension.wasm", "api": "0.3" },
   "contributes": {
     "views": [
       {
         "id": "excalidraw.drawing",
         "title": "Drawing",
+        "edits": true,
+        "actions": [
+          {"id": "excalidraw.selectAll", "title": "Select All", "key": "cmd+a", "l10n": {"ru": {"title": "Выделить всё"}}},
+          {"id": "excalidraw.enter", "title": "Edit Text", "key": "enter", "icon": "pencil", "l10n": {"ru": {"title": "Изменить текст"}}},
+          {"id": "excalidraw.delete", "title": "Delete Selection", "key": "delete", "icon": "trash", "l10n": {"ru": {"title": "Удалить выделенное"}}},
+          {"id": "excalidraw.backspace", "title": "Remove Selection", "key": "backspace", "icon": "trash", "l10n": {"ru": {"title": "Удалить выбранные элементы"}}},
+          {"id": "excalidraw.left", "title": "Move Left", "key": "left", "l10n": {"ru": {"title": "Сдвинуть влево"}}},
+          {"id": "excalidraw.right", "title": "Move Right", "key": "right", "l10n": {"ru": {"title": "Сдвинуть вправо"}}},
+          {"id": "excalidraw.up", "title": "Move Up", "key": "up", "l10n": {"ru": {"title": "Сдвинуть вверх"}}},
+          {"id": "excalidraw.down", "title": "Move Down", "key": "down", "l10n": {"ru": {"title": "Сдвинуть вниз"}}},
+          {"id": "excalidraw.shiftLeft", "title": "Move Left by 5", "key": "shift+left", "l10n": {"ru": {"title": "Сдвинуть влево на 5"}}},
+          {"id": "excalidraw.shiftRight", "title": "Move Right by 5", "key": "shift+right", "l10n": {"ru": {"title": "Сдвинуть вправо на 5"}}},
+          {"id": "excalidraw.shiftUp", "title": "Move Up by 5", "key": "shift+up", "l10n": {"ru": {"title": "Сдвинуть вверх на 5"}}},
+          {"id": "excalidraw.shiftDown", "title": "Move Down by 5", "key": "shift+down", "l10n": {"ru": {"title": "Сдвинуть вниз на 5"}}}
+        ],
         "files": ["*.excalidraw", "*.excalidraw.json"],
         // Glint asks them in this order for a letter that no font of the system's has.
         "fonts": [

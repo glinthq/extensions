@@ -25,8 +25,9 @@ HEAD = """\
 The libraries that are built into this extension, and their licences.
 
 The extension's own code is under the Apache License 2.0, see LICENSE. The fonts and their licences are
-in the folder fonts. The two libraries that lie in this folder, changed, have their licences beside them:
-excalidraw-render/LICENSE-BUNDLE.txt and excalidraw-render-fonts/LICENSE-BUNDLE.txt.
+in the folder fonts. The editing and drawing core comes from excalidraw-rs 1.8.0, licensed under
+the MIT License. See excalidraw-core/GLINT.md for the revision and changes. The renderer in
+excalidraw-svg uses the extension's fonts to emit SVG text.
 
 The rest are taken as published, without changes. The source of each is at the address beside its name.
 This file is made by third-party.py.
@@ -101,6 +102,10 @@ def written():
         f"Copyright (c) 2005-2020 Rich Felker, et al. (musl)\n\n{MIT}"
     )
     parts = [HEAD]
+    parts.append(section(
+        ["excalidraw-rs 1.8.0 (MIT), https://github.com/Venom-a/excalidraw-rs/tree/e523854482ce194644bed618f214ee82a2483775"],
+        (HERE / "excalidraw-core" / "LICENSE").read_text(encoding="utf-8"),
+    ))
     parts.append(section(["Rust's standard library, https://github.com/rust-lang/rust"], program))
     parts.append(section(["wasi-libc, https://github.com/WebAssembly/wasi-libc"], c_library))
     for text, packages in licences.values():
