@@ -23,6 +23,9 @@
           ".http",
           ".rest"
         ],
+        "comments": {
+          "lineComment": "#"
+        },
         "scopeName": "source.http",
         "path": "syntaxes/http.tmLanguage.json"
       },

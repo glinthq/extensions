@@ -24,6 +24,13 @@
           ".dpp",
           ".d++"
         ],
+        "comments": {
+          "lineComment": "//",
+          "blockComment": [
+            "/*",
+            "*/"
+          ]
+        },
         "scopeName": "source.d",
         "path": "syntaxes/d.tmLanguage.json"
       }

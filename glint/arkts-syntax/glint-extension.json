@@ -24,6 +24,13 @@
           ".ets",
           ".d.ets"
         ],
+        "comments": {
+          "lineComment": "//",
+          "blockComment": [
+            "/*",
+            "*/"
+          ]
+        },
         "scopeName": "source.arkts",
         "path": "syntaxes/arkts.tmLanguage.json"
       }

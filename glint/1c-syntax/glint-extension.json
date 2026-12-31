@@ -24,6 +24,9 @@
           ".bsl",
           ".os"
         ],
+        "comments": {
+          "lineComment": "//"
+        },
         "scopeName": "source.bsl",
         "path": "syntaxes/1c.tmLanguage.json"
       },
@@ -34,6 +37,9 @@
           ".sdbl",
           ".query"
         ],
+        "comments": {
+          "lineComment": "//"
+        },
         "scopeName": "source.sdbl",
         "path": "syntaxes/1c-query.tmLanguage.json"
       }

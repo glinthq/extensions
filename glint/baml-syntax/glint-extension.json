@@ -20,6 +20,13 @@
         "extensions": [
           ".baml"
         ],
+        "comments": {
+          "lineComment": "//",
+          "blockComment": [
+            "/*",
+            "*/"
+          ]
+        },
         "scopeName": "source.baml",
         "path": "syntaxes/baml.tmLanguage.json"
       }

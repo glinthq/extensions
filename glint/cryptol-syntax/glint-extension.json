@@ -21,6 +21,13 @@
         "extensions": [
           ".cry"
         ],
+        "comments": {
+          "lineComment": "//",
+          "blockComment": [
+            "/*",
+            "*/"
+          ]
+        },
         "scopeName": "source.cryptol",
         "path": "syntaxes/cryptol.tmLanguage.json"
       }

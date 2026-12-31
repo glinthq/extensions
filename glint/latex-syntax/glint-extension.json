@@ -23,6 +23,9 @@
           ".ltx",
           ".sty"
         ],
+        "comments": {
+          "lineComment": "%"
+        },
         "scopeName": "text.tex.latex",
         "path": "syntaxes/latex.tmLanguage.json"
       },

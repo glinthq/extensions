@@ -23,6 +23,12 @@
           ".jspf",
           ".tag"
         ],
+        "comments": {
+          "blockComment": [
+            "<%--",
+            "--%>"
+          ]
+        },
         "scopeName": "text.html.jsp",
         "path": "syntaxes/jsp.tmLanguage.json"
       },

@@ -24,6 +24,12 @@
           ".cfml",
           ".cfc"
         ],
+        "comments": {
+          "blockComment": [
+            "<!---",
+            "--->"
+          ]
+        },
         "scopeName": "embedding.cfml",
         "path": "syntaxes/cfml.tmLanguage.json"
       },
@@ -33,6 +39,13 @@
         "extensions": [
           ".cfs"
         ],
+        "comments": {
+          "lineComment": "//",
+          "blockComment": [
+            "/*",
+            "*/"
+          ]
+        },
         "scopeName": "embedding.cfml.cfs",
         "path": "syntaxes/cfml-cfs.tmLanguage.json"
       }

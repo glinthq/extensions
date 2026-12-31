@@ -24,6 +24,9 @@
           ".vho",
           ".vht"
         ],
+        "comments": {
+          "lineComment": "--"
+        },
         "scopeName": "source.vhdl",
         "path": "syntaxes/vhdl.tmLanguage.json"
       }

@@ -20,6 +20,9 @@
         "extensions": [
           ".gleam"
         ],
+        "comments": {
+          "lineComment": "//"
+        },
         "scopeName": "source.gleam",
         "path": "syntaxes/gleam.tmLanguage.json"
       }

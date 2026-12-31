@@ -22,6 +22,9 @@
         "extensions": [
           ".tks"
         ],
+        "comments": {
+          "lineComment": "#"
+        },
         "scopeName": "source.taxi",
         "path": "syntaxes/taxi.tmLanguage.json"
       }

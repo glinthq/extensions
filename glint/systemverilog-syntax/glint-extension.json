@@ -27,6 +27,13 @@
           ".v",
           ".vh"
         ],
+        "comments": {
+          "lineComment": "//",
+          "blockComment": [
+            "/*",
+            "*/"
+          ]
+        },
         "scopeName": "source.systemverilog",
         "path": "syntaxes/systemverilog.tmLanguage.json"
       }

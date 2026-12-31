@@ -22,6 +22,9 @@
         "extensions": [
           ".feature"
         ],
+        "comments": {
+          "lineComment": "#"
+        },
         "scopeName": "text.gherkin.feature",
         "path": "syntaxes/gherkin.tmLanguage.json"
       }

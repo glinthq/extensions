@@ -21,6 +21,12 @@
         "extensions": [
           ".liquid"
         ],
+        "comments": {
+          "blockComment": [
+            "{% comment %}",
+            "{% endcomment %}"
+          ]
+        },
         "scopeName": "text.html.liquid",
         "path": "syntaxes/liquid.tmLanguage.json"
       },
@@ -30,6 +36,13 @@
         "extensions": [
           ".js.liquid"
         ],
+        "comments": {
+          "lineComment": "//",
+          "blockComment": [
+            "/*",
+            "*/"
+          ]
+        },
         "scopeName": "source.js.liquid",
         "path": "syntaxes/javascript-liquid.tmLanguage.json"
       },
@@ -39,6 +52,12 @@
         "extensions": [
           ".css.liquid"
         ],
+        "comments": {
+          "blockComment": [
+            "/*",
+            "*/"
+          ]
+        },
         "scopeName": "source.css.liquid",
         "path": "syntaxes/css-liquid.tmLanguage.json"
       },

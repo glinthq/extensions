@@ -23,6 +23,9 @@
         "extensions": [
           ".gd"
         ],
+        "comments": {
+          "lineComment": "#"
+        },
         "scopeName": "source.gdscript",
         "path": "syntaxes/gdscript.tmLanguage.json"
       },
@@ -38,6 +41,9 @@
           ".remap",
           ".gdextension"
         ],
+        "comments": {
+          "lineComment": ";"
+        },
         "scopeName": "source.gdresource",
         "path": "syntaxes/gdresource.tmLanguage.json"
       },
@@ -48,6 +54,13 @@
           ".gdshader",
           ".gdshaderinc"
         ],
+        "comments": {
+          "lineComment": "//",
+          "blockComment": [
+            "/*",
+            "*/"
+          ]
+        },
         "scopeName": "source.gdshader",
         "path": "syntaxes/gdshader.tmLanguage.json"
       }

@@ -21,6 +21,9 @@
         "extensions": [
           ".rego"
         ],
+        "comments": {
+          "lineComment": "#"
+        },
         "scopeName": "source.rego",
         "path": "syntaxes/rego.tmLanguage.json"
       }

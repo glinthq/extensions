@@ -24,6 +24,9 @@
           ".nu",
           ".nuon"
         ],
+        "comments": {
+          "lineComment": "#"
+        },
         "scopeName": "source.nushell",
         "path": "syntaxes/nushell.tmLanguage.json"
       }

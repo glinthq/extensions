@@ -22,6 +22,13 @@
         "extensions": [
           ".qml"
         ],
+        "comments": {
+          "lineComment": "//",
+          "blockComment": [
+            "/*",
+            "*/"
+          ]
+        },
         "scopeName": "source.qml",
         "path": "syntaxes/qml.tmLanguage.json"
       },
@@ -31,6 +38,9 @@
         "filenames": [
           "qmldir"
         ],
+        "comments": {
+          "lineComment": "#"
+        },
         "scopeName": "source.qmldir",
         "path": "syntaxes/qmldir.tmLanguage.json"
       },

@@ -21,6 +21,9 @@
         "extensions": [
           ".prisma"
         ],
+        "comments": {
+          "lineComment": "//"
+        },
         "scopeName": "source.prisma",
         "path": "syntaxes/prisma.tmLanguage.json"
       }

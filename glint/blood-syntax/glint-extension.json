@@ -20,6 +20,9 @@
         "extensions": [
           ".blood"
         ],
+        "comments": {
+          "lineComment": "//"
+        },
         "scopeName": "source.blood",
         "path": "syntaxes/blood.tmLanguage.json"
       }

@@ -28,6 +28,9 @@
           ".cpf",
           ".tcl"
         ],
+        "comments": {
+          "lineComment": "#"
+        },
         "scopeName": "source.eda-tcl",
         "path": "syntaxes/eda-tcl.tmLanguage.json"
       },
@@ -35,8 +38,15 @@
         "language": "eda-filelist",
         "label": "EDA Filelist",
         "extensions": [
-          ".f"
+          ".flist"
         ],
+        "filenames": [
+          "filelist.f",
+          "files.f"
+        ],
+        "comments": {
+          "lineComment": "//"
+        },
         "scopeName": "source.eda-filelist",
         "path": "syntaxes/filelist.tmLanguage.json"
       },
@@ -48,6 +58,9 @@
           ".cir",
           ".cdl"
         ],
+        "comments": {
+          "lineComment": "*"
+        },
         "scopeName": "source.eda-spice",
         "path": "syntaxes/spice.tmLanguage.json"
       },
@@ -57,6 +70,13 @@
         "extensions": [
           ".scs"
         ],
+        "comments": {
+          "lineComment": "//",
+          "blockComment": [
+            "/*",
+            "*/"
+          ]
+        },
         "scopeName": "source.eda-spectre",
         "path": "syntaxes/spectre.tmLanguage.json"
       }

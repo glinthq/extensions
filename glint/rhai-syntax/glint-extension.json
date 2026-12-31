@@ -20,6 +20,13 @@
         "extensions": [
           ".rhai"
         ],
+        "comments": {
+          "lineComment": "//",
+          "blockComment": [
+            "/*",
+            "*/"
+          ]
+        },
         "scopeName": "source.rhai",
         "path": "syntaxes/grammar.tmLanguage.json"
       }

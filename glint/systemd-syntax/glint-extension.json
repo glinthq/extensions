@@ -42,6 +42,9 @@
           ".volume",
           ".kube"
         ],
+        "comments": {
+          "lineComment": "#"
+        },
         "scopeName": "source.systemd",
         "path": "syntaxes/systemd.tmLanguage.json"
       }

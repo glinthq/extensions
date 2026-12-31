@@ -20,6 +20,13 @@
         "extensions": [
           ".odin"
         ],
+        "comments": {
+          "lineComment": "//",
+          "blockComment": [
+            "/*",
+            "*/"
+          ]
+        },
         "scopeName": "source.odin",
         "path": "syntaxes/odin.tmLanguage.json"
       }

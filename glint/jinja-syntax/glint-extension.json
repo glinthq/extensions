@@ -25,6 +25,12 @@
           ".jinja",
           ".jinja2"
         ],
+        "comments": {
+          "blockComment": [
+            "{#",
+            "#}"
+          ]
+        },
         "scopeName": "source.jinja",
         "path": "syntaxes/jinja.tmLanguage.json"
       },
@@ -42,6 +48,12 @@
           ".htm.jinja2",
           ".xhtml.jinja2"
         ],
+        "comments": {
+          "blockComment": [
+            "{#",
+            "#}"
+          ]
+        },
         "scopeName": "text.html.jinja",
         "path": "syntaxes/jinja-html.tmLanguage.json"
       },
