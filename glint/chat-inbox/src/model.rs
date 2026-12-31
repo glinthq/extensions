@@ -125,6 +125,13 @@ pub struct Item<'a> {
     pub persistent: bool,
 }
 
+/// The rows, and the owners of the tasks that wait behind one of them: a
+/// chat's request stands for its task too.
+pub struct Items<'a> {
+    pub rows: Vec<Item<'a>>,
+    pub behind: BTreeSet<u64>,
+}
+
 impl Source {
     fn list(&self, tasks: bool) -> u64 {
         let kind = if tasks { "tasks" } else { "chats" };
@@ -259,7 +266,7 @@ fn lineage<'a>(
     std::iter::successors(Some(chat), parent).take(by_id.len() + 1)
 }
 
-pub fn items(input: &Input) -> Vec<Item<'_>> {
+pub fn items(input: &Input) -> Items<'_> {
     use Section::*;
     let tasks: BTreeMap<_, _> = input
         .tasks
@@ -273,13 +280,15 @@ pub fn items(input: &Input) -> Vec<Item<'_>> {
         .collect();
     let chats: BTreeMap<_, _> = input.chats.iter().map(|s| (s.id.as_str(), s)).collect();
     let mut covered = BTreeSet::new();
+    let mut behind = BTreeSet::new();
     let mut rows = Vec::new();
     for chat in &input.chats {
-        // Work also waits for the chats that a task's chat started.
+        // Work also waits for the chats that a task's chat started. The main
+        // chat hands work out: a task linked to it is not that of them all.
         let (mut root, mut of) = (chat, None);
         for chat in lineage(chat, &chats) {
             root = chat;
-            of = of.or(chat.task.as_deref());
+            of = of.or(chat.task.as_deref().filter(|_| !chat.main));
         }
         let task = of
             .and_then(|id| tasks.get(id))
@@ -291,9 +300,11 @@ pub fn items(input: &Input) -> Vec<Item<'_>> {
             || chat.permission_count > 0
             || chat.form_count > 0
             || questions;
-        // One row for a chat and its task, unless the task says more: it
-        // waits for the person, or works while the chat has no connection.
+        // One row for a chat and its task, unless the task says more: its
+        // plan is ready whatever the chat asks, or it waits or works while
+        // the chat has no connection.
         if let Some(t) = task
+            && !(t.status == "waiting" && t.stage == "plan" && t.ready)
             && (needs
                 || (chat.status == "working" && t.status == "working")
                 || (chat.offline
@@ -301,6 +312,9 @@ pub fn items(input: &Input) -> Vec<Item<'_>> {
                     && !matches!(t.status.as_str(), "waiting" | "working")))
         {
             covered.insert(&t.id);
+            if t.status == "waiting" {
+                behind.insert(t.owner());
+            }
         }
         if questions {
             for group in &chat.questions {
@@ -348,5 +362,5 @@ pub fn items(input: &Input) -> Vec<Item<'_>> {
             row.persistent = false;
         }
     }
-    rows
+    Items { rows, behind }
 }

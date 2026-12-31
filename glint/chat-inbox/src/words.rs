@@ -44,6 +44,7 @@ words! {
     in_chats: ["In chats","В чатах","Discussions","채팅","聊天"],
     in_tasks: ["In tasks","В задачах","Tâches","작업","工作"],
     empty: ["No active chats or tasks","Нет активных чатов и задач","Aucune discussion ou tâche active","활성 채팅이나 작업이 없습니다","沒有進行中的聊天或工作"],
+    empty_known: ["Nothing active in the available sources","В доступных источниках ничего нет","Rien d’actif dans les sources disponibles","사용 가능한 소스에 활성 항목이 없습니다","可用的來源中沒有進行中的項目"],
     empty_here: ["Nothing active under this filter","По этому фильтру ничего нет","Rien d’actif avec ce filtre","이 필터에 활성 항목이 없습니다","此篩選條件下沒有進行中的項目"],
     all_clear: ["All caught up","Сейчас никто не ждёт","Tout est à jour","모두 확인했습니다","已全部處理"],
     clear_here: ["Nothing needs you here","Здесь никто не ждёт","Rien à traiter ici","여기에는 확인할 항목이 없습니다","這裡沒有需要你處理的項目"],

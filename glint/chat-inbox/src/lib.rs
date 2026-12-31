@@ -48,9 +48,10 @@ fn update(input: &str, language: &str, notifications: bool) -> Result<String, St
     }
     let w = Words::new(language, &input.locale);
     let clock = Clock::new(input.now, input.offset_seconds, w);
-    let mut rows = model::items(&input);
+    let mut items = model::items(&input);
     let mut memory = state::controls(&input);
-    let changes = state::reconcile(&input, &mut rows, clock, &mut memory, notifications);
+    let changes = state::reconcile(&input, &mut items, clock, &mut memory, notifications);
+    let mut rows = items.rows;
     let mut actions = Vec::new();
     let filters = filters::choices(&input, &rows, w, &mut memory, &mut actions);
     // The status bar counts everything, whatever the filter is.
@@ -60,9 +61,9 @@ fn update(input: &str, language: &str, notifications: bool) -> Result<String, St
     let (title, description) = heading(&rows, clock, filtered, input.partial);
     let projects = !memory.filter.starts_with("project:") && several_projects(&input);
     let sections = sections(&rows, clock, projects, &mut memory, &changes.saved.folds);
-    let empty = match (input.partial, filtered) {
-        (true, _) => w.partial(),
-        (_, true) => w.empty_here(),
+    let empty = match (filtered, input.partial) {
+        (true, _) => w.empty_here(),
+        (_, true) => w.empty_known(),
         _ => w.empty(),
     };
     let result = json!({
