@@ -8,7 +8,7 @@ clash; these are whole.
 |---|---|---|---|---|
 | `Excalifont-Regular.ttf` | OFL 1.1 | (c) 2024 by Excalidraw; derived from Virgil by Your Own Font Foundry, with modifications by Jan Filipek / DizajnDesign | npm `@excalidraw/excalidraw` 0.17.1-3cfcc7b | Unpacked from WOFF2 |
 | `Virgil-Regular.ttf` | OFL 1.1 | (c) 2011 by Your Own Font Foundry, with Reserved Font Name Virgil | npm `@excalidraw/excalidraw` 0.17.1-62228e0 | Unpacked from WOFF2 |
-| `CascadiaCode-Regular.ttf` | OFL 1.1 | (c) 2019 - Present, Microsoft Corporation, with Reserved Font Name Cascadia Code | npm `@excalidraw/excalidraw` 0.17.1-62228e0 | Unpacked from WOFF2 |
+| `CascadiaCode-Regular.ttf` | OFL 1.1 | (c) 2019 - Present, Microsoft Corporation, with Reserved Font Name Cascadia Code | npm `@excalidraw/excalidraw` 0.17.1-3cfcc7b | Unpacked from WOFF2 |
 | `Nunito-Medium.ttf` | OFL 1.1 | 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito) | npm `@expo-google-fonts/nunito` 0.4.2 | Nothing |
 | `LilitaOne-Regular.ttf` | OFL 1.1 | (c) 2011 Juan Montoreano (juan@remolacha.biz), with Reserved Font Name Lilita | npm `@expo-google-fonts/lilita-one` 0.4.1 | Nothing |
 | `LiberationSans-Regular.ttf` | OFL 1.1 | Digitized data (c) 2010 Google Corporation, with Reserved Font Arimo, Tinos and Cousine; (c) 2012 Red Hat, Inc., with Reserved Font Name Liberation | Ubuntu `fonts-liberation` 2.1.5 | Nothing |

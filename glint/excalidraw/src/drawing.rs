@@ -1,10 +1,11 @@
 //! The picture of a drawing's text.
 
+use std::borrow::Cow;
 use std::fmt;
 
 use excalidraw_render::{
-    ColorMode, CompatibilityReport, DiagnosticCode, DiagnosticEffect, OutputFormat, RenderRequest,
-    Renderer, SceneDocument,
+    ColorMode, CompatibilityReport, DiagnosticCode, DiagnosticEffect, ErrorCode, OutputFormat,
+    RenderRequest, Renderer, SceneDocument, SceneParseError,
 };
 use serde::de::IgnoredAny;
 use unicode_normalization::UnicodeNormalization;
@@ -28,11 +29,8 @@ pub fn draw(text: &str, dark: bool) -> Result<Drawing, String> {
     if text.trim().is_empty() {
         return Ok(empty(dark));
     }
-    // A letter and its mark written apart, as macOS writes a file's name, become the one letter that
-    // the fonts have, as in a browser.
-    let whole: String = text.nfc().collect();
-    let scene = SceneDocument::parse(whole.as_bytes())
-        .map_err(|error| format!("This is not an Excalidraw drawing: {}", why(text, error)))?;
+    let scene =
+        SceneDocument::parse(composed(text).as_bytes()).map_err(|error| why(text, &error))?;
     let mode = if dark {
         ColorMode::Dark
     } else {
@@ -69,13 +67,70 @@ fn cannot(error: impl fmt::Display) -> String {
     format!("This drawing cannot be shown: {error}")
 }
 
-/// Why `text` is not a drawing. Of broken JSON the renderer says only that it is broken, so this
-/// asks a parser that knows the line.
-fn why(text: &str, error: impl fmt::Display) -> String {
-    match serde_json::from_str::<IgnoredAny>(text) {
-        Err(broken) => broken.to_string(),
-        Ok(_) => error.to_string(),
+/// `text` with each letter whose mark is written apart, as macOS writes a file's name, as the one letter
+/// that the fonts have. A browser does this as it draws. Only the letters beyond ASCII are looked at:
+/// most of a drawing with a photo is the photo.
+fn composed(text: &str) -> Cow<'_, str> {
+    if text.is_ascii() {
+        return Cow::Borrowed(text);
     }
+    let mut whole = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(at) = rest.bytes().position(|byte| !byte.is_ascii()) {
+        // The letter before may be the one the first mark belongs to.
+        let (before, from) = rest.split_at(at.saturating_sub(1));
+        let skipped = at - before.len();
+        let end = from
+            .bytes()
+            .skip(skipped)
+            .position(|byte| byte.is_ascii())
+            .map_or(from.len(), |length| skipped + length);
+        let (letters, after) = from.split_at(end);
+        whole.push_str(before);
+        whole.extend(letters.nfc());
+        rest = after;
+    }
+    whole.push_str(rest);
+    Cow::Owned(whole)
+}
+
+/// What the person is told when `text` was not read as a drawing.
+fn why(text: &str, error: &SceneParseError) -> String {
+    let reason = match (error.code(), error.json_pointer()) {
+        // The renderer says only that the JSON is broken, so this asks a parser that knows the line.
+        (ErrorCode::SCENE_INVALID_JSON | ErrorCode::SCENE_INVALID_UTF8, _) => {
+            match serde_json::from_str::<IgnoredAny>(text) {
+                Err(broken) => broken.to_string(),
+                Ok(_) => error.to_string(),
+            }
+        }
+        (ErrorCode::SCENE_UNSUPPORTED_INPUT, _) if text.contains("excalidrawlib") => {
+            "it is a library of shapes".to_owned()
+        }
+        (ErrorCode::SCENE_UNSUPPORTED_INPUT, Some("/type")) => {
+            "it is a copy of shapes from the clipboard".to_owned()
+        }
+        (ErrorCode::SCENE_INVALID_ENVELOPE, Some("/type")) => {
+            r#"its "type" is not "excalidraw""#.to_owned()
+        }
+        (ErrorCode::SCENE_INVALID_ENVELOPE, None | Some("")) => {
+            "its JSON is not an object".to_owned()
+        }
+        (ErrorCode::SCENE_INVALID_ENVELOPE, Some(place)) => {
+            format!(
+                "its \"{}\" is of another kind",
+                place.trim_start_matches('/')
+            )
+        }
+        (ErrorCode::SCENE_INPUT_TOO_LARGE, _) => {
+            return "This drawing is too large to show: its file is over 64 MB".to_owned();
+        }
+        (ErrorCode::SCENE_UNSUPPORTED_INPUT | ErrorCode::SCENE_DUPLICATE_OBJECT_KEY, _) => {
+            error.to_string()
+        }
+        _ => return cannot(error),
+    };
+    format!("This is not an Excalidraw drawing: {reason}")
 }
 
 fn empty(dark: bool) -> Drawing {

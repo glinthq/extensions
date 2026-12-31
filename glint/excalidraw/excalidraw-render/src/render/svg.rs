@@ -217,6 +217,10 @@ enum SvgElementKind {
         projection: ResolvedImageProjection,
         scale: [i8; 2],
     },
+    /// Glint: a picture whose file is not in the drawing, or cannot be read.
+    MissingImage {
+        source: NormalizedElementSource,
+    },
     Fallback {
         source: FallbackSource,
         clip_index: usize,
@@ -387,7 +391,18 @@ impl SvgPlan {
                         },
                     });
                 }
-                ResolvedElement::ImageFallback(_) => {}
+                // Glint: a picture that cannot be shown leaves its sign, not an empty place.
+                ResolvedElement::ImageFallback(image) => elements.push(SvgElement {
+                    frame_clips: image.frame_clips,
+                    transform: SvgTransform::new(&image.transform),
+                    opacity: image.opacity,
+                    link: None,
+                    width: image.width,
+                    height: image.height,
+                    kind: SvgElementKind::MissingImage {
+                        source: image.source,
+                    },
+                }),
                 ResolvedElement::Fallback(fallback) => {
                     elements.push(SvgElement {
                         frame_clips: fallback.frame_clips,
@@ -482,6 +497,7 @@ impl SvgPlan {
             | SvgElementKind::Freedraw { source, .. }
             | SvgElementKind::Frame { source, .. }
             | SvgElementKind::Text { source, .. }
+            | SvgElementKind::MissingImage { source }
             | SvgElementKind::Image { source, .. } => (Some(source.id()), source.pointer()),
             SvgElementKind::Fallback { source, .. } => {
                 (source.id.as_deref(), source.pointer.as_str())

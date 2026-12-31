@@ -10,3 +10,7 @@ has it: `fonts/Liberation/LiberationSans-Regular.woff2` is Ubuntu's `fonts-liber
 letters have the same widths, but for `·` and `‒`, and the new one has no U+2011 and none of three letters
 for private use. The crate's `catalog/`, the record of how it was made,
 still describes the old file.
+
+The checksum of a font is looked at only in a debug build (`src/lib.rs`): in Glint this took half the time
+of a drawing with many texts, and the fonts are part of the program. The crate's own tests are not run
+here.

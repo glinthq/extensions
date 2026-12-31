@@ -546,7 +546,7 @@ pub fn verify_reviewed_decode(
     asset: &'static AssetRecord,
     decoded: Vec<u8>,
 ) -> Result<VerifiedAsset, AssetIntegrityError> {
-    if decoded.len() != asset.decoded_length || sha256(&decoded) != asset.decoded_sha256 {
+    if decoded.len() != asset.decoded_length || !is_intact(&decoded, asset.decoded_sha256) {
         return Err(AssetIntegrityError {
             asset_identity: asset.identity,
             stage: IntegrityStage::ReviewedDecode,
@@ -568,8 +568,10 @@ const EXCALIFONT_BASIC_LATIN_SFNT: &[u8] = include_bytes!(
 /// Loads the digest-verified predecoded sfnt for the manifested Excalifont basic-Latin chunk.
 pub fn load_excalifont_basic_latin_sfnt() -> Result<VerifiedAsset, AssetIntegrityError> {
     if EXCALIFONT_BASIC_LATIN_SFNT.len() != 61_948
-        || sha256(EXCALIFONT_BASIC_LATIN_SFNT)
-            != "a648fcf03710b94a05748575a4bc5ddb056b19806869326f140a7d4ccf3f8bbb"
+        || !is_intact(
+            EXCALIFONT_BASIC_LATIN_SFNT,
+            "a648fcf03710b94a05748575a4bc5ddb056b19806869326f140a7d4ccf3f8bbb",
+        )
     {
         return Err(AssetIntegrityError {
             asset_identity: EXCALIFONT_BASIC_LATIN_SFNT_IDENTITY,
@@ -600,7 +602,7 @@ const NOTO_EMOJI_SFNT: &[u8] = include_bytes!("../catalog/fallback/NotoEmoji-Reg
 
 /// Loads the digest-verified Noto Emoji 3.003 fallback input.
 pub fn load_noto_emoji_sfnt() -> Result<VerifiedAsset, AssetIntegrityError> {
-    if NOTO_EMOJI_SFNT.len() != NOTO_EMOJI_LENGTH || sha256(NOTO_EMOJI_SFNT) != NOTO_EMOJI_SHA256 {
+    if NOTO_EMOJI_SFNT.len() != NOTO_EMOJI_LENGTH || !is_intact(NOTO_EMOJI_SFNT, NOTO_EMOJI_SHA256) {
         return Err(AssetIntegrityError {
             asset_identity: NOTO_EMOJI_IDENTITY,
             stage: IntegrityStage::Complete,
@@ -882,7 +884,7 @@ fn verify_asset(asset: &'static AssetRecord) -> Result<VerifiedAsset, AssetInteg
         asset_identity: asset.identity,
         stage: IntegrityStage::Unavailable,
     })?;
-    if bytes.len() != asset.complete_length || sha256(bytes) != asset.complete_sha256 {
+    if bytes.len() != asset.complete_length || !is_intact(bytes, asset.complete_sha256) {
         return Err(AssetIntegrityError {
             asset_identity: asset.identity,
             stage: IntegrityStage::Complete,
@@ -891,6 +893,12 @@ fn verify_asset(asset: &'static AssetRecord) -> Result<VerifiedAsset, AssetInteg
     Ok(VerifiedAsset {
         bytes: std::borrow::Cow::Borrowed(bytes),
     })
+}
+
+/// Glint: whether `bytes`, a font of this crate, has the checksum `sha256`. Only a debug build looks, as
+/// the tests are: the fonts are part of the program, and these sums took half the time of a first drawing.
+fn is_intact(bytes: &[u8], sha256: &str) -> bool {
+    !cfg!(debug_assertions) || self::sha256(bytes) == sha256
 }
 
 fn sha256(bytes: &[u8]) -> String {

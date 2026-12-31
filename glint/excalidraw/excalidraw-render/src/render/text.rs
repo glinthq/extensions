@@ -114,6 +114,8 @@ pub(super) enum DrawnBy {
     System,
     /// Whichever font of the system's has it.
     Any,
+    /// The system's font of emoji.
+    Emoji,
 }
 
 /// Glint: a part of a line that one font draws.
@@ -123,6 +125,8 @@ pub(super) struct LinePart {
     pub(super) by: DrawnBy,
     /// Where it starts, from the start of the line.
     pub(super) x: f64,
+    /// The room it has.
+    pub(super) width: f64,
 }
 
 /// Glint: how wide a letter of a monospace font is, in font sizes: so in Courier New, Menlo and
@@ -130,11 +134,34 @@ pub(super) struct LinePart {
 const MONOSPACE_ADVANCE: f64 = 0.6;
 /// Glint: how wide a space of Arial, Helvetica and Liberation Sans is, in font sizes.
 const SPACE_ADVANCE: f64 = 0.278;
+/// Glint: how wide an emoji is, in font sizes: 1.17 to 1.37 in the fonts of the three systems.
+const EMOJI_ADVANCE: f64 = 1.25;
+/// Glint: what makes the character before it a key of a keyboard.
+const KEYCAP: char = '\u{20e3}';
+
+/// Glint: about how wide a letter that Liberation Sans lacks is, in font sizes.
+fn unknown_advance(letter: char) -> f64 {
+    match letter {
+        _ if unicode_bidi::bidi_class(letter) == unicode_bidi::BidiClass::NSM => 0.0,
+        // Chinese, Japanese and Korean letters are squares.
+        '\u{1100}'..='\u{115f}'
+        | '\u{2e80}'..='\u{a4cf}'
+        | '\u{ac00}'..='\u{d7a3}'
+        | '\u{f900}'..='\u{faff}'
+        | '\u{fe30}'..='\u{fe6f}'
+        | '\u{ff00}'..='\u{ff60}'
+        | '\u{ffe0}'..='\u{ffe6}'
+        | '\u{20000}'..='\u{3fffd}' => 1.0,
+        // Arrows, signs of mathematics, ticks.
+        '\u{2190}'..='\u{2bff}' | '\u{1f000}'.. => 0.8,
+        _ => 0.6,
+    }
+}
 
 impl ResolvedLabel {
-    /// Glint: the line cut where its letters go from its own font to the system's or back, and its
-    /// width. Each part is written with a place of its own: a reader such as usvg asks one font for
-    /// a whole piece of text, and one letter that font lacks takes all the others to another font.
+    /// Glint: the line cut where its letters go from one font to another ([`DrawnBy`]), and its width.
+    /// Each part is written with a place of its own: a reader such as usvg asks one font for a whole
+    /// piece of text, and one letter that font lacks takes all the others to another font.
     ///
     /// `None` for a line one font draws, and for one with a part that reads from right to left,
     /// whose parts are not in the order they are written in.
@@ -147,53 +174,78 @@ impl ResolvedLabel {
         if system.is_empty() || self.runs.iter().any(|run| run.rtl) {
             return None;
         }
-        // The letters in the order they are read, each with its glyph.
-        let letters: Vec<(char, usize)> = self
+        // The letters in the order they are read, each with its glyph and whether the crate took it
+        // from its font of emoji.
+        let letters: Vec<(char, usize, bool)> = self
             .runs
             .iter()
-            .flat_map(|run| run.display_text.chars().zip(run.logical_glyphs.iter().copied()))
+            .flat_map(|run| {
+                let emoji = run.font_family == "Noto Emoji";
+                let glyphs = run.logical_glyphs.iter().copied();
+                let letters = run.display_text.chars().zip(glyphs);
+                letters.map(move |(letter, glyph)| (letter, glyph, emoji))
+            })
             .collect();
-        let drawn_by = |(letter, index): &(char, usize)| {
-            if system.binary_search(letter).is_err() {
+        let drawn_by = |at: usize| {
+            let (letter, index, emoji) = letters.get(at).copied()?;
+            let mut after = letters.iter().skip(at + 1).map(|(letter, ..)| *letter);
+            let next = after.find(|letter| *letter != '\u{fe0f}');
+            Some(if emoji || (next == Some(KEYCAP) && letter != ' ') {
+                DrawnBy::Emoji
+            } else if system.binary_search(&letter).is_err() {
                 DrawnBy::Own
-            } else if self.glyphs.get(*index).is_some_and(|glyph| glyph.id == 0) {
+            } else if self.glyphs.get(index).is_some_and(|glyph| glyph.id == 0) {
                 DrawnBy::Any
             } else {
                 DrawnBy::System
-            }
+            })
         };
         let mut parts: Vec<LinePart> = Vec::new();
         let mut pen = 0.0;
         // How far the line is from where it was laid out.
         let mut shift = 0.0;
         let mut last = None;
-        for (at, &(letter, index)) in letters.iter().enumerate() {
+        let mut joined = false;
+        for (at, &(letter, index, _)) in letters.iter().enumerate() {
             let glyph = self.glyphs.get(index)?;
             let before = parts.last().map(|part| part.by);
-            // A space between two words of the system's font is of that font too, or each of the words
-            // would start where Liberation Sans, not the system's font, ends the last.
+            let follows = is_default_ignorable(letter) || letter == KEYCAP;
+            // A space between two words of the system's font is of that font too.
             let between = || {
-                let next = letters.iter().skip(at).find(|(letter, _)| *letter != ' ');
-                next.map(drawn_by) == before
+                let word = letters.iter().skip(at).position(|(next, ..)| *next != ' ');
+                word.and_then(|word| drawn_by(at + word)) == before
             };
             let by = match before {
-                Some(before) if is_default_ignorable(letter) => before,
+                Some(before) if follows => before,
                 Some(before) if letter == ' ' && before != DrawnBy::Own && between() => before,
-                _ => drawn_by(&(letter, index)),
+                _ => drawn_by(at)?,
             };
             if before != Some(by) || by != DrawnBy::Own {
                 shift = pen - glyph.x;
             }
             if before != Some(by) {
+                if let Some(ended) = parts.last_mut() {
+                    ended.width = pen - ended.x;
+                }
                 parts.push(LinePart {
                     text: String::new(),
                     by,
                     x: pen,
+                    width: 0.0,
                 });
             }
             parts.last_mut()?.text.push(letter);
+            // One emoji of several: a family, a flag of two letters, a color of the skin.
+            let joins = joined && by == DrawnBy::Emoji;
+            joined = match letter {
+                '\u{200d}' => true,
+                '\u{1f1e6}'..='\u{1f1ff}' => !joins,
+                _ if follows => joined,
+                _ => false,
+            };
+            let skin = matches!(letter, '\u{1f3fb}'..='\u{1f3ff}');
             // The letters of one cluster share its glyph, which is counted once.
-            if last == Some(index) || is_default_ignorable(letter) {
+            if last == Some(index) || follows || joins || skin {
                 continue;
             }
             last = Some(index);
@@ -201,12 +253,15 @@ impl ResolvedLabel {
             let advance = match by {
                 DrawnBy::Own => laid_out,
                 _ if letter == ' ' && !monospace => SPACE_ADVANCE,
-                // Most often a letter of Chinese, Japanese or Korean, which is a square.
-                DrawnBy::Any if letter != ' ' => 1.0,
+                DrawnBy::Emoji if letter != ' ' => EMOJI_ADVANCE,
+                DrawnBy::Any if letter != ' ' => unknown_advance(letter),
                 _ if monospace && laid_out > 0.0 && laid_out < 1.0 => MONOSPACE_ADVANCE,
                 _ => laid_out,
             };
             pen = glyph.x + shift + advance * font_size;
+        }
+        if let Some(ended) = parts.last_mut() {
+            ended.width = pen - ended.x;
         }
         (parts.len() > 1).then_some((parts, pen))
     }

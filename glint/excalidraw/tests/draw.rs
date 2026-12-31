@@ -47,8 +47,12 @@ fn fonts() -> Database {
 }
 
 fn tree(svg: &str) -> Tree {
+    tree_with(svg, fonts())
+}
+
+fn tree_with(svg: &str, fonts: Database) -> Tree {
     let options = Options {
-        fontdb: Arc::new(fonts()),
+        fontdb: Arc::new(fonts),
         ..Options::default()
     };
     Tree::from_str(svg, &options).expect("an SVG that Glint reads")
@@ -125,6 +129,27 @@ fn letters(svg: &str) -> Vec<(char, Option<String>)> {
     let mut found = Vec::new();
     visit(tree.root(), tree.fontdb(), &mut found);
     found
+}
+
+/// Each letter under `node` with where it starts.
+fn glyph_places(node: &Node, found: &mut Vec<(char, f32)>) {
+    match node {
+        Node::Group(group) => group
+            .children()
+            .iter()
+            .for_each(|node| glyph_places(node, found)),
+        Node::Text(text) => {
+            for glyph in text
+                .layouted()
+                .iter()
+                .flat_map(|span| &span.positioned_glyphs)
+            {
+                let letter = glyph.text.chars().next().unwrap_or(' ');
+                found.push((letter, glyph.transform().tx));
+            }
+        }
+        _ => {}
+    }
 }
 
 /// A drawing with one text.
@@ -301,6 +326,30 @@ fn lines_of_two_fonts_are_aligned() {
     assert!(width("HмирH") > width("Hмир"));
 }
 
+/// Whatever font the system has, a line of two fonts keeps its words apart: Cascadia Code, wider than
+/// the Arial the places are reckoned with, stands in for the system's.
+#[test]
+fn a_wide_font_of_the_system() {
+    let svg = drawn(&one_text("Hi широкие буквы Hi", 7, "left"), false).svg;
+    let gap = |family: &str| {
+        let mut fonts = fonts();
+        fonts.set_sans_serif_family(family);
+        let mut places = Vec::new();
+        for node in tree_with(&svg, fonts).root().children() {
+            glyph_places(node, &mut places);
+        }
+        let place = |wanted: char| {
+            let found = places.iter().rev().find(|(letter, _)| *letter == wanted);
+            found.expect("the letter").1
+        };
+        place('H') - place('ы')
+    };
+    let (usual, wide) = (gap("Liberation Sans"), gap("Cascadia Code"));
+    // From the start of "ы" to the start of "H": the letter and a space.
+    assert!(usual > 15.0, "{usual}");
+    assert!((usual - wide).abs() < 5.0, "{usual} {wide}");
+}
+
 #[test]
 fn names_its_fonts() {
     let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("fonts");
@@ -342,6 +391,9 @@ fn what_is_not_a_drawing() {
         " \n",
         "\u{feff}",
         r#"{"type":"excalidraw","version":2,"elements":[]}"#,
+        // Excalidraw opens these as empty too.
+        r#"{"type":"excalidraw","elements":null}"#,
+        r#"{"type":"excalidraw","version":3}"#,
     ] {
         for dark in [false, true] {
             let picture = drawn(empty, dark);
@@ -361,19 +413,82 @@ fn what_is_not_a_drawing() {
     assert!(broken.contains("line 3"), "{broken}");
     let half = why(&EVERY_KIND[..EVERY_KIND.len() / 2]);
     assert!(half.contains("line "), "{half}");
-    for other in [
-        "{}",
-        "[]",
-        "5",
-        r#"{"name":"glint","version":"1.0.0"}"#,
-        r#"{"type":"excalidrawlib"}"#,
+    for (other, reason) in [
+        ("{}", r#"its "type" is not "excalidraw""#),
+        (
+            r#"{"name":"glint","version":"1.0.0"}"#,
+            r#"its "type" is not "excalidraw""#,
+        ),
+        ("[]", "its JSON is not an object"),
+        (
+            r#"{"type":"excalidrawlib","version":2}"#,
+            "it is a library of shapes",
+        ),
+        (
+            r#"{"type":"excalidraw/clipboard"}"#,
+            "it is a copy of shapes from the clipboard",
+        ),
+        (
+            r#"{"type":"excalidraw","elements":5}"#,
+            r#"its "elements" is of another kind"#,
+        ),
     ] {
-        let other = why(other);
-        assert!(
-            other.starts_with("This is not an Excalidraw drawing: "),
-            "{other}"
+        assert_eq!(
+            why(other),
+            format!("This is not an Excalidraw drawing: {reason}")
         );
-        println!("{other}");
+    }
+}
+
+/// What an agent leaves out of a file, Excalidraw's own defaults fill in.
+#[test]
+fn a_short_file() {
+    let short = r#"{ "type": "excalidraw", "elements": [
+        { "type": "rectangle", "x": 0, "y": 0, "width": 200, "height": 80 },
+        { "type": "text", "x": 20, "y": 20, "text": "Order service" }] }"#;
+    let picture = drawn(short, false);
+    let pixels = raster(&picture.svg);
+    assert!(
+        ink(&pixels, [10.0, 85.0, 200.0, 95.0]) > 100,
+        "the rectangle"
+    );
+    assert!(
+        letters(&picture.svg)
+            .iter()
+            .any(|(letter, _)| *letter == 'O'),
+        "the text"
+    );
+}
+
+/// A character that XML has no place for, as the line break that comes from slides.
+#[test]
+fn characters_xml_forbids() {
+    for odd in ['\u{b}', '\u{1}', '\u{0}', '\u{fffe}'] {
+        let svg = drawn(&one_text(&format!("up{odd}down"), 5, "left"), false).svg;
+        assert_eq!(letters(&svg).len(), "up down".len(), "{odd:?}");
+    }
+}
+
+/// A picture that is not in the file, or that Glint cannot read, leaves a sign and a line in the log.
+#[test]
+fn pictures_that_cannot_be_shown() {
+    let mut file: Value = serde_json::from_str(EVERY_KIND).expect("JSON");
+    let elements = file["elements"].as_array_mut().expect("elements");
+    elements.retain(|element| element["id"] == "picture-png");
+    let pixels = "Qk1GAAAAAAAAADYAAAAoAAAAAgAAAAIAAAABABgAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAA/////////wAA/////////wAA";
+    let bmp = json!({ "png": { "mimeType": "image/bmp", "id": "png", "created": 1,
+        "dataURL": format!("data:image/bmp;base64,{pixels}") } });
+    for files in [json!({}), bmp] {
+        file["files"] = files;
+        let picture = drawn(&file.to_string(), false);
+        assert_eq!(picture.differences.len(), 1, "{:?}", picture.differences);
+        let pixels = raster(&picture.svg);
+        assert_eq!(light(&pixels, 15, 15), 0xe7);
+        assert_eq!(
+            light(&pixels, 10 + 60, 10 + 70),
+            0x88,
+            "the sign in the middle"
+        );
     }
 }
 

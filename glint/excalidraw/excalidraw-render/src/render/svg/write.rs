@@ -226,6 +226,12 @@ fn push_lines<W: SvgSink + ?Sized>(
             if part.by != DrawnBy::Own {
                 svg.push_str("\" font-family=\"");
                 svg.push_str(other_family);
+                // The system's font may be wider or narrower than the room the part has: its letters
+                // are fitted into it. Not emoji, whose shape is their own.
+                if part.by != DrawnBy::Emoji && part.width > 0.0 {
+                    svg.push_str("\" lengthAdjust=\"spacingAndGlyphs\" textLength=\"");
+                    push_svg_number(svg, part.width, "SVG text part width")?;
+                }
             }
             svg.push_str("\">");
             push_escaped_text(svg, &part.text);
@@ -938,6 +944,38 @@ impl SvgPlan {
                     }
                     svg.push_str("</g>");
                 }
+                // Glint: as Excalidraw shows a picture that is not there, but for the icon, which is
+                // drawn here.
+                SvgElementKind::MissingImage { .. } => {
+                    svg.push_str("<g transform=\"translate(");
+                    push_svg_number(&mut svg, transform.translation_x, "SVG image x")?;
+                    svg.push(' ');
+                    push_svg_number(&mut svg, transform.translation_y, "SVG image y")?;
+                    svg.push_str(") rotate(");
+                    push_svg_number(&mut svg, transform.rotation_degrees, "SVG image rotation")?;
+                    svg.push(' ');
+                    push_svg_number(&mut svg, transform.center_x, "SVG image center x")?;
+                    svg.push(' ');
+                    push_svg_number(&mut svg, transform.center_y, "SVG image center y")?;
+                    svg.push_str(")\" opacity=\"");
+                    push_svg_number(&mut svg, *opacity, "SVG image opacity")?;
+                    svg.push_str("\"><rect width=\"");
+                    push_svg_number(&mut svg, *width, "SVG image width")?;
+                    svg.push_str("\" height=\"");
+                    push_svg_number(&mut svg, *height, "SVG image height")?;
+                    svg.push_str("\" fill=\"#e7e7e7\"/><g transform=\"translate(");
+                    let icon = (width.min(*height) * 0.4).min(100.0);
+                    push_svg_number(&mut svg, (*width - icon) / 2.0, "SVG icon x")?;
+                    svg.push(' ');
+                    push_svg_number(&mut svg, (*height - icon) / 2.0, "SVG icon y")?;
+                    svg.push_str(") scale(");
+                    push_svg_number(&mut svg, icon / 24.0, "SVG icon size")?;
+                    svg.push_str(
+                        ")\"><rect x=\"1\" y=\"3\" width=\"22\" height=\"18\" rx=\"2\" fill=\"#888888\"/>\
+                         <circle cx=\"7\" cy=\"9\" r=\"2.25\" fill=\"#e7e7e7\"/>\
+                         <path d=\"M4 18v-2l4-4 3 3 5-5 4 4v4z\" fill=\"#e7e7e7\"/></g></g>",
+                    );
+                }
                 SvgElementKind::Fallback {
                     source,
                     clip_index,
@@ -1299,8 +1337,17 @@ fn push_escaped_attribute<W: SvgSink + ?Sized>(output: &mut W, value: &str) {
             '\n' => output.push_str("&#10;"),
             '\r' => output.push_str("&#13;"),
             '\t' => output.push_str("&#9;"),
-            character => output.push(character),
+            character => output.push(xml_character(character)),
         }
+    }
+}
+
+/// Glint: a character that XML has no place for, such as the line break U+000B that comes from slides,
+/// is a space: one of them in the SVG, and nothing of the drawing would be shown.
+fn xml_character(character: char) -> char {
+    match character {
+        '\t' | '\n' | '\r' | ' '..='\u{fffd}' | '\u{10000}'.. => character,
+        _ => ' ',
     }
 }
 
@@ -1310,34 +1357,13 @@ fn push_escaped_text<W: SvgSink + ?Sized>(output: &mut W, value: &str) {
             '&' => output.push_str("&amp;"),
             '<' => output.push_str("&lt;"),
             '>' => output.push_str("&gt;"),
-            character => output.push(character),
+            character => output.push(xml_character(character)),
         }
     }
 }
 
 fn push_base64<W: SvgSink + ?Sized>(output: &mut W, bytes: &[u8]) -> Result<(), FormatEncodeError> {
-    const ALPHABET: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-    for chunk in bytes.chunks(3) {
-        let first = chunk[0];
-        let second = chunk.get(1).copied().unwrap_or(0);
-        let third = chunk.get(2).copied().unwrap_or(0);
-        output.push(char::from(ALPHABET[usize::from(first >> 2)]));
-        output.push(char::from(
-            ALPHABET[usize::from(((first & 0x03) << 4) | (second >> 4))],
-        ));
-        if chunk.len() > 1 {
-            output.push(char::from(
-                ALPHABET[usize::from(((second & 0x0f) << 2) | (third >> 6))],
-            ));
-        } else {
-            output.push('=');
-        }
-        if chunk.len() > 2 {
-            output.push(char::from(ALPHABET[usize::from(third & 0x3f)]));
-        } else {
-            output.push('=');
-        }
-    }
+    output.push_base64(bytes);
     Ok(())
 }
 

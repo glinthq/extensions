@@ -793,14 +793,17 @@ impl ImageResolver {
                 }
             }
         }
-        if request.format() == OutputFormat::Png
-            && (raster_limit_recovery
-                || image.file_id.is_none()
-                || session
-                    .report
-                    .diagnostics
-                    .iter()
-                    .any(|diagnostic| diagnostic_uses_non_generic_recovery(&source, diagnostic)))
+        // Glint: the SVG has the sign of a picture that cannot be shown, as Excalidraw has on the
+        // screen, for whatever reason it cannot.
+        if request.format() == OutputFormat::Svg
+            || request.format() == OutputFormat::Png
+                && (raster_limit_recovery
+                    || image.file_id.is_none()
+                    || session
+                        .report
+                        .diagnostics
+                        .iter()
+                        .any(|diagnostic| diagnostic_uses_non_generic_recovery(&source, diagnostic)))
         {
             self.fallbacks.try_reserve(1).map_err(|_| {
                 session.memory_failure(request, "asset_resolution", "image_fallbacks")

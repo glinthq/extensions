@@ -188,7 +188,7 @@ impl Face {
             }
             Source::CompleteNotoEmoji => {
                 if bytes.len() != super::NOTO_EMOJI_LENGTH
-                    || super::sha256(&bytes) != super::NOTO_EMOJI_SHA256
+                    || !super::is_intact(&bytes, super::NOTO_EMOJI_SHA256)
                 {
                     return Err(AssetIntegrityError {
                         asset_identity: self.identity(),

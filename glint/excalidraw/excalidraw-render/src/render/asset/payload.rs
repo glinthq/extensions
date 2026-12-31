@@ -100,8 +100,35 @@ fn split_data_url(data_url: &str) -> Option<(&str, &str)> {
 }
 
 pub(super) fn decoded_prefix(encoded: &str) -> (u64, bool) {
+    // Glint: a photo is megabytes, so all but its last four letters are looked up in a table.
+    if let Some((body, last)) = encoded.as_bytes().split_last_chunk::<4>() {
+        let strange = body
+            .iter()
+            .fold(0, |found, &byte| found | IS_STRANGE[usize::from(byte)]);
+        if body.len() % 4 == 0 && strange == 0 {
+            let (bytes, valid) = decoded_quanta(last);
+            return ((body.len() / 4 * 3) as u64 + bytes, valid);
+        }
+    }
+    decoded_quanta(encoded.as_bytes())
+}
+
+/// 1 for a byte that is not one of base64's letters.
+const IS_STRANGE: [u8; 256] = {
+    let mut table = [1; 256];
+    let mut byte = 0_u8;
+    while byte < 128 {
+        if base64_value(byte).is_some() {
+            table[byte as usize] = 0;
+        }
+        byte += 1;
+    }
+    table
+};
+
+fn decoded_quanta(encoded: &[u8]) -> (u64, bool) {
     let mut decoded = 0_u64;
-    let quanta = encoded.as_bytes().chunks(4);
+    let quanta = encoded.chunks(4);
     let quantum_count = quanta.len();
     for (index, quantum) in quanta.enumerate() {
         if quantum.len() != 4 {

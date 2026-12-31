@@ -101,9 +101,9 @@ struct NestedAccounting {
 }
 
 pub(super) fn looks_like_svg(bytes: &[u8]) -> bool {
-    let text = String::from_utf8_lossy(bytes);
-    let text = text.trim_start_matches('\u{feff}').trim_start();
-    text.starts_with('<')
+    // Glint: only the start is read, not a whole photo.
+    let bytes = bytes.strip_prefix("\u{feff}".as_bytes()).unwrap_or(bytes);
+    bytes.trim_ascii_start().starts_with(b"<")
 }
 
 pub(super) fn sanitize(

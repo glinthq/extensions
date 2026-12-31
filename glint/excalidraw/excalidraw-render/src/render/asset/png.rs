@@ -219,10 +219,8 @@ pub(super) fn validate_static_png(bytes: &[u8]) -> Result<(u32, u32, PngSemantic
     let mut saw_trns = false;
     let mut frame_controls = 0_u32;
     let mut sequence = 0_u32;
-    let mut frame_dimensions = None;
     let mut frame_has_data = false;
     let mut data_kind = None;
-    let mut data_stream: Option<PngDataStream> = None;
     let mut semantics = PngSemantics::default();
     let mut metadata = DecoderMetadata::default();
     let mut decoder_in_frame = false;
@@ -270,9 +268,6 @@ pub(super) fn validate_static_png(bytes: &[u8]) -> Result<(u32, u32, PngSemantic
             kind != chunk_type
                 && (kind == *b"IDAT" || matches!(&chunk_type, b"fcTL" | b"IEND" | b"IDAT"))
         }) {
-            if let Some(stream) = data_stream.take() {
-                stream.finish()?;
-            }
             data_kind = None;
         }
         idat_ended |= saw_idat && &chunk_type != b"IDAT";
@@ -353,7 +348,6 @@ pub(super) fn validate_static_png(bytes: &[u8]) -> Result<(u32, u32, PngSemantic
                 {
                     return Err(ResolveError::DecodeFailed);
                 }
-                frame_dimensions = Some((w, h));
                 frame_controls += 1;
                 frame_has_data = false;
             }
@@ -366,18 +360,6 @@ pub(super) fn validate_static_png(bytes: &[u8]) -> Result<(u32, u32, PngSemantic
                     return Err(ResolveError::DecodeFailed);
                 }
                 check_sequence(data, &mut sequence)?;
-                if data_stream.is_none() {
-                    data_stream = Some(PngDataStream::new(
-                        frame_dimensions.ok_or(ResolveError::DecodeFailed)?,
-                        color_type.ok_or(ResolveError::DecodeFailed)?,
-                        bit_depth,
-                        bytes[28] == 1,
-                    )?);
-                }
-                data_stream
-                    .as_mut()
-                    .ok_or(ResolveError::DecodeFailed)?
-                    .push(&data[4..])?;
                 data_kind = Some(*b"fdAT");
                 frame_has_data = true;
             }
@@ -428,18 +410,6 @@ pub(super) fn validate_static_png(bytes: &[u8]) -> Result<(u32, u32, PngSemantic
                 }
             }
             b"IDAT" if dimensions.is_some() && !idat_ended => {
-                if data_stream.is_none() {
-                    data_stream = Some(PngDataStream::new(
-                        dimensions.ok_or(ResolveError::DecodeFailed)?,
-                        color_type.ok_or(ResolveError::DecodeFailed)?,
-                        bit_depth,
-                        bytes[28] == 1,
-                    )?);
-                }
-                data_stream
-                    .as_mut()
-                    .ok_or(ResolveError::DecodeFailed)?
-                    .push(data)?;
                 data_kind = Some(*b"IDAT");
                 saw_idat = true;
                 frame_has_data = true;
@@ -478,6 +448,8 @@ pub(super) fn validate_static_png(bytes: &[u8]) -> Result<(u32, u32, PngSemantic
         source_height,
         semantics.orientation.unwrap_or(1),
     );
+    // Glint: this decoder is the only one that unpacks the picture. The crate did it once more, to refuse
+    // a file with more in it than its size says.
     validate_png_stream(bytes, source_width, source_height)?;
     Ok((width, height, semantics))
 }
@@ -716,101 +688,6 @@ fn check_sequence(data: &[u8], expected: &mut u32) -> Result<(), ResolveError> {
     }
     *expected = expected.checked_add(1).ok_or(ResolveError::DecodeFailed)?;
     Ok(())
-}
-
-/// The decoder intentionally tolerates excess decompressed bytes. Validation
-/// must instead consume exactly the declared scanlines, including the checksum.
-/// Fixed inflate state and scratch fit the existing 1 MiB decoder envelope;
-/// excess output stops at the first block, never an unbounded expansion.
-struct PngDataStream {
-    state: miniz_oxide::inflate::stream::InflateState,
-    remaining: u64,
-    ended: bool,
-}
-impl PngDataStream {
-    fn new(
-        (width, height): (u32, u32),
-        color: u8,
-        depth: u8,
-        interlaced: bool,
-    ) -> Result<Self, ResolveError> {
-        let channels = match color {
-            0 | 3 => 1,
-            2 => 3,
-            4 => 2,
-            6 => 4,
-            _ => return Err(ResolveError::DecodeFailed),
-        };
-        let passes = if interlaced {
-            &[
-                (0, 0, 8, 8),
-                (4, 0, 8, 8),
-                (0, 4, 4, 8),
-                (2, 0, 4, 4),
-                (0, 2, 2, 4),
-                (1, 0, 2, 2),
-                (0, 1, 1, 2),
-            ][..]
-        } else {
-            &[(0, 0, 1, 1)][..]
-        };
-        let mut remaining = 0_u64;
-        for &(x, y, dx, dy) in passes {
-            let w = u64::from(width.saturating_sub(x)).div_ceil(dx);
-            let h = u64::from(height.saturating_sub(y)).div_ceil(dy);
-            if w != 0 && h != 0 {
-                let bytes = (w * channels * u64::from(depth)).div_ceil(8) + 1;
-                remaining = remaining
-                    .checked_add(bytes.checked_mul(h).ok_or(ResolveError::DecodeFailed)?)
-                    .ok_or(ResolveError::DecodeFailed)?;
-            }
-        }
-        Ok(Self {
-            state: miniz_oxide::inflate::stream::InflateState::new(miniz_oxide::DataFormat::Zlib),
-            remaining,
-            ended: false,
-        })
-    }
-    fn push(&mut self, mut data: &[u8]) -> Result<(), ResolveError> {
-        use miniz_oxide::{MZFlush, MZStatus};
-        let mut output = [0; 4096];
-        let mut drain = false;
-        while !data.is_empty() || drain {
-            if self.ended {
-                return Err(ResolveError::DecodeFailed);
-            }
-            let result = miniz_oxide::inflate::stream::inflate(
-                &mut self.state,
-                data,
-                &mut output,
-                MZFlush::None,
-            );
-            self.remaining = self
-                .remaining
-                .checked_sub(result.bytes_written as u64)
-                .ok_or(ResolveError::DecodeFailed)?;
-            data = data
-                .get(result.bytes_consumed..)
-                .ok_or(ResolveError::DecodeFailed)?;
-            match result.status {
-                Ok(MZStatus::StreamEnd) => self.ended = true,
-                Ok(MZStatus::Ok) if result.bytes_consumed != 0 || result.bytes_written != 0 => {}
-                Err(miniz_oxide::MZError::Buf) if data.is_empty() && result.bytes_written == 0 => {
-                    break
-                }
-                _ => return Err(ResolveError::DecodeFailed),
-            }
-            drain = !self.ended && result.bytes_written == output.len();
-        }
-        Ok(())
-    }
-    fn finish(self) -> Result<(), ResolveError> {
-        if self.ended && self.remaining == 0 {
-            Ok(())
-        } else {
-            Err(ResolveError::DecodeFailed)
-        }
-    }
 }
 
 pub(super) fn decode_static_png(

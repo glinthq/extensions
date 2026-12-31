@@ -876,37 +876,14 @@ fn validate_envelope(root: &JsonValue) -> Result<(), SceneParseError> {
             ));
         }
     }
-    match member_value(members, "version") {
-        Some(JsonValue::Number(value)) if &**value == "2" => {}
-        Some(JsonValue::Number(value)) => {
-            return Err(SceneParseError::invalid_envelope(
-                "/version",
-                format!("scene envelope version {value} is not supported; only version 2 is"),
-            ));
-        }
-        Some(other) => {
-            return Err(SceneParseError::invalid_envelope(
-                "/version",
-                format!(
-                    "scene envelope version must be the number 2, not {}",
-                    json_kind_phrase(other)
-                ),
-            ));
-        }
-        None => {
-            return Err(SceneParseError::invalid_envelope(
-                "/version",
-                "scene document has no \"version\" member; expected envelope version 2",
-            ));
-        }
-    }
+    // Glint: like Excalidraw, which opens a file of any version, and one without elements.
     require_container(
         members,
         "elements",
         "/elements",
         "an array",
-        true,
-        |value| matches!(value, JsonValue::Array(_)),
+        false,
+        |value| matches!(value, JsonValue::Array(_) | JsonValue::Null),
     )?;
     // Excalidraw's load path restores an absent `appState` to its defaults
     // and an absent `files` to an empty map, and older excalidraw.com exports

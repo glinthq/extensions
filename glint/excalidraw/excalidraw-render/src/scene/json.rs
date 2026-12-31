@@ -306,7 +306,7 @@ impl<'a> Parser<'a> {
 
             self.path.push(key.to_string());
             let value = self.parse_value(depth + 1, true)?;
-            self.require_value_delimiter(Some(self.pointer()))?;
+            self.require_value_delimiter()?;
             self.path.pop();
             members.push(JsonMember { key, value });
 
@@ -343,7 +343,7 @@ impl<'a> Parser<'a> {
             }
             self.path.push(index.to_string());
             let value = self.parse_value(depth + 1, true)?;
-            self.require_value_delimiter(Some(self.pointer()))?;
+            self.require_value_delimiter()?;
             self.path.pop();
             values.push(value);
 
@@ -671,14 +671,15 @@ impl<'a> Parser<'a> {
         Ok(())
     }
 
-    fn require_value_delimiter(&self, pointer: Option<String>) -> Result<(), SceneParseError> {
+    // Glint: the place is made only for an error; it took a tenth of the time of a drawing.
+    fn require_value_delimiter(&self) -> Result<(), SceneParseError> {
         if matches!(
             self.peek(),
             None | Some(b' ' | b'\t' | b'\n' | b'\r' | b',' | b']' | b'}')
         ) {
             Ok(())
         } else {
-            Err(SceneParseError::invalid_json(pointer))
+            Err(SceneParseError::invalid_json(Some(self.pointer())))
         }
     }
 
@@ -950,6 +951,10 @@ fn hex_value(byte: u8) -> Option<u8> {
 }
 
 fn push_pointer_segment(pointer: &mut String, segment: &str) {
+    if !segment.bytes().any(|byte| matches!(byte, b'~' | b'/')) {
+        pointer.push_str(segment);
+        return;
+    }
     for character in segment.chars() {
         match character {
             '~' => pointer.push_str("~0"),
