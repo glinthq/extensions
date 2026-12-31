@@ -2,6 +2,8 @@
 //! Check values before serialization so a missing TOML field or JSON null
 //! cannot silently stand in for an unsupported value.
 
+use granit_parser::{Event, Parser, ScalarStyle};
+use toml::de::{DeTable, DeValue};
 use yaml_serde::Value;
 
 #[derive(Clone, Copy, PartialEq)]
@@ -19,11 +21,15 @@ pub(super) enum Error {
     Yaml(#[source] yaml_serde::Error),
     #[error("Invalid TOML{}. Check syntax and duplicate keys.", toml_location(.0))]
     Toml(#[source] toml::de::Error),
-    #[error("The JSON integer is outside the supported 64-bit range.")]
+    #[error("Invalid YAML at line {}, column {}.", .0.marker().line(), .0.marker().col() + 1)]
+    Scan(#[source] Box<granit_parser::ScanError>),
+    #[error("Expand YAML aliases before converting the selection.")]
+    Alias,
+    #[error("The integer is outside the supported 64-bit range.")]
     Integer,
     #[error("Each YAML mapping key must be a string.")]
     Key,
-    #[error("Custom YAML tags cannot be converted.")]
+    #[error("This YAML tag cannot be converted.")]
     Tag,
     #[error("Only finite numbers can be converted.")]
     Infinite,
@@ -33,6 +39,10 @@ pub(super) enum Error {
     Null,
     #[error("TOML integers must fit in a signed 64-bit number.")]
     TomlInteger,
+    #[error("Invalid TOML integer. Expected a signed 64-bit number.")]
+    ReadInteger(#[source] std::num::ParseIntError),
+    #[error("Invalid TOML floating-point number.")]
+    ReadFloat(#[source] std::num::ParseFloatError),
     #[error("Cannot write this value as TOML.")]
     WriteToml(#[source] toml::ser::Error),
     #[error("Cannot write this value as YAML.")]
@@ -66,20 +76,21 @@ pub(super) fn convert(input: &str, from: Format, to: Format) -> Result<String, c
             let value = serde_json::from_str(input).map_err(Error::Json)?;
             // serde_json otherwise falls back to f64 when an integer overflows.
             for token in crate::json::tokens(input) {
-                if matches!(token.as_bytes().first(), Some(b'-' | b'0'..=b'9'))
-                    && !token.contains(['.', 'e', 'E'])
-                    && token.parse::<i64>().is_err()
-                    && token.parse::<u64>().is_err()
-                {
-                    return Err(Error::Integer.into());
-                }
+                check_integer(token)?;
             }
             value
         }
-        Format::Yaml => yaml_serde::from_str(input).map_err(Error::Yaml)?,
-        Format::Toml => from_toml(toml::Value::Table(input.parse().map_err(Error::Toml)?)),
+        Format::Yaml => {
+            check_yaml(input)?;
+            yaml_serde::from_str(input).map_err(Error::Yaml)?
+        }
+        Format::Toml => {
+            let table = DeTable::parse(input).map_err(Error::Toml)?;
+            from_toml(DeValue::Table(table.into_inner()))?
+        }
     };
-    validate(&value, to)?;
+    let mut budget = crate::MAX_OUTPUT;
+    validate(&value, to, 0, &mut budget)?;
     Ok(match to {
         Format::Json => serde_json::to_string_pretty(&value).map_err(Error::WriteJson)?,
         // A trailing newline can be part of the last YAML block scalar.
@@ -93,25 +104,90 @@ pub(super) fn convert(input: &str, from: Format, to: Format) -> Result<String, c
     })
 }
 
-fn validate(value: &Value, to: Format) -> Result<(), Error> {
+fn check_integer(text: &str) -> Result<(), Error> {
+    let digits = text.strip_prefix(['-', '+']).unwrap_or(text);
+    // YAML treats plain values like 0012 as strings.
+    if digits.len() >= 19
+        && !digits.starts_with('0')
+        && digits.bytes().all(|b| b.is_ascii_digit())
+        && text.parse::<i64>().is_err()
+        && text.parse::<u64>().is_err()
+    {
+        return Err(Error::Integer);
+    }
+    Ok(())
+}
+
+// Inspect syntax before the value parser expands aliases, discards URI tags
+// and falls back to a float for very large integers. Quoted text stays text.
+fn check_yaml(input: &str) -> Result<(), crate::Error> {
+    for (index, event) in Parser::new_from_str(input).enumerate() {
+        if index >= 200_000 {
+            return Err(crate::Error::Large);
+        }
+        let (event, _) = event.map_err(|err| Error::Scan(Box::new(err)))?;
+        match event {
+            Event::Alias(_) => return Err(Error::Alias.into()),
+            Event::Scalar(text, ScalarStyle::Plain, _, None) => check_integer(&text)?,
+            Event::Scalar(_, _, _, Some(tag))
+                if !matches!(
+                    tag.core_suffix(),
+                    Some("str" | "int" | "float" | "bool" | "null")
+                ) =>
+            {
+                return Err(Error::Tag.into());
+            }
+            Event::MappingStart(_, _, Some(tag)) if tag.core_suffix() != Some("map") => {
+                return Err(Error::Tag.into());
+            }
+            Event::SequenceStart(_, _, Some(tag)) if tag.core_suffix() != Some("seq") => {
+                return Err(Error::Tag.into());
+            }
+            _ => {}
+        }
+    }
+    Ok(())
+}
+
+// Bound the extra space needed for indentation and repeated TOML table paths
+// before asking the serializer to allocate the result.
+fn validate(
+    value: &Value,
+    to: Format,
+    prefix: usize,
+    budget: &mut usize,
+) -> Result<(), crate::Error> {
+    if to != Format::Toml || value.is_mapping() {
+        *budget = budget.checked_sub(prefix).ok_or(crate::Error::Large)?;
+    }
+    let nested = if to == Format::Toml {
+        prefix
+    } else {
+        prefix + 2
+    };
     match value {
-        Value::Tagged(_) => return Err(Error::Tag),
-        Value::Null if to == Format::Toml => return Err(Error::Null),
-        Value::Number(n) if !n.is_finite() => return Err(Error::Infinite),
+        Value::Tagged(_) => return Err(Error::Tag.into()),
+        Value::Null if to == Format::Toml => return Err(Error::Null.into()),
+        Value::Number(n) if !n.is_finite() => return Err(Error::Infinite.into()),
         Value::Number(n) if to == Format::Toml && n.is_u64() && !n.is_i64() => {
-            return Err(Error::TomlInteger);
+            return Err(Error::TomlInteger.into());
         }
         Value::Sequence(items) => {
             for item in items {
-                validate(item, to)?;
+                validate(item, to, nested, budget)?;
             }
         }
         Value::Mapping(map) => {
             for (key, item) in map {
-                if !matches!(key, Value::String(_)) {
-                    return Err(Error::Key);
-                }
-                validate(item, to)?;
+                let Value::String(key) = key else {
+                    return Err(Error::Key.into());
+                };
+                let next = if to == Format::Toml {
+                    prefix + table_key_size(key) + 1
+                } else {
+                    nested
+                };
+                validate(item, to, next, budget)?;
             }
         }
         _ => {}
@@ -119,20 +195,48 @@ fn validate(value: &Value, to: Format) -> Result<(), Error> {
     Ok(())
 }
 
-// TOML's Serde form represents a date as a private table. The other formats
-// should see the date as text, including when it is nested inside an array.
-fn from_toml(value: toml::Value) -> Value {
-    match value {
-        toml::Value::String(s) => Value::String(s),
-        toml::Value::Integer(n) => Value::Number(n.into()),
-        toml::Value::Float(n) => Value::Number(n.into()),
-        toml::Value::Boolean(b) => Value::Bool(b),
-        toml::Value::Datetime(d) => Value::String(d.to_string()),
-        toml::Value::Array(items) => Value::Sequence(items.into_iter().map(from_toml).collect()),
-        toml::Value::Table(map) => Value::Mapping(
-            map.into_iter()
-                .map(|(key, value)| (Value::String(key), from_toml(value)))
-                .collect(),
+// Allow for quotes and the longest escape a control character can need.
+fn table_key_size(key: &str) -> usize {
+    2 + key
+        .chars()
+        .map(|c| match c {
+            '"' | '\\' => 2,
+            c if c.is_control() => 6,
+            _ => c.len_utf8(),
+        })
+        .sum::<usize>()
+}
+
+// Reading parsed values directly keeps a user's table fields distinct from
+// the private field that TOML dates use when they travel through Serde.
+fn from_toml(value: DeValue<'_>) -> Result<Value, Error> {
+    Ok(match value {
+        DeValue::String(s) => Value::String(s.into_owned()),
+        DeValue::Integer(n) => {
+            let n = i64::from_str_radix(n.as_str(), n.radix()).map_err(Error::ReadInteger)?;
+            Value::Number(n.into())
+        }
+        DeValue::Float(n) => {
+            let n = n.as_str().parse::<f64>().map_err(Error::ReadFloat)?;
+            Value::Number(n.into())
+        }
+        DeValue::Boolean(b) => Value::Bool(b),
+        DeValue::Datetime(d) => Value::String(d.to_string()),
+        DeValue::Array(items) => Value::Sequence(
+            items
+                .into_iter()
+                .map(|item| from_toml(item.into_inner()))
+                .collect::<Result<_, _>>()?,
         ),
-    }
+        DeValue::Table(map) => {
+            let mut output = yaml_serde::Mapping::new();
+            for (key, item) in map {
+                output.insert(
+                    Value::String(key.into_inner().into_owned()),
+                    from_toml(item.into_inner())?,
+                );
+            }
+            Value::Mapping(output)
+        }
+    })
 }

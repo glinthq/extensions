@@ -10,7 +10,9 @@ trusted folder with Smart Mode on.
   complete document per range. The result contains the data without comments or
   the source layout. TOML dates and times become strings. Fractional numbers use
   double precision. Mapping keys must be strings. TOML needs a top-level object,
-  signed 64-bit integers and no null values.
+  signed 64-bit integers and no null values. Expand YAML aliases before converting.
+  Custom tags, non-finite numbers and integers outside the supported 64-bit
+  range cause an error.
 - **Encode as Base64** and **Decode Base64** use standard Base64 with padding.
   The decoder ignores ASCII whitespace and requires UTF-8 text.
 - **Encode URL Component** escapes UTF-8 bytes, including slashes and plus signs.
@@ -25,8 +27,12 @@ whole document alone. A caret by itself never selects the entire file.
 
 The component runs locally in Glint's sandbox. It reads the active document
 through API 0.1 and requests no file, program or download permissions.
-The combined input limit is 8 MiB, with up to 1 MiB per selection for format
-conversions. The combined replacement limit is 16 MiB.
+Glint normalizes decoded CR and CRLF line endings to LF in its text buffer.
+
+A command accepts up to 8 MiB of selected text and 16 MiB of replacements.
+Conversions between JSON, YAML and TOML accept up to 1 MiB per selection.
+Very complex YAML documents and conversions that would repeat long table
+paths or indentation can reach the memory safeguards earlier.
 
 ## Build and test
 

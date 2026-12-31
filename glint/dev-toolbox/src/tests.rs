@@ -235,3 +235,74 @@ fn bounds_and_diagnostics() {
         assert!(!msg.contains("private-value"));
     }
 }
+
+#[test]
+fn toml_fields_are_never_internal_date_markers() {
+    let input = r#"[meta]
+"$__toml_private_datetime" = "2020-12-19"
+keep = 42
+values = [0xDEAD, 0o17, 1_000, 2020-12-19]
+"#;
+    for cmd in ["tomlToJson", "tomlToYaml"] {
+        let output = run(cmd, input);
+        let value: serde_json::Value = yaml_serde::from_str(&output).unwrap();
+        assert_eq!(value["meta"]["keep"], 42);
+        assert_eq!(value["meta"]["$__toml_private_datetime"], "2020-12-19");
+        assert_eq!(
+            value["meta"]["values"],
+            json!([57005, 15, 1000, "2020-12-19"])
+        );
+    }
+    fails("tomlToJson", "x = 9223372036854775808", "TOML");
+}
+
+#[test]
+fn yaml_tags_and_aliases_are_not_silently_reinterpreted() {
+    for cmd in ["yamlToJson", "yamlToToml"] {
+        fails(cmd, "x: !<tag:example.org,2026:custom> 42", "tag");
+        fails(cmd, "x: !!binary YQ==", "tag");
+        fails(cmd, "a: &v 1\nb: &v 2\nc: &w 3\nd: *v", "alias");
+        fails(cmd, "template: &t hello\ncopies: [*t, *t]", "alias");
+    }
+    let json = run(
+        "yamlToJson",
+        "glob: '*.toml' # *comment\ntext: '!important'\nx: !!str 2",
+    );
+    assert_eq!(
+        serde_json::from_str::<serde_json::Value>(&json).unwrap(),
+        json!({"glob":"*.toml", "text":"!important", "x":"2"})
+    );
+}
+
+#[test]
+fn huge_integers_never_turn_into_floats() {
+    let digits = "340282366920938463463374607431768211457";
+    fails("yamlToJson", &format!("id: {digits}"), "integer");
+    let quoted = run("yamlToJson", &format!("id: '{digits}'\ncode: 0012"));
+    assert_eq!(
+        serde_json::from_str::<serde_json::Value>(&quoted).unwrap(),
+        json!({"id": digits, "code": "0012"})
+    );
+}
+
+#[test]
+fn repeating_a_long_table_path_is_bounded() {
+    let input = format!(r#"{{"{}":[{}{{}}]}}"#, "a".repeat(8192), "{},".repeat(2048));
+    assert!(matches!(
+        transform("dev-toolbox.jsonToToml", &input),
+        Err(Error::Large)
+    ));
+}
+
+#[test]
+fn escaped_table_headers_count_towards_the_budget() {
+    let input = format!(
+        r#"{{"{}":[{}{{}}]}}"#,
+        r"\u0001".repeat(2048),
+        "{},".repeat(1600)
+    );
+    assert!(matches!(
+        transform("dev-toolbox.jsonToToml", &input),
+        Err(Error::Large)
+    ));
+}
