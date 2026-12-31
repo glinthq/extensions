@@ -1,0 +1,63 @@
+{
+  "id": "liquid-syntax",
+  "name": "Liquid Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights Liquid templates and embedded HTML, JavaScript and CSS.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "liquid",
+    "shopify"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "liquid",
+        "label": "Liquid",
+        "extensions": [
+          ".liquid"
+        ],
+        "scopeName": "text.html.liquid",
+        "path": "syntaxes/liquid.tmLanguage.json"
+      },
+      {
+        "language": "liquid-javascript-file",
+        "label": "JavaScript (Liquid)",
+        "extensions": [
+          ".js.liquid"
+        ],
+        "scopeName": "source.js.liquid",
+        "path": "syntaxes/javascript-liquid.tmLanguage.json"
+      },
+      {
+        "language": "liquid-css-file",
+        "label": "CSS (Liquid)",
+        "extensions": [
+          ".css.liquid"
+        ],
+        "scopeName": "source.css.liquid",
+        "path": "syntaxes/css-liquid.tmLanguage.json"
+      },
+      {
+        "scopeName": "text.html.basic",
+        "path": "syntaxes/html.tmLanguage.json"
+      },
+      {
+        "scopeName": "source.css",
+        "path": "syntaxes/css.tmLanguage.json"
+      },
+      {
+        "scopeName": "source.js",
+        "path": "syntaxes/javascript.tmLanguage.json"
+      },
+      {
+        "scopeName": "source.json",
+        "path": "syntaxes/json.tmLanguage.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "baml-syntax",
+  "name": "BAML Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights BAML types, functions and prompts.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "baml"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "baml",
+        "label": "BAML",
+        "extensions": [
+          ".baml"
+        ],
+        "scopeName": "source.baml",
+        "path": "syntaxes/baml.tmLanguage.json"
+      }
+    ]
+  }
+}

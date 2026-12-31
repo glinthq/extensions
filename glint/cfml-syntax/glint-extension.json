@@ -1,0 +1,41 @@
+{
+  "id": "cfml-syntax",
+  "name": "CFML Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights ColdFusion templates, components and CFScript files.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "cfml",
+    "coldfusion",
+    "cfscript"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "cfml",
+        "label": "CFML",
+        "extensions": [
+          ".cfm",
+          ".cfml",
+          ".cfc"
+        ],
+        "scopeName": "embedding.cfml",
+        "path": "syntaxes/cfml.tmLanguage.json"
+      },
+      {
+        "language": "cfscript",
+        "label": "CFScript",
+        "extensions": [
+          ".cfs"
+        ],
+        "scopeName": "embedding.cfml.cfs",
+        "path": "syntaxes/cfml-cfs.tmLanguage.json"
+      }
+    ]
+  }
+}

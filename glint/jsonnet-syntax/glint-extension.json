@@ -1,0 +1,30 @@
+{
+  "id": "jsonnet-syntax",
+  "name": "Jsonnet Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights Jsonnet configuration and library files.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "jsonnet",
+    "libsonnet"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "jsonnet",
+        "label": "Jsonnet",
+        "extensions": [
+          ".jsonnet",
+          ".libsonnet"
+        ],
+        "scopeName": "source.jsonnet",
+        "path": "syntaxes/jsonnet.tmLanguage.json"
+      }
+    ]
+  }
+}

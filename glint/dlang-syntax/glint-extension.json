@@ -1,0 +1,32 @@
+{
+  "id": "dlang-syntax",
+  "name": "D Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights D sources, interfaces and .dpp files.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "dlang",
+    "dpp"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "d",
+        "label": "D",
+        "extensions": [
+          ".d",
+          ".di",
+          ".dpp",
+          ".d++"
+        ],
+        "scopeName": "source.d",
+        "path": "syntaxes/d.tmLanguage.json"
+      }
+    ]
+  }
+}

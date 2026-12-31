@@ -1,0 +1,36 @@
+{
+  "name": "Spectre",
+  "scopeName": "source.eda-spectre",
+  "patterns": [
+    {
+      "name": "comment.line.double-slash.spectre",
+      "match": "//.*$"
+    },
+    {
+      "name": "comment.block.spectre",
+      "begin": "/\\*",
+      "end": "\\*/"
+    },
+    {
+      "name": "string.quoted.double.spectre",
+      "begin": "\"",
+      "end": "\""
+    },
+    {
+      "name": "keyword.control.spectre",
+      "match": "\\b(?:simulator|parameters|include|section|library|endlibrary|subckt|ends|model|global|save|simulatorOptions|tran|ac|dc|ic|nodeset)\\b"
+    },
+    {
+      "name": "entity.name.instance.spectre",
+      "match": "^\\s*[A-Za-z_][\\w.$-]*(?=\\s*\\()"
+    },
+    {
+      "name": "variable.parameter.spectre",
+      "match": "\\b[A-Za-z_][\\w]*\\s*(?==)"
+    },
+    {
+      "name": "constant.numeric.spectre",
+      "match": "(?<![\\w.])[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?[a-zA-Z]*\\b"
+    }
+  ]
+}

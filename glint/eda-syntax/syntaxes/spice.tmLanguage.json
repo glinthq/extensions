@@ -1,0 +1,40 @@
+{
+  "name": "SPICE and CDL",
+  "scopeName": "source.eda-spice",
+  "patterns": [
+    {
+      "name": "comment.line.asterisk.spice",
+      "match": "^\\s*\\*.*$"
+    },
+    {
+      "name": "comment.line.semicolon.spice",
+      "match": ";.*$"
+    },
+    {
+      "name": "keyword.control.directive.spice",
+      "match": "(?i)^\\s*\\.(?:subckt|ends|model|param|include|lib|endl|end|options|op|tran|ac|dc|save|probe|measure|global|temp|control|endc)\\b"
+    },
+    {
+      "name": "entity.name.instance.spice",
+      "match": "(?i)^\\s*[rclvidqmxekghbfjsw][\\w.$-]*\\b"
+    },
+    {
+      "name": "string.quoted.double.spice",
+      "begin": "\"",
+      "end": "\""
+    },
+    {
+      "name": "string.quoted.single.spice",
+      "begin": "'",
+      "end": "'"
+    },
+    {
+      "name": "variable.parameter.spice",
+      "match": "\\b[A-Za-z_][\\w]*\\s*(?==)"
+    },
+    {
+      "name": "constant.numeric.spice",
+      "match": "(?<![\\w.])[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?[a-zA-Z]*\\b"
+    }
+  ]
+}

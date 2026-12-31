@@ -1,0 +1,32 @@
+{
+  "id": "nushell-syntax",
+  "name": "Nushell Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights Nushell scripts and NUON data files.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "nushell",
+    "nu",
+    "nuon",
+    "shell"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "nushell",
+        "label": "Nushell",
+        "extensions": [
+          ".nu",
+          ".nuon"
+        ],
+        "scopeName": "source.nushell",
+        "path": "syntaxes/nushell.tmLanguage.json"
+      }
+    ]
+  }
+}

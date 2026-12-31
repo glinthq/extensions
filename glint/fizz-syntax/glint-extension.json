@@ -1,0 +1,34 @@
+{
+  "id": "fizz-syntax",
+  "name": "Fizz Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights Fizz migrations and embedded SQL.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "fizz",
+    "sql",
+    "migrations"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "fizz",
+        "label": "Fizz",
+        "extensions": [
+          ".fizz"
+        ],
+        "scopeName": "source.fizz",
+        "path": "syntaxes/grammar.tmLanguage.json"
+      },
+      {
+        "scopeName": "source.fizz-embedded-sql",
+        "path": "third_party/vscode-sql/sql.tmLanguage.json"
+      }
+    ]
+  }
+}

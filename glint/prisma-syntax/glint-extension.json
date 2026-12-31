@@ -1,0 +1,29 @@
+{
+  "id": "prisma-syntax",
+  "name": "Prisma Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights models, fields and attributes in Prisma schemas.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "prisma",
+    "schema"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "prisma",
+        "label": "Prisma",
+        "extensions": [
+          ".prisma"
+        ],
+        "scopeName": "source.prisma",
+        "path": "syntaxes/prisma.tmLanguage.json"
+      }
+    ]
+  }
+}

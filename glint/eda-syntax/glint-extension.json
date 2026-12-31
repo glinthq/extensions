@@ -1,0 +1,65 @@
+{
+  "id": "eda-syntax",
+  "name": "EDA Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights EDA constraints, file lists, SPICE, CDL and Spectre netlists.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "eda",
+    "tcl",
+    "spice",
+    "spectre",
+    "cdl"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "eda-tcl",
+        "label": "EDA Tcl and Constraints",
+        "extensions": [
+          ".sdc",
+          ".xdc",
+          ".upf",
+          ".cpf",
+          ".tcl"
+        ],
+        "scopeName": "source.eda-tcl",
+        "path": "syntaxes/eda-tcl.tmLanguage.json"
+      },
+      {
+        "language": "eda-filelist",
+        "label": "EDA Filelist",
+        "extensions": [
+          ".f"
+        ],
+        "scopeName": "source.eda-filelist",
+        "path": "syntaxes/filelist.tmLanguage.json"
+      },
+      {
+        "language": "eda-spice",
+        "label": "SPICE and CDL",
+        "extensions": [
+          ".sp",
+          ".cir",
+          ".cdl"
+        ],
+        "scopeName": "source.eda-spice",
+        "path": "syntaxes/spice.tmLanguage.json"
+      },
+      {
+        "language": "eda-spectre",
+        "label": "Spectre",
+        "extensions": [
+          ".scs"
+        ],
+        "scopeName": "source.eda-spectre",
+        "path": "syntaxes/spectre.tmLanguage.json"
+      }
+    ]
+  }
+}

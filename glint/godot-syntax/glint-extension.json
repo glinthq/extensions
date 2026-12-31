@@ -1,0 +1,56 @@
+{
+  "id": "godot-syntax",
+  "name": "Godot Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights GDScript, Godot scenes, resources and shaders.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "godot",
+    "gdscript",
+    "gdshader",
+    "tscn"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "gdscript",
+        "label": "GDScript",
+        "extensions": [
+          ".gd"
+        ],
+        "scopeName": "source.gdscript",
+        "path": "syntaxes/gdscript.tmLanguage.json"
+      },
+      {
+        "language": "gdresource",
+        "label": "Godot Resource",
+        "extensions": [
+          ".tscn",
+          ".tres",
+          ".escn",
+          ".godot",
+          ".import",
+          ".remap",
+          ".gdextension"
+        ],
+        "scopeName": "source.gdresource",
+        "path": "syntaxes/gdresource.tmLanguage.json"
+      },
+      {
+        "language": "gdshader",
+        "label": "Godot Shader",
+        "extensions": [
+          ".gdshader",
+          ".gdshaderinc"
+        ],
+        "scopeName": "source.gdshader",
+        "path": "syntaxes/gdshader.tmLanguage.json"
+      }
+    ]
+  }
+}

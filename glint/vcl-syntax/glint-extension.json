@@ -1,0 +1,30 @@
+{
+  "id": "vcl-syntax",
+  "name": "VCL Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights Varnish Configuration Language files.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "vcl",
+    "varnish",
+    "fastly"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "vcl",
+        "label": "VCL",
+        "extensions": [
+          ".vcl"
+        ],
+        "scopeName": "source.vcl",
+        "path": "syntaxes/vcl.tmLanguage.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "odin-syntax",
+  "name": "Odin Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights Odin source files.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "odin"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "odin",
+        "label": "Odin",
+        "extensions": [
+          ".odin"
+        ],
+        "scopeName": "source.odin",
+        "path": "syntaxes/odin.tmLanguage.json"
+      }
+    ]
+  }
+}

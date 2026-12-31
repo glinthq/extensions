@@ -1,0 +1,29 @@
+{
+  "id": "rego-syntax",
+  "name": "Rego Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights Open Policy Agent policies written in Rego.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "rego",
+    "opa"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "rego",
+        "label": "Rego",
+        "extensions": [
+          ".rego"
+        ],
+        "scopeName": "source.rego",
+        "path": "syntaxes/rego.tmLanguage.json"
+      }
+    ]
+  }
+}

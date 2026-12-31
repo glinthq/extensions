@@ -1,0 +1,29 @@
+{
+  "id": "cryptol-syntax",
+  "name": "Cryptol Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights Cryptol source files.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "cryptol",
+    "cry"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "cryptol",
+        "label": "Cryptol",
+        "extensions": [
+          ".cry"
+        ],
+        "scopeName": "source.cryptol",
+        "path": "syntaxes/cryptol.tmLanguage.json"
+      }
+    ]
+  }
+}
