@@ -139,7 +139,8 @@ const EMOJI_ADVANCE: f64 = 1.25;
 /// Glint: what makes the character before it a key of a keyboard.
 const KEYCAP: char = '\u{20e3}';
 
-/// Glint: about how wide a letter that Liberation Sans lacks is, in font sizes.
+/// Glint: about how wide a letter that Liberation Sans lacks is, in font sizes. Rather too wide: that
+/// leaves a gap after it, and too narrow puts the next letters on top of it.
 fn unknown_advance(letter: char) -> f64 {
     match letter {
         _ if unicode_bidi::bidi_class(letter) == unicode_bidi::BidiClass::NSM => 0.0,
@@ -154,8 +155,14 @@ fn unknown_advance(letter: char) -> f64 {
         | '\u{20000}'..='\u{3fffd}' => 1.0,
         // Dots, the sign of a ratio, bars.
         '\u{2219}' | '\u{2223}' | '\u{2236}' | '\u{22c5}' | '\u{22ee}' => 0.3,
-        // Arrows, signs of mathematics, ticks.
-        '\u{2190}'..='\u{2bff}' | '\u{1f000}'.. => 0.8,
+        // Long arrows.
+        '\u{27f5}'..='\u{27ff}' => 1.8,
+        // Arrows, signs of mathematics, keys, ticks.
+        '\u{2190}'..='\u{2bff}' | '\u{1f000}'.. => 1.0,
+        // Amharic.
+        '\u{1200}'..='\u{139f}' => 0.8,
+        // Tamil, Telugu, Kannada, Malayalam, Sinhala, Burmese, Khmer.
+        '\u{0b80}'..='\u{0dff}' | '\u{1000}'..='\u{109f}' | '\u{1780}'..='\u{17ff}' => 1.1,
         _ => 0.6,
     }
 }
