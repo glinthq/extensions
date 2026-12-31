@@ -1,0 +1,25 @@
+{
+  "id": "icons-nem-obsidian",
+  "name": "Nem Obsidian Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Orange folders and thin pages, each with a small sign in the color of its kind.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-nem-obsidian",
+        "label": "Nem Obsidian Icons",
+        "path": "icons-nem-obsidian.json"
+      }
+    ]
+  }
+}

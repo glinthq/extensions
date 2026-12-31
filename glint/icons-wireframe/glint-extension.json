@@ -1,0 +1,25 @@
+{
+  "id": "icons-wireframe",
+  "name": "Wireframe Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Thin red outlines of pages and folders, sharp on the pixel grid.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-wireframe",
+        "label": "Wireframe Icons",
+        "path": "icons-wireframe.json"
+      }
+    ]
+  }
+}

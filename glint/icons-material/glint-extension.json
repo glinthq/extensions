@@ -1,0 +1,25 @@
+{
+  "id": "icons-material",
+  "name": "Material Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Material Design glyphs for 286 file extensions and 19 folder names. An unofficial port.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-material",
+        "label": "Material Icons",
+        "path": "icons-material.json"
+      }
+    ]
+  }
+}

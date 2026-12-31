@@ -1,0 +1,25 @@
+{
+  "id": "icons-easy-extra",
+  "name": "Easy Icons Extra",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "The drawings of Easy Icons for more file extensions, and for fewer whole file names.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-easy-extra",
+        "label": "Easy Icons Extra",
+        "path": "icons-easy-extra.json"
+      }
+    ]
+  }
+}

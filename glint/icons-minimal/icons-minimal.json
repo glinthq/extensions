@@ -1,0 +1,126 @@
+{
+  "iconDefinitions": {
+    "icons/assembly": {
+      "iconPath": "icons/assembly.svg"
+    },
+    "icons/binary": {
+      "iconPath": "icons/binary.svg"
+    },
+    "icons/cpp": {
+      "iconPath": "icons/cpp.svg"
+    },
+    "icons/file": {
+      "iconPath": "icons/file.svg"
+    },
+    "icons/folder": {
+      "iconPath": "icons/folder.svg"
+    },
+    "icons/folder-open": {
+      "iconPath": "icons/folder-open.svg"
+    },
+    "icons/json": {
+      "iconPath": "icons/json.svg"
+    },
+    "icons/markdown": {
+      "iconPath": "icons/markdown.svg"
+    },
+    "icons/object": {
+      "iconPath": "icons/object.svg"
+    },
+    "icons/package": {
+      "iconPath": "icons/package.svg"
+    },
+    "icons/plugin": {
+      "iconPath": "icons/plugin.svg"
+    },
+    "icons/typescript": {
+      "iconPath": "icons/typescript.svg"
+    },
+    "light/icons/binary": {
+      "iconPath": "light/icons/binary.svg"
+    },
+    "light/icons/file": {
+      "iconPath": "light/icons/file.svg"
+    },
+    "light/icons/folder": {
+      "iconPath": "light/icons/folder.svg"
+    },
+    "light/icons/folder-open": {
+      "iconPath": "light/icons/folder-open.svg"
+    },
+    "light/icons/object": {
+      "iconPath": "light/icons/object.svg"
+    },
+    "light/icons/package": {
+      "iconPath": "light/icons/package.svg"
+    },
+    "light/icons/plugin": {
+      "iconPath": "light/icons/plugin.svg"
+    }
+  },
+  "file": "icons/file",
+  "folder": "icons/folder",
+  "folderExpanded": "icons/folder-open",
+  "fileNames": {
+    "a.out": "icons/binary",
+    "orca-plugin.json": "icons/plugin",
+    "package.json": "icons/package"
+  },
+  "fileExtensions": {
+    "a": "icons/object",
+    "a64": "icons/assembly",
+    "arm": "icons/assembly",
+    "asm": "icons/assembly",
+    "bin": "icons/binary",
+    "c++": "icons/cpp",
+    "cc": "icons/cpp",
+    "cpp": "icons/cpp",
+    "cppm": "icons/cpp",
+    "cxx": "icons/cpp",
+    "dll": "icons/binary",
+    "dylib": "icons/binary",
+    "elf": "icons/binary",
+    "exe": "icons/binary",
+    "h++": "icons/cpp",
+    "hh": "icons/cpp",
+    "hpp": "icons/cpp",
+    "hxx": "icons/cpp",
+    "inc": "icons/assembly",
+    "inl": "icons/cpp",
+    "ipp": "icons/cpp",
+    "ixx": "icons/cpp",
+    "json": "icons/json",
+    "lib": "icons/object",
+    "md": "icons/markdown",
+    "o": "icons/object",
+    "obj": "icons/object",
+    "s": "icons/assembly",
+    "so": "icons/binary",
+    "tcc": "icons/cpp",
+    "tpp": "icons/cpp",
+    "ts": "icons/typescript",
+    "tsx": "icons/typescript"
+  },
+  "light": {
+    "file": "light/icons/file",
+    "folder": "light/icons/folder",
+    "folderExpanded": "light/icons/folder-open",
+    "fileNames": {
+      "a.out": "light/icons/binary",
+      "orca-plugin.json": "light/icons/plugin",
+      "package.json": "light/icons/package"
+    },
+    "fileExtensions": {
+      "a": "light/icons/object",
+      "bin": "light/icons/binary",
+      "dll": "light/icons/binary",
+      "dylib": "light/icons/binary",
+      "elf": "light/icons/binary",
+      "exe": "light/icons/binary",
+      "lib": "light/icons/object",
+      "o": "light/icons/object",
+      "obj": "light/icons/object",
+      "so": "light/icons/binary"
+    }
+  }
+}

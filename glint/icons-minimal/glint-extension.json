@@ -1,0 +1,25 @@
+{
+  "id": "icons-minimal",
+  "name": "Minimal Outline Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "The same plain outline for almost every file. A few kinds, such as TypeScript and JSON, have a sign of their own.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-minimal",
+        "label": "Minimal Outline Icons",
+        "path": "icons-minimal.json"
+      }
+    ]
+  }
+}
