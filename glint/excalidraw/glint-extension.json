@@ -1,0 +1,34 @@
+// glint-extension.json — the Excalidraw extension: shows a drawing, asks for nothing
+{
+  "id": "excalidraw",
+  "name": "Excalidraw",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Shows Excalidraw files as drawings.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/glinthq/extensions",
+  // the first Glint where an extension can show a file
+  "glint": ">=0.12.0",
+  "keywords": ["excalidraw", "drawing", "diagram", "whiteboard", "sketch"],
+  "code": { "wasm": "extension.wasm", "api": "0.2" },
+  "contributes": {
+    "views": [
+      {
+        "id": "excalidraw.drawing",
+        "title": "Drawing",
+        "files": ["*.excalidraw", "*.excalidraw.json"],
+        // Glint asks them in this order for a letter that no font of the system's has.
+        "fonts": [
+          "fonts/Excalifont-Regular.ttf",
+          "fonts/Virgil-Regular.ttf",
+          "fonts/Nunito-Medium.ttf",
+          "fonts/LilitaOne-Regular.ttf",
+          "fonts/ComicShanns-Regular.ttf",
+          "fonts/CascadiaCode-Regular.ttf",
+          "fonts/LiberationSans-Regular.ttf"
+        ],
+        "l10n": { "ru": { "title": "рисунок" } }
+      }
+    ]
+  }
+}

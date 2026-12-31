@@ -1,0 +1,81 @@
+{
+  "id": "dev-toolbox",
+  "name": "Dev Toolbox",
+  "version": "0.1.0",
+  "publisher": "glint",
+  "description": "Format JSON, convert JSON, YAML and TOML, encode or decode Base64 and URL components, and remove ANSI escapes from selected text.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.10.0",
+  "keywords": ["json", "yaml", "toml", "base64", "url", "ansi", "logs"],
+  "code": { "wasm": "extension.wasm", "api": "0.1" },
+  "contributes": {
+    "commands": [
+      {
+        "id": "dev-toolbox.formatJson",
+        "title": "Format JSON",
+        "l10n": { "ru": { "title": "Форматировать JSON" } }
+      },
+      {
+        "id": "dev-toolbox.minifyJson",
+        "title": "Minify JSON",
+        "l10n": { "ru": { "title": "Сжать JSON" } }
+      },
+      {
+        "id": "dev-toolbox.jsonToYaml",
+        "title": "Convert JSON to YAML",
+        "l10n": { "ru": { "title": "Преобразовать JSON в YAML" } }
+      },
+      {
+        "id": "dev-toolbox.jsonToToml",
+        "title": "Convert JSON to TOML",
+        "l10n": { "ru": { "title": "Преобразовать JSON в TOML" } }
+      },
+      {
+        "id": "dev-toolbox.yamlToJson",
+        "title": "Convert YAML to JSON",
+        "l10n": { "ru": { "title": "Преобразовать YAML в JSON" } }
+      },
+      {
+        "id": "dev-toolbox.yamlToToml",
+        "title": "Convert YAML to TOML",
+        "l10n": { "ru": { "title": "Преобразовать YAML в TOML" } }
+      },
+      {
+        "id": "dev-toolbox.tomlToJson",
+        "title": "Convert TOML to JSON",
+        "l10n": { "ru": { "title": "Преобразовать TOML в JSON" } }
+      },
+      {
+        "id": "dev-toolbox.tomlToYaml",
+        "title": "Convert TOML to YAML",
+        "l10n": { "ru": { "title": "Преобразовать TOML в YAML" } }
+      },
+      {
+        "id": "dev-toolbox.encodeBase64",
+        "title": "Encode as Base64",
+        "l10n": { "ru": { "title": "Закодировать в Base64" } }
+      },
+      {
+        "id": "dev-toolbox.decodeBase64",
+        "title": "Decode Base64",
+        "l10n": { "ru": { "title": "Декодировать из Base64" } }
+      },
+      {
+        "id": "dev-toolbox.encodeUrl",
+        "title": "Encode URL Component",
+        "l10n": { "ru": { "title": "Закодировать компонент URL" } }
+      },
+      {
+        "id": "dev-toolbox.decodeUrl",
+        "title": "Decode URL Component",
+        "l10n": { "ru": { "title": "Декодировать компонент URL" } }
+      },
+      {
+        "id": "dev-toolbox.stripAnsi",
+        "title": "Strip ANSI Escape Sequences",
+        "l10n": { "ru": { "title": "Удалить управляющие последовательности ANSI" } }
+      }
+    ]
+  }
+}
