@@ -35,6 +35,13 @@ stops a drawing after ten seconds.
   with words. This is also for BMP and ICO (`asset.rs`), which Glint does not draw in an SVG: the crate
   passed them on, and nothing was seen.
 
+## The canvas
+
+- **The ordinary white canvas is not drawn** (`svg.rs`), in the dark colors neither: Glint shows the
+  drawing on its own surface, and Excalidraw's `#121212` was a darker rectangle on it. A canvas of
+  another color is drawn. Hollow arrowheads are still filled with the canvas's color, which hides the
+  line under them.
+
 ## Speed
 
 - **Unpacked fonts are kept** from one drawing to the next (`fonts.rs`), and their checksums are looked

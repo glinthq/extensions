@@ -21,13 +21,14 @@ pub struct Drawing {
 /// The canvas of a drawing with nothing on it, as wide and as high.
 const EMPTY: (u32, u32) = (800, 600);
 
-/// Draws `text`, the text of an `.excalidraw` file, on Excalidraw's light or `dark` canvas. An error
-/// is a sentence for the person.
+/// Draws `text`, the text of an `.excalidraw` file, in Excalidraw's light or `dark` colors. The ordinary
+/// white canvas is left out, so that the drawing lies on Glint's own surface; a canvas of another color
+/// is drawn. An error is a sentence for the person.
 pub fn draw(text: &str, dark: bool) -> Result<Drawing, String> {
     // Some editors on Windows begin a file with this mark.
     let text = text.strip_prefix('\u{feff}').unwrap_or(text);
     if text.trim().is_empty() {
-        return Ok(empty(dark));
+        return Ok(empty());
     }
     let scene =
         SceneDocument::parse(composed(text).as_bytes()).map_err(|error| why(text, &error))?;
@@ -148,12 +149,11 @@ fn why(text: &str, error: &SceneParseError) -> String {
     format!("This is not an Excalidraw drawing: {reason}")
 }
 
-fn empty(dark: bool) -> Drawing {
+fn empty() -> Drawing {
     let (width, height) = EMPTY;
-    let canvas = if dark { "#121212" } else { "#ffffff" };
     Drawing {
         svg: format!(
-            r#"<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}"><rect width="{width}" height="{height}" fill="{canvas}"/></svg>"#
+            r#"<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}"/>"#
         ),
         differences: Vec::new(),
     }

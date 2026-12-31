@@ -7,7 +7,7 @@ use std::sync::Arc;
 
 use excalidraw::drawing::{Drawing, draw};
 use fontdb::Database;
-use resvg::tiny_skia::{Pixmap, Transform};
+use resvg::tiny_skia::{Color, Pixmap, Transform};
 use serde_json::{Value, json};
 use usvg::{Group, Node, Options, Tree};
 
@@ -58,10 +58,17 @@ fn tree_with(svg: &str, fonts: Database) -> Tree {
     Tree::from_str(svg, &options).expect("an SVG that Glint reads")
 }
 
+/// The picture on Glint's light surface.
 fn raster(svg: &str) -> Pixmap {
+    raster_on(svg, Color::WHITE)
+}
+
+/// The picture as it is seen in a window whose surface is `surface`.
+fn raster_on(svg: &str, surface: Color) -> Pixmap {
     let tree = tree(svg);
     let size = tree.size().to_int_size();
     let mut pixels = Pixmap::new(size.width(), size.height()).expect("a picture with a size");
+    pixels.fill(surface);
     resvg::render(&tree, Transform::default(), &mut pixels.as_mut());
     pixels
 }
@@ -389,20 +396,67 @@ fn names_its_fonts() {
 
 #[test]
 fn dark() {
+    let surface = Color::from_rgba8(0x1a, 0x1a, 0x1a, 0xff);
     for text in [EVERY_KIND, LETTERS] {
         let day = raster(&drawn(text, false).svg);
-        let night = raster(&drawn(text, true).svg);
+        let night = raster_on(&drawn(text, true).svg, surface);
         assert_eq!((day.width(), day.height()), (night.width(), night.height()));
-        // Excalidraw's own dark canvas, #121212.
-        assert_eq!(light(&day, 1, 1), 255);
-        assert!(light(&night, 1, 1).abs_diff(0x12) <= 2);
     }
-    let night = raster(&drawn(EVERY_KIND, true).svg);
+    let night = raster_on(&drawn(EVERY_KIND, true).svg, surface);
     // The black edge of a rectangle is light, and its pale yellow fill is dark.
     let edge = (0..30).map(|x| light(&night, x, 55)).max();
     assert!(edge > Some(180), "{edge:?}");
     let fill = light(&night, 10 + 360 + 75, 55);
     assert!((0x14..0x60).contains(&fill), "{fill}");
+}
+
+/// The ordinary white canvas is not drawn, so that the drawing lies on the window's own surface. A canvas
+/// that someone gave a color keeps it.
+#[test]
+fn canvas() {
+    let on = |canvas: Value| {
+        json!({
+            "type": "excalidraw", "version": 2, "source": "", "files": {},
+            "appState": canvas,
+            "elements": [{ "type": "ellipse", "x": 0, "y": 0, "width": 200, "height": 80 }]
+        })
+        .to_string()
+    };
+    let nothing_on = |canvas: &str| {
+        json!({
+            "type": "excalidraw", "elements": [], "appState": { "viewBackgroundColor": canvas }
+        })
+        .to_string()
+    };
+    // How opaque the picture is beside what is drawn.
+    let corner = |text: &str, dark: bool| {
+        let pixels = raster_on(&drawn(text, dark).svg, Color::TRANSPARENT);
+        let size = (pixels.width(), pixels.height());
+        (pixels.pixel(1, 1).expect("a corner").alpha(), size)
+    };
+    for dark in [false, true] {
+        for ordinary in [
+            json!({}),
+            json!({ "viewBackgroundColor": "#ffffff" }),
+            json!({ "viewBackgroundColor": "#FFF" }),
+            json!({ "viewBackgroundColor": "white" }),
+            json!({ "viewBackgroundColor": "transparent" }),
+        ] {
+            let text = on(ordinary);
+            assert_eq!(corner(&text, dark), (0, (220, 100)), "{text}");
+        }
+        for color in ["#fffce8", "#f8f9fa", "#1e1e1e"] {
+            let text = on(json!({ "viewBackgroundColor": color }));
+            assert_eq!(corner(&text, dark), (255, (220, 100)), "{text}");
+        }
+        for (empty, opaque) in [
+            (String::new(), 0),
+            (nothing_on("#ffffff"), 0),
+            (nothing_on("#fffce8"), 255),
+        ] {
+            assert_eq!(corner(&empty, dark), (opaque, (800, 600)), "{empty}");
+        }
+    }
 }
 
 #[test]
@@ -420,9 +474,9 @@ fn what_is_not_a_drawing() {
         for dark in [false, true] {
             let picture = drawn(empty, dark);
             assert_eq!(picture.differences, Vec::<String>::new());
-            let pixels = raster(&picture.svg);
-            let canvas = if dark { 0x12 } else { 255 };
-            assert!(light(&pixels, 1, 1).abs_diff(canvas) <= 2, "{empty:?}");
+            let pixels = raster_on(&picture.svg, Color::TRANSPARENT);
+            let drawn = pixels.pixels().iter().any(|pixel| pixel.alpha() > 0);
+            assert!(!drawn, "{empty:?}");
             assert!(pixels.width() >= 400 && pixels.height() >= 300, "{empty:?}");
         }
     }

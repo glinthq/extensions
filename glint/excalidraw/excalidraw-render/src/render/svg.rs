@@ -422,12 +422,16 @@ impl SvgPlan {
                 }
             }
         }
+        let ordinary_canvas =
+            CanonicalColor::from_rgb8(255, 255, 255).lowered(request.color_lowering());
         Ok(Self {
             logical_width: scene.logical_width,
             logical_height: scene.logical_height,
             output_width: scene.logical_width * scale,
             output_height: scene.logical_height * scale,
-            background: scene.include_background.then_some(scene.background_color),
+            // Glint: the ordinary white canvas is not drawn.
+            background: (scene.include_background && scene.background_color != ordinary_canvas)
+                .then_some(scene.background_color),
             fallback_colors: scene.fallback_colors,
             font_bundle,
             mandatory_notices,
