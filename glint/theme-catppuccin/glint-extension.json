@@ -1,0 +1,41 @@
+{
+  "id": "theme-catppuccin",
+  "name": "Catppuccin",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Catppuccin Mocha, Catppuccin Macchiato, Catppuccin Frappé and Catppuccin Latte.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "light",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Catppuccin Mocha",
+        "uiTheme": "vs-dark",
+        "path": "themes/catppuccin-mocha.json"
+      },
+      {
+        "label": "Catppuccin Macchiato",
+        "uiTheme": "vs-dark",
+        "path": "themes/catppuccin-macchiato.json"
+      },
+      {
+        "label": "Catppuccin Frappé",
+        "uiTheme": "vs-dark",
+        "path": "themes/catppuccin-frappe.json"
+      },
+      {
+        "label": "Catppuccin Latte",
+        "uiTheme": "vs",
+        "path": "themes/catppuccin-latte.json"
+      }
+    ]
+  }
+}

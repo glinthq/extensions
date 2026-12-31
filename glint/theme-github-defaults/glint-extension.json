@@ -1,0 +1,46 @@
+{
+  "id": "theme-github-defaults",
+  "name": "GitHub Defaults",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "5 dark and light variants of GitHub Defaults for the editor, interface and terminal.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "light",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "GitHub Light Default",
+        "uiTheme": "vs",
+        "path": "themes/github-light-default.json"
+      },
+      {
+        "label": "GitHub Light High Contrast",
+        "uiTheme": "hc-light",
+        "path": "themes/github-light-high-contrast.json"
+      },
+      {
+        "label": "GitHub Dark Default",
+        "uiTheme": "vs-dark",
+        "path": "themes/github-dark-default.json"
+      },
+      {
+        "label": "GitHub Dark High Contrast",
+        "uiTheme": "hc-black",
+        "path": "themes/github-dark-high-contrast.json"
+      },
+      {
+        "label": "GitHub Dark Dimmed",
+        "uiTheme": "vs-dark",
+        "path": "themes/github-dark-dimmed.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "theme-monokai-pro-ce",
+  "name": "Monokai Pro CE",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Monokai Pro CE colors for the editor, interface and terminal.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Monokai Pro (CE)",
+        "uiTheme": "vs-dark",
+        "path": "themes/monokai-pro-ce.json"
+      }
+    ]
+  }
+}

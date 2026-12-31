@@ -1,0 +1,36 @@
+{
+  "id": "theme-rose-pine",
+  "name": "Rosé Pine",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Rosé Pine, Rosé Pine Moon and Rosé Pine Dawn.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "dark",
+    "light",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Rosé Pine",
+        "uiTheme": "vs-dark",
+        "path": "themes/rose-pine.json"
+      },
+      {
+        "label": "Rosé Pine Moon",
+        "uiTheme": "vs-dark",
+        "path": "themes/rose-pine-moon.json"
+      },
+      {
+        "label": "Rosé Pine Dawn",
+        "uiTheme": "vs",
+        "path": "themes/rose-pine-dawn.json"
+      }
+    ]
+  }
+}

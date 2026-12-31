@@ -1,0 +1,25 @@
+{
+  "id": "theme-oled-light",
+  "name": "OLED Light",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "OLED Light colors for the editor, interface and terminal.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "colors",
+    "light",
+    "terminal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "OLED Light",
+        "uiTheme": "vs",
+        "path": "themes/oled-light.json"
+      }
+    ]
+  }
+}
