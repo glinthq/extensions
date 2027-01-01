@@ -2,15 +2,26 @@
 
 use excalidraw::Excalidraw;
 use glint_extension_api::{
-    Answer, Button, Cursor, Event, Extension, Mark, Phase, Pointer, ViewFile,
+    Answer, Button, Cursor, Event, Extension, Mark, Paste, Phase, Point, Pointer, ViewFile,
 };
 use serde_json::{Value, json};
-use std::collections::BTreeSet;
+use std::cell::RefCell;
+use std::collections::{BTreeSet, HashMap};
 
 const VIEW: &str = "excalidraw.drawing";
 
+thread_local! {
+    /// The order of the layers that each session gave last. It gives one only
+    /// when the order changes.
+    static ORDERS: RefCell<HashMap<u64, Vec<String>>> = RefCell::default();
+}
+
 fn send(session: u64, event: Event) -> Answer {
-    Excalidraw::edit(VIEW.into(), session, event).expect("an answer")
+    let answer = Excalidraw::edit(VIEW.into(), session, event).expect("an answer");
+    if let Some(order) = &answer.order {
+        ORDERS.with_borrow_mut(|all| all.insert(session, order.clone()));
+    }
+    answer
 }
 
 fn start(session: u64, text: &str) -> Answer {
@@ -72,14 +83,37 @@ fn apply(text: &mut String, answer: &Answer) {
 }
 
 /// The elements that are not deleted, after a check of their order. A deleted
-/// one keeps its place and its index when others move past it.
+/// one keeps its place, its index and its id, which nothing else may take.
 fn live(text: &str) -> Vec<Value> {
     let file: Value = serde_json::from_str(text).unwrap();
-    let all = file["elements"].as_array().unwrap().iter();
-    let live: Vec<_> = all.filter(|e| e["isDeleted"] != true).cloned().collect();
+    let all = file["elements"].as_array().unwrap();
+    let different: BTreeSet<_> = all.iter().map(|e| e["id"].as_str().unwrap()).collect();
+    assert_eq!(different.len(), all.len(), "an id is there twice: {text}");
+    let live = all.iter().filter(|e| e["isDeleted"] != true);
+    let live: Vec<_> = live.cloned().collect();
     let keys: Vec<_> = live.iter().filter_map(|e| e["index"].as_str()).collect();
     assert!(keys.windows(2).all(|k| k[0] < k[1]), "{keys:?}");
     live
+}
+
+/// Applies an answer, and checks that it is one revision of what it changes.
+fn revise(text: &mut String, answer: &Answer) {
+    let read = |text: &str| -> Vec<Value> {
+        let mut file: Value = serde_json::from_str(text).unwrap();
+        serde_json::from_value(file["elements"].take()).unwrap()
+    };
+    let before = read(text);
+    apply(text, answer);
+    for e in read(text) {
+        let old = before.iter().find(|old| old["id"] == e["id"]);
+        let version = old.map_or(0, |old| old["version"].as_i64().unwrap_or(0));
+        let bumped = i64::from(old != Some(&e));
+        assert_eq!(
+            e["version"].as_i64().unwrap_or(0),
+            version + bumped,
+            "{old:?} became {e}"
+        );
+    }
 }
 
 fn ids(elements: &[Value]) -> Vec<&str> {
@@ -501,23 +535,114 @@ fn clearing_the_drawing_is_one_edit() {
     assert!(!enabled(&cleared, "clear"));
 }
 
+/// The shape that a third press makes again is another one for the file,
+/// where the deleted one still is.
+#[test]
+fn a_text_goes_in_out_and_in_again() {
+    let mut text = boxes(&[("a", 0., 0.)]);
+    start(20, &text);
+    act(20, "tool.text");
+    drag(20, [200., 200.], [200., 200.]);
+    send(20, Event::Typed("Free".into()));
+    revise(&mut text, &send(20, Event::TypingEnded));
+    for count in [3, 2, 3, 2, 3] {
+        revise(&mut text, &act(20, "wrap"));
+        assert_eq!(live(&text).len(), count);
+        same_as_reopened(20, &text);
+    }
+    let now = live(&text);
+    assert_eq!(now[1]["boundElements"][0]["id"], now[2]["id"]);
+    assert_eq!(now[2]["containerId"], now[1]["id"]);
+}
+
+/// A deleted shape does not count when a label looks for its place.
+#[test]
+fn a_label_has_an_index_of_its_own_beside_a_deleted_shape() {
+    let mut text = boxes(&[("a", 0., 0.), ("b", 200., 0.), ("c", 400., 0.)]);
+    start(21, &text);
+    pick(21, &[[250., 25.]]);
+    revise(&mut text, &act(21, "delete"));
+    act(21, "tool.rectangle");
+    revise(&mut text, &drag(21, [0., 200.], [100., 260.]));
+    revise(&mut text, &act(21, "backward"));
+    assert_eq!(ids(&live(&text))[2], "c");
+    pick(21, &[[50., 25.]]);
+    act(21, "enter");
+    send(21, Event::Typed("Tea".into()));
+    revise(&mut text, &send(21, Event::TypingEnded));
+    assert_eq!(live(&text)[1]["containerId"], "a");
+    same_as_reopened(21, &text);
+}
+
+/// An element that the view cannot read stays in the file, and nothing takes
+/// its index.
+#[test]
+fn a_label_has_an_index_of_its_own_beside_an_unknown_element() {
+    let mut text = boxes(&[("a", 0., 0.), ("b", 200., 0.)]).replace(
+        r#", { "id":"b""#,
+        r#", {"id":"u","type":"hologram","index":"a0V"}, { "id":"b""#,
+    );
+    start(24, &text);
+    pick(24, &[[50., 25.]]);
+    act(24, "enter");
+    send(24, Event::Typed("Tea".into()));
+    revise(&mut text, &send(24, Event::TypingEnded));
+    assert_eq!(ids(&live(&text))[2..], ["u", "b"]);
+}
+
+/// A shape brought to the front past a deleted one stays below a newer one.
+#[test]
+fn a_new_shape_is_above_all_others() {
+    let mut text = boxes(&[("a", 0., 0.), ("b", 200., 0.), ("c", 400., 0.)]);
+    start(22, &text);
+    pick(22, &[[450., 25.]]);
+    revise(&mut text, &act(22, "delete"));
+    for at in [50., 250., 50., 250.] {
+        pick(22, &[[at, 25.]]);
+        revise(&mut text, &act(22, "front"));
+    }
+    act(22, "tool.rectangle");
+    revise(&mut text, &drag(22, [0., 200.], [100., 260.]));
+    let now = live(&text);
+    assert_eq!(ids(&now)[..2], ["a", "b"]);
+    assert_eq!(now.len(), 3);
+}
+
+#[test]
+fn a_paste_puts_the_hand_down() {
+    let text = boxes(&[("a", 0., 0.)]);
+    start(23, &text);
+    pick(23, &[[50., 25.]]);
+    let copied = send(23, Event::Copy).clipboard.unwrap();
+    assert_eq!(act(23, "tool.hand").cursor, Cursor::Grab);
+    let pasted = send(
+        23,
+        Event::Paste(Paste {
+            text: copied,
+            at: Point { x: 300., y: 300. },
+        }),
+    );
+    assert!(!pasted.edits.is_empty());
+    assert!(on(&pasted, "tool.selection"));
+    assert_ne!(pasted.cursor, Cursor::Grab);
+}
+
 /// Draws everything again and compares it with a view opened on the text.
 fn same_as_reopened(session: u64, text: &str) {
     let layers = |answer: Answer| {
-        let order = answer.order.clone();
         let mut layers: Vec<_> = answer
             .changed
             .into_iter()
             .map(|l| (l.id, l.x, l.y, l.svg))
             .collect();
         layers.sort_by(|a, b| a.0.cmp(&b.0));
-        (layers, order)
+        layers
     };
     send(session, Event::Dark(true));
-    let (here, _) = layers(send(session, Event::Dark(false)));
-    let (there, order) = layers(start(session + 1000, text));
+    let here = layers(send(session, Event::Dark(false)));
+    let there = layers(start(session + 1000, text));
     assert_eq!(here, there);
-    assert!(order.is_some());
+    ORDERS.with_borrow(|all| assert_eq!(all[&session], all[&(session + 1000)]));
     send(session + 1000, Event::Closed);
 }
 
@@ -568,13 +693,13 @@ fn random_commands_write_what_the_view_shows() {
         pick(17, &[[50., 25.]]);
         act(17, "enter");
         send(17, Event::Typed("Чай\nи мёд".into()));
-        apply(&mut text, &send(17, Event::TypingEnded));
+        revise(&mut text, &send(17, Event::TypingEnded));
         act(17, "tool.text");
         drag(17, [20., 300.], [20., 300.]);
         send(17, Event::Typed("free".into()));
-        apply(&mut text, &send(17, Event::TypingEnded));
+        revise(&mut text, &send(17, Event::TypingEnded));
         act(17, "tool.arrow");
-        apply(&mut text, &drag(17, [110., 20.], [290., 30.]));
+        revise(&mut text, &drag(17, [110., 20.], [290., 30.]));
         let mut done = Vec::new();
         for _ in 0..14 {
             if random(3) == 0 {
@@ -597,9 +722,9 @@ fn random_commands_write_what_the_view_shows() {
                         17,
                         Event::Typed(["", "Чай\nи мёд"][random(2) as usize].into()),
                     );
-                    apply(&mut text, &send(17, Event::TypingEnded));
+                    revise(&mut text, &send(17, Event::TypingEnded));
                 } else {
-                    apply(&mut text, &drawn);
+                    revise(&mut text, &drawn);
                 }
                 if tool == "bucket" {
                     act(17, "tool.selection");
@@ -614,7 +739,7 @@ fn random_commands_write_what_the_view_shows() {
             if answer.field.is_some() {
                 send(17, Event::TypingEnded);
             }
-            apply(&mut text, &answer);
+            revise(&mut text, &answer);
             live(&text);
             println!("{seed} {done:?}\n{text}");
             same_as_reopened(17, &text);

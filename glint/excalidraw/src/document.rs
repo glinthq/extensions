@@ -343,6 +343,15 @@ fn revision(
     fields.insert("version".into(), version.into());
     fields.insert("versionNonce".into(), nonce.into());
     fields.insert("updated".into(), updated.into());
+    patches(raw, fields)
+}
+
+fn deleted(raw: &str) -> bool {
+    serde_json::from_str::<Value>(raw).is_ok_and(|e| e["isDeleted"] == true)
+}
+
+/// Writes `fields` over those that the element has, and the new ones after them.
+fn patches(raw: &str, fields: BTreeMap<String, Value>) -> serde_json::Result<Vec<Patch>> {
     let positions: Properties = serde_json::from_str(raw)?;
     let mut patches = Vec::new();
     let mut added = String::new();
@@ -605,6 +614,16 @@ impl Document {
         after: &[Arc<Element>],
         files: &Files,
     ) -> serde_json::Result<Vec<TextEdit>> {
+        Ok(self.write(before, after, files)?.0)
+    }
+
+    /// The edits, and the elements that got a new version by them.
+    fn write(
+        &mut self,
+        before: &[Arc<Element>],
+        after: &[Arc<Element>],
+        files: &Files,
+    ) -> serde_json::Result<(Vec<TextEdit>, Ids)> {
         let mut images = String::new();
         for (id, file) in files {
             if !images.is_empty() {
@@ -614,7 +633,7 @@ impl Document {
             images.push(':');
             images.push_str(&serde_json::to_string(&**file)?);
         }
-        let mut edits = self.elements(before, after)?;
+        let (mut edits, revised) = self.elements(before, after)?;
         self.file_ids.extend(files.keys().cloned());
         // A blank document has just acquired an empty files object.
         // It and the first elements belong to one insertion.
@@ -635,7 +654,7 @@ impl Document {
                 suffix: String::new(),
             };
             self.blank = false;
-            return Ok(edits);
+            return Ok((edits, revised));
         }
         let delta = edits
             .iter()
@@ -666,14 +685,14 @@ impl Document {
             };
         }
         self.files.shift(delta);
-        Ok(edits)
+        Ok((edits, revised))
     }
 
     fn elements(
         &mut self,
         before: &[Arc<Element>],
         after: &[Arc<Element>],
-    ) -> serde_json::Result<Vec<TextEdit>> {
+    ) -> serde_json::Result<(Vec<TextEdit>, Ids)> {
         if self.records.is_empty() && !after.is_empty() {
             let slot = &self.first;
             let mut text = slot.prefix.clone();
@@ -688,14 +707,16 @@ impl Document {
             }
             text.push_str(&slot.suffix);
             self.records = records;
-            return Ok(vec![TextEdit {
+            let edit = TextEdit {
                 start: slot.start as u64,
                 end: slot.end as u64,
                 text,
-            }]);
+            };
+            return Ok((vec![edit], after.iter().map(|e| e.id.clone()).collect()));
         }
         let prior: HashMap<_, _> = before.iter().map(|e| (e.id.as_str(), e)).collect();
         let now: HashMap<_, _> = after.iter().map(|e| (e.id.as_str(), e)).collect();
+        let mut revised = Ids::new();
         let mut replacements = Vec::new();
         for (i, record) in self.records.iter().enumerate() {
             let Some(old) = prior.get(record.id.as_str()) else {
@@ -707,9 +728,17 @@ impl Document {
             }
             let patches = changes(&record.raw, old, new.map(|e| e.as_ref()))?;
             if !patches.is_empty() {
+                revised.insert(record.id.clone());
                 replacements.push((i, patches));
             }
         }
+        let key_at = |i: usize| self.records[i].index.clone().unwrap_or_else(|| ordinal(i));
+        // Others move past a deleted element, which keeps its place and its
+        // index. So the last one need not have the highest.
+        let top = self.records.len().checked_sub(1).and_then(|last| {
+            let highest = self.records.iter().filter_map(|r| r.index.as_ref()).max();
+            highest.cloned().max(Some(key_at(last)))
+        });
         // Insert new labels beside their container, where the editor drew
         // them. Appending every label at the end changes the stacking order.
         let mut additions = HashMap::<String, Vec<Record>>::new();
@@ -725,28 +754,32 @@ impl Document {
             }
             // A new shape or a copied group goes above the whole stack,
             // even when the last thing drawn has since been deleted.
-            let Some(pos) = e
+            let container = e
                 .container_id
                 .as_deref()
-                .and_then(|id| positions.get(id).copied())
-                .or_else(|| self.records.len().checked_sub(1))
-            else {
+                .and_then(|id| positions.get(id).copied());
+            let Some(pos) = container.or_else(|| self.records.len().checked_sub(1)) else {
                 continue;
             };
             let id = self.records[pos].id.as_str();
-            let left = self.records[pos]
-                .index
-                .clone()
-                .unwrap_or_else(|| ordinal(pos));
-            let right = self
-                .records
-                .get(pos + 1)
-                .and_then(|record| record.index.as_deref());
+            let left = match &top {
+                Some(top) if container.is_none() => top.clone(),
+                _ => key_at(pos),
+            };
+            // A deleted neighbour does not limit the index, but one that the
+            // view cannot read does.
+            let next = self.records[pos + 1..].iter().find(|r| {
+                now.contains_key(r.id.as_str())
+                    || !prior.contains_key(r.id.as_str())
+                        && r.index.as_ref().is_none_or(|key| *key > left)
+                        && !deleted(&r.raw)
+            });
+            let right = next.and_then(|record| record.index.as_deref());
             // In a partially indexed file Excalidraw fills each gap as
             // one run. Splitting that run renumbers unrelated elements.
             // Extend the tail instead of changing those implicit keys.
-            let sparse = ((self.records[pos].index.is_none() || right.is_none())
-                && self.records[pos + 1..].iter().any(|r| r.index.is_some()))
+            let gap = self.records[pos].index.is_none() || next.is_some_and(|r| r.index.is_none());
+            let sparse = (gap && self.records[pos + 1..].iter().any(|r| r.index.is_some()))
                 || (self.records[pos].index.is_none()
                     && self.records[..pos].iter().any(|r| r.index.is_some()));
             let (id, key) = if sparse {
@@ -771,6 +804,7 @@ impl Document {
                 key
             };
             batch.push(self.new_record(e, key, 0)?);
+            revised.insert(e.id.clone());
         }
         let mut extra = Vec::new();
         // All fallible work is done. Rebase the few local slices and shift
@@ -811,7 +845,7 @@ impl Document {
         for (at, record) in extra.into_iter().rev() {
             self.records.insert(at, record);
         }
-        Ok(edits)
+        Ok((edits, revised))
     }
 }
 
@@ -908,8 +942,8 @@ impl Document {
         after: &[Arc<Element>],
         moved: &Ids,
     ) -> serde_json::Result<Vec<TextEdit>> {
-        let changed = self.commit(before, after, &Files::new())?;
-        let ordered = self.reorder(after, moved)?;
+        let (changed, revised) = self.write(before, after, &Files::new())?;
+        let ordered = self.reorder(after, moved, &revised)?;
         Ok(if ordered.is_empty() {
             changed
         } else {
@@ -918,11 +952,13 @@ impl Document {
     }
 
     /// Exchange only the live slots, leaving unknown and retired records
-    /// where they were. A neighbour keeps its original spelling and version.
+    /// where they were. A neighbour keeps its original spelling and version,
+    /// and what the same gesture has `revised` keeps its new version.
     fn reorder(
         &mut self,
         after: &[Arc<Element>],
         moved: &Ids,
+        revised: &Ids,
     ) -> serde_json::Result<Vec<TextEdit>> {
         let by_id: HashMap<_, _> = self
             .records
@@ -972,8 +1008,12 @@ impl Document {
             let r = &mut next[i];
             if r.index != key {
                 let fields = BTreeMap::from([("index".into(), key.clone().into())]);
-                let raw = serde_json::from_str(&r.raw)?;
-                for p in revision(&r.raw, &raw, &after[j], fields)?.into_iter().rev() {
+                let changes = if revised.contains(&r.id) {
+                    patches(&r.raw, fields)?
+                } else {
+                    revision(&r.raw, &serde_json::from_str(&r.raw)?, &after[j], fields)?
+                };
+                for p in changes.into_iter().rev() {
                     r.raw.replace_range(p.start..p.end, &p.text);
                 }
                 r.index = key.clone();

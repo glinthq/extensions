@@ -178,6 +178,7 @@ impl Session {
                     ids.retain(|id| ed.get(id).is_some_and(|e| !e.locked));
                     ed.delete(&ids);
                     self.canvas.action("tool.selection");
+                    self.point();
                     true
                 } else {
                     false
@@ -194,6 +195,7 @@ impl Session {
                     );
                     if self.canvas.ed.scene.elements.len() != len {
                         self.canvas.action("tool.selection");
+                        self.point();
                         true
                     } else {
                         false

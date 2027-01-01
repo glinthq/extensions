@@ -2214,15 +2214,19 @@ impl Editor {
         }
         let mut made = Ids::new();
         for (c, t, new) in &w.out {
+            let mut shape = c.id.clone();
             if *new {
                 let mut c = (**c).clone();
                 c.bound_elements = None;
+                // The file still has the deleted one under the old id.
+                c.id = new_id();
+                shape.clone_from(&c.id);
                 let at = self.index(&t.id).unwrap_or(0);
                 made.insert(c.id.clone());
                 self.scene.elements.insert(at, Arc::new(c));
-                self.move_arrows(&t.id, &t.container_id.clone().unwrap_or_default());
+                self.move_arrows(&t.id, &shape);
             }
-            self.put_in(&t.id, &c.id);
+            self.put_in(&t.id, &shape);
             // as it was in there
             self.edit(&t.id, |e| {
                 (e.text_align, e.vertical_align) = (t.text_align.clone(), t.vertical_align.clone());
@@ -2233,9 +2237,9 @@ impl Editor {
                 }
             });
             self.remeasure(&t.id);
-            self.refresh(&HashSet::from([c.id.clone()]));
+            self.refresh(&HashSet::from([shape.clone()]));
             self.selected.remove(&t.id);
-            self.selected.insert(c.id.clone());
+            self.selected.insert(shape);
         }
         self.wrapped = Some(Wrapped { selection: self.selected.clone(), made, out: vec![] });
         true
