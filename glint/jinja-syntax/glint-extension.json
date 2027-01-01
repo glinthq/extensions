@@ -1,0 +1,66 @@
+{
+  "id": "jinja-syntax",
+  "name": "Jinja Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights Jinja templates, with HTML for compound names such as .html.j2.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "jinja",
+    "jinja2",
+    "j2",
+    "html"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "jinja",
+        "label": "Jinja",
+        "extensions": [
+          ".j2",
+          ".jinja",
+          ".jinja2"
+        ],
+        "comments": {
+          "blockComment": [
+            "{#",
+            "#}"
+          ]
+        },
+        "scopeName": "source.jinja",
+        "path": "syntaxes/jinja.tmLanguage.json"
+      },
+      {
+        "language": "jinja-html",
+        "label": "Jinja HTML",
+        "extensions": [
+          ".html.j2",
+          ".htm.j2",
+          ".xhtml.j2",
+          ".html.jinja",
+          ".htm.jinja",
+          ".xhtml.jinja",
+          ".html.jinja2",
+          ".htm.jinja2",
+          ".xhtml.jinja2"
+        ],
+        "comments": {
+          "blockComment": [
+            "{#",
+            "#}"
+          ]
+        },
+        "scopeName": "text.html.jinja",
+        "path": "syntaxes/jinja-html.tmLanguage.json"
+      },
+      {
+        "scopeName": "text.html.basic",
+        "path": "syntaxes/html.tmLanguage.json"
+      }
+    ]
+  }
+}

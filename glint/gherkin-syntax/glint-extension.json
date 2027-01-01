@@ -1,0 +1,33 @@
+{
+  "id": "gherkin-syntax",
+  "name": "Gherkin Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights features, scenarios and steps in .feature files.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "gherkin",
+    "cucumber",
+    "bdd"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "gherkin",
+        "label": "Gherkin",
+        "extensions": [
+          ".feature"
+        ],
+        "comments": {
+          "lineComment": "#"
+        },
+        "scopeName": "text.gherkin.feature",
+        "path": "syntaxes/gherkin.tmLanguage.json"
+      }
+    ]
+  }
+}

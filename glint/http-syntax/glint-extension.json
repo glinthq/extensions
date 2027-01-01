@@ -1,0 +1,38 @@
+{
+  "id": "http-syntax",
+  "name": "HTTP Request Files Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights requests and embedded JSON in .http and .rest files.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "http",
+    "rest",
+    "json"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "http",
+        "label": "HTTP",
+        "extensions": [
+          ".http",
+          ".rest"
+        ],
+        "comments": {
+          "lineComment": "#"
+        },
+        "scopeName": "source.http",
+        "path": "syntaxes/http.tmLanguage.json"
+      },
+      {
+        "scopeName": "source.json",
+        "path": "syntaxes/json.tmLanguage.json"
+      }
+    ]
+  }
+}

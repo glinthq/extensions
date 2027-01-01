@@ -1,0 +1,33 @@
+{
+  "id": "taxi-syntax",
+  "name": "Taxi Timesheets Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights entries and comments in Taxi timesheets.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "taxi",
+    "timesheets",
+    "tks"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "taxi",
+        "label": "Taxi",
+        "extensions": [
+          ".tks"
+        ],
+        "comments": {
+          "lineComment": "#"
+        },
+        "scopeName": "source.taxi",
+        "path": "syntaxes/taxi.tmLanguage.json"
+      }
+    ]
+  }
+}

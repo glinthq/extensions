@@ -1,0 +1,45 @@
+{
+  "name": "EDA Tcl and Constraints",
+  "scopeName": "source.eda-tcl",
+  "patterns": [
+    {
+      "name": "comment.line.number-sign.tcl",
+      "match": "#.*$"
+    },
+    {
+      "name": "string.quoted.double.tcl",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.tcl",
+          "match": "\\\\."
+        },
+        {
+          "name": "variable.other.tcl",
+          "match": "\\$(?:\\{[^}]+\\}|[\\w:]+(?:\\([^)]*\\))?)"
+        }
+      ]
+    },
+    {
+      "name": "variable.other.tcl",
+      "match": "\\$(?:\\{[^}]+\\}|[\\w:]+(?:\\([^)]*\\))?)"
+    },
+    {
+      "name": "keyword.control.eda-tcl",
+      "match": "\\b(?:create_clock|create_generated_clock|set_input_delay|set_output_delay|set_false_path|set_multicycle_path|set_clock_uncertainty|set_clock_groups|set_max_delay|set_min_delay|set_units|current_design|create_power_domain|create_supply_net|create_supply_port|connect_supply_net|set_domain_supply_net|set_isolation|set_level_shifter|add_power_state|create_power_mode|set_design_top|if|else|elseif|foreach|for|while|proc|return|set|source|puts)\\b"
+    },
+    {
+      "name": "support.function.eda-tcl",
+      "match": "\\b(?:get_ports|get_pins|get_clocks|get_cells|get_nets|all_inputs|all_outputs|all_registers|expr|list)\\b"
+    },
+    {
+      "name": "entity.other.attribute-name.tcl",
+      "match": "(?<!\\w)-[A-Za-z_][\\w-]*"
+    },
+    {
+      "name": "constant.numeric.tcl",
+      "match": "(?<![\\w.])[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?\\b"
+    }
+  ]
+}

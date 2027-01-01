@@ -1,0 +1,53 @@
+{
+  "id": "systemd-syntax",
+  "name": "systemd Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights systemd services, timers, sockets and other unit files.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "systemd",
+    "service",
+    "timer",
+    "socket"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "systemd",
+        "label": "systemd unit",
+        "extensions": [
+          ".service",
+          ".socket",
+          ".timer",
+          ".target",
+          ".path",
+          ".mount",
+          ".automount",
+          ".swap",
+          ".slice",
+          ".scope",
+          ".device",
+          ".snapshot",
+          ".link",
+          ".netdev",
+          ".network",
+          ".nspawn",
+          ".dnssd",
+          ".container",
+          ".volume",
+          ".kube"
+        ],
+        "comments": {
+          "lineComment": "#"
+        },
+        "scopeName": "source.systemd",
+        "path": "syntaxes/systemd.tmLanguage.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "jsp-syntax",
+  "name": "JSP Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights JavaServer Pages with embedded Java, HTML, CSS and JavaScript.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "jsp",
+    "java"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "jsp",
+        "label": "JSP",
+        "extensions": [
+          ".jsp",
+          ".jspf",
+          ".tag"
+        ],
+        "comments": {
+          "blockComment": [
+            "<%--",
+            "--%>"
+          ]
+        },
+        "scopeName": "text.html.jsp",
+        "path": "syntaxes/jsp.tmLanguage.json"
+      },
+      {
+        "scopeName": "text.html.basic",
+        "path": "syntaxes/html.tmLanguage.json"
+      },
+      {
+        "scopeName": "source.java",
+        "path": "syntaxes/java.tmLanguage.json"
+      },
+      {
+        "scopeName": "source.css",
+        "path": "syntaxes/css.tmLanguage.json"
+      },
+      {
+        "scopeName": "source.js",
+        "path": "syntaxes/javascript.tmLanguage.json"
+      }
+    ]
+  }
+}

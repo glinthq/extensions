@@ -1,0 +1,35 @@
+{
+  "id": "rhai-syntax",
+  "name": "Rhai Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights Rhai scripts.",
+  "license": "MPL-2.0",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "rhai"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "rhai",
+        "label": "Rhai",
+        "extensions": [
+          ".rhai"
+        ],
+        "comments": {
+          "lineComment": "//",
+          "blockComment": [
+            "/*",
+            "*/"
+          ]
+        },
+        "scopeName": "source.rhai",
+        "path": "syntaxes/grammar.tmLanguage.json"
+      }
+    ]
+  }
+}

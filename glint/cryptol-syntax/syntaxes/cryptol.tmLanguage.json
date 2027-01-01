@@ -1,0 +1,345 @@
+{
+  "name": "Cryptol",
+  "scopeName": "source.cryptol",
+  "fileTypes": [
+    "cry"
+  ],
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#char"
+    },
+    {
+      "include": "#property"
+    },
+    {
+      "include": "#signature"
+    },
+    {
+      "include": "#type-declaration"
+    },
+    {
+      "include": "#definition"
+    },
+    {
+      "include": "#module-name"
+    },
+    {
+      "include": "#type-argument"
+    },
+    {
+      "include": "#type-annotation"
+    },
+    {
+      "include": "#expression"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "patterns": [
+        {
+          "comment": "The lexer reads /*/ and /**/ as complete comments",
+          "name": "comment.block.cryptol",
+          "match": "/\\*+/"
+        },
+        {
+          "name": "comment.block.documentation.cryptol",
+          "begin": "/\\*\\*(?!\\*)",
+          "end": "\\*+/",
+          "patterns": [
+            {
+              "include": "#nested-comment"
+            }
+          ]
+        },
+        {
+          "name": "comment.block.cryptol",
+          "begin": "/\\*",
+          "end": "\\*+/",
+          "patterns": [
+            {
+              "include": "#nested-comment"
+            }
+          ]
+        },
+        {
+          "name": "comment.line.double-slash.cryptol",
+          "match": "//.*"
+        }
+      ]
+    },
+    "nested-comment": {
+      "patterns": [
+        {
+          "match": "/\\*+/"
+        },
+        {
+          "begin": "/\\*",
+          "end": "\\*+/",
+          "patterns": [
+            {
+              "include": "#nested-comment"
+            }
+          ]
+        }
+      ]
+    },
+    "string": {
+      "name": "string.quoted.double.cryptol",
+      "begin": "\"",
+      "end": "\"|$",
+      "patterns": [
+        {
+          "name": "constant.character.escape.cryptol",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "char": {
+      "name": "string.quoted.single.cryptol",
+      "match": "(?<![\\w'])'(?:[^'\\\\]|\\\\(?:['\"\\\\]|[^'\\\\]+))'"
+    },
+    "property": {
+      "comment": "constant.numeric is deliberate: it is the scope Orca's Match Terminal theme paints cyan",
+      "match": "(?<![\\w'])(property)\\s+((?:(?!(?:if|then|else|where|let|case|of|type|module|submodule|import|include|interface|private|parameter|constraint|property|newtype|enum|deriving|primitive|foreign|pragma|infixl|infixr|infix|as|hiding|down|by)(?![\\w']))[\\p{L}_][\\w']*|\\(\\s*[!#$%&*+\\-./:<=>?@\\\\^|~]+\\s*\\)))(?![\\w']|\\s*:(?![!#$%&*+\\-./:<=>?@\\\\^|~]))",
+      "captures": {
+        "1": {
+          "name": "keyword.other.cryptol"
+        },
+        "2": {
+          "name": "constant.numeric.property.cryptol"
+        }
+      }
+    },
+    "signature": {
+      "comment": "name : type, up to the next line that is not indented deeper",
+      "begin": "^(\\s*)((?:(?:private|primitive|foreign|parameter|property|let)\\s+)*)((?:(?!(?:if|then|else|where|let|case|of|type|module|submodule|import|include|interface|private|parameter|constraint|property|newtype|enum|deriving|primitive|foreign|pragma|infixl|infixr|infix|as|hiding|down|by)(?![\\w']))[\\p{L}_][\\w']*|\\(\\s*[!#$%&*+\\-./:<=>?@\\\\^|~]+\\s*\\))(?:\\s*,\\s*(?:(?!(?:if|then|else|where|let|case|of|type|module|submodule|import|include|interface|private|parameter|constraint|property|newtype|enum|deriving|primitive|foreign|pragma|infixl|infixr|infix|as|hiding|down|by)(?![\\w']))[\\p{L}_][\\w']*|\\(\\s*[!#$%&*+\\-./:<=>?@\\\\^|~]+\\s*\\)))*)\\s*(?=:(?![!#$%&*+\\-./:<=>?@\\\\^|~]))",
+      "beginCaptures": {
+        "2": {
+          "name": "keyword.other.cryptol"
+        },
+        "3": {
+          "name": "entity.name.function.cryptol"
+        }
+      },
+      "end": "^(?!\\1\\s)(?=\\s*(?!//|/\\*)\\S)|(?=[)\\]},;]|(?<![!#$%&*+\\-./:<=>?@\\\\^|~])=(?![!#$%&*+\\-./:<=>?@\\\\^|~]))",
+      "contentName": "entity.name.type.cryptol",
+      "patterns": [
+        {
+          "include": "#type"
+        }
+      ]
+    },
+    "type-declaration": {
+      "patterns": [
+        {
+          "begin": "^(\\s*)((?:(?:private|primitive|parameter|foreign|interface)\\s+)*(?:type\\s+constraint|type|constraint|newtype|enum))(?![\\w'])",
+          "beginCaptures": {
+            "2": {
+              "name": "keyword.other.cryptol"
+            }
+          },
+          "end": "^(?!\\1\\s)(?=\\s*(?!//|/\\*)\\S)",
+          "contentName": "entity.name.type.cryptol",
+          "patterns": [
+            {
+              "include": "#type"
+            }
+          ]
+        },
+        {
+          "comment": "A declaration that does not start its line",
+          "begin": "(?<![\\w'])(?:type|newtype|enum|constraint)(?![\\w'])",
+          "beginCaptures": {
+            "0": {
+              "name": "keyword.other.cryptol"
+            }
+          },
+          "end": "(?=[)\\]},;])|(?<!=|\\s)\\s*$",
+          "contentName": "entity.name.type.cryptol",
+          "patterns": [
+            {
+              "include": "#type"
+            }
+          ]
+        }
+      ]
+    },
+    "definition": {
+      "comment": "The name being defined: what follows it up to = holds only parameters",
+      "match": "^\\s*(?:(private)\\s+)?((?:(?!(?:if|then|else|where|let|case|of|type|module|submodule|import|include|interface|private|parameter|constraint|property|newtype|enum|deriving|primitive|foreign|pragma|infixl|infixr|infix|as|hiding|down|by)(?![\\w']))[\\p{L}_][\\w']*|\\(\\s*[!#$%&*+\\-./:<=>?@\\\\^|~]+\\s*\\)))(?=\\s*=(?![!#$%&*+\\-./:<=>?@\\\\^|~])|\\s(?:(?!where(?![\\w']))[^=<>!\"|\\\\+/{};])*=(?![!#$%&*+\\-./:<=>?@\\\\^|~]))",
+      "captures": {
+        "1": {
+          "name": "keyword.other.cryptol"
+        },
+        "2": {
+          "name": "entity.name.function.cryptol"
+        }
+      }
+    },
+    "module-name": {
+      "patterns": [
+        {
+          "match": "(?<![\\w'])(import|include)(?![\\w'])(?:\\s+(submodule|interface)(?![\\w']))?(?:\\s+`?((?!(?:submodule|interface)(?![\\w']))[\\p{L}_][\\w']*(?:::[\\p{L}_][\\w']*)*))?",
+          "captures": {
+            "1": {
+              "name": "keyword.control.import.cryptol"
+            },
+            "2": {
+              "name": "keyword.other.cryptol"
+            },
+            "3": {
+              "name": "entity.name.namespace.cryptol"
+            }
+          }
+        },
+        {
+          "match": "(?<![\\w'])(module|submodule|interface|as)\\s+((?!(?:if|then|else|where|let|case|of|type|module|submodule|import|include|interface|private|parameter|constraint|property|newtype|enum|deriving|primitive|foreign|pragma|infixl|infixr|infix|as|hiding|down|by)(?![\\w']))[\\p{L}_][\\w']*(?:::[\\p{L}_][\\w']*)*)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.cryptol"
+            },
+            "2": {
+              "name": "entity.name.namespace.cryptol"
+            }
+          }
+        }
+      ]
+    },
+    "type-argument": {
+      "patterns": [
+        {
+          "name": "entity.name.type.cryptol",
+          "begin": "`\\{",
+          "end": "\\}|^(?=(?:type|module|import|private|property|parameter|newtype|enum|primitive|interface|foreign)(?![\\w']))",
+          "patterns": [
+            {
+              "include": "#type"
+            }
+          ]
+        },
+        {
+          "name": "entity.name.type.cryptol",
+          "begin": "`\\(",
+          "end": "\\)|^(?=(?:type|module|import|private|property|parameter|newtype|enum|primitive|interface|foreign)(?![\\w']))",
+          "patterns": [
+            {
+              "include": "#type"
+            }
+          ]
+        },
+        {
+          "name": "entity.name.type.cryptol",
+          "match": "`(?:[\\p{L}_][\\w']*(?:::[\\p{L}_][\\w']*)*|\\d[\\w']*)"
+        }
+      ]
+    },
+    "type-annotation": {
+      "comment": "expression : type. It ends with its line unless that breaks after : -> or =>",
+      "name": "entity.name.type.cryptol",
+      "begin": "(?<![!#$%&*+\\-./:<=>?@\\\\^|~]):(?![!#$%&*+\\-./:<=>?@\\\\^|~])",
+      "end": "(?=[)\\]},;|]|\\.\\.|<-|(?<![!#$%&*+\\-./:<=>?@\\\\^|~])=(?![!#$%&*+\\-./:<=>?@\\\\^|~])|(?<![\\w'])(?:then|else|where|of|down|by)(?![\\w']))|(?<![\\-=]>|:)(?<!\\s)\\s*$",
+      "patterns": [
+        {
+          "include": "#type"
+        }
+      ]
+    },
+    "type": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "name": "keyword.other.cryptol",
+          "match": "(?<![\\w'])(?:deriving)(?![\\w'])"
+        },
+        {
+          "begin": "\\(",
+          "end": "\\)|^(?=(?:type|module|import|private|property|parameter|newtype|enum|primitive|interface|foreign)(?![\\w']))",
+          "patterns": [
+            {
+              "include": "#type"
+            }
+          ]
+        },
+        {
+          "begin": "\\[",
+          "end": "\\]|^(?=(?:type|module|import|private|property|parameter|newtype|enum|primitive|interface|foreign)(?![\\w']))",
+          "patterns": [
+            {
+              "include": "#type"
+            }
+          ]
+        },
+        {
+          "begin": "\\{",
+          "end": "\\}|^(?=(?:type|module|import|private|property|parameter|newtype|enum|primitive|interface|foreign)(?![\\w']))",
+          "patterns": [
+            {
+              "include": "#type"
+            }
+          ]
+        },
+        {
+          "match": "(?:[\\p{L}_][\\w']*|\\d[\\w']*)(?:::[\\p{L}_][\\w']*)*"
+        }
+      ]
+    },
+    "expression": {
+      "patterns": [
+        {
+          "comment": "A qualified name such as AES::encrypt",
+          "match": "(?<![\\w'])[\\p{L}_][\\w']*(?:::[\\p{L}_][\\w']*)*::(?:[\\p{L}_][\\w']*|[!#$%&*+\\-./:<=>?@\\\\^|~]+)"
+        },
+        {
+          "comment": "A field or tuple selector such as p.x or p.0",
+          "match": "(?<=[\\w')\\]}])\\.[\\w'][\\w']*"
+        },
+        {
+          "name": "constant.numeric.cryptol",
+          "match": "(?<![\\w'])\\d[\\w]*(?:\\.(?:[pPeE][+\\-]|\\w)+)?"
+        },
+        {
+          "name": "keyword.control.connective.cryptol",
+          "match": "(?<![!#$%&*+\\-./:<=>?@\\\\^|~])(?:/\\\\|\\\\/|==>|~|<-|->|\\\\)(?![!#$%&*+\\-./:<=>?@\\\\^|~])"
+        },
+        {
+          "comment": "Indexing, concatenation, shifts and rotations",
+          "name": "support.function.operator.cryptol",
+          "match": "(?<![!#$%&*+\\-./:<=>?@\\\\^|~])(?:@@?|!!?|#|<<<?|>>>?|>>\\$)(?![!#$%&*+\\-./:<=>?@\\\\^|~])"
+        },
+        {
+          "comment": "Any other run of symbols is one token; leave it plain",
+          "match": "[!#$%&*+\\-./:<=>?@\\\\^|~]+"
+        },
+        {
+          "name": "keyword.control.cryptol",
+          "match": "(?<![\\w'])(?:if|then|else|where|let|case|of)(?![\\w'])"
+        },
+        {
+          "name": "keyword.other.cryptol",
+          "match": "(?<![\\w'])(?:if|then|else|where|let|case|of|type|module|submodule|import|include|interface|private|parameter|constraint|property|newtype|enum|deriving|primitive|foreign|pragma|infixl|infixr|infix|as|hiding|down|by)(?![\\w'])"
+        },
+        {
+          "name": "constant.language.cryptol",
+          "match": "(?<![\\w'])(?:True|False)(?![\\w'])"
+        },
+        {
+          "comment": "Functions of the Cryptol prelude",
+          "name": "support.function.prelude.cryptol",
+          "match": "(?<![\\w'])(?:zero|min|max|abs|length|complement|negate|fromInteger|toInteger|toSignedInteger|fromZ|recip|error|undefined|assert|ceiling|floor|trunc|roundAway|roundToEven|carry|scarry|sborrow|zext|sext|ratio|number|demote|splitAt|join|split|groupBy|reverse|transpose|take|drop|head|tail|last|update|updates|updateEnd|updatesEnd|generate|sort|sortBy|pmult|pdiv|pmod|lg2|parmap|deepseq|rnf|random|trace|traceVal|and|or|all|any|map|foldl|foldr|foldWhile|sum|product|scanl|scanr|elem|repeat|iterate|zip|zipWith|curry|uncurry|from(?:Then)?To\\w*|infFrom(?:Then)?|foldl'|foldr')(?![\\w'])"
+        },
+        {
+          "comment": "Consume whole identifiers so x' never opens a character literal",
+          "match": "[\\p{L}_][\\w']*"
+        }
+      ]
+    }
+  }
+}

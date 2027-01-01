@@ -1,0 +1,31 @@
+{
+  "id": "blood-syntax",
+  "name": "Blood Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights Blood source files.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "blood"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "blood",
+        "label": "Blood",
+        "extensions": [
+          ".blood"
+        ],
+        "comments": {
+          "lineComment": "//"
+        },
+        "scopeName": "source.blood",
+        "path": "syntaxes/blood.tmLanguage.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "stata-syntax",
+  "name": "Stata Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights Stata commands and programs in .do and .ado files.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "stata",
+    "ado"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "stata",
+        "label": "Stata",
+        "extensions": [
+          ".do",
+          ".ado"
+        ],
+        "comments": {
+          "lineComment": "//",
+          "blockComment": [
+            "/*",
+            "*/"
+          ]
+        },
+        "scopeName": "source.stata",
+        "path": "syntaxes/stata.tmLanguage.json"
+      }
+    ]
+  }
+}

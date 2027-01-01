@@ -1,0 +1,39 @@
+{
+  "id": "arkts-syntax",
+  "name": "ArkTS Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights ArkTS source files, declarations and ArkUI decorators.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "arkts",
+    "arkui",
+    "ets",
+    "harmonyos"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "arkts",
+        "label": "ArkTS",
+        "extensions": [
+          ".ets",
+          ".d.ets"
+        ],
+        "comments": {
+          "lineComment": "//",
+          "blockComment": [
+            "/*",
+            "*/"
+          ]
+        },
+        "scopeName": "source.arkts",
+        "path": "syntaxes/arkts.tmLanguage.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "EDA Filelist",
+  "scopeName": "source.eda-filelist",
+  "patterns": [
+    {
+      "name": "comment.line.double-slash.filelist",
+      "match": "//.*$"
+    },
+    {
+      "name": "comment.line.number-sign.filelist",
+      "match": "#.*$"
+    },
+    {
+      "name": "keyword.control.filelist",
+      "match": "(?<!\\S)(?:\\+incdir\\+|\\+define\\+|-f\\b|-F\\b|-v\\b|-y\\b)"
+    },
+    {
+      "name": "variable.other.filelist",
+      "match": "\\$(?:\\{[^}]+\\}|[\\w]+)"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "qml-syntax",
+  "name": "QML Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights Qt QML files, JavaScript expressions and qmldir modules.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "qml",
+    "qt",
+    "qmldir"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "qml",
+        "label": "QML",
+        "extensions": [
+          ".qml"
+        ],
+        "comments": {
+          "lineComment": "//",
+          "blockComment": [
+            "/*",
+            "*/"
+          ]
+        },
+        "scopeName": "source.qml",
+        "path": "syntaxes/qml.tmLanguage.json"
+      },
+      {
+        "language": "qmldir",
+        "label": "QML Module Definition",
+        "filenames": [
+          "qmldir"
+        ],
+        "comments": {
+          "lineComment": "#"
+        },
+        "scopeName": "source.qmldir",
+        "path": "syntaxes/qmldir.tmLanguage.json"
+      },
+      {
+        "scopeName": "source.js",
+        "path": "syntaxes/javascript.tmLanguage.json"
+      }
+    ]
+  }
+}

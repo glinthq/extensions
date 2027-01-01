@@ -1,0 +1,48 @@
+{
+  "id": "1c-syntax",
+  "name": "1C Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights 1C modules, OneScript files and queries.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "1c",
+    "bsl",
+    "sdbl",
+    "onescript"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "bsl",
+        "label": "1C (BSL)",
+        "extensions": [
+          ".bsl",
+          ".os"
+        ],
+        "comments": {
+          "lineComment": "//"
+        },
+        "scopeName": "source.bsl",
+        "path": "syntaxes/1c.tmLanguage.json"
+      },
+      {
+        "language": "sdbl",
+        "label": "1C (Query)",
+        "extensions": [
+          ".sdbl",
+          ".query"
+        ],
+        "comments": {
+          "lineComment": "//"
+        },
+        "scopeName": "source.sdbl",
+        "path": "syntaxes/1c-query.tmLanguage.json"
+      }
+    ]
+  }
+}

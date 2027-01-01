@@ -1,0 +1,35 @@
+{
+  "id": "vhdl-syntax",
+  "name": "VHDL Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights VHDL designs and test benches.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "vhdl",
+    "hdl"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "vhdl",
+        "label": "VHDL",
+        "extensions": [
+          ".vhd",
+          ".vhdl",
+          ".vho",
+          ".vht"
+        ],
+        "comments": {
+          "lineComment": "--"
+        },
+        "scopeName": "source.vhdl",
+        "path": "syntaxes/vhdl.tmLanguage.json"
+      }
+    ]
+  }
+}

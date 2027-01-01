@@ -1,0 +1,42 @@
+{
+  "id": "systemverilog-syntax",
+  "name": "SystemVerilog Syntax",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Highlights SystemVerilog modules, headers and test benches.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.13.0",
+  "keywords": [
+    "syntax",
+    "textmate",
+    "systemverilog",
+    "sv",
+    "svh",
+    "hdl"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "language": "systemverilog",
+        "label": "SystemVerilog",
+        "extensions": [
+          ".sv",
+          ".svh",
+          ".svp",
+          ".v",
+          ".vh"
+        ],
+        "comments": {
+          "lineComment": "//",
+          "blockComment": [
+            "/*",
+            "*/"
+          ]
+        },
+        "scopeName": "source.systemverilog",
+        "path": "syntaxes/systemverilog.tmLanguage.json"
+      }
+    ]
+  }
+}
