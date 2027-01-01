@@ -7,7 +7,7 @@
   "description": "View and edit Excalidraw drawings.",
   "license": "Apache-2.0",
   "repository": "https://github.com/glinthq/extensions",
-  // The first Glint with editable views (provisional until release).
+  // The first Glint with editable views.
   "glint": ">=0.13.0",
   "keywords": ["excalidraw", "drawing", "diagram", "whiteboard", "sketch"],
   "code": { "wasm": "extension.wasm", "api": "0.3" },
