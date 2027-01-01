@@ -1006,7 +1006,10 @@ impl Editor {
         self.refresh_arrows(changed);
     }
 
-    fn refresh_arrows(&mut self, changed: &HashSet<String>) {
+    /// Updates attached arrows and repositions their labels without measuring
+    /// text again. Use this after changing a stroke width to preserve the
+    /// dimensions and wrapping saved by the original text renderer.
+    pub fn refresh_arrows(&mut self, changed: &HashSet<String>) {
         let touches = |b: &Option<Binding>| b.as_ref().is_some_and(|b| changed.contains(&b.element_id));
         let arrows: Vec<(String, bool)> = self
             .scene
@@ -1576,7 +1579,7 @@ impl Editor {
         self.prune_selection();
     }
 
-    /// Adds copies of elements, moved by `d`, and selects them.
+    /// Adds copies of elements, moved by `d`, and selects the unlocked copies.
     pub fn insert_copies(&mut self, source: &[Arc<Element>], d: Pt) {
         let ids: HashMap<&str, String> = source.iter().map(|e| (e.id.as_str(), new_id())).collect();
         let mut groups: HashMap<String, String> = HashMap::new();
@@ -1604,7 +1607,7 @@ impl Editor {
         }
         self.selected = self.scene.elements[old..]
             .iter()
-            .filter(|e| e.container_id.is_none())
+            .filter(|e| !e.locked && e.container_id.is_none())
             .map(|e| e.id.clone())
             .collect();
     }
@@ -1667,39 +1670,113 @@ impl Editor {
         }
     }
 
+    /// Move selected layers in paint order. A label and its container
+    /// occupy one step. Frame children move among siblings while outside
+    /// shapes pass the whole frame in one step.
     pub fn reorder(&mut self, order: Order) {
-        let ids = self.with_dependents(&self.selected);
-        let els = &mut self.scene.elements;
-        let is = |e: &Arc<Element>| ids.contains(&e.id);
-        match order {
-            Order::Front | Order::Back => {
-                let (sel, rest): (Vec<_>, Vec<_>) = els.drain(..).partition(is);
-                *els = if order == Order::Front { [rest, sel] } else { [sel, rest] }.concat();
-            }
-            Order::Forward => {
-                let mut i = els.len().saturating_sub(1);
-                while i > 0 {
-                    i -= 1;
-                    if is(&els[i]) && !is(&els[i + 1]) {
-                        els.swap(i, i + 1);
+        if self.selected.is_empty() {
+            return;
+        }
+        struct Layer<'a> {
+            element: &'a Arc<Element>,
+            owner: &'a str,
+            frame: Option<&'a str>,
+            tucked: bool,
+            slot: (usize, bool),
+        }
+        let by_id: HashMap<_, _> = self.elements().iter().map(|e| (&e.id, e)).collect();
+        let mut frames = HashSet::new();
+        let mut stack: Vec<_> = self
+            .elements()
+            .iter()
+            .map(|e| {
+                if e.kind == Kind::Frame {
+                    frames.insert(e.id.as_str());
+                }
+                let owner = e
+                    .container_id
+                    .as_ref()
+                    .and_then(|id| by_id.get(id))
+                    .copied()
+                    .unwrap_or(e);
+                let frame = owner
+                    .frame_id
+                    .as_ref()
+                    .and_then(|id| by_id.get(id))
+                    .filter(|f| f.kind == Kind::Frame)
+                    .map(|f| f.id.as_str());
+                Layer {
+                    element: e,
+                    owner: &owner.id,
+                    frame,
+                    tucked: frame.is_some_and(|id| frames.contains(id)),
+                    slot: (0, false),
+                }
+            })
+            .collect();
+
+        // In either direction a selected layer goes before the neighbour
+        // we just passed. For an extreme, keep the first neighbour instead.
+        let forward = matches!(order, Order::Front | Order::Forward);
+        let step = matches!(order, Order::Forward | Order::Backward);
+        if forward {
+            stack.reverse();
+        }
+        // First order the siblings in each frame. In the outer pass every
+        // child counts as part of its frame. Only selected layers receive a
+        // new slot, so unrelated records keep their order even if a file
+        // stores a label or frame apart from its other elements.
+        for inside in [true, false] {
+            let mut first = HashMap::new();
+            let mut neighbour = HashMap::new();
+            let mut destinations = HashMap::new();
+            for (i, layer) in stack.iter().enumerate() {
+                // A child stored after the frame is painted just below
+                // it. It cannot become another stop for an outside shape.
+                if !inside && layer.tucked {
+                    continue;
+                }
+                let (scope, id) = if inside {
+                    let Some(frame) = layer.frame else { continue };
+                    (Some(frame), layer.owner)
+                } else {
+                    (None, layer.frame.unwrap_or(layer.owner))
+                };
+                if self.selected.contains(id) {
+                    if layer.element.id == id
+                        && let Some(&at) = neighbour.get(&scope)
+                    {
+                        destinations.insert(id, at);
+                    }
+                } else {
+                    let start = *first.entry(id).or_insert(i);
+                    if step {
+                        neighbour.insert(scope, start);
+                    } else {
+                        neighbour.entry(scope).or_insert(start);
                     }
                 }
             }
-            Order::Backward => {
-                for i in 1..els.len() {
-                    if is(&els[i]) && !is(&els[i - 1]) {
-                        els.swap(i, i - 1);
-                    }
-                }
+            if destinations.is_empty() {
+                continue;
             }
+            for (i, layer) in stack.iter_mut().enumerate() {
+                let id = if inside {
+                    layer.owner
+                } else {
+                    layer.frame.unwrap_or(layer.owner)
+                };
+                layer.slot = destinations.get(id).map_or((i, true), |&at| (at, false));
+            }
+            stack.sort_by_key(|layer| layer.slot);
         }
-        // labels go right above their containers
-        let labels: Vec<_> = els.iter().filter(|e| e.container_id.is_some()).cloned().collect();
-        els.retain(|e| e.container_id.is_none());
-        for l in labels {
-            let at = els.iter().position(|e| Some(&e.id) == l.container_id.as_ref());
-            els.insert(at.map_or(els.len(), |i| i + 1), l);
+        if forward {
+            stack.reverse();
         }
+        self.scene.elements = stack
+            .into_iter()
+            .map(|layer| layer.element.clone())
+            .collect();
     }
 
     /// The selection as units that align and distribute as a whole.

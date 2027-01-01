@@ -3,18 +3,59 @@
 //! is never in the buffer that a drag updates.
 
 use excalidraw_core::model::{self, Element, Scene};
+use excalidraw_core::{editor::Ids, model::Files};
 use glint_extension_api::TextEdit;
-use serde::Deserialize;
 use serde_json::{Value, value::RawValue};
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};
 use std::sync::Arc;
 
-#[derive(Deserialize)]
-struct Envelope<'a> {
-    #[serde(borrow, default)]
-    elements: Option<Vec<&'a RawValue>>,
+// An insertion into an existing list or map, a null field, or an
+// envelope in which the field is missing. No copy of a file's suffix.
+#[derive(Default)]
+struct Slot {
+    start: usize,
+    end: usize,
+    prefix: String,
+    suffix: String,
 }
 
+impl Slot {
+    fn read(text: &str, fields: &Properties<'_>, key: &str, left: char, right: char) -> Self {
+        let Some(token) = fields.get(key).map(|x| x.get()) else {
+            let at = text.trim_end().len() - 1;
+            return Self {
+                start: at,
+                end: at,
+                prefix: format!(",\"{key}\":{left}"),
+                suffix: right.into(),
+            };
+        };
+        let at = offset(text, token);
+        if token == "null" {
+            return Self {
+                start: at,
+                end: at + token.len(),
+                prefix: left.into(),
+                suffix: right.into(),
+            };
+        }
+        let end = at + token.len() - 1;
+        let occupied = !token[1..token.len() - 1].trim().is_empty();
+        Self {
+            start: end,
+            end,
+            prefix: if occupied { ",".into() } else { String::new() },
+            suffix: String::new(),
+        }
+    }
+
+    fn shift(&mut self, delta: isize) {
+        self.start = self.start.saturating_add_signed(delta);
+        self.end = self.end.saturating_add_signed(delta);
+    }
+}
+
+#[derive(Clone)]
 struct Record {
     id: String,
     at: usize,
@@ -25,6 +66,10 @@ struct Record {
 #[derive(Default)]
 pub(crate) struct Document {
     records: Vec<Record>,
+    first: Slot,
+    files: Slot,
+    pub(crate) file_ids: HashSet<String>,
+    blank: bool,
     separator: String,
     prefix: String,
     newline: &'static str,
@@ -269,6 +314,15 @@ fn changes(raw: &str, old: &Element, new: Option<&Element>) -> serde_json::Resul
             }
         }
     }
+    revision(raw, &original, old, fields)
+}
+
+fn revision(
+    raw: &str,
+    original: &Value,
+    old: &Element,
+    mut fields: BTreeMap<String, Value>,
+) -> serde_json::Result<Vec<Patch>> {
     if original["id"].as_str().is_none_or(str::is_empty) {
         fields.insert("id".into(), old.id.clone().into());
     }
@@ -361,15 +415,94 @@ fn between(left: &str, right: Option<&str>) -> String {
     key
 }
 
+// Grow the integer part when appending. Extending the fraction on
+// every paste would make the total length of the indices quadratic.
+fn next_key(left: &str, right: Option<&str>) -> String {
+    if right.is_none()
+        && let Some(key) = adjacent(left, true)
+    {
+        return key;
+    }
+    between(left, right)
+}
+
+fn adjacent(key: &str, up: bool) -> Option<String> {
+    let head = *key.as_bytes().first()?;
+    let digits = match head {
+        b'a'..=b'z' => head - b'a' + 1,
+        b'A'..=b'Z' => b'Z' - head + 1,
+        _ => return None,
+    };
+    let mut part = key.as_bytes().get(..=usize::from(digits))?.to_vec();
+    if !up && part.len() < key.len() {
+        return String::from_utf8(part).ok();
+    }
+    const BASE: &[u8] = b"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+    for byte in part[1..].iter_mut().rev() {
+        let i = BASE.iter().position(|x| x == byte)?;
+        *byte = BASE[if up { (i + 1) % 62 } else { (i + 61) % 62 }];
+        if (up && i != 61) || (!up && i != 0) {
+            return String::from_utf8(part).ok();
+        }
+    }
+    let head = match (head, up) {
+        (b'Z', true) => b'a',
+        (b'a', false) => b'Z',
+        (b'z', true) | (b'A', false) => return None,
+        (_, true) => head + 1,
+        (_, false) => head - 1,
+    };
+    let digits = if head.is_ascii_lowercase() {
+        head - b'a' + 1
+    } else {
+        b'Z' - head + 1
+    };
+    Some(format!(
+        "{}{}",
+        char::from(head),
+        if up { "0" } else { "z" }.repeat(usize::from(digits))
+    ))
+}
+
 impl Document {
     pub(crate) fn read(text: &str, scene: &Scene, indices: &[usize]) -> serde_json::Result<Self> {
         let body = text.trim_start_matches('\u{feff}');
         if body.trim().is_empty() {
-            return Ok(Self::default());
+            let prefix =
+                r#"{"type":"excalidraw","version":2,"source":"https://tryglint.dev","elements":["#;
+            let suffix = r#"],"appState":{},"files":{}}"#;
+            return Ok(Self {
+                blank: true,
+                first: Slot {
+                    start: text.len(),
+                    end: text.len(),
+                    prefix: prefix.into(),
+                    suffix: suffix.into(),
+                },
+                separator: ",".into(),
+                ..Self::default()
+            });
         }
-        let input: Envelope = serde_json::from_str(body)?;
-        let raw = input.elements.unwrap_or_default();
-        let mut file = Self::default();
+        let fields: Properties = serde_json::from_str(body)?;
+        let raw: Vec<&RawValue> = match fields.get("elements") {
+            Some(token) if token.get() != "null" => serde_json::from_str(token.get())?,
+            _ => Vec::new(),
+        };
+        let file_ids = match fields.get("files") {
+            Some(token) if token.get() != "null" => {
+                serde_json::from_str::<Properties>(token.get())?
+                    .into_keys()
+                    .collect()
+            }
+            _ => HashSet::new(),
+        };
+        let mut file = Self {
+            file_ids,
+            first: Slot::read(text, &fields, "elements", '[', ']'),
+            files: Slot::read(text, &fields, "files", '{', '}'),
+            separator: ",".into(),
+            ..Self::default()
+        };
         let Some(first) = raw.first() else {
             return Ok(file);
         };
@@ -420,6 +553,13 @@ impl Document {
     /// Restore source order before applying the same frame ordering as on
     /// open. Leaving a frame must also undo its temporary stacking change.
     pub(crate) fn stack(&self, ed: &mut excalidraw_core::editor::Editor) {
+        self.source_order(ed);
+        ed.stack_frames();
+    }
+
+    // Order commands group siblings by their frame id. Run those commands
+    // on source slots so the paint-only move of a frame never leaks to disk.
+    pub(crate) fn source_order(&self, ed: &mut excalidraw_core::editor::Editor) {
         let order: HashMap<_, _> = self
             .records
             .iter()
@@ -429,7 +569,33 @@ impl Document {
         ed.scene
             .elements
             .sort_by_key(|e| order.get(e.id.as_str()).copied().unwrap_or(usize::MAX));
-        ed.stack_frames();
+    }
+
+    fn new_record(
+        &self,
+        e: &Element,
+        index: Option<String>,
+        at: usize,
+    ) -> serde_json::Result<Record> {
+        // A missing endArrowhead means an arrow, while null means no head.
+        let mut value = e.to_json();
+        value["index"] = index.clone().into();
+        value["version"] = 1.into();
+        value["versionNonce"] = model::random_int().into();
+        value["updated"] = model::now_ms().into();
+        let line = if self.prefix.is_empty() {
+            String::new()
+        } else {
+            format!("{}{}", self.newline, self.prefix)
+        };
+        let mut raw = String::new();
+        write(&value, &mut raw, &line, &self.indent)?;
+        Ok(Record {
+            id: e.id.clone(),
+            at,
+            raw,
+            index,
+        })
     }
 
     /// All returned offsets refer to the document before this gesture.
@@ -437,7 +603,97 @@ impl Document {
         &mut self,
         before: &[Arc<Element>],
         after: &[Arc<Element>],
+        files: &Files,
     ) -> serde_json::Result<Vec<TextEdit>> {
+        let mut images = String::new();
+        for (id, file) in files {
+            if !images.is_empty() {
+                images.push(',');
+            }
+            images.push_str(&serde_json::to_string(id)?);
+            images.push(':');
+            images.push_str(&serde_json::to_string(&**file)?);
+        }
+        let mut edits = self.elements(before, after)?;
+        self.file_ids.extend(files.keys().cloned());
+        // A blank document has just acquired an empty files object.
+        // It and the first elements belong to one insertion.
+        if self.blank
+            && let Some(edit) = edits.first_mut()
+        {
+            let at = edit.text.len() - 2;
+            edit.text.insert_str(at, &images);
+            let start = self.first.start + at + images.len();
+            self.files = Slot {
+                start,
+                end: start,
+                prefix: if images.is_empty() {
+                    String::new()
+                } else {
+                    ",".into()
+                },
+                suffix: String::new(),
+            };
+            self.blank = false;
+            return Ok(edits);
+        }
+        let delta = edits
+            .iter()
+            .filter(|e| e.end <= self.files.start as u64)
+            .map(|e| e.text.len() as isize - (e.end - e.start) as isize)
+            .sum();
+        if !images.is_empty() {
+            let slot = &self.files;
+            let text = format!("{}{}{}", slot.prefix, images, slot.suffix);
+            let at = slot.start + slot.prefix.len() + images.len();
+            let change = text.len() as isize - (slot.end - slot.start) as isize;
+            for record in &mut self.records {
+                if record.at >= slot.end.saturating_add_signed(delta) {
+                    record.at = record.at.saturating_add_signed(change);
+                }
+            }
+            edits.push(TextEdit {
+                start: slot.start as u64,
+                end: slot.end as u64,
+                text,
+            });
+            edits.sort_by_key(|e| e.start);
+            self.files = Slot {
+                start: at,
+                end: at,
+                prefix: ",".into(),
+                suffix: String::new(),
+            };
+        }
+        self.files.shift(delta);
+        Ok(edits)
+    }
+
+    fn elements(
+        &mut self,
+        before: &[Arc<Element>],
+        after: &[Arc<Element>],
+    ) -> serde_json::Result<Vec<TextEdit>> {
+        if self.records.is_empty() && !after.is_empty() {
+            let slot = &self.first;
+            let mut text = slot.prefix.clone();
+            let mut records = Vec::with_capacity(after.len());
+            for (i, e) in after.iter().enumerate() {
+                if i != 0 {
+                    text.push_str(&self.separator);
+                }
+                let r = self.new_record(e, Some(ordinal(i)), slot.start + text.len())?;
+                text.push_str(&r.raw);
+                records.push(r);
+            }
+            text.push_str(&slot.suffix);
+            self.records = records;
+            return Ok(vec![TextEdit {
+                start: slot.start as u64,
+                end: slot.end as u64,
+                text,
+            }]);
+        }
         let prior: HashMap<_, _> = before.iter().map(|e| (e.id.as_str(), e)).collect();
         let now: HashMap<_, _> = after.iter().map(|e| (e.id.as_str(), e)).collect();
         let mut replacements = Vec::new();
@@ -457,16 +713,27 @@ impl Document {
         // Insert new labels beside their container, where the editor drew
         // them. Appending every label at the end changes the stacking order.
         let mut additions = HashMap::<String, Vec<Record>>::new();
-        let mut anchor = None;
+        let positions: HashMap<_, _> = self
+            .records
+            .iter()
+            .enumerate()
+            .map(|(i, r)| (r.id.as_str(), i))
+            .collect();
         for e in after {
             if prior.contains_key(e.id.as_str()) {
-                anchor = Some(e.id.as_str());
                 continue;
             }
-            let Some(id) = anchor else { continue };
-            let Some(pos) = self.records.iter().position(|record| record.id == id) else {
+            // A new shape or a copied group goes above the whole stack,
+            // even when the last thing drawn has since been deleted.
+            let Some(pos) = e
+                .container_id
+                .as_deref()
+                .and_then(|id| positions.get(id).copied())
+                .or_else(|| self.records.len().checked_sub(1))
+            else {
                 continue;
             };
+            let id = self.records[pos].id.as_str();
             let left = self.records[pos]
                 .index
                 .clone()
@@ -478,36 +745,32 @@ impl Document {
             // In a partially indexed file Excalidraw fills each gap as
             // one run. Splitting that run renumbers unrelated elements.
             // Extend the tail instead of changing those implicit keys.
-            let sparse = (self.records[pos].index.is_none() || right.is_none())
-                && self.records[pos + 1..].iter().any(|r| r.index.is_some());
+            let sparse = ((self.records[pos].index.is_none() || right.is_none())
+                && self.records[pos + 1..].iter().any(|r| r.index.is_some()))
+                || (self.records[pos].index.is_none()
+                    && self.records[..pos].iter().any(|r| r.index.is_some()));
             let (id, key) = if sparse {
                 let Some(last) = self.records.last() else {
                     continue;
                 };
                 (last.id.as_str(), None)
             } else {
-                (id, Some(between(&left, right)))
+                (
+                    id,
+                    Some(if pos + 1 == self.records.len() {
+                        next_key(&left, right)
+                    } else {
+                        between(&left, right)
+                    }),
+                )
             };
-            let mut value = values(e)?;
-            if let Some(key) = &key {
-                value["index"] = key.clone().into();
-            }
-            value["version"] = 1.into();
-            value["versionNonce"] = model::random_int().into();
-            value["updated"] = model::now_ms().into();
-            let line = if self.prefix.is_empty() {
-                String::new()
+            let batch = additions.entry(id.to_owned()).or_default();
+            let key = if let Some(last) = batch.last().and_then(|r| r.index.as_deref()) {
+                Some(next_key(last, right))
             } else {
-                format!("{}{}", self.newline, self.prefix)
+                key
             };
-            let mut spelling = String::new();
-            write(&value, &mut spelling, &line, &self.indent)?;
-            additions.entry(id.to_owned()).or_default().push(Record {
-                id: e.id.clone(),
-                at: 0,
-                raw: spelling,
-                index: key,
-            });
+            batch.push(self.new_record(e, key, 0)?);
         }
         let mut extra = Vec::new();
         // All fallible work is done. Rebase the few local slices and shift
@@ -548,6 +811,93 @@ impl Document {
         for (at, record) in extra.into_iter().rev() {
             self.records.insert(at, record);
         }
+        Ok(edits)
+    }
+}
+
+impl Document {
+    /// Exchange only the live slots, leaving unknown and retired records
+    /// where they were. A neighbour keeps its original spelling and version.
+    pub(crate) fn reorder(
+        &mut self,
+        after: &[Arc<Element>],
+        moved: &Ids,
+    ) -> serde_json::Result<Vec<TextEdit>> {
+        let by_id: HashMap<_, _> = self
+            .records
+            .iter()
+            .enumerate()
+            .map(|(i, r)| (r.id.as_str(), i))
+            .collect();
+        let order: Vec<_> = after
+            .iter()
+            .filter_map(|e| by_id.get(e.id.as_str()).copied())
+            .collect();
+        let mut slots = order.clone();
+        slots.sort_unstable();
+        slots.dedup();
+        if slots == order || slots.len() != order.len() {
+            return Ok(vec![]);
+        }
+        let mut next = self.records.clone();
+        for (&dest, &src) in slots.iter().zip(&order) {
+            next[dest].clone_from(&self.records[src]);
+            next[dest].at = self.records[dest].at;
+        }
+        let mut left = None::<String>;
+        let mut anchors = slots
+            .iter()
+            .enumerate()
+            .filter(|&(_, &i)| !moved.contains(&next[i].id))
+            .map(|(j, &i)| (j, next[i].index.clone()))
+            .collect::<VecDeque<_>>();
+        let mut gap = false;
+        for (j, &i) in slots.iter().enumerate() {
+            if anchors.front().is_some_and(|(at, _)| *at == j) {
+                left = anchors.pop_front().and_then(|(_, key)| key);
+                gap = left.is_none();
+                continue;
+            }
+            // An implicit position may belong to a partially indexed run.
+            // Do not invent a position based on the source array offset.
+            let right = anchors.front().and_then(|(_, key)| key.as_deref());
+            let key = if gap || (!anchors.is_empty() && right.is_none()) {
+                None
+            } else if let Some(previous) = &left {
+                Some(next_key(previous, right))
+            } else {
+                right.and_then(|s| adjacent(s, false))
+            };
+            let r = &mut next[i];
+            if r.index != key {
+                let fields = BTreeMap::from([("index".into(), key.clone().into())]);
+                let raw = serde_json::from_str(&r.raw)?;
+                for p in revision(&r.raw, &raw, &after[j], fields)?.into_iter().rev() {
+                    r.raw.replace_range(p.start..p.end, &p.text);
+                }
+                r.index = key.clone();
+            }
+            left = key;
+        }
+        let mut delta = 0isize;
+        let mut edits = Vec::new();
+        for (old, new) in self.records.iter().zip(&mut next) {
+            new.at = old.at.saturating_add_signed(delta);
+            if old.raw == new.raw {
+                continue;
+            }
+            let end = old.at + old.raw.len();
+            edits.push(TextEdit {
+                start: old.at as u64,
+                end: end as u64,
+                text: new.raw.clone(),
+            });
+            delta += new.raw.len() as isize - old.raw.len() as isize;
+        }
+        if self.records.last().is_some_and(|r| r.at < self.files.start) {
+            self.files.shift(delta);
+        }
+        self.records = next;
         Ok(edits)
     }
 }

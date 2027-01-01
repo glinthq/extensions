@@ -3,9 +3,11 @@
 
 #![forbid(unsafe_code)]
 
+mod clipboard;
 mod document;
 mod layers;
 mod session;
+mod tools;
 
 /// SVG rendering shared by the read-only view and the editor.
 pub mod drawing {

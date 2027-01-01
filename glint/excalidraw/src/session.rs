@@ -2,8 +2,10 @@
 //! gesture compares its preview with that baseline and commits patches.
 
 use crate::{
+    clipboard,
     document::Document,
     layers::{self, Layers},
+    tools,
 };
 use excalidraw_core::{
     editor::Snapshot,
@@ -17,7 +19,8 @@ use glint_extension_api::{
     ActionState, Align, Answer, Button, Cursor, Event, Line, Mark, Phase, Point, Rect, TextField,
 };
 
-const ACTIONS: [&str; 12] = [
+const ACTIONS: [&str; 13] = [
+    "escape",
     "selectAll",
     "enter",
     "delete",
@@ -47,6 +50,7 @@ pub(crate) fn empty() -> Answer {
         cursor: Cursor::Default,
         field: None,
         edits: vec![],
+        clipboard: None,
         actions: vec![],
     }
 }
@@ -124,13 +128,52 @@ impl Session {
         let mut new = Self::open(text, self.dark)?;
         new.layers = std::mem::take(&mut self.layers);
         new.px = self.px;
+        new.canvas.ed.style = self.canvas.ed.style.clone();
         *self = new;
         Ok(self.picture(true))
     }
 
     pub(crate) fn event(&mut self, event: Event) -> Result<Answer, String> {
         let mut redraw = false;
+        let mut clipboard = None;
+        let mut files = excalidraw_core::model::Files::new();
+        let mut reorder = None;
+        let idle = !self.pressed && !self.canvas.drawing() && self.canvas.editing().is_none();
         let commit = match event {
+            Event::Copy | Event::Cut => {
+                if idle {
+                    clipboard = clipboard::copy(&self.canvas.ed)?;
+                }
+                if clipboard.is_some() && matches!(event, Event::Cut) {
+                    let ed = &mut self.canvas.ed;
+                    let mut ids = ed.with_dependents(&ed.selected);
+                    ids.retain(|id| ed.get(id).is_some_and(|e| !e.locked));
+                    ed.delete(&ids);
+                    self.canvas.action("tool.selection");
+                    true
+                } else {
+                    false
+                }
+            }
+            Event::Paste(data) => {
+                if idle {
+                    let len = self.canvas.ed.scene.elements.len();
+                    files = clipboard::paste(
+                        &mut self.canvas.ed,
+                        &data.text,
+                        [data.at.x, data.at.y],
+                        &self.document.file_ids,
+                    );
+                    if self.canvas.ed.scene.elements.len() != len {
+                        self.canvas.action("tool.selection");
+                        true
+                    } else {
+                        false
+                    }
+                } else {
+                    false
+                }
+            }
             Event::Dark(dark) => {
                 redraw = self.dark != dark;
                 self.dark = dark;
@@ -153,7 +196,7 @@ impl Session {
                         self.canvas.down(at, m, p.clicks, self.px);
                         false
                     }
-                    Phase::Move if self.pressed => {
+                    Phase::Move if self.pressed || self.canvas.drawing() => {
                         self.canvas.moved(at, m, self.px);
                         false
                     }
@@ -173,9 +216,27 @@ impl Session {
             Event::Action(id) => {
                 let name = id
                     .strip_prefix("excalidraw.")
-                    .filter(|name| ACTIONS.contains(name))
                     .ok_or_else(|| format!("Unknown drawing action {id}"))?;
-                self.canvas.action(name)
+                if ACTIONS.contains(&name)
+                    || name
+                        .strip_prefix("tool.")
+                        .is_some_and(|t| tools::TOOLS.contains(&t))
+                {
+                    self.canvas.action(name)
+                } else if !idle {
+                    false
+                } else if name == "duplicate" {
+                    self.canvas.action("duplicate")
+                } else if let Some(&(_, order)) = tools::ORDER.iter().find(|x| x.0 == name) {
+                    reorder = Some(self.canvas.ed.with_dependents(&self.canvas.ed.selected));
+                    self.document.source_order(&mut self.canvas.ed);
+                    self.canvas.ed.reorder(order);
+                    true
+                } else if let Some(&(_, choice)) = tools::CHOICES.iter().find(|x| x.0 == name) {
+                    choice.apply(&mut self.canvas.ed)
+                } else {
+                    return Err(format!("Unknown drawing action {id}"));
+                }
             }
             Event::Typed(text) => {
                 self.canvas.typed(&text);
@@ -191,16 +252,18 @@ impl Session {
         };
         let edits = if commit {
             let after = &self.canvas.ed.scene.elements;
-            let edits = self
-                .document
-                .commit(&self.committed, after)
-                .map_err(|error| error.to_string())?;
+            let edits = if let Some(ids) = &reorder {
+                self.document.reorder(after, ids)
+            } else {
+                self.document.commit(&self.committed, after, &files)
+            }
+            .map_err(|error| error.to_string())?;
             let different_stack = after.len() != self.committed.len()
                 || after
                     .iter()
                     .zip(&self.committed)
                     .any(|(a, b)| a.id != b.id || a.frame_id != b.frame_id);
-            if different_stack {
+            if different_stack || reorder.is_some() {
                 self.document.stack(&mut self.canvas.ed);
             }
             self.committed.clone_from(&self.canvas.ed.scene.elements);
@@ -210,6 +273,7 @@ impl Session {
         };
         let mut answer = self.picture(redraw);
         answer.edits = edits;
+        answer.clipboard = clipboard;
         Ok(answer)
     }
 
@@ -248,7 +312,10 @@ impl Session {
             .map(|&name| {
                 let enabled = hidden.is_none()
                     && !self.pressed
+                    && (!self.canvas.drawing() || matches!(name, "enter" | "escape"))
                     && match name {
+                        "enter" if self.canvas.drawing() => true,
+                        "escape" => self.canvas.drawing(),
                         "selectAll" => self.canvas.ed.scene.elements.iter().any(|e| !e.locked),
                         "enter" => {
                             selected.len() == 1
@@ -268,6 +335,11 @@ impl Session {
                 }
             })
             .collect();
+        tools::states(
+            &self.canvas,
+            hidden.is_none() && !self.pressed && !self.canvas.drawing(),
+            &mut answer.actions,
+        );
         answer
     }
 }

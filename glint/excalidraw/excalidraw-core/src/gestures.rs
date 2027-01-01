@@ -2,6 +2,8 @@
 //! its starting snapshot, so missing intermediate pointer moves do not
 //! change the result. The caller owns the document and all undo history.
 
+mod creation;
+
 use crate::editor::{
     Aim, Attach, Editor, Handle, Ids, Snapshot, global_points, is_closed, label_place,
     same_elements, set_global_points,
@@ -9,6 +11,7 @@ use crate::editor::{
 use crate::geom::{Bounds, Pt, add, closest_on_segment, dist, lerp, rotate, sub};
 use crate::model::{Element, Kind, Scene};
 use crate::{color, shape};
+use creation::{Drawing, Tool};
 use std::f64::consts::PI;
 
 /// The platform's command modifier is passed as ctrl.
@@ -32,6 +35,9 @@ pub struct Marks {
 pub struct Canvas {
     pub ed: Editor,
     drag: Option<Drag>,
+    tool: Tool,
+    previous: Tool,
+    drawing: Option<Drawing>,
     field: Option<Field>,
     line: Option<Line>,
     /// Whether an arrow near the middle of a side attaches at its center.
@@ -42,6 +48,9 @@ struct Field {
     id: String,
     before: Snapshot,
     editing: Snapshot,
+    // Completing an arrow with a double click also starts its label.
+    // An empty label leaves the new arrow in the document.
+    unlabelled: Option<Snapshot>,
 }
 
 struct Line {
@@ -57,6 +66,13 @@ struct Drag {
     from: Snapshot,
     target: Target,
     changed: bool,
+    copies: Option<Copies>,
+}
+
+struct Copies {
+    original: Ids,
+    copied: Ids,
+    elements: Snapshot,
 }
 
 enum Target {
@@ -100,6 +116,9 @@ impl Canvas {
         Self {
             ed: Editor::new(scene),
             drag: None,
+            tool: Tool::Selection,
+            previous: Tool::Selection,
+            drawing: None,
             field: None,
             line: None,
             side_midpoints: true,
@@ -182,6 +201,9 @@ impl Canvas {
     /// The box, handles, and any drag selection above the current layers.
     pub fn marks(&self, px: f64) -> Marks {
         let mut marks = Marks::default();
+        if let Some(drawing) = &self.drawing {
+            marks.area = drawing.text_area(&self.ed, px);
+        }
         if let Some(Drag {
             start,
             last,
@@ -275,8 +297,11 @@ impl Canvas {
 
     /// Suggested pointer for the exact same hit targets used on press.
     pub fn cursor(&self, p: Pt, px: f64) -> &'static str {
-        if self.field.is_some() {
+        if self.field.is_some() || self.tool == Tool::Text {
             return "text";
+        }
+        if self.tool != Tool::Selection {
+            return "crosshair";
         }
         let hovered;
         let target = if let Some(drag) = &self.drag {
@@ -329,6 +354,10 @@ impl Canvas {
         }
         if self.drag.is_some() {
             self.cancel();
+        }
+        if self.tool != Tool::Selection {
+            self.start_drawing(p, px);
+            return;
         }
         if clicks >= 2 && !m.alt {
             self.double_click(p, m, px);
@@ -406,11 +435,16 @@ impl Canvas {
             from,
             target,
             changed: false,
+            copies: None,
         });
     }
 
     /// Preview, without a revision or a write. All coordinates are in drawing units.
     pub fn moved(&mut self, p: Pt, m: Modifiers, px: f64) {
+        if let Some(d) = &mut self.drawing {
+            d.preview(&mut self.ed, p, m, px, self.side_midpoints);
+            return;
+        }
         let Some(d) = &mut self.drag else { return };
         if d.last == p && d.modifiers == m {
             return;
@@ -421,6 +455,9 @@ impl Canvas {
         // paths, resized labels, or a newly inserted vertex in the file.
         if p == d.start && !matches!(d.target, Target::Box(..) | Target::Insert) {
             self.ed.scene.elements.clone_from(&d.from);
+            if let Some(copies) = &d.copies {
+                self.ed.selected.clone_from(&copies.original);
+            }
             return;
         }
         match &d.target {
@@ -447,7 +484,28 @@ impl Canvas {
                 if m.shift {
                     delta[usize::from(delta[0].abs() > delta[1].abs())] = 0.;
                 }
-                self.ed.translate(&d.from, &self.ed.selected.clone(), delta);
+                // Allocate ids once per drag. Releasing Alt should move the
+                // originals again, including all their original bindings.
+                let from = if m.alt {
+                    let copies = d.copies.get_or_insert_with(|| {
+                        self.ed.scene.elements.clone_from(&d.from);
+                        let original = self.ed.selected.clone();
+                        self.ed.duplicate([0., 0.]);
+                        Copies {
+                            original,
+                            copied: self.ed.selected.clone(),
+                            elements: self.ed.scene.elements.clone(),
+                        }
+                    });
+                    self.ed.selected.clone_from(&copies.copied);
+                    &copies.elements
+                } else {
+                    if let Some(copies) = &d.copies {
+                        self.ed.selected.clone_from(&copies.original);
+                    }
+                    &d.from
+                };
+                self.ed.translate(from, &self.ed.selected.clone(), delta);
                 d.changed = true;
             }
             Target::Resize(h, offset) => {
@@ -510,6 +568,9 @@ impl Canvas {
     /// Returns whether this event finished an edit.
     pub fn up(&mut self, p: Pt, m: Modifiers, px: f64) -> bool {
         self.moved(p, m, px);
+        if let Some(d) = self.drawing.take() {
+            return self.release_drawing(d, p, m, px);
+        }
         let Some(d) = self.drag.take() else {
             return false;
         };
@@ -553,7 +614,17 @@ impl Canvas {
 
     /// Escape or focus loss. A live field is completed separately by Glint.
     pub fn cancel(&mut self) {
-        if let Some(d) = self.drag.take() {
+        if self.tool != Tool::Selection {
+            if let Some(d) = self.drawing.take() {
+                self.ed.scene.elements = d.before;
+            }
+            self.ed.selected.clear();
+            self.tool = if self.tool == Tool::Eraser {
+                self.previous
+            } else {
+                Tool::Selection
+            };
+        } else if let Some(d) = self.drag.take() {
             self.ed.scene.elements = d.from;
             self.ed.selected = d.selected;
         } else if let Some(field) = self.field.take() {
@@ -625,6 +696,8 @@ impl Canvas {
             .map(|e| e.id.clone());
         if let Some(id) = container {
             self.begin_text(&id);
+        } else if hit.is_none() {
+            self.write_at(p, p, m, px, self.ed.scene.elements.clone());
         }
     }
 
@@ -653,6 +726,7 @@ impl Canvas {
                 id,
                 before,
                 editing: self.ed.scene.elements.clone(),
+                unlabelled: None,
             });
             self.line = None;
             self.ed.selected.clear();
@@ -677,7 +751,13 @@ impl Canvas {
 
     /// Commits a label or removes an emptied text, keeping both binding ends.
     pub fn end_typing(&mut self) -> bool {
-        let Some(Field { id, before, .. }) = self.field.take() else {
+        let Some(Field {
+            id,
+            before,
+            unlabelled,
+            ..
+        }) = self.field.take()
+        else {
             return false;
         };
         let Some(t) = self.ed.get(&id) else {
@@ -687,9 +767,10 @@ impl Canvas {
         let empty = t.source_text().trim().is_empty();
         if empty {
             if !before.iter().any(|e| e.id == id) {
-                self.ed.scene.elements = before;
+                let new_arrow = unlabelled.is_some();
+                self.ed.scene.elements = unlabelled.unwrap_or(before);
                 self.ed.selected = container.into_iter().collect();
-                return false;
+                return new_arrow;
             }
             self.ed.scene.elements.clone_from(&before);
             self.ed.delete(&Ids::from([id]));
@@ -739,8 +820,16 @@ impl Canvas {
         if self.field.is_some() || self.drag.is_some() {
             return false;
         }
+        if self.drawing.is_some() {
+            return matches!(id, "enter" | "escape") && self.finish_line();
+        }
+        if let Some(tool) = id.strip_prefix("tool.") {
+            self.choose_tool(tool);
+            return false;
+        }
         match id {
             "selectAll" => {
+                self.tool = Tool::Selection;
                 self.line = None;
                 self.ed.select_all();
                 false
@@ -759,6 +848,17 @@ impl Canvas {
                     }
                 }
                 false
+            }
+            "duplicate" => {
+                if self.ed.selected.is_empty() {
+                    return false;
+                }
+                // Point indices belong to the original line. Delete after
+                // duplication must operate on the newly selected copy.
+                self.line = None;
+                let before = self.ed.elements().len();
+                self.ed.duplicate([10., 10.]);
+                self.ed.elements().len() != before
             }
             "delete" | "backspace" => {
                 let before = self.ed.scene.elements.clone();
