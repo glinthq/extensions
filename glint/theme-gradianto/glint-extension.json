@@ -1,0 +1,38 @@
+{
+  "id": "theme-gradianto",
+  "name": "Gradianto",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Four dark palettes: green, purple, navy blue and violet-gray. A port of Gradianto by thvardhan.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Gradianto Nature Green",
+        "uiTheme": "vs-dark",
+        "path": "themes/nature-green.json"
+      },
+      {
+        "label": "Gradianto Dark Fuchsia",
+        "uiTheme": "vs-dark",
+        "path": "themes/dark-fuchsia.json"
+      },
+      {
+        "label": "Gradianto Deep Ocean",
+        "uiTheme": "vs-dark",
+        "path": "themes/deep-ocean.json"
+      },
+      {
+        "label": "Gradianto Midnight Blue",
+        "uiTheme": "vs-dark",
+        "path": "themes/midnight-blue.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "theme-midnight",
+  "name": "Midnight",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Soft white on blue-tinted near-black, with pastel code colors. By Stably AI.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Midnight (Glint)",
+        "uiTheme": "vs-dark",
+        "path": "themes/midnight.json"
+      }
+    ]
+  }
+}

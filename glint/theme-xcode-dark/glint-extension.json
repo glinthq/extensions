@@ -1,0 +1,23 @@
+{
+  "id": "theme-xcode-dark",
+  "name": "Xcode Dark (unofficial)",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "White on dark gray, with pink keywords, coral strings and cyan types. A port of XcodeTheme by Zihan Ma. Unofficial, not made by Apple.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Xcode Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/xcode-dark.json"
+      }
+    ]
+  }
+}

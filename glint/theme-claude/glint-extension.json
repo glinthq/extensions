@@ -1,0 +1,39 @@
+{
+  "id": "theme-claude",
+  "name": "Claude (unofficial)",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Warm charcoal or ivory with terracotta, plus near-black and white. By jiangwanyutao. Unofficial, not made by Anthropic.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Claude Dark (unofficial)",
+        "uiTheme": "vs-dark",
+        "path": "themes/claude-dark.json"
+      },
+      {
+        "label": "Claude Dark Midnight OLED (unofficial)",
+        "uiTheme": "vs-dark",
+        "path": "themes/claude-dark-midnight.json"
+      },
+      {
+        "label": "Claude Light (unofficial)",
+        "uiTheme": "vs",
+        "path": "themes/claude-light.json"
+      },
+      {
+        "label": "Claude Light Pure White (unofficial)",
+        "uiTheme": "vs",
+        "path": "themes/claude-light-pure.json"
+      }
+    ]
+  }
+}

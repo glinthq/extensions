@@ -1,0 +1,23 @@
+{
+  "id": "theme-oled",
+  "name": "OLED Dark",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Light gray on pure black, with pastel code colors. By Stably AI.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "OLED Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/oled.json"
+      }
+    ]
+  }
+}

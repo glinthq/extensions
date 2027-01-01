@@ -1,0 +1,29 @@
+{
+  "id": "theme-monospace",
+  "name": "Monospace",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Dark blue-gray and white variants, with purple accents, pink keywords. A port of Monospace Theme by Keksi.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Monospace Dark (Glint)",
+        "uiTheme": "vs-dark",
+        "path": "themes/monospace-dark.json"
+      },
+      {
+        "label": "Monospace Light (Glint)",
+        "uiTheme": "vs",
+        "path": "themes/monospace-light.json"
+      }
+    ]
+  }
+}

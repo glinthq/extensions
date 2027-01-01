@@ -1,0 +1,23 @@
+{
+  "id": "theme-synthwave-2077",
+  "name": "Synthwave '2077",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Blue-black with mint green text, pink strings and yellow numbers. A port of Synthwave '2077 by sachabigou.",
+  "license": "GPL-3.0-only",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Synthwave '2077 (Glint)",
+        "uiTheme": "vs-dark",
+        "path": "themes/dark.json"
+      }
+    ]
+  }
+}

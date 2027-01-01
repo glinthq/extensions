@@ -1,0 +1,23 @@
+{
+  "id": "theme-midnight-dev",
+  "name": "Midnight Dev",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Yellow, green, blue and purple code on near-black. By Sumonta056, after Bearded Theme by BeardedBear.",
+  "license": "GPL-3.0-only",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Midnight Dev",
+        "uiTheme": "vs-dark",
+        "path": "themes/monokai-midnight.json"
+      }
+    ]
+  }
+}

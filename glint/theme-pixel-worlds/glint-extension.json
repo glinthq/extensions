@@ -1,0 +1,88 @@
+{
+  "id": "theme-pixel-worlds",
+  "name": "Pixel Worlds",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Pastel code on dark navy, with its own accent in each of 14 variants. By ZoorG314.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Pixel Orbit (Pixel Worlds)",
+        "uiTheme": "vs-dark",
+        "path": "themes/pixel-orbit-dark.json"
+      },
+      {
+        "label": "UFOdventure (Pixel Worlds)",
+        "uiTheme": "vs-dark",
+        "path": "themes/ufo.json"
+      },
+      {
+        "label": "Luciferno (Pixel Worlds)",
+        "uiTheme": "vs-dark",
+        "path": "themes/hell.json"
+      },
+      {
+        "label": "SnakeIt (Pixel Worlds)",
+        "uiTheme": "vs-dark",
+        "path": "themes/snake.json"
+      },
+      {
+        "label": "Swamp (Pixel Worlds)",
+        "uiTheme": "vs-dark",
+        "path": "themes/swamp.json"
+      },
+      {
+        "label": "Midnight Forest (Pixel Worlds)",
+        "uiTheme": "vs-dark",
+        "path": "themes/forest.json"
+      },
+      {
+        "label": "Aurora (Pixel Worlds)",
+        "uiTheme": "vs-dark",
+        "path": "themes/aurora.json"
+      },
+      {
+        "label": "Ocean Dreams (Pixel Worlds)",
+        "uiTheme": "vs-dark",
+        "path": "themes/ocean.json"
+      },
+      {
+        "label": "Sakura (Pixel Worlds)",
+        "uiTheme": "vs-dark",
+        "path": "themes/petals.json"
+      },
+      {
+        "label": "Tokyo Midnight (Pixel Worlds)",
+        "uiTheme": "vs-dark",
+        "path": "themes/tokyo.json"
+      },
+      {
+        "label": "Synthwave (Pixel Worlds)",
+        "uiTheme": "vs-dark",
+        "path": "themes/road.json"
+      },
+      {
+        "label": "Noon Swing (Pixel Worlds)",
+        "uiTheme": "vs-dark",
+        "path": "themes/swing.json"
+      },
+      {
+        "label": "Aquarium (Pixel Worlds)",
+        "uiTheme": "vs-dark",
+        "path": "themes/aquarium.json"
+      },
+      {
+        "label": "Catnap (Pixel Worlds)",
+        "uiTheme": "vs-dark",
+        "path": "themes/purr.json"
+      }
+    ]
+  }
+}

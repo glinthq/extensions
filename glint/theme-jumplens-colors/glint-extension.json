@@ -1,0 +1,28 @@
+{
+  "id": "theme-jumplens-colors",
+  "name": "JumpLens Colors",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Pastels on slate gray, or orange and green on neutral dark gray. From the JumpLens plugin. Unofficial, not made by JetBrains.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "JumpLens One Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/onedark.json"
+      },
+      {
+        "label": "JumpLens IDEA Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/idea.json"
+      }
+    ]
+  }
+}

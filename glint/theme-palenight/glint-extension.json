@@ -1,0 +1,23 @@
+{
+  "id": "theme-palenight",
+  "name": "Palenight",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Muted blue-violet background with purple, green and yellow code. By Andrei Mrakoff, after Material Palenight.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Palenight",
+        "uiTheme": "vs-dark",
+        "path": "themes/palenight.json"
+      }
+    ]
+  }
+}

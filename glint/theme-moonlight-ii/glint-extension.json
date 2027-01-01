@@ -1,0 +1,23 @@
+{
+  "id": "theme-moonlight-ii",
+  "name": "Moonlight II",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Dark navy with pale blue text and purple, green and orange code. A port of Moonlight II by atomiks.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Moonlight II (Glint)",
+        "uiTheme": "vs-dark",
+        "path": "themes/moonlight-ii.json"
+      }
+    ]
+  }
+}

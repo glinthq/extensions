@@ -1,0 +1,29 @@
+{
+  "id": "theme-claude-paper",
+  "name": "Claude Paper (unofficial)",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Warm off-white paper and warm charcoal, with terracotta accents. By GongXLiang. Unofficial, not made by Anthropic.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Claude Paper Light",
+        "uiTheme": "vs",
+        "path": "themes/claude-paper-light.json"
+      },
+      {
+        "label": "Claude Paper Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/claude-paper-dark.json"
+      }
+    ]
+  }
+}

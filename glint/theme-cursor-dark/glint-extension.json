@@ -1,0 +1,23 @@
+{
+  "id": "theme-cursor-dark",
+  "name": "Cursor Dark (unofficial)",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Near-black gray with teal keywords, orange types and pink strings. By Shea Patrick Sexton. Unofficial, not made by Cursor.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Cursor Dark (unofficial)",
+        "uiTheme": "vs-dark",
+        "path": "themes/cursor-dark.json"
+      }
+    ]
+  }
+}

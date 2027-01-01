@@ -1,0 +1,39 @@
+{
+  "id": "theme-vscode-defaults",
+  "name": "VS Code Defaults (unofficial)",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Neutral dark gray or white, with blue keywords and green comments. A port of VS Code's own themes. Unofficial, not made by Microsoft.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "VS Code Dark+",
+        "uiTheme": "vs-dark",
+        "path": "themes/vs-code-dark.json"
+      },
+      {
+        "label": "VS Code Dark Modern",
+        "uiTheme": "vs-dark",
+        "path": "themes/vs-code-dark-modern.json"
+      },
+      {
+        "label": "VS Code Light+",
+        "uiTheme": "vs",
+        "path": "themes/vs-code-light.json"
+      },
+      {
+        "label": "VS Code Light Modern",
+        "uiTheme": "vs",
+        "path": "themes/vs-code-light-modern.json"
+      }
+    ]
+  }
+}

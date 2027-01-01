@@ -1,0 +1,23 @@
+{
+  "id": "theme-neon-horizon",
+  "name": "Neon Horizon",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Neon pink, yellow and cyan on dark purple. By yuribodo, with colors of SynthWave '84 by Robb Owen.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Neon Horizon",
+        "uiTheme": "vs-dark",
+        "path": "themes/neon-horizon.json"
+      }
+    ]
+  }
+}

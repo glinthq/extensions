@@ -1,0 +1,29 @@
+{
+  "id": "theme-nord-midnight",
+  "name": "Nord Midnight",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Near-black gray or pale blue-gray with muted blue accents. By Marco Calderon, after Nord.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Nord Midnight",
+        "uiTheme": "vs-dark",
+        "path": "themes/nord-midnight.json"
+      },
+      {
+        "label": "Nord Midnight Light",
+        "uiTheme": "vs",
+        "path": "themes/nord-midnight-light.json"
+      }
+    ]
+  }
+}

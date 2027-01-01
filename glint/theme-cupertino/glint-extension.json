@@ -1,0 +1,29 @@
+{
+  "id": "theme-cupertino",
+  "name": "Cupertino",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Pure black or pure white, with a blue accent and vivid code colors. By Luciano Soloaga. Unofficial, not made by Apple.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Cupertino Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/cupertino-dark.json"
+      },
+      {
+        "label": "Cupertino Light",
+        "uiTheme": "vs",
+        "path": "themes/cupertino-light.json"
+      }
+    ]
+  }
+}

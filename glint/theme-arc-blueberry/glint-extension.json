@@ -1,0 +1,23 @@
+{
+  "id": "theme-arc-blueberry",
+  "name": "Arc Blueberry",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Deep navy with a light blue accent and bright yellow, green and pink. From Bearded Theme by BeardedBear, ported by Valentina Calabrese.",
+  "license": "GPL-3.0-only",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Arc Blueberry",
+        "uiTheme": "vs-dark",
+        "path": "themes/arc-blueberry.json"
+      }
+    ]
+  }
+}

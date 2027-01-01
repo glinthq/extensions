@@ -1,0 +1,33 @@
+{
+  "id": "theme-cyberpunk",
+  "name": "Cyberpunk",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Neon code on violet or indigo with mint, or near-black with scarlet. A port of Cyberpunk by max-SS.",
+  "license": "GPL-3.0-only",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Cyberpunk (Glint)",
+        "uiTheme": "vs-dark",
+        "path": "themes/cyberpunk.json"
+      },
+      {
+        "label": "Cyberpunk Umbra (Glint)",
+        "uiTheme": "vs-dark",
+        "path": "themes/cyberpunk-umbra.json"
+      },
+      {
+        "label": "Cyberpunk Scarlet (Glint)",
+        "uiTheme": "vs-dark",
+        "path": "themes/cyberpunk-scarlet.json"
+      }
+    ]
+  }
+}

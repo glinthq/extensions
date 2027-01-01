@@ -1,0 +1,29 @@
+{
+  "id": "theme-quiet-ocean",
+  "name": "Quiet Ocean",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Dark blue-gray and pale gray-blue variants, with clear blue accents. By Jason-Shen2, after T3 Code's Ocean theme. Unofficial, not made by T3 Tools.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Quiet Ocean Light",
+        "uiTheme": "vs",
+        "path": "themes/quiet-ocean-light.json"
+      },
+      {
+        "label": "Quiet Ocean Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/quiet-ocean-dark.json"
+      }
+    ]
+  }
+}

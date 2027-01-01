@@ -1,0 +1,69 @@
+{
+  "id": "theme-fishbone",
+  "name": "Fishbone",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Muted mid-tone grays, blues, greens and browns, four light, six dark. By Lilykos.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Fishbone Harbor Fog",
+        "uiTheme": "vs",
+        "path": "themes/fishbone-harbor-fog.json"
+      },
+      {
+        "label": "Fishbone Tidewater",
+        "uiTheme": "vs",
+        "path": "themes/fishbone-tidewater.json"
+      },
+      {
+        "label": "Fishbone Oyster",
+        "uiTheme": "vs",
+        "path": "themes/fishbone-oyster.json"
+      },
+      {
+        "label": "Fishbone Sandbar",
+        "uiTheme": "vs",
+        "path": "themes/fishbone-sandbar.json"
+      },
+      {
+        "label": "Fishbone Shoal",
+        "uiTheme": "vs-dark",
+        "path": "themes/fishbone-shoal.json"
+      },
+      {
+        "label": "Fishbone Steelhead",
+        "uiTheme": "vs-dark",
+        "path": "themes/fishbone-steelhead.json"
+      },
+      {
+        "label": "Fishbone Bluefin",
+        "uiTheme": "vs-dark",
+        "path": "themes/fishbone-bluefin.json"
+      },
+      {
+        "label": "Fishbone Reef",
+        "uiTheme": "vs-dark",
+        "path": "themes/fishbone-reef.json"
+      },
+      {
+        "label": "Fishbone Cuttlefish",
+        "uiTheme": "vs-dark",
+        "path": "themes/fishbone-cuttlefish.json"
+      },
+      {
+        "label": "Fishbone Abyss",
+        "uiTheme": "vs-dark",
+        "path": "themes/fishbone-abyss.json"
+      }
+    ]
+  }
+}

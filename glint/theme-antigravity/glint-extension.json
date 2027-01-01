@@ -1,0 +1,29 @@
+{
+  "id": "theme-antigravity",
+  "name": "Antigravity (unofficial)",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "White on near-black or black on white, with a blue accent. By afterthougt. Unofficial, not made by Google.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Antigravity Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/antigravity-dark.json"
+      },
+      {
+        "label": "Antigravity Light",
+        "uiTheme": "vs",
+        "path": "themes/antigravity-light.json"
+      }
+    ]
+  }
+}

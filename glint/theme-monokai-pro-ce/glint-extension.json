@@ -1,0 +1,23 @@
+{
+  "id": "theme-monokai-pro-ce",
+  "name": "Monokai Pro CE (unofficial)",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Warm dark gray with yellow, pink, green, cyan and purple accents. By cuni0716. Unofficial, not made by Monokai.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Monokai Pro (CE)",
+        "uiTheme": "vs-dark",
+        "path": "themes/monokai-pro-ce.json"
+      }
+    ]
+  }
+}

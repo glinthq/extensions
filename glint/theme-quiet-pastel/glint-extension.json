@@ -1,0 +1,28 @@
+{
+  "id": "theme-quiet-pastel",
+  "name": "Quiet Pastel",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Pale pastels on a near-black blue, in a brighter and a dimmer variant. By hadi.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Quiet Pastel Moonlit",
+        "uiTheme": "vs-dark",
+        "path": "themes/moonlit-pastel.json"
+      },
+      {
+        "label": "Quiet Pastel Hush",
+        "uiTheme": "vs-dark",
+        "path": "themes/quiet-pastel.json"
+      }
+    ]
+  }
+}

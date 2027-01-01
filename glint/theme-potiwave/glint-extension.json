@@ -1,0 +1,29 @@
+{
+  "id": "theme-potiwave",
+  "name": "PotiWave",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Neon pink, yellow and cyan on near-black, or deep tones on lavender. By eliomelo, after SynthWave '84 by Robb Owen.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "PotiWave",
+        "uiTheme": "vs-dark",
+        "path": "themes/potiwave.json"
+      },
+      {
+        "label": "PotiWave Light",
+        "uiTheme": "vs",
+        "path": "themes/potiwave-light.json"
+      }
+    ]
+  }
+}

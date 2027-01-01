@@ -1,0 +1,29 @@
+{
+  "id": "theme-ktrz-monokai",
+  "name": "KTRZ Monokai",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Slate gray or off-white with pink, green and yellow code, blue accent. A port of KTRZ Monokai by ixkaito, with a light theme by sasagar.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "KTRZ Monokai (Glint)",
+        "uiTheme": "vs-dark",
+        "path": "themes/ktrz-monokai.json"
+      },
+      {
+        "label": "KTRZ Monokai Light (Glint)",
+        "uiTheme": "vs",
+        "path": "themes/ktrz-monokai-light.json"
+      }
+    ]
+  }
+}

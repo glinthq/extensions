@@ -1,0 +1,109 @@
+{
+  "id": "theme-gruvbox-material-collection",
+  "name": "Gruvbox Material Collection",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Warm earthy colors on dark gray or cream, in three contrast levels. Every variant of Gruvbox Material by sainnhe, ported by Zhou Fang.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Gruvbox Material Dark (Hard, Material)",
+        "uiTheme": "vs-dark",
+        "path": "themes/gruvbox-material-dark-hard-material.json"
+      },
+      {
+        "label": "Gruvbox Material Dark (Hard, Mix)",
+        "uiTheme": "vs-dark",
+        "path": "themes/gruvbox-material-dark-hard-mix.json"
+      },
+      {
+        "label": "Gruvbox Material Dark (Hard, Original)",
+        "uiTheme": "vs-dark",
+        "path": "themes/gruvbox-material-dark-hard-original.json"
+      },
+      {
+        "label": "Gruvbox Material Dark (Medium, Material)",
+        "uiTheme": "vs-dark",
+        "path": "themes/gruvbox-material-dark-medium-material.json"
+      },
+      {
+        "label": "Gruvbox Material Dark (Medium, Mix)",
+        "uiTheme": "vs-dark",
+        "path": "themes/gruvbox-material-dark-medium-mix.json"
+      },
+      {
+        "label": "Gruvbox Material Dark (Medium, Original)",
+        "uiTheme": "vs-dark",
+        "path": "themes/gruvbox-material-dark-medium-original.json"
+      },
+      {
+        "label": "Gruvbox Material Dark (Soft, Material)",
+        "uiTheme": "vs-dark",
+        "path": "themes/gruvbox-material-dark-soft-material.json"
+      },
+      {
+        "label": "Gruvbox Material Dark (Soft, Mix)",
+        "uiTheme": "vs-dark",
+        "path": "themes/gruvbox-material-dark-soft-mix.json"
+      },
+      {
+        "label": "Gruvbox Material Dark (Soft, Original)",
+        "uiTheme": "vs-dark",
+        "path": "themes/gruvbox-material-dark-soft-original.json"
+      },
+      {
+        "label": "Gruvbox Material Light (Hard, Material)",
+        "uiTheme": "vs",
+        "path": "themes/gruvbox-material-light-hard-material.json"
+      },
+      {
+        "label": "Gruvbox Material Light (Hard, Mix)",
+        "uiTheme": "vs",
+        "path": "themes/gruvbox-material-light-hard-mix.json"
+      },
+      {
+        "label": "Gruvbox Material Light (Hard, Original)",
+        "uiTheme": "vs",
+        "path": "themes/gruvbox-material-light-hard-original.json"
+      },
+      {
+        "label": "Gruvbox Material Light (Medium, Material)",
+        "uiTheme": "vs",
+        "path": "themes/gruvbox-material-light-medium-material.json"
+      },
+      {
+        "label": "Gruvbox Material Light (Medium, Mix)",
+        "uiTheme": "vs",
+        "path": "themes/gruvbox-material-light-medium-mix.json"
+      },
+      {
+        "label": "Gruvbox Material Light (Medium, Original)",
+        "uiTheme": "vs",
+        "path": "themes/gruvbox-material-light-medium-original.json"
+      },
+      {
+        "label": "Gruvbox Material Light (Soft, Material)",
+        "uiTheme": "vs",
+        "path": "themes/gruvbox-material-light-soft-material.json"
+      },
+      {
+        "label": "Gruvbox Material Light (Soft, Mix)",
+        "uiTheme": "vs",
+        "path": "themes/gruvbox-material-light-soft-mix.json"
+      },
+      {
+        "label": "Gruvbox Material Light (Soft, Original)",
+        "uiTheme": "vs",
+        "path": "themes/gruvbox-material-light-soft-original.json"
+      }
+    ]
+  }
+}

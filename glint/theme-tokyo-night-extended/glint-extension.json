@@ -1,0 +1,39 @@
+{
+  "id": "theme-tokyo-night-extended",
+  "name": "Tokyo Night Extended",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Three dark indigo shades and a pale gray-blue, with a blue accent. All four styles of tokyonight.nvim by folke, ported by Valentina Calabrese.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Tokyo Night (Extended)",
+        "uiTheme": "vs-dark",
+        "path": "themes/tokyonight-night.json"
+      },
+      {
+        "label": "Tokyo Night Storm (Extended)",
+        "uiTheme": "vs-dark",
+        "path": "themes/tokyonight-storm.json"
+      },
+      {
+        "label": "Tokyo Night Moon",
+        "uiTheme": "vs-dark",
+        "path": "themes/tokyonight-moon.json"
+      },
+      {
+        "label": "Tokyo Night Day",
+        "uiTheme": "vs",
+        "path": "themes/tokyonight-day.json"
+      }
+    ]
+  }
+}

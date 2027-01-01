@@ -1,0 +1,84 @@
+{
+  "id": "theme-obsidian-prism",
+  "name": "Obsidian Prism (unofficial)",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Near-black or near-white with blue, violet, pink, orange or teal accents. By ChibaRie, after Obsidian Prism by RMvdesi.",
+  "license": "GPL-3.0-only",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Obsidian Prism · Obsidian Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/prism-obsidian.json"
+      },
+      {
+        "label": "Obsidian Prism · Warm Charcoal",
+        "uiTheme": "vs-dark",
+        "path": "themes/prism-warm.json"
+      },
+      {
+        "label": "Obsidian Prism · Titanium Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/prism-titanium.json"
+      },
+      {
+        "label": "Obsidian Prism · Daylight Crystal",
+        "uiTheme": "vs",
+        "path": "themes/prism-crystal.json"
+      },
+      {
+        "label": "Obsidian Prism · Warm Alabaster",
+        "uiTheme": "vs",
+        "path": "themes/prism-alabaster.json"
+      },
+      {
+        "label": "Obsidian Prism · Titanium Nebula",
+        "uiTheme": "vs",
+        "path": "themes/prism-nebula.json"
+      },
+      {
+        "label": "Obsidian Prism · Aurora",
+        "uiTheme": "vs-dark",
+        "path": "themes/prism-aurora.json"
+      },
+      {
+        "label": "Obsidian Prism · Afterglow",
+        "uiTheme": "vs-dark",
+        "path": "themes/prism-ember.json"
+      },
+      {
+        "label": "Obsidian Prism · Moonrise",
+        "uiTheme": "vs-dark",
+        "path": "themes/prism-moon.json"
+      },
+      {
+        "label": "Obsidian Prism · Haze",
+        "uiTheme": "vs",
+        "path": "themes/prism-mist.json"
+      },
+      {
+        "label": "Obsidian Prism · Dunes",
+        "uiTheme": "vs",
+        "path": "themes/prism-dune.json"
+      },
+      {
+        "label": "Obsidian Prism · Lagoon",
+        "uiTheme": "vs",
+        "path": "themes/prism-lagoon.json"
+      },
+      {
+        "label": "Obsidian Prism · Spectrum",
+        "uiTheme": "vs-dark",
+        "path": "themes/prism-spectrum.json"
+      }
+    ]
+  }
+}

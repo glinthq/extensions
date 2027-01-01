@@ -1,0 +1,23 @@
+{
+  "id": "theme-vesper-plus-plus",
+  "name": "Vesper++",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "White on black with peach, mint and pink. By arshvinw5, after Vesper by Rauno Freiberg.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Vesper++ (Glint)",
+        "uiTheme": "vs-dark",
+        "path": "themes/vesper-pp.json"
+      }
+    ]
+  }
+}

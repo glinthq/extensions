@@ -1,0 +1,23 @@
+{
+  "id": "theme-nord",
+  "name": "Nord",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Muted blue-gray with frosty blue and soft green accents. A port of Nord by Arctic Ice Studio.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Nord (Glint)",
+        "uiTheme": "vs-dark",
+        "path": "themes/nord.json"
+      }
+    ]
+  }
+}

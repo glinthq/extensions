@@ -1,0 +1,38 @@
+{
+  "id": "theme-void-glow",
+  "name": "Void Glow",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Pale text on near-black or pure black, with violet accents. By duck1eee.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Void Glow",
+        "uiTheme": "vs-dark",
+        "path": "themes/void-glow.json"
+      },
+      {
+        "label": "Void Glow (dark sidebar)",
+        "uiTheme": "vs-dark",
+        "path": "themes/void-glow-sidebar-dark.json"
+      },
+      {
+        "label": "Void Glow (slate sidebar)",
+        "uiTheme": "vs-dark",
+        "path": "themes/void-glow-sidebar-light.json"
+      },
+      {
+        "label": "Void Glow OLED (pure black)",
+        "uiTheme": "vs-dark",
+        "path": "themes/void-glow-oled.json"
+      }
+    ]
+  }
+}

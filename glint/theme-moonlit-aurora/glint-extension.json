@@ -1,0 +1,29 @@
+{
+  "id": "theme-moonlit-aurora",
+  "name": "Moonlit Aurora",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Near-black blue or pale blue-white, with periwinkle, violet and teal. By takboo.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Moonlit Aurora Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/moonlit-aurora-dark.json"
+      },
+      {
+        "label": "Moonlit Aurora Light",
+        "uiTheme": "vs",
+        "path": "themes/moonlit-aurora-light.json"
+      }
+    ]
+  }
+}

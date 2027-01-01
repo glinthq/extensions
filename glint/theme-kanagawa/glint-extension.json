@@ -1,0 +1,34 @@
+{
+  "id": "theme-kanagawa",
+  "name": "Kanagawa",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Ink blue, charcoal or warm paper, with muted violet, blue and green. A port of Kanagawa by Tommaso Laurenzi.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Kanagawa Wave (Glint)",
+        "uiTheme": "vs-dark",
+        "path": "themes/kanagawa-wave.json"
+      },
+      {
+        "label": "Kanagawa Dragon (Glint)",
+        "uiTheme": "vs-dark",
+        "path": "themes/kanagawa-dragon.json"
+      },
+      {
+        "label": "Kanagawa Lotus (Glint)",
+        "uiTheme": "vs",
+        "path": "themes/kanagawa-lotus.json"
+      }
+    ]
+  }
+}

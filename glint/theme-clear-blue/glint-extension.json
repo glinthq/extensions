@@ -1,0 +1,29 @@
+{
+  "id": "theme-clear-blue",
+  "name": "Clear Blue",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Black or white with blue accents and bright pink and purple code. By unisol1020, after T3 Code's look. Unofficial, not made by T3 Tools.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Clear Blue Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/clear-blue-dark.json"
+      },
+      {
+        "label": "Clear Blue Light",
+        "uiTheme": "vs",
+        "path": "themes/clear-blue-light.json"
+      }
+    ]
+  }
+}

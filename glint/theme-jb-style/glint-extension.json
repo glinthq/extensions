@@ -1,0 +1,34 @@
+{
+  "id": "theme-jb-style",
+  "name": "JB Style (unofficial)",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Neutral dark grays or white, blue accent, orange or blue keywords. By cd3vane. Unofficial, not made by JetBrains.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Islands Dark (JetBrains-style)",
+        "uiTheme": "vs-dark",
+        "path": "themes/islands-dark.json"
+      },
+      {
+        "label": "Dark (JetBrains-style)",
+        "uiTheme": "vs-dark",
+        "path": "themes/dark.json"
+      },
+      {
+        "label": "Islands Light (JetBrains-style)",
+        "uiTheme": "vs",
+        "path": "themes/islands-light.json"
+      }
+    ]
+  }
+}

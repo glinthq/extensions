@@ -1,0 +1,23 @@
+{
+  "id": "theme-dracula-night",
+  "name": "Dracula Night",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Deep indigo with bright pink, purple, cyan, green and yellow. By Loc Nguyen, after Dracula. Not made by the Dracula project.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Dracula Night",
+        "uiTheme": "vs-dark",
+        "path": "themes/dracula-night.json"
+      }
+    ]
+  }
+}

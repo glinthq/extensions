@@ -1,0 +1,49 @@
+{
+  "id": "theme-inkstone",
+  "name": "Inkstone",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Ink black, deep-sea blue, warm paper or pale celadon, muted colors. By wahaha1024.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Inkstone Xuanmo",
+        "uiTheme": "vs-dark",
+        "path": "themes/inkstone-xuanmo.json"
+      },
+      {
+        "label": "Inkstone Xuanmo Dimmed",
+        "uiTheme": "vs-dark",
+        "path": "themes/inkstone-xuanmo-dimmed.json"
+      },
+      {
+        "label": "Inkstone Xuanzhi",
+        "uiTheme": "vs",
+        "path": "themes/inkstone-xuanzhi.json"
+      },
+      {
+        "label": "Inkstone Xuanzhi Dimmed",
+        "uiTheme": "vs",
+        "path": "themes/inkstone-xuanzhi-dimmed.json"
+      },
+      {
+        "label": "Inkstone Canghai",
+        "uiTheme": "vs-dark",
+        "path": "themes/inkstone-canghai.json"
+      },
+      {
+        "label": "Inkstone Qingci",
+        "uiTheme": "vs",
+        "path": "themes/inkstone-qingci.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "theme-retro-98",
+  "name": "Retro 98",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Silver and navy, black with teal, or strong blue with yellow keywords. By Ddoobyddooby.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Retro 98",
+        "uiTheme": "vs",
+        "path": "themes/retro-98-theme-retro.json"
+      },
+      {
+        "label": "Retro 98 Night",
+        "uiTheme": "vs-dark",
+        "path": "themes/retro-98-theme-retro-dark.json"
+      },
+      {
+        "label": "Retro 98 Blue Editor",
+        "uiTheme": "vs-dark",
+        "path": "themes/retro-98-theme-blue-editor.json"
+      }
+    ]
+  }
+}

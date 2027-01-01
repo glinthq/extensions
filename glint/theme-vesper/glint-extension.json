@@ -1,0 +1,23 @@
+{
+  "id": "theme-vesper",
+  "name": "Vesper",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "White and gray text on near-black with peach and mint accents. A port of Vesper by Rauno Freiberg.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Vesper (Glint)",
+        "uiTheme": "vs-dark",
+        "path": "themes/vesper.json"
+      }
+    ]
+  }
+}

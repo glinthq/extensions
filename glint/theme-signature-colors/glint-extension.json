@@ -1,0 +1,89 @@
+{
+  "id": "theme-signature-colors",
+  "name": "Signature Colors",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Dark and light pairs after Material 3, Discord, Raycast, zkPass and others. By Angel Rojo. Unofficial, not made by those companies.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Material 3 Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/material-3-dark.json"
+      },
+      {
+        "label": "Material 3 Light",
+        "uiTheme": "vs",
+        "path": "themes/material-3-light.json"
+      },
+      {
+        "label": "Dala Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/dala-dark.json"
+      },
+      {
+        "label": "Dala Light",
+        "uiTheme": "vs",
+        "path": "themes/dala-light.json"
+      },
+      {
+        "label": "Discord Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/discord-dark.json"
+      },
+      {
+        "label": "Discord Light",
+        "uiTheme": "vs",
+        "path": "themes/discord-light.json"
+      },
+      {
+        "label": "Dope Security Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/dope-security-dark.json"
+      },
+      {
+        "label": "Dope Security Light",
+        "uiTheme": "vs",
+        "path": "themes/dope-security-light.json"
+      },
+      {
+        "label": "Raycast Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/raycast-dark.json"
+      },
+      {
+        "label": "Raycast Light",
+        "uiTheme": "vs",
+        "path": "themes/raycast-light.json"
+      },
+      {
+        "label": "zkPass Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/zkpass-dark.json"
+      },
+      {
+        "label": "zkPass Light",
+        "uiTheme": "vs",
+        "path": "themes/zkpass-light.json"
+      },
+      {
+        "label": "Miranda Ink",
+        "uiTheme": "vs-dark",
+        "path": "themes/miranda-ink.json"
+      },
+      {
+        "label": "Miranda Paper",
+        "uiTheme": "vs",
+        "path": "themes/miranda-paper.json"
+      }
+    ]
+  }
+}

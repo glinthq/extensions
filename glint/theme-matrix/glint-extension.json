@@ -1,0 +1,53 @@
+{
+  "id": "theme-matrix",
+  "name": "Matrix",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Near-black with neon green, plus cyan and amber variants. By yuzhengkai.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Matrix Shadow Quantum",
+        "uiTheme": "vs-dark",
+        "path": "themes/matrix-abyss.json"
+      },
+      {
+        "label": "Matrix Cyber Tech",
+        "uiTheme": "vs-dark",
+        "path": "themes/matrix-dark.json"
+      },
+      {
+        "label": "Matrix Holographic Cyan",
+        "uiTheme": "vs-dark",
+        "path": "themes/matrix-cyan.json"
+      },
+      {
+        "label": "Matrix Amber Terminal",
+        "uiTheme": "vs-dark",
+        "path": "themes/matrix-amber.json"
+      },
+      {
+        "label": "Matrix Monochrome",
+        "uiTheme": "vs-dark",
+        "path": "themes/matrix-mono.json"
+      },
+      {
+        "label": "Matrix Phosphor Night Vision",
+        "uiTheme": "vs-dark",
+        "path": "themes/matrix-phosphor.json"
+      },
+      {
+        "label": "Matrix Classic Green",
+        "uiTheme": "vs-dark",
+        "path": "themes/matrix-classic.json"
+      }
+    ]
+  }
+}

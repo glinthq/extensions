@@ -1,0 +1,29 @@
+{
+  "id": "theme-zed-one",
+  "name": "Zed One (unofficial)",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Slate gray or off-white with muted blue, purple, red and green code. A port of ZED One Theme by AlanGuo. Unofficial, not made by Zed Industries.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Zed One Dark",
+        "uiTheme": "vs-dark",
+        "path": "themes/zed-one-dark.json"
+      },
+      {
+        "label": "Zed One Light",
+        "uiTheme": "vs",
+        "path": "themes/zed-one-light.json"
+      }
+    ]
+  }
+}

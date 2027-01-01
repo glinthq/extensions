@@ -1,0 +1,29 @@
+{
+  "id": "theme-orange-robot",
+  "name": "Orange Robot",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Cream on charcoal and ink on cream paper, with bright orange accents. By ianluo.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Orange Robot",
+        "uiTheme": "vs-dark",
+        "path": "themes/orange-robot.json"
+      },
+      {
+        "label": "Orange Robot Paper",
+        "uiTheme": "vs",
+        "path": "themes/orange-robot-paper.json"
+      }
+    ]
+  }
+}

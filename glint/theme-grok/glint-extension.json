@@ -1,0 +1,29 @@
+{
+  "id": "theme-grok",
+  "name": "Grok (unofficial)",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Neutral grays, near-black or off-white, with blue accents. By Satrio Dwi Prabowo, after Grok's own themes. Unofficial, not made by xAI.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Grok Night",
+        "uiTheme": "vs-dark",
+        "path": "themes/grok-night.json"
+      },
+      {
+        "label": "Grok Day",
+        "uiTheme": "vs",
+        "path": "themes/grok-day.json"
+      }
+    ]
+  }
+}

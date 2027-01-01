@@ -1,0 +1,23 @@
+{
+  "id": "theme-cobalt2",
+  "name": "Cobalt2",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "White text on deep blue with yellow, orange, pink and green code. A port of Cobalt2 by Wes Bos and Roberto Achar.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Cobalt2 (Glint)",
+        "uiTheme": "vs-dark",
+        "path": "themes/cobalt2.json"
+      }
+    ]
+  }
+}

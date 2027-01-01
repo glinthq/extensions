@@ -1,0 +1,23 @@
+{
+  "id": "theme-phosphor-amber",
+  "name": "Phosphor Amber",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Near-black brown with amber text and muted warm accents. By Anton Shtern, after Omarchy's Amber Mainframe theme.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Phosphor Amber",
+        "uiTheme": "vs-dark",
+        "path": "themes/phosphor-amber.json"
+      }
+    ]
+  }
+}

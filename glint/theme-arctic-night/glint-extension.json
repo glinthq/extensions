@@ -1,0 +1,23 @@
+{
+  "id": "theme-arctic-night",
+  "name": "Arctic Night",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Charcoal gray with white text, blue accents and pastel code colors. By k22pr.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Arctic Night (Glint)",
+        "uiTheme": "vs-dark",
+        "path": "themes/arctic-night.json"
+      }
+    ]
+  }
+}

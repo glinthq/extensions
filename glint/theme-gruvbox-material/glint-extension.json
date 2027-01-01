@@ -1,0 +1,29 @@
+{
+  "id": "theme-gruvbox-material",
+  "name": "Gruvbox Material",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Warm dark gray or cream with muted red, green and yellow. A port of Gruvbox Material by sainnhe.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Gruvbox Material Dark Medium",
+        "uiTheme": "vs-dark",
+        "path": "themes/gruvbox-material-dark-medium.json"
+      },
+      {
+        "label": "Gruvbox Material Light Medium",
+        "uiTheme": "vs",
+        "path": "themes/gruvbox-material-light-medium.json"
+      }
+    ]
+  }
+}
