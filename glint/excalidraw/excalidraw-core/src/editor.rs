@@ -1353,7 +1353,7 @@ impl Editor {
         let mut changed = HashSet::new();
         let only_arrows = self.elements_of(ids).iter().all(|e| e.kind == Kind::Arrow);
         let mut detach = vec![];
-        for e in from.iter().filter(|e| all.contains(&e.id)) {
+        for (e, moved) in from.iter().zip(&mut self.scene.elements).filter(|(e, _)| all.contains(&e.id)) {
             let bound: Vec<_> =
                 [&e.start_binding, &e.end_binding].into_iter().flatten().map(|b| &b.element_id).collect();
             if !bound.is_empty() && !bound.iter().all(|b| all.contains(*b)) {
@@ -1364,7 +1364,8 @@ impl Editor {
                 }
                 detach.push(e.id.clone());
             }
-            self.edit(&e.id, |e| [e.x, e.y] = add([e.x, e.y], d));
+            let moved = Arc::make_mut(moved);
+            [moved.x, moved.y] = add([moved.x, moved.y], d);
             changed.insert(e.id.clone());
         }
         for id in detach {
@@ -1646,8 +1647,13 @@ impl Editor {
             return;
         }
         let g = new_id();
+        // in an open group, the new one is a part of it
+        let open = self.open_group.clone();
         for id in self.with_labels(&self.selected) {
-            self.edit(&id, |e| e.group_ids.push(g.clone()));
+            self.edit(&id, |e| {
+                let at = e.group_ids.iter().position(|o| Some(o) == open.as_ref());
+                e.group_ids.insert(at.unwrap_or(e.group_ids.len()), g.clone());
+            });
         }
         // a group is contiguous, at the place of its topmost element
         let ids = self.with_labels(&self.selected);
@@ -1660,14 +1666,18 @@ impl Editor {
         self.scene.elements = below;
     }
 
+    /// Takes the selected groups apart. The open one that they are in stays.
     pub fn ungroup(&mut self) {
+        let gone = self.selected_groups();
         for id in self.with_labels(&self.selected) {
-            if self.get(&id).is_some_and(|e| !e.group_ids.is_empty()) {
-                self.edit(&id, |e| {
-                    e.group_ids.pop();
-                });
+            if self.get(&id).is_some_and(|e| e.group_ids.iter().any(|g| gone.contains(g))) {
+                self.edit(&id, |e| e.group_ids.retain(|g| !gone.contains(g)));
             }
         }
+    }
+
+    fn selected_groups(&self) -> HashSet<String> {
+        self.selection().iter().filter_map(|e| self.groups(e).last().cloned()).collect()
     }
 
     /// Move selected layers in paint order. A label and its container
@@ -1794,6 +1804,16 @@ impl Editor {
             }
         }
         out
+    }
+
+    /// Whether that many parts of the selection move on their own. This is
+    /// asked after every command, and stops at the last one it needs.
+    fn has_units(&self, least: usize) -> bool {
+        let mut found = HashSet::new();
+        self.scene.elements.iter().filter(|e| !e.locked && self.selected.contains(&e.id)).any(|e| {
+            found.insert(self.groups(e).last().unwrap_or(&e.id));
+            found.len() >= least
+        })
     }
 
     pub fn align(&mut self, a: Align) {
@@ -2388,14 +2408,17 @@ impl Editor {
 
     /// Whether there's more than one thing to line up.
     pub fn can_align(&self) -> bool {
-        self.units().len() > 1 && !self.selection().iter().any(|e| e.kind == Kind::Frame)
+        self.has_units(2) && !self.selection().iter().any(|e| e.kind == Kind::Frame)
     }
     pub fn can_distribute(&self) -> bool {
-        self.units().len() > 2 && !self.selection().iter().any(|e| e.kind == Kind::Frame)
+        self.has_units(3) && !self.selection().iter().any(|e| e.kind == Kind::Frame)
     }
     pub fn can_group(&self) -> bool {
         let own = |e: &Arc<Element>| e.frame_id.as_ref().is_some_and(|f| self.selected.contains(f));
-        self.selected.len() > 1 && self.units().len() > 1 && !self.selection().iter().any(own)
+        self.has_units(2) && !self.selection().iter().any(own)
+    }
+    pub fn can_ungroup(&self) -> bool {
+        !self.selected_groups().is_empty()
     }
 }
 

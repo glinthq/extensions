@@ -815,10 +815,111 @@ impl Document {
     }
 }
 
+/// A part of a text made by edits: kept from the text before, or new.
+enum Piece {
+    Kept(u64, u64),
+    New(String),
+}
+
+/// Two lists of edits as one. The places of the second are in the text that
+/// the first makes.
+fn joined(first: Vec<TextEdit>, second: Vec<TextEdit>) -> Vec<TextEdit> {
+    let mut rest = VecDeque::new();
+    let mut at = 0;
+    for edit in first {
+        rest.push_back(Piece::Kept(at, edit.start));
+        rest.push_back(Piece::New(edit.text));
+        at = edit.end;
+    }
+    // Nobody here knows where the text ends, and nothing is changed after
+    // the last edit.
+    rest.push_back(Piece::Kept(at, u64::MAX));
+
+    let mut pieces = Vec::new();
+    let mut at = 0;
+    for edit in second {
+        pieces.extend(take(&mut rest, edit.start - at));
+        take(&mut rest, edit.end - edit.start);
+        pieces.push(Piece::New(edit.text));
+        at = edit.end;
+    }
+    pieces.extend(rest);
+
+    let mut edits = Vec::new();
+    let mut at = 0;
+    let mut text = String::new();
+    for piece in pieces {
+        match piece {
+            Piece::New(new) => text.push_str(&new),
+            Piece::Kept(start, end) if start < end => {
+                if at < start || !text.is_empty() {
+                    edits.push(TextEdit {
+                        start: at,
+                        end: start,
+                        text: std::mem::take(&mut text),
+                    });
+                }
+                at = end;
+            }
+            Piece::Kept(..) => {}
+        }
+    }
+    edits
+}
+
+/// Cuts the first bytes off.
+fn take(rest: &mut VecDeque<Piece>, mut bytes: u64) -> Vec<Piece> {
+    let mut taken = Vec::new();
+    while bytes > 0
+        && let Some(piece) = rest.pop_front()
+    {
+        let len = match &piece {
+            Piece::Kept(start, end) => end - start,
+            Piece::New(text) => text.len() as u64,
+        };
+        if len <= bytes {
+            bytes -= len;
+            taken.push(piece);
+            continue;
+        }
+        let (head, tail) = match piece {
+            Piece::Kept(start, end) => (
+                Piece::Kept(start, start + bytes),
+                Piece::Kept(start + bytes, end),
+            ),
+            Piece::New(mut text) => {
+                let tail = text.split_off(bytes as usize);
+                (Piece::New(text), Piece::New(tail))
+            }
+        };
+        taken.push(head);
+        rest.push_front(tail);
+        bytes = 0;
+    }
+    taken
+}
+
 impl Document {
+    /// Writes changed elements and their new order together. Grouping and
+    /// wrapping do both, and one command is one step to undo.
+    pub(crate) fn rearrange(
+        &mut self,
+        before: &[Arc<Element>],
+        after: &[Arc<Element>],
+        moved: &Ids,
+    ) -> serde_json::Result<Vec<TextEdit>> {
+        let changed = self.commit(before, after, &Files::new())?;
+        let ordered = self.reorder(after, moved)?;
+        Ok(if ordered.is_empty() {
+            changed
+        } else {
+            joined(changed, ordered)
+        })
+    }
+
     /// Exchange only the live slots, leaving unknown and retired records
     /// where they were. A neighbour keeps its original spelling and version.
-    pub(crate) fn reorder(
+    fn reorder(
         &mut self,
         after: &[Arc<Element>],
         moved: &Ids,

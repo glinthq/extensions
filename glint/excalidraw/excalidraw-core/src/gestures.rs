@@ -37,6 +37,8 @@ pub struct Canvas {
     drag: Option<Drag>,
     tool: Tool,
     previous: Tool,
+    /// The tool stays after a shape is drawn with it.
+    keep: bool,
     drawing: Option<Drawing>,
     field: Option<Field>,
     line: Option<Line>,
@@ -118,11 +120,33 @@ impl Canvas {
             drag: None,
             tool: Tool::Selection,
             previous: Tool::Selection,
+            keep: false,
             drawing: None,
             field: None,
             line: None,
             side_midpoints: true,
         }
+    }
+
+    /// Goes on from another view of the same document, after it was changed
+    /// elsewhere or undone. What is still there stays selected.
+    pub fn resume(&mut self, old: &Canvas) {
+        (self.tool, self.previous, self.keep) = (old.tool, old.previous, old.keep);
+        self.side_midpoints = old.side_midpoints;
+        self.ed.style = old.ed.style.clone();
+        self.ed.open_group = old
+            .ed
+            .open_group
+            .clone()
+            .filter(|g| self.ed.elements().iter().any(|e| e.group_ids.contains(g)));
+        // A label is selected through its shape, and a group as a whole.
+        self.ed.selected = old
+            .ed
+            .selected
+            .iter()
+            .filter(|id| self.ed.get(id).is_some_and(|e| e.container_id.is_none()))
+            .flat_map(|id| self.ed.group_of(id))
+            .collect();
     }
 
     /// The id of the label or standalone text being edited.
@@ -303,11 +327,14 @@ impl Canvas {
 
     /// Suggested pointer for the exact same hit targets used on press.
     pub fn cursor(&self, p: Pt, px: f64) -> &'static str {
-        if self.field.is_some() || self.tool == Tool::Text {
+        if self.field.is_some() {
             return "text";
         }
-        if self.tool != Tool::Selection {
-            return "crosshair";
+        match self.tool {
+            Tool::Selection => {}
+            Tool::Text => return "text",
+            Tool::Hand => return "grab",
+            _ => return "crosshair",
         }
         let hovered;
         let target = if let Some(drag) = &self.drag {
@@ -567,7 +594,11 @@ impl Canvas {
                 d.changed = true;
             }
             Target::Resize(h, offset) => {
-                let keep = self.ed.selection().iter().all(|e| e.kind == Kind::Image);
+                // A note's text grows with it from a corner, unless with Shift.
+                let keep = match &self.ed.selection()[..] {
+                    [e] if e.kind == Kind::StickyNote => h.is_corner(),
+                    all => all.iter().all(|e| e.kind == Kind::Image),
+                };
                 self.ed.resize(
                     &d.from,
                     &self.ed.selected.clone(),
@@ -677,7 +708,7 @@ impl Canvas {
                 self.ed.scene.elements = d.before;
             }
             self.ed.selected.clear();
-            self.tool = if self.tool == Tool::Eraser {
+            self.tool = if matches!(self.tool, Tool::Eraser | Tool::Hand) {
                 self.previous
             } else {
                 Tool::Selection
@@ -823,18 +854,26 @@ impl Canvas {
         };
         let container = t.container_id.clone();
         let empty = t.source_text().trim().is_empty();
+        // With a tool that stays, the next shape begins with nothing selected.
+        let select = |ids: Ids| {
+            if self.tool == Tool::Selection {
+                ids
+            } else {
+                Ids::new()
+            }
+        };
         if empty {
             if !before.iter().any(|e| e.id == id) {
                 let new_arrow = unlabelled.is_some();
                 self.ed.scene.elements = unlabelled.unwrap_or(before);
-                self.ed.selected = container.into_iter().collect();
+                self.ed.selected = select(container.into_iter().collect());
                 return new_arrow;
             }
             self.ed.scene.elements.clone_from(&before);
             self.ed.delete(&Ids::from([id]));
-            self.ed.selected = container.into_iter().collect();
+            self.ed.selected = select(container.into_iter().collect());
         } else {
-            self.ed.selected = Ids::from([container.unwrap_or(id)]);
+            self.ed.selected = select(Ids::from([container.unwrap_or(id)]));
         }
         !same_elements(&before, self.ed.elements())
     }
@@ -873,6 +912,27 @@ impl Canvas {
         }
     }
 
+    /// Whether the selection is a line or an arrow with points to edit one by one.
+    pub fn has_points(&self) -> bool {
+        self.single()
+            .is_some_and(|e| e.is_linear() && !e.is_elbow())
+    }
+
+    /// Whether the tool stays after a shape is drawn with it.
+    pub fn keeps_tool(&self) -> bool {
+        self.keep
+    }
+
+    fn toggle_points(&mut self) {
+        self.line = match (self.line.take(), self.single()) {
+            (None, Some(e)) if self.has_points() => Some(Line {
+                id: e.id.clone(),
+                points: vec![],
+            }),
+            _ => None,
+        };
+    }
+
     /// Runs a command suffix from the view manifest. True means commit.
     pub fn action(&mut self, id: &str) -> bool {
         if self.field.is_some() || self.drag.is_some() {
@@ -893,17 +953,21 @@ impl Canvas {
                 false
             }
             "enter" => {
-                if let Some(e) = self.single() {
-                    let id = e.id.clone();
-                    if e.kind == Kind::Line {
-                        self.line = if self.line.is_some() {
-                            None
-                        } else {
-                            Some(Line { id, points: vec![] })
-                        };
-                    } else {
-                        self.begin_text(&id);
-                    }
+                if self.line.is_some() || self.single().is_some_and(|e| e.kind == Kind::Line) {
+                    self.toggle_points();
+                } else if let Some(id) = self.single().map(|e| e.id.clone()) {
+                    self.begin_text(&id);
+                }
+                false
+            }
+            "editPoints" => {
+                self.toggle_points();
+                false
+            }
+            "keepTool" => {
+                self.keep = !self.keep;
+                if !self.keep {
+                    self.choose_tool("selection");
                 }
                 false
             }
@@ -918,7 +982,7 @@ impl Canvas {
                 self.ed.duplicate([10., 10.]);
                 self.ed.elements().len() != before
             }
-            "delete" | "backspace" => {
+            "delete" => {
                 let before = self.ed.scene.elements.clone();
                 if self.line.is_some() {
                     self.delete_points()

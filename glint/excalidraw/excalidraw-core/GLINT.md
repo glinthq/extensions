@@ -16,8 +16,11 @@ manifest, no window, and no build script from the desktop application.
   an edit. The eight resize handles and the rotation handle stay the same
   size on screen. Locked elements are excluded even inside a group.
 - `gestures/creation.rs` implements rectangle, diamond, ellipse, arrow,
-  line, pencil, text and eraser. A shape selects itself on release. The
-  pencil and eraser stay active for a series of strokes. Polyline previews
+  line, pencil, text, sticky note, frame, bucket, eraser and the hand, which
+  moves the camera in the host. A shape selects itself on release. The
+  pencil, bucket and eraser stay active, and so does every tool after the
+  `keepTool` command. The hand and the eraser give the tool before them
+  back. A note and its first text are one edit. Polyline previews
   never add a vertex to the saved line. Enter finishes it at its last
   fixed point. The core distinguishes the finish command from cancellation,
   which discards the whole preview. The host decides which event to send.
@@ -33,6 +36,8 @@ manifest, no window, and no build script from the desktop application.
   Layer ordering keeps labels with their shapes. Children move within a
   frame, and an outside shape crosses the entire frame in one step.
   Stroke width changes update attached arrows without measuring labels.
+  A group made inside an open group is a part of it, and ungrouping leaves
+  the groups around the selection alone.
 - A simple translation keeps the label's stored dimensions. A label that fits
   its container does not move attached arrows. A route change, including a
   newly inserted point, repositions the arrow's label. Replacing a draft
@@ -49,7 +54,7 @@ manifest, no window, and no build script from the desktop application.
   own drawing tests check the resulting text, glyphs and fallback fonts.
 - `lang.rs` uses the supplied English fallback. The desktop calendar footer
   in `note.rs` is omitted to avoid a dependency on the local time zone.
-  Notes, the bucket and snapping have no tool or command in this view.
+  Snapping has no command in this view.
 
 ## Gesture comparisons
 
@@ -63,18 +68,24 @@ frames and deletion. The recorded lock key holds a tool. Separate tests in
 `tests/integrity.rs` check locked elements in a file.
 
 The second replay in `tests/cases/creation.rs` sends the production drawing
-commands and pointer events for 251 scenarios with no property exceptions.
-This includes 54 additional recordings. A separate duplicate replay in
-`tests/cases/commands.rs` brings the total to 350 distinct recordings.
-It maps the recorded shortcut names to commands. A frame is a test fixture,
-and the harness supplies the recorded tool lock and binding preferences.
+commands and pointer events for 340 scenarios. A duplicate has a replay of
+its own in `tests/cases/commands.rs`. Both map the recorded shortcut names to
+commands, the lock of a tool included. The harness supplies the recorded
+binding preferences. Paint is compared by the area it covers, because its
+outline may begin at another corner. Two differences are left:
+
+- **note alt**, **note alt shift**. A note drawn from its middle stays where
+  it was drawn. The reference moves it by its own size on release.
+- **fill draw**. The area in a stroke with sharp corners is 5% smaller than
+  in the reference, which rounds them differently.
+
 The recorded Escape key for an unfinished line sends the finish command.
 Separate tests exercise the cancellation event, the eraser on locked
 elements, empty text, hover previews and Alt-dragged frames with labels.
 
-The remaining recordings use other shortcuts, unsupported tools or modes,
-host history, snapping or panning. There are no recorded clipboard,
-style picker or stacking commands. The extension tests the clipboard and
+The remaining recordings use unsupported tools or modes, host history,
+snapping or panning. There are no recorded clipboard, style picker or
+stacking commands. The extension tests the clipboard and
 style changes directly. The core checks all four stack commands against
 a model for every subset of four shapes with and without labels.
 The comparison checks element properties, bindings by index, selection and

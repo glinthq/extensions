@@ -2,12 +2,16 @@
 //! path. Only pointer release, finishing a polyline, or accepting text can
 //! produce a document edit.
 use super::*;
-use crate::editor::{ArrowType, encloses};
+use crate::{
+    color::{BACKGROUND_PICKS, is_transparent},
+    editor::{ArrowType, encloses},
+};
 use std::sync::Arc;
 
 #[derive(Clone, Copy, PartialEq)]
 pub(super) enum Tool {
     Selection,
+    Hand,
     Rectangle,
     Diamond,
     Ellipse,
@@ -15,6 +19,9 @@ pub(super) enum Tool {
     Line,
     Pencil,
     Text,
+    Frame,
+    Note,
+    Bucket,
     Eraser,
 }
 
@@ -22,6 +29,7 @@ impl Tool {
     fn name(self) -> &'static str {
         match self {
             Self::Selection => "selection",
+            Self::Hand => "hand",
             Self::Rectangle => "rectangle",
             Self::Diamond => "diamond",
             Self::Ellipse => "ellipse",
@@ -29,6 +37,9 @@ impl Tool {
             Self::Line => "line",
             Self::Pencil => "pencil",
             Self::Text => "text",
+            Self::Frame => "frame",
+            Self::Note => "note",
+            Self::Bucket => "bucket",
             Self::Eraser => "eraser",
         }
     }
@@ -45,6 +56,7 @@ enum Draft {
     Linear(Path),
     Pencil(String, Bounds),
     Text(Pt),
+    Pour,
     Erase { last: Pt, ids: Ids, moved: bool },
 }
 
@@ -71,6 +83,9 @@ impl Canvas {
     pub(super) fn choose_tool(&mut self, name: &str) {
         let next = match name {
             "selection" => Tool::Selection,
+            // The same key puts the hand or the eraser away again.
+            "hand" if self.tool == Tool::Hand => self.previous,
+            "hand" => Tool::Hand,
             "rectangle" => Tool::Rectangle,
             "diamond" => Tool::Diamond,
             "ellipse" => Tool::Ellipse,
@@ -78,6 +93,10 @@ impl Canvas {
             "line" => Tool::Line,
             "pencil" => Tool::Pencil,
             "text" => Tool::Text,
+            "frame" => Tool::Frame,
+            "note" => Tool::Note,
+            "bucket" if self.tool == Tool::Bucket => return self.next_paint(),
+            "bucket" => Tool::Bucket,
             "eraser" if self.tool == Tool::Eraser => self.previous,
             "eraser" => Tool::Eraser,
             _ => return,
@@ -98,6 +117,23 @@ impl Canvas {
         self.tool = next;
     }
 
+    /// What the bucket pours. It has a color of its own while the background
+    /// is transparent.
+    pub fn paint(&self) -> &str {
+        let background = &self.ed.style.background;
+        if is_transparent(background) {
+            BACKGROUND_PICKS[2]
+        } else {
+            background
+        }
+    }
+
+    fn next_paint(&mut self) {
+        let paints = &BACKGROUND_PICKS[1..];
+        let next = paints.iter().position(|&p| p == self.paint());
+        self.ed.style.background = paints[next.map_or(0, |i| (i + 1) % paints.len())].into();
+    }
+
     pub(super) fn start_drawing(&mut self, p: Pt, px: f64) {
         if let Some(d) = &mut self.drawing {
             if let Draft::Linear(path) = &mut d.draft {
@@ -107,8 +143,10 @@ impl Canvas {
         }
         let before = self.ed.scene.elements.clone();
         let draft = match self.tool {
-            Tool::Selection => return,
+            // With the hand, a drag moves the camera, which the host has.
+            Tool::Selection | Tool::Hand => return,
             Tool::Text => Draft::Text(p),
+            Tool::Bucket => Draft::Pour,
             Tool::Eraser => {
                 let ids = erase_targets(&self.ed, None, p, px);
                 self.ed.delete(&ids);
@@ -129,7 +167,11 @@ impl Canvas {
                 Draft::Pencil(self.ed.add(e), Bounds::from_corners(p, p))
             }
             tool => {
-                let mut e = self.ed.new_element(Kind::from(tool.name().to_owned()), p);
+                let kind = match tool {
+                    Tool::Note => Kind::StickyNote,
+                    _ => Kind::from(tool.name().to_owned()),
+                };
+                let mut e = self.ed.new_element(kind, p);
                 if e.is_linear() {
                     e.points.push([0., 0.]);
                     let element = Arc::new(e);
@@ -157,7 +199,9 @@ impl Canvas {
         let id = match &mut d.draft {
             Draft::Erase { ids, .. } => return !ids.is_empty(),
             Draft::Text(_) => {
-                self.tool = Tool::Selection;
+                if !self.keep {
+                    self.tool = Tool::Selection;
+                }
                 self.write_at(d.start, p, m, px, d.before);
                 return false;
             }
@@ -175,6 +219,17 @@ impl Canvas {
                 self.ed.place_in_frame(id, d.start);
                 return true;
             }
+            Draft::Pour => {
+                // Where no lines close the area, there is nothing to fill.
+                let before = self.ed.scene.elements.clone();
+                let paint = self.paint().to_owned();
+                return self.ed.pour(d.start, &paint).is_ok()
+                    && !same_elements(&before, self.ed.elements());
+            }
+            Draft::Shape(id) if self.tool == Tool::Note => {
+                let id = id.clone();
+                return self.finish_note(id, d, p, m, px);
+            }
             Draft::Shape(id) => {
                 if self
                     .ed
@@ -183,6 +238,9 @@ impl Canvas {
                 {
                     self.ed.scene.elements = d.before;
                     return false;
+                }
+                if self.tool == Tool::Frame {
+                    self.ed.fill_frame(id);
                 }
                 id.clone()
             }
@@ -239,10 +297,12 @@ impl Canvas {
                             }
                             return true;
                         }
-                        self.line = Some(Line {
-                            id: id.clone(),
-                            points: vec![],
-                        });
+                        if !self.keep {
+                            self.line = Some(Line {
+                                id: id.clone(),
+                                points: vec![],
+                            });
+                        }
                     }
                 }
                 id
@@ -252,10 +312,31 @@ impl Canvas {
         true
     }
 
+    /// A note is made by a click too, and its text is written at once. Both
+    /// are one edit, which ends with the text.
+    fn finish_note(&mut self, id: String, d: Drawing, p: Pt, m: Modifiers, px: f64) -> bool {
+        let [w, h] = sub(p, d.start).map(f64::abs);
+        let clicked = w == 0. || h == 0. || w.max(h) < 10. * px;
+        self.ed.finish_note(&id, d.start, clicked, m.shift);
+        self.complete_shape(id.clone(), d.start);
+        if !self.keep {
+            self.begin_text(&id);
+        }
+        let Some(field) = &mut self.field else {
+            return true;
+        };
+        field.unlabelled = Some(std::mem::replace(&mut field.before, d.before));
+        false
+    }
+
     fn complete_shape(&mut self, id: String, start: Pt) {
         self.ed.place_in_frame(&id, start);
-        self.ed.selected = Ids::from([id]);
-        self.tool = Tool::Selection;
+        if self.keep {
+            self.ed.selected.clear();
+        } else {
+            self.ed.selected = Ids::from([id]);
+            self.tool = Tool::Selection;
+        }
     }
 
     pub(super) fn finish_line(&mut self) -> bool {
@@ -362,7 +443,10 @@ impl Drawing {
             Draft::Text(end) => *end = p,
             Draft::Shape(id) => {
                 let mut delta = sub(p, self.start);
-                if m.shift {
+                // Shift makes a shape as wide as it is high. A note is so
+                // without it.
+                let note = ed.get(id).is_some_and(|e| e.kind == Kind::StickyNote);
+                if m.shift != note {
                     let side = delta[0].abs().max(delta[1].abs());
                     delta = delta.map(|v| side.copysign(v));
                 }
@@ -415,7 +499,7 @@ impl Drawing {
                 *last = p;
                 ed.delete(ids);
             }
-            Draft::Erase { .. } => {}
+            Draft::Erase { .. } | Draft::Pour => {}
         }
     }
 }

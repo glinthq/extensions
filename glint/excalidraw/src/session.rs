@@ -8,7 +8,7 @@ use crate::{
     tools,
 };
 use excalidraw_core::{
-    editor::Snapshot,
+    editor::{Editor, Snapshot, label_width, same_elements},
     geom::{Bounds, Pt},
     gestures::{Canvas, Modifiers},
     model::{Element, Scene},
@@ -19,12 +19,13 @@ use glint_extension_api::{
     ActionState, Align, Answer, Button, Cursor, Event, Line, Mark, Phase, Point, Rect, TextField,
 };
 
-const ACTIONS: [&str; 13] = [
+const ACTIONS: [&str; 14] = [
     "escape",
     "selectAll",
     "enter",
+    "editPoints",
+    "keepTool",
     "delete",
-    "backspace",
     "left",
     "right",
     "up",
@@ -65,7 +66,16 @@ fn line([a, b]: [Pt; 2]) -> Mark {
     })
 }
 
-fn field(e: &Element, dark: bool) -> TextField {
+/// Where a line of the text breaks while it is written. Only a label and a
+/// text of a fixed width have a place for it.
+fn wrap(e: &Element, ed: &Editor) -> Option<f64> {
+    match e.container_id.as_deref().and_then(|id| ed.get(id)) {
+        Some(shape) => Some(label_width(shape, e.size())),
+        None => (e.auto_resize == Some(false)).then_some(e.width),
+    }
+}
+
+fn field(e: &Element, wrap: Option<f64>, dark: bool) -> TextField {
     let mut bounds = layers::rect(shape::unrotated_bounds(e));
     bounds.width = bounds.width.max(e.size() * 1.5);
     bounds.height = bounds.height.max(e.size() * e.line_height());
@@ -74,6 +84,8 @@ fn field(e: &Element, dark: bool) -> TextField {
         text: e.source_text().to_owned(),
         font: family(e.font()).into(),
         size: e.size(),
+        line_height: e.line_height(),
+        wrap,
         color: ink(e, dark),
         align: match e.text_align.as_deref() {
             Some("center") => Align::Center,
@@ -90,6 +102,8 @@ pub(crate) struct Session {
     layers: Layers,
     dark: bool,
     px: f64,
+    /// Where the pointer was last, for the cursor after a command.
+    at: Option<Pt>,
     pressed: bool,
     cursor: Cursor,
 }
@@ -103,6 +117,7 @@ impl Default for Session {
             layers: Layers::default(),
             dark: false,
             px: 1.,
+            at: None,
             pressed: false,
             cursor: Cursor::Default,
         }
@@ -128,9 +143,22 @@ impl Session {
         let mut new = Self::open(text, self.dark)?;
         new.layers = std::mem::take(&mut self.layers);
         new.px = self.px;
-        new.canvas.ed.style = self.canvas.ed.style.clone();
+        new.at = self.at;
+        // The text also changes on Undo. The tool and the selection stay.
+        new.canvas.resume(&self.canvas);
+        new.point();
         *self = new;
         Ok(self.picture(true))
+    }
+
+    /// The cursor for the tool as it is now, before the pointer moves again.
+    fn point(&mut self) {
+        // Without a place, only the tool's own cursor is known.
+        self.cursor = match self.at {
+            Some(at) => cursor(self.canvas.cursor(at, self.px)),
+            None if self.canvas.tool() == "selection" => Cursor::Default,
+            None => cursor(self.canvas.cursor([0., 0.], self.px)),
+        };
     }
 
     pub(crate) fn event(&mut self, event: Event) -> Result<Answer, String> {
@@ -186,6 +214,7 @@ impl Session {
                     alt: p.alt,
                     ctrl: p.control || p.command,
                 };
+                self.at = Some(at);
                 let previous_px = self.px;
                 self.px = p.units_per_pixel;
                 if !self.pressed && p.phase == Phase::Move {
@@ -207,7 +236,16 @@ impl Session {
                     }
                     Phase::Up if self.pressed => {
                         self.pressed = false;
-                        self.canvas.up(at, m, self.px)
+                        if self.canvas.tool() == "bucket" {
+                            // Paint goes behind the lines around it, in the
+                            // order of the file.
+                            self.document.source_order(&mut self.canvas.ed);
+                            let commit = self.canvas.up(at, m, self.px);
+                            reorder = Some(tools::added(&self.canvas.ed, &self.committed));
+                            commit
+                        } else {
+                            self.canvas.up(at, m, self.px)
+                        }
                     }
                     _ => false,
                 }
@@ -215,14 +253,14 @@ impl Session {
             Event::Cancelled => {
                 self.pressed = false;
                 self.canvas.cancel();
-                self.cursor = Cursor::Default;
+                self.point();
                 false
             }
             Event::Action(id) => {
                 let name = id
                     .strip_prefix("excalidraw.")
                     .ok_or_else(|| format!("Unknown drawing action {id}"))?;
-                if ACTIONS.contains(&name)
+                let commit = if ACTIONS.contains(&name)
                     || name
                         .strip_prefix("tool.")
                         .is_some_and(|t| tools::TOOLS.contains(&t))
@@ -238,10 +276,27 @@ impl Session {
                     self.canvas.ed.reorder(order);
                     true
                 } else if let Some(&(_, choice)) = tools::CHOICES.iter().find(|x| x.0 == name) {
-                    choice.apply(&mut self.canvas.ed)
+                    choice.apply(&mut self.canvas)
+                } else if let Some(&(_, change)) = tools::CHANGES.iter().find(|x| x.0 == name) {
+                    if name == "unlockAll" {
+                        self.canvas.action("tool.selection");
+                    }
+                    let ed = &mut self.canvas.ed;
+                    let mut moved = ed.with_dependents(&ed.selected);
+                    if change.orders() {
+                        self.document.source_order(ed);
+                    }
+                    change.apply(ed);
+                    if change.orders() {
+                        moved.extend(ed.with_dependents(&ed.selected));
+                        reorder = Some(moved);
+                    }
+                    !same_elements(&self.committed, ed.elements())
                 } else {
                     return Err(format!("Unknown drawing action {id}"));
-                }
+                };
+                self.point();
+                commit
             }
             Event::Typed(text) => {
                 self.canvas.typed(&text);
@@ -249,7 +304,9 @@ impl Session {
             }
             Event::TypingEnded => {
                 self.pressed = false;
-                self.canvas.end_typing()
+                let commit = self.canvas.end_typing();
+                self.point();
+                commit
             }
             Event::Opened(_) | Event::Closed | Event::TextChanged(_) => {
                 return Err("Reopen the drawing to edit it.".into());
@@ -258,7 +315,7 @@ impl Session {
         let edits = if commit {
             let after = &self.canvas.ed.scene.elements;
             let edits = if let Some(ids) = &reorder {
-                self.document.reorder(after, ids)
+                self.document.rearrange(&self.committed, after, ids)
             } else {
                 self.document.commit(&self.committed, after, &files)
             }
@@ -274,6 +331,9 @@ impl Session {
             self.committed.clone_from(&self.canvas.ed.scene.elements);
             edits
         } else {
+            if reorder.is_some() {
+                self.document.stack(&mut self.canvas.ed);
+            }
             vec![]
         };
         let mut answer = self.picture(redraw);
@@ -294,7 +354,7 @@ impl Session {
         );
         answer.field = hidden
             .and_then(|id| self.canvas.ed.get(id))
-            .map(|e| field(e, self.dark));
+            .map(|e| field(e, wrap(e, &self.canvas.ed), self.dark));
         answer.cursor = self.cursor;
         let m = self.canvas.marks(self.px);
         for [a, b, c, d] in m.frames {
@@ -321,6 +381,8 @@ impl Session {
                     && match name {
                         "enter" if self.canvas.drawing() => true,
                         "escape" => self.canvas.drawing(),
+                        "editPoints" => self.canvas.has_points(),
+                        "keepTool" => true,
                         "selectAll" => self.canvas.ed.scene.elements.iter().any(|e| !e.locked),
                         "enter" => {
                             selected.len() == 1
@@ -336,7 +398,7 @@ impl Session {
                 ActionState {
                     id: format!("excalidraw.{name}"),
                     enabled,
-                    on: false,
+                    on: name == "keepTool" && self.canvas.keeps_tool(),
                 }
             })
             .collect();
@@ -359,6 +421,7 @@ fn cursor(name: &str) -> Cursor {
         "resize-nwse" => Cursor::ResizeNwse,
         "resize-nesw" => Cursor::ResizeNesw,
         "text" => Cursor::Text,
+        "grab" => Cursor::Grab,
         _ => Cursor::Default,
     }
 }
