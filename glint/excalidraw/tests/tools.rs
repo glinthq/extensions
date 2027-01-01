@@ -541,3 +541,98 @@ fn a_late_child_does_not_count_as_a_second_layer_for_its_frame() {
     apply(&mut text, &send(49, action("forward")));
     assert_eq!(start(50, &text).order.unwrap(), original);
 }
+
+#[test]
+fn a_press_on_the_last_painted_handle_still_resizes_after_zooming() {
+    let mut text=r##"{"type":"excalidraw","elements":[{"id":"item","type":"ellipse","x":690,"y":300,"width":180,"height":110,"backgroundColor":"#ffec99"}]}"##.to_owned();
+    start(52, &text);
+    send(52, pointer(Phase::Down, 780., 355.));
+    let selected = send(52, pointer(Phase::Up, 780., 355.));
+    let handle = selected
+        .marks
+        .iter()
+        .find_map(|mark| match mark {
+            glint_extension_api::Mark::Handle(p) if p.x == 780. && p.y > 410. => Some(*p),
+            _ => None,
+        })
+        .unwrap();
+    // Only the camera changed. No hover has told the guest the new scale yet.
+    let event = |phase, y| {
+        let mut event = pointer(phase, handle.x, y);
+        if let Event::Pointer(ref mut p) = event {
+            p.units_per_pixel = 1. / 3.;
+        }
+        event
+    };
+    send(52, event(Phase::Down, handle.y));
+    let preview = send(52, event(Phase::Move, handle.y + 20.));
+    assert!(
+        !preview
+            .marks
+            .iter()
+            .any(|m| matches!(m, glint_extension_api::Mark::Area(_)))
+    );
+    apply(&mut text, &send(52, event(Phase::Up, handle.y + 20.)));
+    assert_eq!(read(&text)["elements"][0]["height"], 130);
+}
+
+fn scaled(phase: Phase, x: f64, y: f64, px: f64) -> Event {
+    let mut event = pointer(phase, x, y);
+    if let Event::Pointer(ref mut p) = event {
+        p.units_per_pixel = px;
+    }
+    event
+}
+#[test]
+fn the_bottom_of_the_visible_handle_survives_zoom_out() {
+    let mut text=r##"{"type":"excalidraw","elements":[{"id":"item","type":"ellipse","x":690,"y":300,"width":180,"height":110,"backgroundColor":"#ffec99"}]}"##.to_owned();
+    start(53, &text);
+    send(53, pointer(Phase::Down, 780., 355.));
+    send(53, pointer(Phase::Up, 780., 355.));
+    // The camera halves the scale. The mark is centered at 416 until
+    // the next reply, 3.5 screen pixels from this press.
+    let press = send(53, scaled(Phase::Down, 780., 409., 2.));
+    send(53, scaled(Phase::Move, 780., 429., 2.));
+    apply(&mut text, &send(53, scaled(Phase::Up, 780., 429., 2.)));
+    assert_eq!(read(&text)["elements"][0]["height"], 130);
+    assert_eq!(press.cursor, glint_extension_api::Cursor::ResizeNs);
+}
+#[test]
+fn zooming_in_on_a_short_line_does_not_move_the_other_end() {
+    let mut text=r#"{"type":"excalidraw","elements":[{"id":"edge","type":"line","points":[[0,0],[15,0]],"width":15,"height":0}]}"#.to_owned();
+    start(54, &text);
+    send(54, scaled(Phase::Down, 7., 0., 2.));
+    send(54, scaled(Phase::Up, 7., 0., 2.));
+    send(54, scaled(Phase::Down, 0., 0., 0.5));
+    send(54, scaled(Phase::Move, -40., 0., 0.5));
+    apply(&mut text, &send(54, scaled(Phase::Up, -40., 0., 0.5)));
+    let edge = &read(&text)["elements"][0];
+    assert_eq!(edge["x"], -40);
+    assert_eq!(edge["points"][1][0], 55);
+}
+
+#[test]
+fn a_zoom_hover_cannot_pull_the_handle_from_under_a_press() {
+    let mut text=r##"{"type":"excalidraw","elements":[{"id":"item","type":"ellipse","x":690,"y":300,"width":180,"height":110,"backgroundColor":"#ffec99"}]}"##.to_owned();
+    start(55, &text);
+    send(55, pointer(Phase::Down, 780., 355.));
+    send(55, pointer(Phase::Up, 780., 355.));
+    for _ in 0..2 {
+        let mut hover = scaled(Phase::Move, 780., 416., 1. / 3.);
+        if let Event::Pointer(ref mut p) = hover {
+            p.button = Button::None;
+        }
+        let response = send(55, hover);
+        assert_eq!(response.cursor, glint_extension_api::Cursor::ResizeNs);
+        assert!(
+            response
+                .marks
+                .iter()
+                .any(|m| matches!(m,glint_extension_api::Mark::Handle(p) if p.x==780.&&p.y==416.))
+        );
+    }
+    let down = send(55, scaled(Phase::Down, 780., 416., 1. / 3.));
+    assert_eq!(down.cursor, glint_extension_api::Cursor::ResizeNs);
+    apply(&mut text, &send(55, scaled(Phase::Up, 780., 436., 1. / 3.)));
+    assert_eq!(read(&text)["elements"][0]["height"], 130);
+}

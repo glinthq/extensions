@@ -186,14 +186,19 @@ impl Session {
                     alt: p.alt,
                     ctrl: p.control || p.command,
                 };
+                let previous_px = self.px;
                 self.px = p.units_per_pixel;
-                if !self.pressed {
-                    self.cursor = cursor(self.canvas.cursor(at, self.px));
+                if !self.pressed && p.phase == Phase::Move {
+                    let (pointer, mark_scale) = self.canvas.hover(at, self.px, previous_px);
+                    self.px = mark_scale;
+                    self.cursor = cursor(pointer);
                 }
                 match p.phase {
                     Phase::Down if p.button == Button::Left => {
                         self.pressed = true;
-                        self.canvas.down(at, m, p.clicks, self.px);
+                        self.canvas
+                            .down_with_marks(at, m, p.clicks, self.px, previous_px);
+                        self.cursor = cursor(self.canvas.cursor(at, self.px));
                         false
                     }
                     Phase::Move if self.pressed || self.canvas.drawing() => {

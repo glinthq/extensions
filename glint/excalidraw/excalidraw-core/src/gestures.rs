@@ -8,7 +8,7 @@ use crate::editor::{
     Aim, Attach, Editor, Handle, Ids, Snapshot, global_points, is_closed, label_place,
     same_elements, set_global_points,
 };
-use crate::geom::{Bounds, Pt, add, closest_on_segment, dist, lerp, rotate, sub};
+use crate::geom::{Bounds, Pt, add, dist, lerp, rotate, sub};
 use crate::model::{Element, Kind, Scene};
 use crate::{color, shape};
 use creation::{Drawing, Tool};
@@ -267,15 +267,21 @@ impl Canvas {
                     return resize(h);
                 }
             }
-            let [nw, ne, se, sw] = element.expand(8. * px).corners();
-            for (a, b, h) in [
-                (nw, ne, Handle::N),
-                (ne, se, Handle::E),
-                (se, sw, Handle::S),
-                (sw, nw, Handle::W),
+            // In the element's coordinates each edge is axis-aligned.
+            // Projecting onto it can round the other coordinate enough
+            // to reject a press even inside a painted handle.
+            let reach = 8. * px;
+            let edge = element.expand(reach);
+            let [x, y] = q;
+            let across = (edge.x1..=edge.x2).contains(&x);
+            let along = (edge.y1..=edge.y2).contains(&y);
+            for (within, distance, h) in [
+                (across, y - edge.y1, Handle::N),
+                (along, x - edge.x2, Handle::E),
+                (across, y - edge.y2, Handle::S),
+                (along, x - edge.x1, Handle::W),
             ] {
-                let at = closest_on_segment(q, a, b);
-                if dist(at, q) < 8. * px && (at[0] == q[0] || at[1] == q[1]) {
+                if within && distance.abs() < reach {
                     return resize(h);
                 }
             }
@@ -310,6 +316,22 @@ impl Canvas {
             hovered = self.target(p, px);
             &hovered
         };
+        self.cursor_for(target)
+    }
+
+    /// The cursor and mark scale for a hover. A camera change must not
+    /// pull a visible handle out from under the pointer before a press.
+    pub fn hover(&self, p: Pt, px: f64, painted: f64) -> (&'static str, f64) {
+        if self.tool == Tool::Selection
+            && self.field.is_none()
+            && let Some(target) = self.painted_handle(p, px, painted)
+        {
+            return (self.cursor_for(&target), painted);
+        }
+        (self.cursor(p, px), px)
+    }
+
+    fn cursor_for(&self, target: &Target) -> &'static str {
         match target {
             Target::Move(..) => "move",
             Target::Resize(h, _) => {
@@ -349,6 +371,40 @@ impl Canvas {
 
     /// Begin a primary-button press. Glint handles panning before this call.
     pub fn down(&mut self, p: Pt, m: Modifiers, clicks: u32, px: f64) {
+        self.down_with_marks(p, m, clicks, px, px);
+    }
+
+    // A camera zoom moves the squares immediately, but their centers
+    // still come from the preceding answer until the next pointer event.
+    // Only padded frame handles shift in drawing units. In particular,
+    // a line's vertices must always use the current scale for hit testing.
+    fn painted_handle(&self, p: Pt, px: f64, previous: f64) -> Option<Target> {
+        if px == previous || self.line.is_some() || !self.can_resize() {
+            return None;
+        }
+        let (frame, angle) = self.frame(previous)?;
+        let center = frame.center();
+        let inside = |q: Pt| (p[0] - q[0]).abs() <= 4. * px && (p[1] - q[1]).abs() <= 4. * px;
+        if self.rotation(frame, angle, previous).is_some_and(inside) {
+            return Some(Target::Rotate(center, angle));
+        }
+        let (element, _) = self.frame(0.)?;
+        let h = Handle::ALL
+            .into_iter()
+            .filter(|h| inside(rotate(h.at(frame), center, angle)))
+            .min_by(|a, b| {
+                let distance = |h: Handle| dist(p, rotate(h.at(frame), center, angle));
+                distance(*a).total_cmp(&distance(*b))
+            })?;
+        Some(Target::Resize(
+            h,
+            sub(rotate(h.at(element), center, angle), p),
+        ))
+    }
+
+    /// Begin a press with the units per screen pixel of both the camera
+    /// and the last selection marks supplied to the host.
+    pub fn down_with_marks(&mut self, p: Pt, m: Modifiers, clicks: u32, px: f64, previous: f64) {
         if self.field.is_some() {
             return;
         }
@@ -363,7 +419,9 @@ impl Canvas {
             self.double_click(p, m, px);
             return;
         }
-        let mut target = self.target(p, px);
+        let mut target = self
+            .painted_handle(p, px, previous)
+            .unwrap_or_else(|| self.target(p, px));
         let selected = self.ed.selected.clone();
         let from = self.ed.scene.elements.clone();
         if let Some(line) = &mut self.line {
