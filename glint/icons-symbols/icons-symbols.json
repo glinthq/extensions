@@ -1,0 +1,1485 @@
+{
+  "iconDefinitions": {
+    "icons/files/angular": {
+      "iconPath": "icons/files/angular.svg"
+    },
+    "icons/files/angular-component": {
+      "iconPath": "icons/files/angular-component.svg"
+    },
+    "icons/files/angular-directive": {
+      "iconPath": "icons/files/angular-directive.svg"
+    },
+    "icons/files/angular-guard": {
+      "iconPath": "icons/files/angular-guard.svg"
+    },
+    "icons/files/angular-module": {
+      "iconPath": "icons/files/angular-module.svg"
+    },
+    "icons/files/angular-pipe": {
+      "iconPath": "icons/files/angular-pipe.svg"
+    },
+    "icons/files/angular-service": {
+      "iconPath": "icons/files/angular-service.svg"
+    },
+    "icons/files/animate": {
+      "iconPath": "icons/files/animate.svg"
+    },
+    "icons/files/astro": {
+      "iconPath": "icons/files/astro.svg"
+    },
+    "icons/files/audio": {
+      "iconPath": "icons/files/audio.svg"
+    },
+    "icons/files/babel": {
+      "iconPath": "icons/files/babel.svg"
+    },
+    "icons/files/biome": {
+      "iconPath": "icons/files/biome.svg"
+    },
+    "icons/files/brackets-blue": {
+      "iconPath": "icons/files/brackets-blue.svg"
+    },
+    "icons/files/brackets-orange": {
+      "iconPath": "icons/files/brackets-orange.svg"
+    },
+    "icons/files/brackets-purple": {
+      "iconPath": "icons/files/brackets-purple.svg"
+    },
+    "icons/files/brackets-red": {
+      "iconPath": "icons/files/brackets-red.svg"
+    },
+    "icons/files/brackets-sky": {
+      "iconPath": "icons/files/brackets-sky.svg"
+    },
+    "icons/files/brackets-yellow": {
+      "iconPath": "icons/files/brackets-yellow.svg"
+    },
+    "icons/files/browserslist": {
+      "iconPath": "icons/files/browserslist.svg"
+    },
+    "icons/files/bruno": {
+      "iconPath": "icons/files/bruno.svg"
+    },
+    "icons/files/bun": {
+      "iconPath": "icons/files/bun.svg"
+    },
+    "icons/files/c": {
+      "iconPath": "icons/files/c.svg"
+    },
+    "icons/files/caddy": {
+      "iconPath": "icons/files/caddy.svg"
+    },
+    "icons/files/capacitor": {
+      "iconPath": "icons/files/capacitor.svg"
+    },
+    "icons/files/clapper": {
+      "iconPath": "icons/files/clapper.svg"
+    },
+    "icons/files/claude": {
+      "iconPath": "icons/files/claude.svg"
+    },
+    "icons/files/clojure": {
+      "iconPath": "icons/files/clojure.svg"
+    },
+    "icons/files/cloudflare-workers": {
+      "iconPath": "icons/files/cloudflare-workers.svg"
+    },
+    "icons/files/cmake": {
+      "iconPath": "icons/files/cmake.svg"
+    },
+    "icons/files/code-blue": {
+      "iconPath": "icons/files/code-blue.svg"
+    },
+    "icons/files/code-green": {
+      "iconPath": "icons/files/code-green.svg"
+    },
+    "icons/files/code-orange": {
+      "iconPath": "icons/files/code-orange.svg"
+    },
+    "icons/files/coffeescript": {
+      "iconPath": "icons/files/coffeescript.svg"
+    },
+    "icons/files/coldfusion": {
+      "iconPath": "icons/files/coldfusion.svg"
+    },
+    "icons/files/compressed": {
+      "iconPath": "icons/files/compressed.svg"
+    },
+    "icons/files/contentlayer": {
+      "iconPath": "icons/files/contentlayer.svg"
+    },
+    "icons/files/cplus": {
+      "iconPath": "icons/files/cplus.svg"
+    },
+    "icons/files/crystal": {
+      "iconPath": "icons/files/crystal.svg"
+    },
+    "icons/files/csharp": {
+      "iconPath": "icons/files/csharp.svg"
+    },
+    "icons/files/csv": {
+      "iconPath": "icons/files/csv.svg"
+    },
+    "icons/files/cucumber": {
+      "iconPath": "icons/files/cucumber.svg"
+    },
+    "icons/files/cuda": {
+      "iconPath": "icons/files/cuda.svg"
+    },
+    "icons/files/cursor": {
+      "iconPath": "icons/files/cursor.svg"
+    },
+    "icons/files/cypress": {
+      "iconPath": "icons/files/cypress.svg"
+    },
+    "icons/files/dart": {
+      "iconPath": "icons/files/dart.svg"
+    },
+    "icons/files/database": {
+      "iconPath": "icons/files/database.svg"
+    },
+    "icons/files/deno": {
+      "iconPath": "icons/files/deno.svg"
+    },
+    "icons/files/docker": {
+      "iconPath": "icons/files/docker.svg"
+    },
+    "icons/files/docker-green": {
+      "iconPath": "icons/files/docker-green.svg"
+    },
+    "icons/files/docker-pink": {
+      "iconPath": "icons/files/docker-pink.svg"
+    },
+    "icons/files/document": {
+      "iconPath": "icons/files/document.svg"
+    },
+    "icons/files/docusaurus": {
+      "iconPath": "icons/files/docusaurus.svg"
+    },
+    "icons/files/drawio": {
+      "iconPath": "icons/files/drawio.svg"
+    },
+    "icons/files/drizzle": {
+      "iconPath": "icons/files/drizzle.svg"
+    },
+    "icons/files/dts": {
+      "iconPath": "icons/files/dts.svg"
+    },
+    "icons/files/dune": {
+      "iconPath": "icons/files/dune.svg"
+    },
+    "icons/files/earthfile": {
+      "iconPath": "icons/files/earthfile.svg"
+    },
+    "icons/files/editorconfig": {
+      "iconPath": "icons/files/editorconfig.svg"
+    },
+    "icons/files/elixir": {
+      "iconPath": "icons/files/elixir.svg"
+    },
+    "icons/files/erlang": {
+      "iconPath": "icons/files/erlang.svg"
+    },
+    "icons/files/eslint": {
+      "iconPath": "icons/files/eslint.svg"
+    },
+    "icons/files/exe": {
+      "iconPath": "icons/files/exe.svg"
+    },
+    "icons/files/expressive-code": {
+      "iconPath": "icons/files/expressive-code.svg"
+    },
+    "icons/files/firebase": {
+      "iconPath": "icons/files/firebase.svg"
+    },
+    "icons/files/font": {
+      "iconPath": "icons/files/font.svg"
+    },
+    "icons/files/fortran": {
+      "iconPath": "icons/files/fortran.svg"
+    },
+    "icons/files/fresh": {
+      "iconPath": "icons/files/fresh.svg"
+    },
+    "icons/files/fsharp": {
+      "iconPath": "icons/files/fsharp.svg"
+    },
+    "icons/files/func": {
+      "iconPath": "icons/files/func.svg"
+    },
+    "icons/files/gatsby": {
+      "iconPath": "icons/files/gatsby.svg"
+    },
+    "icons/files/gdextension": {
+      "iconPath": "icons/files/gdextension.svg"
+    },
+    "icons/files/gdignore": {
+      "iconPath": "icons/files/gdignore.svg"
+    },
+    "icons/files/gdproject": {
+      "iconPath": "icons/files/gdproject.svg"
+    },
+    "icons/files/gdscript": {
+      "iconPath": "icons/files/gdscript.svg"
+    },
+    "icons/files/gdshader": {
+      "iconPath": "icons/files/gdshader.svg"
+    },
+    "icons/files/gear": {
+      "iconPath": "icons/files/gear.svg"
+    },
+    "icons/files/gif": {
+      "iconPath": "icons/files/gif.svg"
+    },
+    "icons/files/git": {
+      "iconPath": "icons/files/git.svg"
+    },
+    "icons/files/gitlab": {
+      "iconPath": "icons/files/gitlab.svg"
+    },
+    "icons/files/gleam": {
+      "iconPath": "icons/files/gleam.svg"
+    },
+    "icons/files/globe": {
+      "iconPath": "icons/files/globe.svg"
+    },
+    "icons/files/go": {
+      "iconPath": "icons/files/go.svg"
+    },
+    "icons/files/go-mod": {
+      "iconPath": "icons/files/go-mod.svg"
+    },
+    "icons/files/gradle": {
+      "iconPath": "icons/files/gradle.svg"
+    },
+    "icons/files/graphql": {
+      "iconPath": "icons/files/graphql.svg"
+    },
+    "icons/files/gulp": {
+      "iconPath": "icons/files/gulp.svg"
+    },
+    "icons/files/h": {
+      "iconPath": "icons/files/h.svg"
+    },
+    "icons/files/haml": {
+      "iconPath": "icons/files/haml.svg"
+    },
+    "icons/files/haskell": {
+      "iconPath": "icons/files/haskell.svg"
+    },
+    "icons/files/http": {
+      "iconPath": "icons/files/http.svg"
+    },
+    "icons/files/hugo": {
+      "iconPath": "icons/files/hugo.svg"
+    },
+    "icons/files/i18n": {
+      "iconPath": "icons/files/i18n.svg"
+    },
+    "icons/files/ignore": {
+      "iconPath": "icons/files/ignore.svg"
+    },
+    "icons/files/illustrator": {
+      "iconPath": "icons/files/illustrator.svg"
+    },
+    "icons/files/image": {
+      "iconPath": "icons/files/image.svg"
+    },
+    "icons/files/ionic": {
+      "iconPath": "icons/files/ionic.svg"
+    },
+    "icons/files/java": {
+      "iconPath": "icons/files/java.svg"
+    },
+    "icons/files/java-class": {
+      "iconPath": "icons/files/java-class.svg"
+    },
+    "icons/files/jenkins": {
+      "iconPath": "icons/files/jenkins.svg"
+    },
+    "icons/files/jest": {
+      "iconPath": "icons/files/jest.svg"
+    },
+    "icons/files/js": {
+      "iconPath": "icons/files/js.svg"
+    },
+    "icons/files/js-test": {
+      "iconPath": "icons/files/js-test.svg"
+    },
+    "icons/files/julia": {
+      "iconPath": "icons/files/julia.svg"
+    },
+    "icons/files/julia-markdown": {
+      "iconPath": "icons/files/julia-markdown.svg"
+    },
+    "icons/files/keystatic": {
+      "iconPath": "icons/files/keystatic.svg"
+    },
+    "icons/files/knip": {
+      "iconPath": "icons/files/knip.svg"
+    },
+    "icons/files/kotlin": {
+      "iconPath": "icons/files/kotlin.svg"
+    },
+    "icons/files/kubb": {
+      "iconPath": "icons/files/kubb.svg"
+    },
+    "icons/files/laravel": {
+      "iconPath": "icons/files/laravel.svg"
+    },
+    "icons/files/license": {
+      "iconPath": "icons/files/license.svg"
+    },
+    "icons/files/link": {
+      "iconPath": "icons/files/link.svg"
+    },
+    "icons/files/liquid": {
+      "iconPath": "icons/files/liquid.svg"
+    },
+    "icons/files/lock": {
+      "iconPath": "icons/files/lock.svg"
+    },
+    "icons/files/lua": {
+      "iconPath": "icons/files/lua.svg"
+    },
+    "icons/files/luau": {
+      "iconPath": "icons/files/luau.svg"
+    },
+    "icons/files/lunaria": {
+      "iconPath": "icons/files/lunaria.svg"
+    },
+    "icons/files/markdoc": {
+      "iconPath": "icons/files/markdoc.svg"
+    },
+    "icons/files/markdown": {
+      "iconPath": "icons/files/markdown.svg"
+    },
+    "icons/files/maven": {
+      "iconPath": "icons/files/maven.svg"
+    },
+    "icons/files/mdx": {
+      "iconPath": "icons/files/mdx.svg"
+    },
+    "icons/files/minecraft": {
+      "iconPath": "icons/files/minecraft.svg"
+    },
+    "icons/files/mongo": {
+      "iconPath": "icons/files/mongo.svg"
+    },
+    "icons/files/moon": {
+      "iconPath": "icons/files/moon.svg"
+    },
+    "icons/files/nest": {
+      "iconPath": "icons/files/nest.svg"
+    },
+    "icons/files/netlify": {
+      "iconPath": "icons/files/netlify.svg"
+    },
+    "icons/files/next": {
+      "iconPath": "icons/files/next.svg"
+    },
+    "icons/files/nim": {
+      "iconPath": "icons/files/nim.svg"
+    },
+    "icons/files/nix": {
+      "iconPath": "icons/files/nix.svg"
+    },
+    "icons/files/node": {
+      "iconPath": "icons/files/node.svg"
+    },
+    "icons/files/nodemon": {
+      "iconPath": "icons/files/nodemon.svg"
+    },
+    "icons/files/notebook": {
+      "iconPath": "icons/files/notebook.svg"
+    },
+    "icons/files/npm": {
+      "iconPath": "icons/files/npm.svg"
+    },
+    "icons/files/nunjucks": {
+      "iconPath": "icons/files/nunjucks.svg"
+    },
+    "icons/files/nuxt": {
+      "iconPath": "icons/files/nuxt.svg"
+    },
+    "icons/files/nx": {
+      "iconPath": "icons/files/nx.svg"
+    },
+    "icons/files/ocaml": {
+      "iconPath": "icons/files/ocaml.svg"
+    },
+    "icons/files/orval": {
+      "iconPath": "icons/files/orval.svg"
+    },
+    "icons/files/oxc": {
+      "iconPath": "icons/files/oxc.svg"
+    },
+    "icons/files/panda": {
+      "iconPath": "icons/files/panda.svg"
+    },
+    "icons/files/patch": {
+      "iconPath": "icons/files/patch.svg"
+    },
+    "icons/files/pdf": {
+      "iconPath": "icons/files/pdf.svg"
+    },
+    "icons/files/perl": {
+      "iconPath": "icons/files/perl.svg"
+    },
+    "icons/files/photoshop": {
+      "iconPath": "icons/files/photoshop.svg"
+    },
+    "icons/files/php": {
+      "iconPath": "icons/files/php.svg"
+    },
+    "icons/files/pkl": {
+      "iconPath": "icons/files/pkl.svg"
+    },
+    "icons/files/pnpm": {
+      "iconPath": "icons/files/pnpm.svg"
+    },
+    "icons/files/postcss": {
+      "iconPath": "icons/files/postcss.svg"
+    },
+    "icons/files/prettier": {
+      "iconPath": "icons/files/prettier.svg"
+    },
+    "icons/files/prisma": {
+      "iconPath": "icons/files/prisma.svg"
+    },
+    "icons/files/proto": {
+      "iconPath": "icons/files/proto.svg"
+    },
+    "icons/files/pug": {
+      "iconPath": "icons/files/pug.svg"
+    },
+    "icons/files/pulumi": {
+      "iconPath": "icons/files/pulumi.svg"
+    },
+    "icons/files/puppeteer": {
+      "iconPath": "icons/files/puppeteer.svg"
+    },
+    "icons/files/puzzle": {
+      "iconPath": "icons/files/puzzle.svg"
+    },
+    "icons/files/python": {
+      "iconPath": "icons/files/python.svg"
+    },
+    "icons/files/r": {
+      "iconPath": "icons/files/r.svg"
+    },
+    "icons/files/razor": {
+      "iconPath": "icons/files/razor.svg"
+    },
+    "icons/files/react": {
+      "iconPath": "icons/files/react.svg"
+    },
+    "icons/files/react-test": {
+      "iconPath": "icons/files/react-test.svg"
+    },
+    "icons/files/react-ts": {
+      "iconPath": "icons/files/react-ts.svg"
+    },
+    "icons/files/readme": {
+      "iconPath": "icons/files/readme.svg"
+    },
+    "icons/files/redux-actions": {
+      "iconPath": "icons/files/redux-actions.svg"
+    },
+    "icons/files/redux-effects": {
+      "iconPath": "icons/files/redux-effects.svg"
+    },
+    "icons/files/redux-facade": {
+      "iconPath": "icons/files/redux-facade.svg"
+    },
+    "icons/files/redux-reducer": {
+      "iconPath": "icons/files/redux-reducer.svg"
+    },
+    "icons/files/redux-selector": {
+      "iconPath": "icons/files/redux-selector.svg"
+    },
+    "icons/files/renovate": {
+      "iconPath": "icons/files/renovate.svg"
+    },
+    "icons/files/rescript": {
+      "iconPath": "icons/files/rescript.svg"
+    },
+    "icons/files/rescript-interface": {
+      "iconPath": "icons/files/rescript-interface.svg"
+    },
+    "icons/files/resource": {
+      "iconPath": "icons/files/resource.svg"
+    },
+    "icons/files/rolldown": {
+      "iconPath": "icons/files/rolldown.svg"
+    },
+    "icons/files/rome": {
+      "iconPath": "icons/files/rome.svg"
+    },
+    "icons/files/rsbuild": {
+      "iconPath": "icons/files/rsbuild.svg"
+    },
+    "icons/files/rslib": {
+      "iconPath": "icons/files/rslib.svg"
+    },
+    "icons/files/rspack": {
+      "iconPath": "icons/files/rspack.svg"
+    },
+    "icons/files/ruby": {
+      "iconPath": "icons/files/ruby.svg"
+    },
+    "icons/files/rust": {
+      "iconPath": "icons/files/rust.svg"
+    },
+    "icons/files/sanity": {
+      "iconPath": "icons/files/sanity.svg"
+    },
+    "icons/files/sass": {
+      "iconPath": "icons/files/sass.svg"
+    },
+    "icons/files/sbt": {
+      "iconPath": "icons/files/sbt.svg"
+    },
+    "icons/files/scala": {
+      "iconPath": "icons/files/scala.svg"
+    },
+    "icons/files/severless": {
+      "iconPath": "icons/files/severless.svg"
+    },
+    "icons/files/shadcn": {
+      "iconPath": "icons/files/shadcn.svg"
+    },
+    "icons/files/shell": {
+      "iconPath": "icons/files/shell.svg"
+    },
+    "icons/files/slint": {
+      "iconPath": "icons/files/slint.svg"
+    },
+    "icons/files/solidity": {
+      "iconPath": "icons/files/solidity.svg"
+    },
+    "icons/files/statamic-antlers": {
+      "iconPath": "icons/files/statamic-antlers.svg"
+    },
+    "icons/files/storybook": {
+      "iconPath": "icons/files/storybook.svg"
+    },
+    "icons/files/stylelint": {
+      "iconPath": "icons/files/stylelint.svg"
+    },
+    "icons/files/stylus": {
+      "iconPath": "icons/files/stylus.svg"
+    },
+    "icons/files/svelte": {
+      "iconPath": "icons/files/svelte.svg"
+    },
+    "icons/files/svelte-service": {
+      "iconPath": "icons/files/svelte-service.svg"
+    },
+    "icons/files/svelte-ts": {
+      "iconPath": "icons/files/svelte-ts.svg"
+    },
+    "icons/files/svg": {
+      "iconPath": "icons/files/svg.svg"
+    },
+    "icons/files/svx": {
+      "iconPath": "icons/files/svx.svg"
+    },
+    "icons/files/swc": {
+      "iconPath": "icons/files/swc.svg"
+    },
+    "icons/files/swift": {
+      "iconPath": "icons/files/swift.svg"
+    },
+    "icons/files/tailwind": {
+      "iconPath": "icons/files/tailwind.svg"
+    },
+    "icons/files/taskfile": {
+      "iconPath": "icons/files/taskfile.svg"
+    },
+    "icons/files/tauri": {
+      "iconPath": "icons/files/tauri.svg"
+    },
+    "icons/files/terraform": {
+      "iconPath": "icons/files/terraform.svg"
+    },
+    "icons/files/tex": {
+      "iconPath": "icons/files/tex.svg"
+    },
+    "icons/files/text": {
+      "iconPath": "icons/files/text.svg"
+    },
+    "icons/files/ts": {
+      "iconPath": "icons/files/ts.svg"
+    },
+    "icons/files/ts-test": {
+      "iconPath": "icons/files/ts-test.svg"
+    },
+    "icons/files/ts-types": {
+      "iconPath": "icons/files/ts-types.svg"
+    },
+    "icons/files/tsconfig": {
+      "iconPath": "icons/files/tsconfig.svg"
+    },
+    "icons/files/turborepo": {
+      "iconPath": "icons/files/turborepo.svg"
+    },
+    "icons/files/twig": {
+      "iconPath": "icons/files/twig.svg"
+    },
+    "icons/files/typst": {
+      "iconPath": "icons/files/typst.svg"
+    },
+    "icons/files/unity-asmdef": {
+      "iconPath": "icons/files/unity-asmdef.svg"
+    },
+    "icons/files/unity-asmref": {
+      "iconPath": "icons/files/unity-asmref.svg"
+    },
+    "icons/files/unity-asset": {
+      "iconPath": "icons/files/unity-asset.svg"
+    },
+    "icons/files/unity-meta": {
+      "iconPath": "icons/files/unity-meta.svg"
+    },
+    "icons/files/unity-package": {
+      "iconPath": "icons/files/unity-package.svg"
+    },
+    "icons/files/unity-prefab": {
+      "iconPath": "icons/files/unity-prefab.svg"
+    },
+    "icons/files/unity-scene": {
+      "iconPath": "icons/files/unity-scene.svg"
+    },
+    "icons/files/unity-shader": {
+      "iconPath": "icons/files/unity-shader.svg"
+    },
+    "icons/files/unocss": {
+      "iconPath": "icons/files/unocss.svg"
+    },
+    "icons/files/uv": {
+      "iconPath": "icons/files/uv.svg"
+    },
+    "icons/files/v": {
+      "iconPath": "icons/files/v.svg"
+    },
+    "icons/files/vanilla-extract": {
+      "iconPath": "icons/files/vanilla-extract.svg"
+    },
+    "icons/files/vercel": {
+      "iconPath": "icons/files/vercel.svg"
+    },
+    "icons/files/video": {
+      "iconPath": "icons/files/video.svg"
+    },
+    "icons/files/visual-studio": {
+      "iconPath": "icons/files/visual-studio.svg"
+    },
+    "icons/files/vite": {
+      "iconPath": "icons/files/vite.svg"
+    },
+    "icons/files/vitest": {
+      "iconPath": "icons/files/vitest.svg"
+    },
+    "icons/files/vue": {
+      "iconPath": "icons/files/vue.svg"
+    },
+    "icons/files/webgpu": {
+      "iconPath": "icons/files/webgpu.svg"
+    },
+    "icons/files/webpack": {
+      "iconPath": "icons/files/webpack.svg"
+    },
+    "icons/files/xml": {
+      "iconPath": "icons/files/xml.svg"
+    },
+    "icons/files/yaml": {
+      "iconPath": "icons/files/yaml.svg"
+    },
+    "icons/files/yarn": {
+      "iconPath": "icons/files/yarn.svg"
+    },
+    "icons/files/yummacss": {
+      "iconPath": "icons/files/yummacss.svg"
+    },
+    "icons/files/zig": {
+      "iconPath": "icons/files/zig.svg"
+    },
+    "icons/folders/folder": {
+      "iconPath": "icons/folders/folder.svg"
+    },
+    "icons/folders/folder-android": {
+      "iconPath": "icons/folders/folder-android.svg"
+    },
+    "icons/folders/folder-angular": {
+      "iconPath": "icons/folders/folder-angular.svg"
+    },
+    "icons/folders/folder-app": {
+      "iconPath": "icons/folders/folder-app.svg"
+    },
+    "icons/folders/folder-assets": {
+      "iconPath": "icons/folders/folder-assets.svg"
+    },
+    "icons/folders/folder-aws": {
+      "iconPath": "icons/folders/folder-aws.svg"
+    },
+    "icons/folders/folder-azure": {
+      "iconPath": "icons/folders/folder-azure.svg"
+    },
+    "icons/folders/folder-blue": {
+      "iconPath": "icons/folders/folder-blue.svg"
+    },
+    "icons/folders/folder-blue-code": {
+      "iconPath": "icons/folders/folder-blue-code.svg"
+    },
+    "icons/folders/folder-bruno": {
+      "iconPath": "icons/folders/folder-bruno.svg"
+    },
+    "icons/folders/folder-build": {
+      "iconPath": "icons/folders/folder-build.svg"
+    },
+    "icons/folders/folder-changeset": {
+      "iconPath": "icons/folders/folder-changeset.svg"
+    },
+    "icons/folders/folder-claude": {
+      "iconPath": "icons/folders/folder-claude.svg"
+    },
+    "icons/folders/folder-components": {
+      "iconPath": "icons/folders/folder-components.svg"
+    },
+    "icons/folders/folder-config": {
+      "iconPath": "icons/folders/folder-config.svg"
+    },
+    "icons/folders/folder-constants": {
+      "iconPath": "icons/folders/folder-constants.svg"
+    },
+    "icons/folders/folder-context": {
+      "iconPath": "icons/folders/folder-context.svg"
+    },
+    "icons/folders/folder-core": {
+      "iconPath": "icons/folders/folder-core.svg"
+    },
+    "icons/folders/folder-cursor": {
+      "iconPath": "icons/folders/folder-cursor.svg"
+    },
+    "icons/folders/folder-database": {
+      "iconPath": "icons/folders/folder-database.svg"
+    },
+    "icons/folders/folder-docker": {
+      "iconPath": "icons/folders/folder-docker.svg"
+    },
+    "icons/folders/folder-documents": {
+      "iconPath": "icons/folders/folder-documents.svg"
+    },
+    "icons/folders/folder-drizzle": {
+      "iconPath": "icons/folders/folder-drizzle.svg"
+    },
+    "icons/folders/folder-expo": {
+      "iconPath": "icons/folders/folder-expo.svg"
+    },
+    "icons/folders/folder-firebase": {
+      "iconPath": "icons/folders/folder-firebase.svg"
+    },
+    "icons/folders/folder-fonts": {
+      "iconPath": "icons/folders/folder-fonts.svg"
+    },
+    "icons/folders/folder-github": {
+      "iconPath": "icons/folders/folder-github.svg"
+    },
+    "icons/folders/folder-gitlab": {
+      "iconPath": "icons/folders/folder-gitlab.svg"
+    },
+    "icons/folders/folder-globe": {
+      "iconPath": "icons/folders/folder-globe.svg"
+    },
+    "icons/folders/folder-go": {
+      "iconPath": "icons/folders/folder-go.svg"
+    },
+    "icons/folders/folder-godot": {
+      "iconPath": "icons/folders/folder-godot.svg"
+    },
+    "icons/folders/folder-gradle": {
+      "iconPath": "icons/folders/folder-gradle.svg"
+    },
+    "icons/folders/folder-graphql": {
+      "iconPath": "icons/folders/folder-graphql.svg"
+    },
+    "icons/folders/folder-gray": {
+      "iconPath": "icons/folders/folder-gray.svg"
+    },
+    "icons/folders/folder-green": {
+      "iconPath": "icons/folders/folder-green.svg"
+    },
+    "icons/folders/folder-helpers": {
+      "iconPath": "icons/folders/folder-helpers.svg"
+    },
+    "icons/folders/folder-hooks": {
+      "iconPath": "icons/folders/folder-hooks.svg"
+    },
+    "icons/folders/folder-i18n": {
+      "iconPath": "icons/folders/folder-i18n.svg"
+    },
+    "icons/folders/folder-images": {
+      "iconPath": "icons/folders/folder-images.svg"
+    },
+    "icons/folders/folder-interceptors": {
+      "iconPath": "icons/folders/folder-interceptors.svg"
+    },
+    "icons/folders/folder-interfaces": {
+      "iconPath": "icons/folders/folder-interfaces.svg"
+    },
+    "icons/folders/folder-ios": {
+      "iconPath": "icons/folders/folder-ios.svg"
+    },
+    "icons/folders/folder-java": {
+      "iconPath": "icons/folders/folder-java.svg"
+    },
+    "icons/folders/folder-js": {
+      "iconPath": "icons/folders/folder-js.svg"
+    },
+    "icons/folders/folder-kadence": {
+      "iconPath": "icons/folders/folder-kadence.svg"
+    },
+    "icons/folders/folder-layout": {
+      "iconPath": "icons/folders/folder-layout.svg"
+    },
+    "icons/folders/folder-lock": {
+      "iconPath": "icons/folders/folder-lock.svg"
+    },
+    "icons/folders/folder-mail": {
+      "iconPath": "icons/folders/folder-mail.svg"
+    },
+    "icons/folders/folder-maven": {
+      "iconPath": "icons/folders/folder-maven.svg"
+    },
+    "icons/folders/folder-middleware": {
+      "iconPath": "icons/folders/folder-middleware.svg"
+    },
+    "icons/folders/folder-models": {
+      "iconPath": "icons/folders/folder-models.svg"
+    },
+    "icons/folders/folder-modules": {
+      "iconPath": "icons/folders/folder-modules.svg"
+    },
+    "icons/folders/folder-mongo": {
+      "iconPath": "icons/folders/folder-mongo.svg"
+    },
+    "icons/folders/folder-moon": {
+      "iconPath": "icons/folders/folder-moon.svg"
+    },
+    "icons/folders/folder-netlify": {
+      "iconPath": "icons/folders/folder-netlify.svg"
+    },
+    "icons/folders/folder-next": {
+      "iconPath": "icons/folders/folder-next.svg"
+    },
+    "icons/folders/folder-nginx": {
+      "iconPath": "icons/folders/folder-nginx.svg"
+    },
+    "icons/folders/folder-node-modules": {
+      "iconPath": "icons/folders/folder-node-modules.svg"
+    },
+    "icons/folders/folder-orange": {
+      "iconPath": "icons/folders/folder-orange.svg"
+    },
+    "icons/folders/folder-orange-code": {
+      "iconPath": "icons/folders/folder-orange-code.svg"
+    },
+    "icons/folders/folder-pink": {
+      "iconPath": "icons/folders/folder-pink.svg"
+    },
+    "icons/folders/folder-pink-code": {
+      "iconPath": "icons/folders/folder-pink-code.svg"
+    },
+    "icons/folders/folder-pink-outline": {
+      "iconPath": "icons/folders/folder-pink-outline.svg"
+    },
+    "icons/folders/folder-pipes": {
+      "iconPath": "icons/folders/folder-pipes.svg"
+    },
+    "icons/folders/folder-prisma": {
+      "iconPath": "icons/folders/folder-prisma.svg"
+    },
+    "icons/folders/folder-providers": {
+      "iconPath": "icons/folders/folder-providers.svg"
+    },
+    "icons/folders/folder-purple": {
+      "iconPath": "icons/folders/folder-purple.svg"
+    },
+    "icons/folders/folder-purple-code": {
+      "iconPath": "icons/folders/folder-purple-code.svg"
+    },
+    "icons/folders/folder-purple-outline": {
+      "iconPath": "icons/folders/folder-purple-outline.svg"
+    },
+    "icons/folders/folder-react": {
+      "iconPath": "icons/folders/folder-react.svg"
+    },
+    "icons/folders/folder-red": {
+      "iconPath": "icons/folders/folder-red.svg"
+    },
+    "icons/folders/folder-red-code": {
+      "iconPath": "icons/folders/folder-red-code.svg"
+    },
+    "icons/folders/folder-router": {
+      "iconPath": "icons/folders/folder-router.svg"
+    },
+    "icons/folders/folder-sass": {
+      "iconPath": "icons/folders/folder-sass.svg"
+    },
+    "icons/folders/folder-services": {
+      "iconPath": "icons/folders/folder-services.svg"
+    },
+    "icons/folders/folder-shared": {
+      "iconPath": "icons/folders/folder-shared.svg"
+    },
+    "icons/folders/folder-sky-code": {
+      "iconPath": "icons/folders/folder-sky-code.svg"
+    },
+    "icons/folders/folder-supabase": {
+      "iconPath": "icons/folders/folder-supabase.svg"
+    },
+    "icons/folders/folder-target": {
+      "iconPath": "icons/folders/folder-target.svg"
+    },
+    "icons/folders/folder-tauri": {
+      "iconPath": "icons/folders/folder-tauri.svg"
+    },
+    "icons/folders/folder-tina": {
+      "iconPath": "icons/folders/folder-tina.svg"
+    },
+    "icons/folders/folder-utils": {
+      "iconPath": "icons/folders/folder-utils.svg"
+    },
+    "icons/folders/folder-vercel": {
+      "iconPath": "icons/folders/folder-vercel.svg"
+    },
+    "icons/folders/folder-vscode": {
+      "iconPath": "icons/folders/folder-vscode.svg"
+    },
+    "icons/folders/folder-yellow": {
+      "iconPath": "icons/folders/folder-yellow.svg"
+    },
+    "icons/folders/folder-zed": {
+      "iconPath": "icons/folders/folder-zed.svg"
+    }
+  },
+  "file": "icons/files/document",
+  "folder": "icons/folders/folder",
+  "fileNames": {
+    ".babelrc": "icons/files/babel",
+    ".browserslist": "icons/files/browserslist",
+    ".cursorrules": "icons/files/cursor",
+    ".d.ts": "icons/files/dts",
+    ".editorconfig": "icons/files/editorconfig",
+    ".env": "icons/files/gear",
+    ".env.development": "icons/files/gear",
+    ".env.local": "icons/files/gear",
+    ".env.production": "icons/files/gear",
+    ".env.test": "icons/files/gear",
+    ".eslintignore": "icons/files/eslint",
+    ".eslintrc.js": "icons/files/eslint",
+    ".eslintrc.json": "icons/files/eslint",
+    ".feature": "icons/files/cucumber",
+    ".gdignore": "icons/files/gdignore",
+    ".git-blame-ignore": "icons/files/git",
+    ".gitattributes": "icons/files/git",
+    ".gitignore": "icons/files/git",
+    ".gitkeep": "icons/files/git",
+    ".gitlab-ci.yml": "icons/files/gitlab",
+    ".gitmodules": "icons/files/git",
+    ".hugo_build.lock": "icons/files/hugo",
+    ".npmignore": "icons/files/npm",
+    ".npmrc": "icons/files/npm",
+    ".nuxtrc": "icons/files/nuxt",
+    ".nvmrc": "icons/files/node",
+    ".nxignore": "icons/files/nx",
+    ".oxlintignore": "icons/files/oxc",
+    ".perl": "icons/files/perl",
+    ".prettierignore": "icons/files/prettier",
+    ".prettierrc": "icons/files/prettier",
+    ".prettierrc.json": "icons/files/prettier",
+    ".python-version": "icons/files/python",
+    ".stylelintrc": "icons/files/stylelint",
+    ".swcrc": "icons/files/swc",
+    ".vercel": "icons/files/vercel",
+    ".vscodeignore": "icons/files/ignore",
+    "angular-cli.json": "icons/files/angular",
+    "angular.json": "icons/files/angular",
+    "astro.config.mjs": "icons/files/astro",
+    "astro.config.ts": "icons/files/astro",
+    "babel.config.js": "icons/files/babel",
+    "biome.json": "icons/files/biome",
+    "biome.jsonc": "icons/files/biome",
+    "bruno.json": "icons/files/bruno",
+    "bun.lock": "icons/files/bun",
+    "bun.lockb": "icons/files/bun",
+    "caddyfile": "icons/files/caddy",
+    "capacitor.config.json": "icons/files/capacitor",
+    "claude.md": "icons/files/claude",
+    "cmakelists.txt": "icons/files/cmake",
+    "components.json": "icons/files/shadcn",
+    "compose.yaml": "icons/files/docker-pink",
+    "compose.yml": "icons/files/docker-pink",
+    "contentlayer.config.ts": "icons/files/contentlayer",
+    "css.ts": "icons/files/vanilla-extract",
+    "cypress.json": "icons/files/cypress",
+    "deno.json": "icons/files/deno",
+    "dev.vars": "icons/files/cloudflare-workers",
+    "docker-compose.yaml": "icons/files/docker-pink",
+    "docker-compose.yml": "icons/files/docker-pink",
+    "docker-healthcheck": "icons/files/docker-green",
+    "dockerfile": "icons/files/docker",
+    "docusaurus.config.js": "icons/files/docusaurus",
+    "drizzle.config.ts": "icons/files/drizzle",
+    "dune": "icons/files/dune",
+    "ec.config.mjs": "icons/files/expressive-code",
+    "eslint.config.js": "icons/files/eslint",
+    "eslint.config.mjs": "icons/files/eslint",
+    "eslint.config.ts": "icons/files/eslint",
+    "firebase.json": "icons/files/firebase",
+    "fresh.config.js": "icons/files/fresh",
+    "gatsby-config.js": "icons/files/gatsby",
+    "gemfile": "icons/files/ruby",
+    "go.mod": "icons/files/go-mod",
+    "go.sum": "icons/files/go-mod",
+    "gradle.properties": "icons/files/gradle",
+    "gradlew": "icons/files/gradle",
+    "gulpfile.js": "icons/files/gulp",
+    "ionic.config.json": "icons/files/ionic",
+    "jenkinsfile": "icons/files/jenkins",
+    "jest.config.js": "icons/files/jest",
+    "jest.config.ts": "icons/files/jest",
+    "keystatic.page.ts": "icons/files/keystatic",
+    "knip.json": "icons/files/knip",
+    "kubb.config.ts": "icons/files/kubb",
+    "license": "icons/files/license",
+    "license.md": "icons/files/license",
+    "license.txt": "icons/files/license",
+    "lunaria.config.json": "icons/files/lunaria",
+    "makefile": "icons/files/gear",
+    "markdoc.config.ts": "icons/files/markdoc",
+    "moon.yml": "icons/files/moon",
+    "nest-cli.json": "icons/files/nest",
+    "netlify.json": "icons/files/netlify",
+    "netlify.toml": "icons/files/netlify",
+    "next.config.js": "icons/files/next",
+    "next.config.mjs": "icons/files/next",
+    "next.config.ts": "icons/files/next",
+    "nodemon.json": "icons/files/nodemon",
+    "nuxt.config.ts": "icons/files/nuxt",
+    "nx.json": "icons/files/nx",
+    "orval.config.js": "icons/files/orval",
+    "package-lock.json": "icons/files/node",
+    "package.json": "icons/files/node",
+    "panda.config.ts": "icons/files/panda",
+    "pipfile": "icons/files/python",
+    "pnpm-lock.yaml": "icons/files/pnpm",
+    "pnpm-workspace.yaml": "icons/files/pnpm",
+    "pom.xml": "icons/files/maven",
+    "postcss.config.js": "icons/files/postcss",
+    "postcss.config.mjs": "icons/files/postcss",
+    "prettier.config.js": "icons/files/prettier",
+    "pyproject.toml": "icons/files/gear",
+    "rakefile": "icons/files/ruby",
+    "readme.md": "icons/files/readme",
+    "renovate.json": "icons/files/renovate",
+    "requirements.txt": "icons/files/python",
+    "robots.txt": "icons/files/text",
+    "rolldown.config.js": "icons/files/rolldown",
+    "rome.json": "icons/files/rome",
+    "rsbuild.config.mjs": "icons/files/rsbuild",
+    "rslib.config.mjs": "icons/files/rslib",
+    "rspack.config.js": "icons/files/rspack",
+    "sanity.cli.ts": "icons/files/sanity",
+    "serverless.yml": "icons/files/severless",
+    "svelte.config.js": "icons/files/svelte",
+    "svelte.config.ts": "icons/files/svelte-ts",
+    "tailwind.config.js": "icons/files/tailwind",
+    "tailwind.config.ts": "icons/files/tailwind",
+    "tailwind.js": "icons/files/tailwind",
+    "taskfile.yaml": "icons/files/taskfile",
+    "tauri.conf.json": "icons/files/tauri",
+    "tsconfig.app.json": "icons/files/tsconfig",
+    "tsconfig.base.json": "icons/files/tsconfig",
+    "tsconfig.json": "icons/files/tsconfig",
+    "tsconfig.node.json": "icons/files/tsconfig",
+    "turbo.json": "icons/files/turborepo",
+    "uno.config.js": "icons/files/unocss",
+    "uv.lock": "icons/files/uv",
+    "vercel.json": "icons/files/vercel",
+    "vite.config.js": "icons/files/vite",
+    "vite.config.mts": "icons/files/vite",
+    "vite.config.ts": "icons/files/vite",
+    "vitest.config.js": "icons/files/vitest",
+    "vitest.config.ts": "icons/files/vitest",
+    "webpack.config.js": "icons/files/webpack",
+    "webpack.config.ts": "icons/files/webpack",
+    "webpack.js": "icons/files/webpack",
+    "yarn.lock": "icons/files/yarn",
+    "yumma.config.cjs": "icons/files/yummacss"
+  },
+  "fileExtensions": {
+    "7z": "icons/files/compressed",
+    "actions.ts": "icons/files/redux-actions",
+    "ai": "icons/files/illustrator",
+    "al": "icons/files/code-green",
+    "antlers.html": "icons/files/statamic-antlers",
+    "asmdef": "icons/files/unity-asmdef",
+    "asmref": "icons/files/unity-asmref",
+    "asset": "icons/files/unity-asset",
+    "astro": "icons/files/astro",
+    "avif": "icons/files/image",
+    "bash": "icons/files/shell",
+    "bat": "icons/files/shell",
+    "blade.php": "icons/files/laravel",
+    "c": "icons/files/c",
+    "cc": "icons/files/cplus",
+    "cfc": "icons/files/coldfusion",
+    "cfg": "icons/files/gear",
+    "cfml": "icons/files/coldfusion",
+    "cjs": "icons/files/js",
+    "class": "icons/files/java-class",
+    "clj": "icons/files/clojure",
+    "cls": "icons/files/code-blue",
+    "cmake": "icons/files/cmake",
+    "cmd": "icons/files/shell",
+    "coffee": "icons/files/coffeescript",
+    "component.dart": "icons/files/angular-component",
+    "component.ts": "icons/files/angular-component",
+    "conf": "icons/files/gear",
+    "cpp": "icons/files/cplus",
+    "cr": "icons/files/crystal",
+    "cs": "icons/files/csharp",
+    "cshtml": "icons/files/razor",
+    "csproj": "icons/files/visual-studio",
+    "css": "icons/files/brackets-purple",
+    "csv": "icons/files/csv",
+    "cts": "icons/files/ts",
+    "cu": "icons/files/cuda",
+    "d.cts": "icons/files/ts-types",
+    "d.ts": "icons/files/ts-types",
+    "dart": "icons/files/dart",
+    "db": "icons/files/database",
+    "deb": "icons/files/compressed",
+    "deno": "icons/files/deno",
+    "dio": "icons/files/drawio",
+    "directive.dart": "icons/files/angular-directive",
+    "directive.ts": "icons/files/angular-directive",
+    "dockerfile": "icons/files/docker",
+    "dockerignore": "icons/files/docker",
+    "drawio": "icons/files/drawio",
+    "earthlyignore": "icons/files/earthfile",
+    "edge": "icons/files/animate",
+    "editorconfig": "icons/files/editorconfig",
+    "effects.ts": "icons/files/redux-effects",
+    "env": "icons/files/gear",
+    "env.example": "icons/files/gear",
+    "erb": "icons/files/ruby",
+    "erl": "icons/files/erlang",
+    "ex": "icons/files/elixir",
+    "exe": "icons/files/exe",
+    "exs": "icons/files/elixir",
+    "f90": "icons/files/fortran",
+    "f95": "icons/files/fortran",
+    "facade.ts": "icons/files/redux-facade",
+    "fc": "icons/files/func",
+    "fish": "icons/files/shell",
+    "flac": "icons/files/audio",
+    "fs": "icons/files/fsharp",
+    "gd": "icons/files/gdscript",
+    "gd.uid": "icons/files/link",
+    "gdextension": "icons/files/gdextension",
+    "gdshader": "icons/files/gdshader",
+    "gif": "icons/files/gif",
+    "gleam": "icons/files/gleam",
+    "go": "icons/files/go",
+    "go.mod": "icons/files/go-mod",
+    "godot": "icons/files/gdproject",
+    "gql": "icons/files/graphql",
+    "gradle": "icons/files/gradle",
+    "graphql": "icons/files/graphql",
+    "guard.dart": "icons/files/angular-guard",
+    "guard.ts": "icons/files/angular-guard",
+    "gz": "icons/files/compressed",
+    "h": "icons/files/h",
+    "haml": "icons/files/haml",
+    "hbs": "icons/files/brackets-orange",
+    "hpp": "icons/files/cplus",
+    "hrl": "icons/files/erlang",
+    "hs": "icons/files/haskell",
+    "htaccess": "icons/files/document",
+    "htm": "icons/files/code-orange",
+    "html": "icons/files/code-orange",
+    "http": "icons/files/http",
+    "ico": "icons/files/image",
+    "ipynb": "icons/files/notebook",
+    "jade": "icons/files/pug",
+    "java": "icons/files/java",
+    "jenkinsfile": "icons/files/jenkins",
+    "jinja": "icons/files/brackets-red",
+    "jl": "icons/files/julia",
+    "jmd": "icons/files/julia-markdown",
+    "jpeg": "icons/files/image",
+    "jpg": "icons/files/image",
+    "js": "icons/files/js",
+    "json": "icons/files/brackets-yellow",
+    "jsx": "icons/files/react",
+    "kt": "icons/files/kotlin",
+    "kts": "icons/files/kotlin",
+    "lang": "icons/files/i18n",
+    "less": "icons/files/brackets-sky",
+    "lhs": "icons/files/haskell",
+    "liquid": "icons/files/liquid",
+    "lock": "icons/files/lock",
+    "lua": "icons/files/lua",
+    "luau": "icons/files/luau",
+    "m": "icons/files/c",
+    "markdown": "icons/files/markdown",
+    "mcfunction": "icons/files/minecraft",
+    "mcmeta": "icons/files/minecraft",
+    "md": "icons/files/markdown",
+    "mdc": "icons/files/cursor",
+    "mdoc": "icons/files/markdoc",
+    "mdx": "icons/files/mdx",
+    "meta": "icons/files/unity-meta",
+    "mjs": "icons/files/js",
+    "mkv": "icons/files/video",
+    "ml": "icons/files/ocaml",
+    "mli": "icons/files/ocaml",
+    "mm": "icons/files/cplus",
+    "mo": "icons/files/i18n",
+    "module.dart": "icons/files/angular-module",
+    "module.ts": "icons/files/angular-module",
+    "mongodb": "icons/files/mongo",
+    "mov": "icons/files/video",
+    "mp3": "icons/files/audio",
+    "mp4": "icons/files/video",
+    "msi": "icons/files/exe",
+    "mts": "icons/files/ts",
+    "netlify": "icons/files/netlify",
+    "nim": "icons/files/nim",
+    "nix": "icons/files/nix",
+    "njk": "icons/files/nunjucks",
+    "nunjucks": "icons/files/nunjucks",
+    "orval": "icons/files/orval",
+    "otf": "icons/files/font",
+    "patch": "icons/files/patch",
+    "pcss": "icons/files/postcss",
+    "pdb": "icons/files/database",
+    "pdf": "icons/files/pdf",
+    "php": "icons/files/php",
+    "pipe.dart": "icons/files/angular-pipe",
+    "pipe.ts": "icons/files/angular-pipe",
+    "pkl": "icons/files/pkl",
+    "pl": "icons/files/perl",
+    "png": "icons/files/image",
+    "prefab": "icons/files/unity-prefab",
+    "prisma": "icons/files/prisma",
+    "properties": "icons/files/gear",
+    "proto": "icons/files/proto",
+    "ps1": "icons/files/shell",
+    "psd": "icons/files/photoshop",
+    "pug": "icons/files/pug",
+    "pulumi": "icons/files/pulumi",
+    "puppeteer": "icons/files/puppeteer",
+    "py": "icons/files/python",
+    "pyi": "icons/files/python",
+    "r": "icons/files/r",
+    "rb": "icons/files/ruby",
+    "reducer.ts": "icons/files/redux-reducer",
+    "res": "icons/files/rescript",
+    "resi": "icons/files/rescript-interface",
+    "rest": "icons/files/http",
+    "rs": "icons/files/rust",
+    "ruleset": "icons/files/visual-studio",
+    "sass": "icons/files/sass",
+    "sbt": "icons/files/sbt",
+    "scala": "icons/files/scala",
+    "scss": "icons/files/sass",
+    "selector.ts": "icons/files/redux-selector",
+    "selectors.ts": "icons/files/redux-selector",
+    "service.dart": "icons/files/angular-service",
+    "service.svelte.ts": "icons/files/svelte-service",
+    "service.ts": "icons/files/angular-service",
+    "sh": "icons/files/shell",
+    "shader": "icons/files/unity-shader",
+    "slint": "icons/files/slint",
+    "sln": "icons/files/visual-studio",
+    "sol": "icons/files/solidity",
+    "spec.js": "icons/files/js-test",
+    "spec.jsx": "icons/files/react-test",
+    "spec.ts": "icons/files/ts-test",
+    "spec.tsx": "icons/files/react-test",
+    "sql": "icons/files/database",
+    "sqlite": "icons/files/database",
+    "ssh_config": "icons/files/shell",
+    "stories.js": "icons/files/storybook",
+    "stories.ts": "icons/files/storybook",
+    "stories.tsx": "icons/files/storybook",
+    "sty": "icons/files/tex",
+    "styl": "icons/files/stylus",
+    "stylelint": "icons/files/stylelint",
+    "svelte": "icons/files/svelte",
+    "svelte.ts": "icons/files/svelte-ts",
+    "svg": "icons/files/svg",
+    "svx": "icons/files/svx",
+    "swift": "icons/files/swift",
+    "tar": "icons/files/compressed",
+    "tar.gz": "icons/files/compressed",
+    "test": "icons/files/code-orange",
+    "test.js": "icons/files/js-test",
+    "test.mjs": "icons/files/js-test",
+    "test.ts": "icons/files/ts-test",
+    "test.tsx": "icons/files/react-test",
+    "tex": "icons/files/tex",
+    "tf": "icons/files/terraform",
+    "tfvars": "icons/files/terraform",
+    "toml": "icons/files/gear",
+    "tres": "icons/files/resource",
+    "ts": "icons/files/ts",
+    "tscn": "icons/files/clapper",
+    "tsconfig.json": "icons/files/tsconfig",
+    "tsv": "icons/files/csv",
+    "tsx": "icons/files/react-ts",
+    "ttf": "icons/files/font",
+    "twig": "icons/files/twig",
+    "txt": "icons/files/text",
+    "typ": "icons/files/typst",
+    "unity": "icons/files/unity-scene",
+    "unitypackage": "icons/files/unity-package",
+    "url": "icons/files/globe",
+    "uss": "icons/files/brackets-blue",
+    "uxml": "icons/files/brackets-orange",
+    "v": "icons/files/v",
+    "vercel": "icons/files/vercel",
+    "vsixmanifest": "icons/files/puzzle",
+    "vue": "icons/files/vue",
+    "wav": "icons/files/audio",
+    "webloc": "icons/files/globe",
+    "webm": "icons/files/video",
+    "webp": "icons/files/image",
+    "wgsl": "icons/files/webgpu",
+    "woff": "icons/files/font",
+    "woff2": "icons/files/font",
+    "xlsx": "icons/files/csv",
+    "xml": "icons/files/xml",
+    "yaml": "icons/files/yaml",
+    "yml": "icons/files/yaml",
+    "zig": "icons/files/zig",
+    "zip": "icons/files/compressed",
+    "zsh": "icons/files/shell"
+  },
+  "folderNames": {
+    ".azure": "icons/folders/folder-azure",
+    ".bru": "icons/folders/folder-bruno",
+    ".changeset": "icons/folders/folder-changeset",
+    ".claude": "icons/folders/folder-claude",
+    ".claude-code": "icons/folders/folder-claude",
+    ".contentlayer": "icons/folders/folder-purple",
+    ".cursor": "icons/folders/folder-cursor",
+    ".drizzle": "icons/folders/folder-drizzle",
+    ".git": "icons/folders/folder-red",
+    ".github": "icons/folders/folder-github",
+    ".gitlab": "icons/folders/folder-gitlab",
+    ".godot": "icons/folders/folder-godot",
+    ".husky": "icons/folders/folder-orange",
+    ".kadence": "icons/folders/folder-kadence",
+    ".moon": "icons/folders/folder-moon",
+    ".netlify": "icons/folders/folder-netlify",
+    ".next": "icons/folders/folder-next",
+    ".nx": "icons/folders/folder-gray",
+    ".storybook": "icons/folders/folder-pink",
+    ".venv": "icons/folders/folder-lock",
+    ".vercel": "icons/folders/folder-vercel",
+    ".vscode": "icons/folders/folder-vscode",
+    ".well-known": "icons/folders/folder-globe",
+    ".zed": "icons/folders/folder-zed",
+    "android": "icons/folders/folder-android",
+    "angular": "icons/folders/folder-angular",
+    "api": "icons/folders/folder-red",
+    "app": "icons/folders/folder-app",
+    "apps": "icons/folders/folder-app",
+    "assets": "icons/folders/folder-assets",
+    "aws": "icons/folders/folder-aws",
+    "build": "icons/folders/folder-build",
+    "client": "icons/folders/folder-blue",
+    "components": "icons/folders/folder-components",
+    "config": "icons/folders/folder-config",
+    "constants": "icons/folders/folder-constants",
+    "context": "icons/folders/folder-context",
+    "core": "icons/folders/folder-core",
+    "css": "icons/folders/folder-purple-code",
+    "data": "icons/folders/folder-database",
+    "database": "icons/folders/folder-database",
+    "db": "icons/folders/folder-database",
+    "dist": "icons/folders/folder-purple-outline",
+    "doc": "icons/folders/folder-documents",
+    "docker": "icons/folders/folder-docker",
+    "docs": "icons/folders/folder-documents",
+    "env": "icons/folders/folder-green",
+    "expo": "icons/folders/folder-expo",
+    "firebase": "icons/folders/folder-firebase",
+    "fonts": "icons/folders/folder-fonts",
+    "go": "icons/folders/folder-go",
+    "gradle": "icons/folders/folder-gradle",
+    "graphql": "icons/folders/folder-graphql",
+    "helpers": "icons/folders/folder-helpers",
+    "hooks": "icons/folders/folder-hooks",
+    "i18n": "icons/folders/folder-i18n",
+    "image": "icons/folders/folder-images",
+    "images": "icons/folders/folder-images",
+    "img": "icons/folders/folder-images",
+    "interceptors": "icons/folders/folder-interceptors",
+    "interface": "icons/folders/folder-interfaces",
+    "ios": "icons/folders/folder-ios",
+    "java": "icons/folders/folder-java",
+    "js": "icons/folders/folder-js",
+    "layouts": "icons/folders/folder-layout",
+    "lib": "icons/folders/folder-utils",
+    "locales": "icons/folders/folder-i18n",
+    "mail": "icons/folders/folder-mail",
+    "main": "icons/folders/folder-yellow",
+    "maven": "icons/folders/folder-maven",
+    "middleware": "icons/folders/folder-middleware",
+    "model": "icons/folders/folder-models",
+    "models": "icons/folders/folder-models",
+    "modules": "icons/folders/folder-modules",
+    "mongo": "icons/folders/folder-mongo",
+    "nginx": "icons/folders/folder-nginx",
+    "node_modules": "icons/folders/folder-node-modules",
+    "out": "icons/folders/folder-purple-outline",
+    "pages": "icons/folders/folder-sky-code",
+    "pipes": "icons/folders/folder-pipes",
+    "prisma": "icons/folders/folder-prisma",
+    "providers": "icons/folders/folder-providers",
+    "public": "icons/folders/folder-purple-outline",
+    "react": "icons/folders/folder-react",
+    "resources": "icons/folders/folder-assets",
+    "router": "icons/folders/folder-router",
+    "routes": "icons/folders/folder-router",
+    "sass": "icons/folders/folder-sass",
+    "scripts": "icons/folders/folder-red-code",
+    "server": "icons/folders/folder-orange",
+    "services": "icons/folders/folder-services",
+    "shared": "icons/folders/folder-shared",
+    "source": "icons/folders/folder-orange-code",
+    "spec": "icons/folders/folder-red-code",
+    "src": "icons/folders/folder-orange-code",
+    "src-tauri": "icons/folders/folder-tauri",
+    "static": "icons/folders/folder-assets",
+    "stories": "icons/folders/folder-pink-code",
+    "storybook": "icons/folders/folder-pink-outline",
+    "styles": "icons/folders/folder-purple-code",
+    "supabase": "icons/folders/folder-supabase",
+    "target": "icons/folders/folder-target",
+    "test": "icons/folders/folder-red-code",
+    "tests": "icons/folders/folder-red-code",
+    "tina": "icons/folders/folder-tina",
+    "tools": "icons/folders/folder-utils",
+    "types": "icons/folders/folder-blue-code",
+    "ui": "icons/folders/folder-layout",
+    "util": "icons/folders/folder-utils",
+    "utils": "icons/folders/folder-utils"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "icons-monospace",
+  "name": "Monospace Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Colored glyphs for files and one flat gray folder. An unofficial port of the Monospace theme's icons.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-monospace",
+        "label": "Monospace Icons",
+        "path": "icons-monospace.json"
+      }
+    ]
+  }
+}

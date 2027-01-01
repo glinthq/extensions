@@ -1,0 +1,25 @@
+{
+  "id": "icons-claude-paper",
+  "name": "Claude Paper Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Folded-paper shapes in ink and clay colors for 357 file extensions. Not made by Anthropic.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-claude-paper",
+        "label": "Claude Paper Icons",
+        "path": "icons-claude-paper.json"
+      }
+    ]
+  }
+}

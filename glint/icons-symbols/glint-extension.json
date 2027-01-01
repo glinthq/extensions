@@ -1,0 +1,25 @@
+{
+  "id": "icons-symbols",
+  "name": "Symbols",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Colored glyphs without a page around them, for files and 110 folder names. An unofficial port.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-symbols",
+        "label": "Symbols",
+        "path": "icons-symbols.json"
+      }
+    ]
+  }
+}

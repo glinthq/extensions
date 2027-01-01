@@ -1,0 +1,25 @@
+{
+  "id": "icons-media",
+  "name": "Media File Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Icons for audio and video files only. Everything else keeps Glint's own icons.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-media",
+        "label": "Media File Icons",
+        "path": "icons-media.json"
+      }
+    ]
+  }
+}

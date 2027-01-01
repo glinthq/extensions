@@ -1,0 +1,25 @@
+{
+  "id": "icons-christmas",
+  "name": "Christmas Aurora Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Pastel letters and folders under snow, a fir tree on a plain folder and gift boxes for packages.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-christmas",
+        "label": "Christmas Aurora Icons",
+        "path": "icons-christmas.json"
+      }
+    ]
+  }
+}

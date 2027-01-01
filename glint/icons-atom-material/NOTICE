@@ -1,0 +1,23 @@
+Atom Material Icons for Glint
+
+The drawings under icons/atom-material/ are derived from Atom Material Icons
+97.0.0 by Elior "Mallowigi" Boukhobza
+(https://github.com/mallowigi/a-file-icon-idea), licensed under the MIT License.
+The full text is in licenses/Atom-Material-Icons-MIT.txt. A part of the set is
+here: 314 drawings, chosen and mapped by Toxiang for Gradianto Deep Ocean
+(https://github.com/Toxiang/Gradianto-deep-ocean), also under the MIT License
+(LICENSE).
+
+Changed for Glint: readme-dark.svg, justfile-dark.svg, vercel-dark.svg and
+nx-dark.svg are light gray copies of four drawings in black or navy, for dark
+themes.
+
+The files dts and solidity and the signs on the folders api, app, github, main,
+redux-stores, routes and shared are the same as in Material Icon Theme 4.28.0
+(https://github.com/material-extensions/vscode-material-icon-theme), Copyright
+(c) 2021 Philipp Kief, MIT License. Atom Material Icons does not say so. The
+full text is in licenses/Material-Icon-Theme-MIT.txt.
+
+This package is not affiliated with, sponsored by, or endorsed by Elior
+"Mallowigi" Boukhobza or JetBrains. Atom Material Icons is the property of its
+owner.

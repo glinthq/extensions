@@ -1,0 +1,25 @@
+{
+  "id": "icons-im-mono",
+  "name": "IM Mono Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Outlines in a single color: one sign for all code, others for styles, settings, data and locks.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-im-mono",
+        "label": "IM Mono Icons",
+        "path": "icons-im-mono.json"
+      }
+    ]
+  }
+}

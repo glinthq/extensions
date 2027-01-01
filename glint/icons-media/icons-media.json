@@ -1,0 +1,40 @@
+{
+  "iconDefinitions": {
+    "icons/audio": {
+      "iconPath": "icons/audio.svg"
+    },
+    "icons/video": {
+      "iconPath": "icons/video.svg"
+    }
+  },
+  "fileExtensions": {
+    "3gp": "icons/video",
+    "aac": "icons/audio",
+    "aif": "icons/audio",
+    "aiff": "icons/audio",
+    "alac": "icons/audio",
+    "avi": "icons/video",
+    "flac": "icons/audio",
+    "flv": "icons/video",
+    "m2ts": "icons/video",
+    "m4a": "icons/audio",
+    "m4v": "icons/video",
+    "mka": "icons/audio",
+    "mkv": "icons/video",
+    "mov": "icons/video",
+    "mp3": "icons/audio",
+    "mp4": "icons/video",
+    "mpeg": "icons/video",
+    "mpg": "icons/video",
+    "mts": "icons/video",
+    "oga": "icons/audio",
+    "ogg": "icons/audio",
+    "ogv": "icons/video",
+    "opus": "icons/audio",
+    "wav": "icons/audio",
+    "weba": "icons/audio",
+    "webm": "icons/video",
+    "wma": "icons/audio",
+    "wmv": "icons/video"
+  }
+}

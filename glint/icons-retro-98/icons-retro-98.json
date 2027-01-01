@@ -1,0 +1,266 @@
+{
+  "iconDefinitions": {
+    "icons/bat": {
+      "iconPath": "icons/bat.svg"
+    },
+    "icons/code": {
+      "iconPath": "icons/code.svg"
+    },
+    "icons/css": {
+      "iconPath": "icons/css.svg"
+    },
+    "icons/env": {
+      "iconPath": "icons/env.svg"
+    },
+    "icons/exe": {
+      "iconPath": "icons/exe.svg"
+    },
+    "icons/file": {
+      "iconPath": "icons/file.svg"
+    },
+    "icons/folder": {
+      "iconPath": "icons/folder.svg"
+    },
+    "icons/folder-assets": {
+      "iconPath": "icons/folder-assets.svg"
+    },
+    "icons/folder-assets-open": {
+      "iconPath": "icons/folder-assets-open.svg"
+    },
+    "icons/folder-config": {
+      "iconPath": "icons/folder-config.svg"
+    },
+    "icons/folder-config-open": {
+      "iconPath": "icons/folder-config-open.svg"
+    },
+    "icons/folder-dist": {
+      "iconPath": "icons/folder-dist.svg"
+    },
+    "icons/folder-dist-open": {
+      "iconPath": "icons/folder-dist-open.svg"
+    },
+    "icons/folder-docs": {
+      "iconPath": "icons/folder-docs.svg"
+    },
+    "icons/folder-docs-open": {
+      "iconPath": "icons/folder-docs-open.svg"
+    },
+    "icons/folder-dot-git": {
+      "iconPath": "icons/folder-dot-git.svg"
+    },
+    "icons/folder-dot-git-open": {
+      "iconPath": "icons/folder-dot-git-open.svg"
+    },
+    "icons/folder-dot-github": {
+      "iconPath": "icons/folder-dot-github.svg"
+    },
+    "icons/folder-dot-github-open": {
+      "iconPath": "icons/folder-dot-github-open.svg"
+    },
+    "icons/folder-node-modules": {
+      "iconPath": "icons/folder-node-modules.svg"
+    },
+    "icons/folder-node-modules-open": {
+      "iconPath": "icons/folder-node-modules-open.svg"
+    },
+    "icons/folder-open": {
+      "iconPath": "icons/folder-open.svg"
+    },
+    "icons/folder-scripts": {
+      "iconPath": "icons/folder-scripts.svg"
+    },
+    "icons/folder-scripts-open": {
+      "iconPath": "icons/folder-scripts-open.svg"
+    },
+    "icons/folder-src": {
+      "iconPath": "icons/folder-src.svg"
+    },
+    "icons/folder-src-open": {
+      "iconPath": "icons/folder-src-open.svg"
+    },
+    "icons/folder-test": {
+      "iconPath": "icons/folder-test.svg"
+    },
+    "icons/folder-test-open": {
+      "iconPath": "icons/folder-test-open.svg"
+    },
+    "icons/git": {
+      "iconPath": "icons/git.svg"
+    },
+    "icons/go": {
+      "iconPath": "icons/go.svg"
+    },
+    "icons/html": {
+      "iconPath": "icons/html.svg"
+    },
+    "icons/image": {
+      "iconPath": "icons/image.svg"
+    },
+    "icons/java": {
+      "iconPath": "icons/java.svg"
+    },
+    "icons/js": {
+      "iconPath": "icons/js.svg"
+    },
+    "icons/json": {
+      "iconPath": "icons/json.svg"
+    },
+    "icons/lock": {
+      "iconPath": "icons/lock.svg"
+    },
+    "icons/md": {
+      "iconPath": "icons/md.svg"
+    },
+    "icons/py": {
+      "iconPath": "icons/py.svg"
+    },
+    "icons/rs": {
+      "iconPath": "icons/rs.svg"
+    },
+    "icons/sh": {
+      "iconPath": "icons/sh.svg"
+    },
+    "icons/sql": {
+      "iconPath": "icons/sql.svg"
+    },
+    "icons/text": {
+      "iconPath": "icons/text.svg"
+    },
+    "icons/ts": {
+      "iconPath": "icons/ts.svg"
+    },
+    "icons/xml": {
+      "iconPath": "icons/xml.svg"
+    },
+    "icons/yaml": {
+      "iconPath": "icons/yaml.svg"
+    },
+    "icons/zip": {
+      "iconPath": "icons/zip.svg"
+    }
+  },
+  "file": "icons/file",
+  "folder": "icons/folder",
+  "folderExpanded": "icons/folder-open",
+  "fileNames": {
+    ".env": "icons/env",
+    ".gitattributes": "icons/git",
+    ".gitignore": "icons/git",
+    "package-lock.json": "icons/lock"
+  },
+  "fileExtensions": {
+    "7z": "icons/zip",
+    "bash": "icons/sh",
+    "bat": "icons/bat",
+    "bmp": "icons/image",
+    "c": "icons/code",
+    "cjs": "icons/js",
+    "cmd": "icons/bat",
+    "cpp": "icons/code",
+    "cs": "icons/code",
+    "css": "icons/css",
+    "csv": "icons/text",
+    "cts": "icons/ts",
+    "dll": "icons/exe",
+    "env": "icons/env",
+    "exe": "icons/exe",
+    "gif": "icons/image",
+    "gitattributes": "icons/git",
+    "gitignore": "icons/git",
+    "go": "icons/go",
+    "gz": "icons/zip",
+    "h": "icons/code",
+    "htm": "icons/html",
+    "html": "icons/html",
+    "ico": "icons/image",
+    "ini": "icons/code",
+    "jar": "icons/zip",
+    "java": "icons/java",
+    "jpeg": "icons/image",
+    "jpg": "icons/image",
+    "js": "icons/js",
+    "json": "icons/json",
+    "jsonc": "icons/json",
+    "jsp": "icons/java",
+    "jsx": "icons/js",
+    "less": "icons/css",
+    "lock": "icons/lock",
+    "log": "icons/text",
+    "markdown": "icons/md",
+    "md": "icons/md",
+    "mjs": "icons/js",
+    "msi": "icons/exe",
+    "mts": "icons/ts",
+    "php": "icons/code",
+    "png": "icons/image",
+    "properties": "icons/code",
+    "ps1": "icons/bat",
+    "py": "icons/py",
+    "rar": "icons/zip",
+    "rb": "icons/code",
+    "rs": "icons/rs",
+    "rtf": "icons/text",
+    "scss": "icons/css",
+    "sh": "icons/sh",
+    "sql": "icons/sql",
+    "svg": "icons/xml",
+    "tar": "icons/zip",
+    "toml": "icons/code",
+    "ts": "icons/ts",
+    "tsx": "icons/ts",
+    "txt": "icons/text",
+    "vue": "icons/code",
+    "war": "icons/zip",
+    "webp": "icons/image",
+    "xcss": "icons/code",
+    "xfdl": "icons/code",
+    "xjs": "icons/code",
+    "xml": "icons/xml",
+    "xsd": "icons/xml",
+    "xsl": "icons/xml",
+    "yaml": "icons/yaml",
+    "yml": "icons/yaml",
+    "zip": "icons/zip",
+    "zsh": "icons/sh"
+  },
+  "folderNames": {
+    ".git": "icons/folder-dot-git",
+    ".github": "icons/folder-dot-github",
+    "__tests__": "icons/folder-test",
+    "assets": "icons/folder-assets",
+    "build": "icons/folder-dist",
+    "conf": "icons/folder-config",
+    "config": "icons/folder-config",
+    "dist": "icons/folder-dist",
+    "doc": "icons/folder-docs",
+    "docs": "icons/folder-docs",
+    "images": "icons/folder-assets",
+    "node_modules": "icons/folder-node-modules",
+    "public": "icons/folder-assets",
+    "script": "icons/folder-scripts",
+    "scripts": "icons/folder-scripts",
+    "src": "icons/folder-src",
+    "test": "icons/folder-test",
+    "tests": "icons/folder-test"
+  },
+  "folderNamesExpanded": {
+    ".git": "icons/folder-dot-git-open",
+    ".github": "icons/folder-dot-github-open",
+    "__tests__": "icons/folder-test-open",
+    "assets": "icons/folder-assets-open",
+    "build": "icons/folder-dist-open",
+    "conf": "icons/folder-config-open",
+    "config": "icons/folder-config-open",
+    "dist": "icons/folder-dist-open",
+    "doc": "icons/folder-docs-open",
+    "docs": "icons/folder-docs-open",
+    "images": "icons/folder-assets-open",
+    "node_modules": "icons/folder-node-modules-open",
+    "public": "icons/folder-assets-open",
+    "script": "icons/folder-scripts-open",
+    "scripts": "icons/folder-scripts-open",
+    "src": "icons/folder-src-open",
+    "test": "icons/folder-test-open",
+    "tests": "icons/folder-test-open"
+  }
+}

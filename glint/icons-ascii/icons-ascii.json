@@ -1,0 +1,160 @@
+{
+  "iconDefinitions": {
+    "icons/css": {
+      "iconPath": "icons/css.svg"
+    },
+    "icons/file": {
+      "iconPath": "icons/file.svg"
+    },
+    "icons/folder": {
+      "iconPath": "icons/folder.svg"
+    },
+    "icons/folder-open": {
+      "iconPath": "icons/folder-open.svg"
+    },
+    "icons/html": {
+      "iconPath": "icons/html.svg"
+    },
+    "icons/java": {
+      "iconPath": "icons/java.svg"
+    },
+    "icons/js": {
+      "iconPath": "icons/js.svg"
+    },
+    "icons/json": {
+      "iconPath": "icons/json.svg"
+    },
+    "icons/light/css": {
+      "iconPath": "icons/light/css.svg"
+    },
+    "icons/light/file": {
+      "iconPath": "icons/light/file.svg"
+    },
+    "icons/light/folder": {
+      "iconPath": "icons/light/folder.svg"
+    },
+    "icons/light/folder-open": {
+      "iconPath": "icons/light/folder-open.svg"
+    },
+    "icons/light/html": {
+      "iconPath": "icons/light/html.svg"
+    },
+    "icons/light/java": {
+      "iconPath": "icons/light/java.svg"
+    },
+    "icons/light/js": {
+      "iconPath": "icons/light/js.svg"
+    },
+    "icons/light/json": {
+      "iconPath": "icons/light/json.svg"
+    },
+    "icons/light/log": {
+      "iconPath": "icons/light/log.svg"
+    },
+    "icons/light/md": {
+      "iconPath": "icons/light/md.svg"
+    },
+    "icons/light/py": {
+      "iconPath": "icons/light/py.svg"
+    },
+    "icons/light/sh": {
+      "iconPath": "icons/light/sh.svg"
+    },
+    "icons/light/sql": {
+      "iconPath": "icons/light/sql.svg"
+    },
+    "icons/light/ts": {
+      "iconPath": "icons/light/ts.svg"
+    },
+    "icons/light/xml": {
+      "iconPath": "icons/light/xml.svg"
+    },
+    "icons/light/yml": {
+      "iconPath": "icons/light/yml.svg"
+    },
+    "icons/log": {
+      "iconPath": "icons/log.svg"
+    },
+    "icons/md": {
+      "iconPath": "icons/md.svg"
+    },
+    "icons/py": {
+      "iconPath": "icons/py.svg"
+    },
+    "icons/sh": {
+      "iconPath": "icons/sh.svg"
+    },
+    "icons/sql": {
+      "iconPath": "icons/sql.svg"
+    },
+    "icons/ts": {
+      "iconPath": "icons/ts.svg"
+    },
+    "icons/xml": {
+      "iconPath": "icons/xml.svg"
+    },
+    "icons/yml": {
+      "iconPath": "icons/yml.svg"
+    }
+  },
+  "file": "icons/file",
+  "folder": "icons/folder",
+  "folderExpanded": "icons/folder-open",
+  "fileNames": {
+    "package.json": "icons/json",
+    "pom.xml": "icons/xml",
+    "readme.md": "icons/md"
+  },
+  "fileExtensions": {
+    "css": "icons/css",
+    "htm": "icons/html",
+    "html": "icons/html",
+    "java": "icons/java",
+    "js": "icons/js",
+    "json": "icons/json",
+    "jsx": "icons/js",
+    "log": "icons/log",
+    "md": "icons/md",
+    "mjs": "icons/js",
+    "py": "icons/py",
+    "scss": "icons/css",
+    "sh": "icons/sh",
+    "sql": "icons/sql",
+    "ts": "icons/ts",
+    "tsx": "icons/ts",
+    "xml": "icons/xml",
+    "yaml": "icons/yml",
+    "yml": "icons/yml"
+  },
+  "light": {
+    "file": "icons/light/file",
+    "folder": "icons/light/folder",
+    "folderExpanded": "icons/light/folder-open",
+    "fileNames": {
+      "package.json": "icons/light/json",
+      "pom.xml": "icons/light/xml",
+      "readme.md": "icons/light/md"
+    },
+    "fileExtensions": {
+      "css": "icons/light/css",
+      "htm": "icons/light/html",
+      "html": "icons/light/html",
+      "java": "icons/light/java",
+      "js": "icons/light/js",
+      "json": "icons/light/json",
+      "jsx": "icons/light/js",
+      "log": "icons/light/log",
+      "md": "icons/light/md",
+      "mjs": "icons/light/js",
+      "py": "icons/light/py",
+      "scss": "icons/light/css",
+      "sh": "icons/light/sh",
+      "sql": "icons/light/sql",
+      "ts": "icons/light/ts",
+      "tsx": "icons/light/ts",
+      "xml": "icons/light/xml",
+      "yaml": "icons/light/yml",
+      "yml": "icons/light/yml"
+    }
+  }
+}

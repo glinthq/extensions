@@ -1,0 +1,25 @@
+{
+  "id": "icons-easy",
+  "name": "Easy Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Crisp glyphs in each project's own colors, with newer languages such as Gleam, Mojo and Roc.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-easy",
+        "label": "Easy Icons",
+        "path": "icons-easy.json"
+      }
+    ]
+  }
+}

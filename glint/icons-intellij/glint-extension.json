@@ -1,0 +1,30 @@
+{
+  "id": "icons-intellij",
+  "name": "IntelliJ New UI Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "File icons of IntelliJ IDEA's New UI, and the Symbols set as a second theme. Not made by JetBrains.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-intellij",
+        "label": "IntelliJ New UI Icons",
+        "path": "icons-intellij.json"
+      },
+      {
+        "id": "icons-intellij-symbols",
+        "label": "Symbols (from IntelliJ New UI Icons)",
+        "path": "icons-intellij-symbols.json"
+      }
+    ]
+  }
+}

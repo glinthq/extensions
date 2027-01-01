@@ -1,0 +1,25 @@
+{
+  "id": "icons-reef",
+  "name": "Reef Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "A sea serpent for Python, a crab for Rust, a flying fish for Swift, and colored folders.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-reef",
+        "label": "Reef Icons",
+        "path": "icons-reef.json"
+      }
+    ]
+  }
+}

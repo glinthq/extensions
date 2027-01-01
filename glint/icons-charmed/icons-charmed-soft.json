@@ -1,0 +1,1178 @@
+{
+  "iconDefinitions": {
+    "icons/soft/_file": {
+      "iconPath": "icons/soft/_file.svg"
+    },
+    "icons/soft/_folder": {
+      "iconPath": "icons/soft/_folder.svg"
+    },
+    "icons/soft/_folder_open": {
+      "iconPath": "icons/soft/_folder_open.svg"
+    },
+    "icons/soft/assembly": {
+      "iconPath": "icons/soft/assembly.svg"
+    },
+    "icons/soft/astro": {
+      "iconPath": "icons/soft/astro.svg"
+    },
+    "icons/soft/astro-config": {
+      "iconPath": "icons/soft/astro-config.svg"
+    },
+    "icons/soft/audio": {
+      "iconPath": "icons/soft/audio.svg"
+    },
+    "icons/soft/binary": {
+      "iconPath": "icons/soft/binary.svg"
+    },
+    "icons/soft/bun": {
+      "iconPath": "icons/soft/bun.svg"
+    },
+    "icons/soft/bun-lock": {
+      "iconPath": "icons/soft/bun-lock.svg"
+    },
+    "icons/soft/c": {
+      "iconPath": "icons/soft/c.svg"
+    },
+    "icons/soft/c-header": {
+      "iconPath": "icons/soft/c-header.svg"
+    },
+    "icons/soft/changelog": {
+      "iconPath": "icons/soft/changelog.svg"
+    },
+    "icons/soft/code-of-conduct": {
+      "iconPath": "icons/soft/code-of-conduct.svg"
+    },
+    "icons/soft/codeowners": {
+      "iconPath": "icons/soft/codeowners.svg"
+    },
+    "icons/soft/config": {
+      "iconPath": "icons/soft/config.svg"
+    },
+    "icons/soft/cpp": {
+      "iconPath": "icons/soft/cpp.svg"
+    },
+    "icons/soft/cpp-header": {
+      "iconPath": "icons/soft/cpp-header.svg"
+    },
+    "icons/soft/cs": {
+      "iconPath": "icons/soft/cs.svg"
+    },
+    "icons/soft/css": {
+      "iconPath": "icons/soft/css.svg"
+    },
+    "icons/soft/csv": {
+      "iconPath": "icons/soft/csv.svg"
+    },
+    "icons/soft/dart": {
+      "iconPath": "icons/soft/dart.svg"
+    },
+    "icons/soft/database": {
+      "iconPath": "icons/soft/database.svg"
+    },
+    "icons/soft/docker": {
+      "iconPath": "icons/soft/docker.svg"
+    },
+    "icons/soft/drizzle-orm": {
+      "iconPath": "icons/soft/drizzle-orm.svg"
+    },
+    "icons/soft/eslint": {
+      "iconPath": "icons/soft/eslint.svg"
+    },
+    "icons/soft/folder_admin": {
+      "iconPath": "icons/soft/folder_admin.svg"
+    },
+    "icons/soft/folder_admin_open": {
+      "iconPath": "icons/soft/folder_admin_open.svg"
+    },
+    "icons/soft/folder_animation": {
+      "iconPath": "icons/soft/folder_animation.svg"
+    },
+    "icons/soft/folder_animation_open": {
+      "iconPath": "icons/soft/folder_animation_open.svg"
+    },
+    "icons/soft/folder_audio": {
+      "iconPath": "icons/soft/folder_audio.svg"
+    },
+    "icons/soft/folder_audio_open": {
+      "iconPath": "icons/soft/folder_audio_open.svg"
+    },
+    "icons/soft/folder_auth": {
+      "iconPath": "icons/soft/folder_auth.svg"
+    },
+    "icons/soft/folder_auth_open": {
+      "iconPath": "icons/soft/folder_auth_open.svg"
+    },
+    "icons/soft/folder_changesets": {
+      "iconPath": "icons/soft/folder_changesets.svg"
+    },
+    "icons/soft/folder_changesets_open": {
+      "iconPath": "icons/soft/folder_changesets_open.svg"
+    },
+    "icons/soft/folder_client": {
+      "iconPath": "icons/soft/folder_client.svg"
+    },
+    "icons/soft/folder_client_open": {
+      "iconPath": "icons/soft/folder_client_open.svg"
+    },
+    "icons/soft/folder_commands": {
+      "iconPath": "icons/soft/folder_commands.svg"
+    },
+    "icons/soft/folder_commands_open": {
+      "iconPath": "icons/soft/folder_commands_open.svg"
+    },
+    "icons/soft/folder_component": {
+      "iconPath": "icons/soft/folder_component.svg"
+    },
+    "icons/soft/folder_component_open": {
+      "iconPath": "icons/soft/folder_component_open.svg"
+    },
+    "icons/soft/folder_config": {
+      "iconPath": "icons/soft/folder_config.svg"
+    },
+    "icons/soft/folder_config_open": {
+      "iconPath": "icons/soft/folder_config_open.svg"
+    },
+    "icons/soft/folder_connection": {
+      "iconPath": "icons/soft/folder_connection.svg"
+    },
+    "icons/soft/folder_connection_open": {
+      "iconPath": "icons/soft/folder_connection_open.svg"
+    },
+    "icons/soft/folder_constant": {
+      "iconPath": "icons/soft/folder_constant.svg"
+    },
+    "icons/soft/folder_constant_open": {
+      "iconPath": "icons/soft/folder_constant_open.svg"
+    },
+    "icons/soft/folder_content": {
+      "iconPath": "icons/soft/folder_content.svg"
+    },
+    "icons/soft/folder_content_open": {
+      "iconPath": "icons/soft/folder_content_open.svg"
+    },
+    "icons/soft/folder_context": {
+      "iconPath": "icons/soft/folder_context.svg"
+    },
+    "icons/soft/folder_context_open": {
+      "iconPath": "icons/soft/folder_context_open.svg"
+    },
+    "icons/soft/folder_coverage": {
+      "iconPath": "icons/soft/folder_coverage.svg"
+    },
+    "icons/soft/folder_coverage_open": {
+      "iconPath": "icons/soft/folder_coverage_open.svg"
+    },
+    "icons/soft/folder_database": {
+      "iconPath": "icons/soft/folder_database.svg"
+    },
+    "icons/soft/folder_database_open": {
+      "iconPath": "icons/soft/folder_database_open.svg"
+    },
+    "icons/soft/folder_dist": {
+      "iconPath": "icons/soft/folder_dist.svg"
+    },
+    "icons/soft/folder_dist_open": {
+      "iconPath": "icons/soft/folder_dist_open.svg"
+    },
+    "icons/soft/folder_docs": {
+      "iconPath": "icons/soft/folder_docs.svg"
+    },
+    "icons/soft/folder_docs_open": {
+      "iconPath": "icons/soft/folder_docs_open.svg"
+    },
+    "icons/soft/folder_error": {
+      "iconPath": "icons/soft/folder_error.svg"
+    },
+    "icons/soft/folder_error_open": {
+      "iconPath": "icons/soft/folder_error_open.svg"
+    },
+    "icons/soft/folder_event": {
+      "iconPath": "icons/soft/folder_event.svg"
+    },
+    "icons/soft/folder_event_open": {
+      "iconPath": "icons/soft/folder_event_open.svg"
+    },
+    "icons/soft/folder_fonts": {
+      "iconPath": "icons/soft/folder_fonts.svg"
+    },
+    "icons/soft/folder_fonts_open": {
+      "iconPath": "icons/soft/folder_fonts_open.svg"
+    },
+    "icons/soft/folder_function": {
+      "iconPath": "icons/soft/folder_function.svg"
+    },
+    "icons/soft/folder_function_open": {
+      "iconPath": "icons/soft/folder_function_open.svg"
+    },
+    "icons/soft/folder_github": {
+      "iconPath": "icons/soft/folder_github.svg"
+    },
+    "icons/soft/folder_github_open": {
+      "iconPath": "icons/soft/folder_github_open.svg"
+    },
+    "icons/soft/folder_hooks": {
+      "iconPath": "icons/soft/folder_hooks.svg"
+    },
+    "icons/soft/folder_hooks_open": {
+      "iconPath": "icons/soft/folder_hooks_open.svg"
+    },
+    "icons/soft/folder_image": {
+      "iconPath": "icons/soft/folder_image.svg"
+    },
+    "icons/soft/folder_image_open": {
+      "iconPath": "icons/soft/folder_image_open.svg"
+    },
+    "icons/soft/folder_input": {
+      "iconPath": "icons/soft/folder_input.svg"
+    },
+    "icons/soft/folder_input_open": {
+      "iconPath": "icons/soft/folder_input_open.svg"
+    },
+    "icons/soft/folder_json": {
+      "iconPath": "icons/soft/folder_json.svg"
+    },
+    "icons/soft/folder_json_open": {
+      "iconPath": "icons/soft/folder_json_open.svg"
+    },
+    "icons/soft/folder_layout": {
+      "iconPath": "icons/soft/folder_layout.svg"
+    },
+    "icons/soft/folder_layout_open": {
+      "iconPath": "icons/soft/folder_layout_open.svg"
+    },
+    "icons/soft/folder_lib": {
+      "iconPath": "icons/soft/folder_lib.svg"
+    },
+    "icons/soft/folder_lib_open": {
+      "iconPath": "icons/soft/folder_lib_open.svg"
+    },
+    "icons/soft/folder_luau": {
+      "iconPath": "icons/soft/folder_luau.svg"
+    },
+    "icons/soft/folder_luau_open": {
+      "iconPath": "icons/soft/folder_luau_open.svg"
+    },
+    "icons/soft/folder_middleware": {
+      "iconPath": "icons/soft/folder_middleware.svg"
+    },
+    "icons/soft/folder_middleware_open": {
+      "iconPath": "icons/soft/folder_middleware_open.svg"
+    },
+    "icons/soft/folder_model": {
+      "iconPath": "icons/soft/folder_model.svg"
+    },
+    "icons/soft/folder_model_open": {
+      "iconPath": "icons/soft/folder_model_open.svg"
+    },
+    "icons/soft/folder_module": {
+      "iconPath": "icons/soft/folder_module.svg"
+    },
+    "icons/soft/folder_module_open": {
+      "iconPath": "icons/soft/folder_module_open.svg"
+    },
+    "icons/soft/folder_nuxt": {
+      "iconPath": "icons/soft/folder_nuxt.svg"
+    },
+    "icons/soft/folder_nuxt_open": {
+      "iconPath": "icons/soft/folder_nuxt_open.svg"
+    },
+    "icons/soft/folder_package": {
+      "iconPath": "icons/soft/folder_package.svg"
+    },
+    "icons/soft/folder_package_open": {
+      "iconPath": "icons/soft/folder_package_open.svg"
+    },
+    "icons/soft/folder_page": {
+      "iconPath": "icons/soft/folder_page.svg"
+    },
+    "icons/soft/folder_page_open": {
+      "iconPath": "icons/soft/folder_page_open.svg"
+    },
+    "icons/soft/folder_provider": {
+      "iconPath": "icons/soft/folder_provider.svg"
+    },
+    "icons/soft/folder_provider_open": {
+      "iconPath": "icons/soft/folder_provider_open.svg"
+    },
+    "icons/soft/folder_roblox": {
+      "iconPath": "icons/soft/folder_roblox.svg"
+    },
+    "icons/soft/folder_roblox_open": {
+      "iconPath": "icons/soft/folder_roblox_open.svg"
+    },
+    "icons/soft/folder_routes": {
+      "iconPath": "icons/soft/folder_routes.svg"
+    },
+    "icons/soft/folder_routes_open": {
+      "iconPath": "icons/soft/folder_routes_open.svg"
+    },
+    "icons/soft/folder_script": {
+      "iconPath": "icons/soft/folder_script.svg"
+    },
+    "icons/soft/folder_script_open": {
+      "iconPath": "icons/soft/folder_script_open.svg"
+    },
+    "icons/soft/folder_server": {
+      "iconPath": "icons/soft/folder_server.svg"
+    },
+    "icons/soft/folder_server_open": {
+      "iconPath": "icons/soft/folder_server_open.svg"
+    },
+    "icons/soft/folder_service": {
+      "iconPath": "icons/soft/folder_service.svg"
+    },
+    "icons/soft/folder_service_open": {
+      "iconPath": "icons/soft/folder_service_open.svg"
+    },
+    "icons/soft/folder_source": {
+      "iconPath": "icons/soft/folder_source.svg"
+    },
+    "icons/soft/folder_source_open": {
+      "iconPath": "icons/soft/folder_source_open.svg"
+    },
+    "icons/soft/folder_storybook": {
+      "iconPath": "icons/soft/folder_storybook.svg"
+    },
+    "icons/soft/folder_storybook_open": {
+      "iconPath": "icons/soft/folder_storybook_open.svg"
+    },
+    "icons/soft/folder_styles": {
+      "iconPath": "icons/soft/folder_styles.svg"
+    },
+    "icons/soft/folder_styles_open": {
+      "iconPath": "icons/soft/folder_styles_open.svg"
+    },
+    "icons/soft/folder_svg": {
+      "iconPath": "icons/soft/folder_svg.svg"
+    },
+    "icons/soft/folder_svg_open": {
+      "iconPath": "icons/soft/folder_svg_open.svg"
+    },
+    "icons/soft/folder_temp": {
+      "iconPath": "icons/soft/folder_temp.svg"
+    },
+    "icons/soft/folder_temp_open": {
+      "iconPath": "icons/soft/folder_temp_open.svg"
+    },
+    "icons/soft/folder_template": {
+      "iconPath": "icons/soft/folder_template.svg"
+    },
+    "icons/soft/folder_template_open": {
+      "iconPath": "icons/soft/folder_template_open.svg"
+    },
+    "icons/soft/folder_test": {
+      "iconPath": "icons/soft/folder_test.svg"
+    },
+    "icons/soft/folder_test_open": {
+      "iconPath": "icons/soft/folder_test_open.svg"
+    },
+    "icons/soft/folder_types": {
+      "iconPath": "icons/soft/folder_types.svg"
+    },
+    "icons/soft/folder_types_open": {
+      "iconPath": "icons/soft/folder_types_open.svg"
+    },
+    "icons/soft/folder_util": {
+      "iconPath": "icons/soft/folder_util.svg"
+    },
+    "icons/soft/folder_util_open": {
+      "iconPath": "icons/soft/folder_util_open.svg"
+    },
+    "icons/soft/folder_video": {
+      "iconPath": "icons/soft/folder_video.svg"
+    },
+    "icons/soft/folder_video_open": {
+      "iconPath": "icons/soft/folder_video_open.svg"
+    },
+    "icons/soft/folder_vscode": {
+      "iconPath": "icons/soft/folder_vscode.svg"
+    },
+    "icons/soft/folder_vscode_open": {
+      "iconPath": "icons/soft/folder_vscode_open.svg"
+    },
+    "icons/soft/folder_web": {
+      "iconPath": "icons/soft/folder_web.svg"
+    },
+    "icons/soft/folder_web_open": {
+      "iconPath": "icons/soft/folder_web_open.svg"
+    },
+    "icons/soft/folder_yarn": {
+      "iconPath": "icons/soft/folder_yarn.svg"
+    },
+    "icons/soft/folder_yarn_open": {
+      "iconPath": "icons/soft/folder_yarn_open.svg"
+    },
+    "icons/soft/font": {
+      "iconPath": "icons/soft/font.svg"
+    },
+    "icons/soft/git": {
+      "iconPath": "icons/soft/git.svg"
+    },
+    "icons/soft/gleam": {
+      "iconPath": "icons/soft/gleam.svg"
+    },
+    "icons/soft/go": {
+      "iconPath": "icons/soft/go.svg"
+    },
+    "icons/soft/go-mod": {
+      "iconPath": "icons/soft/go-mod.svg"
+    },
+    "icons/soft/godot": {
+      "iconPath": "icons/soft/godot.svg"
+    },
+    "icons/soft/godot-assets": {
+      "iconPath": "icons/soft/godot-assets.svg"
+    },
+    "icons/soft/hcl": {
+      "iconPath": "icons/soft/hcl.svg"
+    },
+    "icons/soft/html": {
+      "iconPath": "icons/soft/html.svg"
+    },
+    "icons/soft/image": {
+      "iconPath": "icons/soft/image.svg"
+    },
+    "icons/soft/java": {
+      "iconPath": "icons/soft/java.svg"
+    },
+    "icons/soft/javascript": {
+      "iconPath": "icons/soft/javascript.svg"
+    },
+    "icons/soft/javascript-config": {
+      "iconPath": "icons/soft/javascript-config.svg"
+    },
+    "icons/soft/json": {
+      "iconPath": "icons/soft/json.svg"
+    },
+    "icons/soft/just": {
+      "iconPath": "icons/soft/just.svg"
+    },
+    "icons/soft/key": {
+      "iconPath": "icons/soft/key.svg"
+    },
+    "icons/soft/kotlin": {
+      "iconPath": "icons/soft/kotlin.svg"
+    },
+    "icons/soft/latex": {
+      "iconPath": "icons/soft/latex.svg"
+    },
+    "icons/soft/license": {
+      "iconPath": "icons/soft/license.svg"
+    },
+    "icons/soft/lock": {
+      "iconPath": "icons/soft/lock.svg"
+    },
+    "icons/soft/lua": {
+      "iconPath": "icons/soft/lua.svg"
+    },
+    "icons/soft/lua-config": {
+      "iconPath": "icons/soft/lua-config.svg"
+    },
+    "icons/soft/luau": {
+      "iconPath": "icons/soft/luau.svg"
+    },
+    "icons/soft/luau-config": {
+      "iconPath": "icons/soft/luau-config.svg"
+    },
+    "icons/soft/luau-def": {
+      "iconPath": "icons/soft/luau-def.svg"
+    },
+    "icons/soft/makefile": {
+      "iconPath": "icons/soft/makefile.svg"
+    },
+    "icons/soft/markdown": {
+      "iconPath": "icons/soft/markdown.svg"
+    },
+    "icons/soft/markdownx": {
+      "iconPath": "icons/soft/markdownx.svg"
+    },
+    "icons/soft/next": {
+      "iconPath": "icons/soft/next.svg"
+    },
+    "icons/soft/nim": {
+      "iconPath": "icons/soft/nim.svg"
+    },
+    "icons/soft/nix": {
+      "iconPath": "icons/soft/nix.svg"
+    },
+    "icons/soft/node": {
+      "iconPath": "icons/soft/node.svg"
+    },
+    "icons/soft/npm": {
+      "iconPath": "icons/soft/npm.svg"
+    },
+    "icons/soft/npm-lock": {
+      "iconPath": "icons/soft/npm-lock.svg"
+    },
+    "icons/soft/nuxt": {
+      "iconPath": "icons/soft/nuxt.svg"
+    },
+    "icons/soft/package-config": {
+      "iconPath": "icons/soft/package-config.svg"
+    },
+    "icons/soft/package-lock": {
+      "iconPath": "icons/soft/package-lock.svg"
+    },
+    "icons/soft/pcss": {
+      "iconPath": "icons/soft/pcss.svg"
+    },
+    "icons/soft/pdf": {
+      "iconPath": "icons/soft/pdf.svg"
+    },
+    "icons/soft/php": {
+      "iconPath": "icons/soft/php.svg"
+    },
+    "icons/soft/powershell": {
+      "iconPath": "icons/soft/powershell.svg"
+    },
+    "icons/soft/python": {
+      "iconPath": "icons/soft/python.svg"
+    },
+    "icons/soft/react": {
+      "iconPath": "icons/soft/react.svg"
+    },
+    "icons/soft/react-typescript": {
+      "iconPath": "icons/soft/react-typescript.svg"
+    },
+    "icons/soft/readme": {
+      "iconPath": "icons/soft/readme.svg"
+    },
+    "icons/soft/roblox": {
+      "iconPath": "icons/soft/roblox.svg"
+    },
+    "icons/soft/roblox-config": {
+      "iconPath": "icons/soft/roblox-config.svg"
+    },
+    "icons/soft/roblox-model": {
+      "iconPath": "icons/soft/roblox-model.svg"
+    },
+    "icons/soft/ruby": {
+      "iconPath": "icons/soft/ruby.svg"
+    },
+    "icons/soft/rust": {
+      "iconPath": "icons/soft/rust.svg"
+    },
+    "icons/soft/rust-config": {
+      "iconPath": "icons/soft/rust-config.svg"
+    },
+    "icons/soft/scala": {
+      "iconPath": "icons/soft/scala.svg"
+    },
+    "icons/soft/scss": {
+      "iconPath": "icons/soft/scss.svg"
+    },
+    "icons/soft/security": {
+      "iconPath": "icons/soft/security.svg"
+    },
+    "icons/soft/shell": {
+      "iconPath": "icons/soft/shell.svg"
+    },
+    "icons/soft/storybook": {
+      "iconPath": "icons/soft/storybook.svg"
+    },
+    "icons/soft/svelte": {
+      "iconPath": "icons/soft/svelte.svg"
+    },
+    "icons/soft/svg": {
+      "iconPath": "icons/soft/svg.svg"
+    },
+    "icons/soft/swift": {
+      "iconPath": "icons/soft/swift.svg"
+    },
+    "icons/soft/tailwind": {
+      "iconPath": "icons/soft/tailwind.svg"
+    },
+    "icons/soft/terraform": {
+      "iconPath": "icons/soft/terraform.svg"
+    },
+    "icons/soft/test-blue": {
+      "iconPath": "icons/soft/test-blue.svg"
+    },
+    "icons/soft/test-teal": {
+      "iconPath": "icons/soft/test-teal.svg"
+    },
+    "icons/soft/test-yellow": {
+      "iconPath": "icons/soft/test-yellow.svg"
+    },
+    "icons/soft/text": {
+      "iconPath": "icons/soft/text.svg"
+    },
+    "icons/soft/todo": {
+      "iconPath": "icons/soft/todo.svg"
+    },
+    "icons/soft/toml": {
+      "iconPath": "icons/soft/toml.svg"
+    },
+    "icons/soft/typescript": {
+      "iconPath": "icons/soft/typescript.svg"
+    },
+    "icons/soft/typescript-config": {
+      "iconPath": "icons/soft/typescript-config.svg"
+    },
+    "icons/soft/typescript-def": {
+      "iconPath": "icons/soft/typescript-def.svg"
+    },
+    "icons/soft/video": {
+      "iconPath": "icons/soft/video.svg"
+    },
+    "icons/soft/visual-studio": {
+      "iconPath": "icons/soft/visual-studio.svg"
+    },
+    "icons/soft/vite": {
+      "iconPath": "icons/soft/vite.svg"
+    },
+    "icons/soft/vscode": {
+      "iconPath": "icons/soft/vscode.svg"
+    },
+    "icons/soft/vue": {
+      "iconPath": "icons/soft/vue.svg"
+    },
+    "icons/soft/wally": {
+      "iconPath": "icons/soft/wally.svg"
+    },
+    "icons/soft/wally-lock": {
+      "iconPath": "icons/soft/wally-lock.svg"
+    },
+    "icons/soft/web-assembly": {
+      "iconPath": "icons/soft/web-assembly.svg"
+    },
+    "icons/soft/xml": {
+      "iconPath": "icons/soft/xml.svg"
+    },
+    "icons/soft/yaml": {
+      "iconPath": "icons/soft/yaml.svg"
+    },
+    "icons/soft/yarn": {
+      "iconPath": "icons/soft/yarn.svg"
+    },
+    "icons/soft/yarn-lock": {
+      "iconPath": "icons/soft/yarn-lock.svg"
+    },
+    "icons/soft/zig": {
+      "iconPath": "icons/soft/zig.svg"
+    },
+    "icons/soft/zip": {
+      "iconPath": "icons/soft/zip.svg"
+    }
+  },
+  "file": "icons/soft/_file",
+  "folder": "icons/soft/_folder",
+  "folderExpanded": "icons/soft/_folder_open",
+  "fileNames": {
+    ".commitlintrc.json": "icons/soft/config",
+    ".env.development": "icons/soft/config",
+    ".env.example": "icons/soft/config",
+    ".env.local": "icons/soft/config",
+    ".env.production": "icons/soft/config",
+    ".env.sample": "icons/soft/config",
+    ".env.template": "icons/soft/config",
+    ".env.test": "icons/soft/config",
+    ".eslintrc": "icons/soft/eslint",
+    ".eslintrc.cjs": "icons/soft/eslint",
+    ".eslintrc.js": "icons/soft/eslint",
+    ".eslintrc.json": "icons/soft/eslint",
+    ".gitattributes": "icons/soft/git",
+    ".gitconfig": "icons/soft/git",
+    ".gitkeep": "icons/soft/git",
+    ".gitmodules": "icons/soft/git",
+    ".lintstagedrc": "icons/soft/json",
+    ".luaurc": "icons/soft/luau-config",
+    ".node-version": "icons/soft/node",
+    ".npmrc": "icons/soft/npm",
+    ".nvmrc": "icons/soft/node",
+    ".prettierrc": "icons/soft/config",
+    ".prettierrc.js": "icons/soft/config",
+    ".prettierrc.json": "icons/soft/config",
+    ".prettierrc.mjs": "icons/soft/config",
+    ".python-version": "icons/soft/python",
+    ".yarnrc.yml": "icons/soft/yarn",
+    "aftman.toml": "icons/soft/package-config",
+    "astro.config.mjs": "icons/soft/astro-config",
+    "biome.json": "icons/soft/config",
+    "biome.jsonc": "icons/soft/config",
+    "bun.lock": "icons/soft/bun-lock",
+    "bun.lockb": "icons/soft/bun-lock",
+    "bunfig.toml": "icons/soft/bun",
+    "cargo.lock": "icons/soft/package-lock",
+    "cargo.toml": "icons/soft/package-config",
+    "changelog": "icons/soft/changelog",
+    "changelog.md": "icons/soft/changelog",
+    "clippy.toml": "icons/soft/rust-config",
+    "code_of_conduct.md": "icons/soft/code-of-conduct",
+    "codeowners": "icons/soft/codeowners",
+    "commit-msg": "icons/soft/shell",
+    "compose.yaml": "icons/soft/docker",
+    "compose.yml": "icons/soft/docker",
+    "composer.json": "icons/soft/package-config",
+    "composer.lock": "icons/soft/package-lock",
+    "containerfile": "icons/soft/docker",
+    "contributing.md": "icons/soft/code-of-conduct",
+    "deno.json": "icons/soft/package-config",
+    "deno.jsonc": "icons/soft/package-config",
+    "docker-compose.dev.yml": "icons/soft/docker",
+    "docker-compose.override.yml": "icons/soft/docker",
+    "docker-compose.prod.yml": "icons/soft/docker",
+    "docker-compose.yaml": "icons/soft/docker",
+    "docker-compose.yml": "icons/soft/docker",
+    "dockerfile": "icons/soft/docker",
+    "dockerfile.dev": "icons/soft/docker",
+    "drizzle.config.ts": "icons/soft/drizzle-orm",
+    "eslint.config.js": "icons/soft/eslint",
+    "eslint.config.mjs": "icons/soft/eslint",
+    "eslint.config.ts": "icons/soft/eslint",
+    "flake.lock": "icons/soft/nix",
+    "funding.yml": "icons/soft/code-of-conduct",
+    "gemfile": "icons/soft/package-config",
+    "gemfile.lock": "icons/soft/package-lock",
+    "gleam.toml": "icons/soft/gleam",
+    "go.mod": "icons/soft/go-mod",
+    "go.sum": "icons/soft/go-mod",
+    "jsconfig.json": "icons/soft/javascript-config",
+    "justfile": "icons/soft/just",
+    "licence": "icons/soft/license",
+    "license": "icons/soft/license",
+    "license.md": "icons/soft/license",
+    "license.txt": "icons/soft/license",
+    "makefile": "icons/soft/makefile",
+    "next.config.js": "icons/soft/next",
+    "next.config.mjs": "icons/soft/next",
+    "next.config.ts": "icons/soft/next",
+    "nuxt.config.ts": "icons/soft/nuxt",
+    "package-lock.json": "icons/soft/npm-lock",
+    "package.json": "icons/soft/node",
+    "pesde.toml": "icons/soft/package-config",
+    "pnpm-lock.yaml": "icons/soft/node",
+    "pnpm-workspace.yaml": "icons/soft/node",
+    "poetry.lock": "icons/soft/package-lock",
+    "postcss.config.cjs": "icons/soft/pcss",
+    "postcss.config.js": "icons/soft/pcss",
+    "postcss.config.mjs": "icons/soft/pcss",
+    "pre-commit": "icons/soft/shell",
+    "pre-push": "icons/soft/shell",
+    "pyproject.toml": "icons/soft/python",
+    "readme": "icons/soft/readme",
+    "readme.md": "icons/soft/readme",
+    "requirements-dev.txt": "icons/soft/python",
+    "requirements.txt": "icons/soft/python",
+    "rokit.toml": "icons/soft/package-config",
+    "rust-toolchain.toml": "icons/soft/rust-config",
+    "rustfmt.toml": "icons/soft/rust-config",
+    "security.md": "icons/soft/security",
+    "selene.toml": "icons/soft/lua-config",
+    "stylua.toml": "icons/soft/lua-config",
+    "svelte.config.js": "icons/soft/svelte",
+    "tailwind.config.js": "icons/soft/tailwind",
+    "tailwind.config.ts": "icons/soft/tailwind",
+    "todo.md": "icons/soft/todo",
+    "tsconfig.app.json": "icons/soft/typescript-config",
+    "tsconfig.base.json": "icons/soft/typescript-config",
+    "tsconfig.build.json": "icons/soft/typescript-config",
+    "tsconfig.json": "icons/soft/typescript-config",
+    "tsconfig.lib.json": "icons/soft/typescript-config",
+    "tsconfig.node.json": "icons/soft/typescript-config",
+    "tsconfig.spec.json": "icons/soft/typescript-config",
+    "tsconfig.test.json": "icons/soft/typescript-config",
+    "uv.lock": "icons/soft/package-lock",
+    "vite.config.js": "icons/soft/vite",
+    "vite.config.mjs": "icons/soft/vite",
+    "vite.config.ts": "icons/soft/vite",
+    "vitest.config.mts": "icons/soft/vite",
+    "vitest.config.ts": "icons/soft/vite",
+    "vue.config.js": "icons/soft/vue",
+    "wally.lock": "icons/soft/wally-lock",
+    "wally.toml": "icons/soft/wally",
+    "yarn.lock": "icons/soft/yarn-lock"
+  },
+  "fileExtensions": {
+    "7z": "icons/soft/zip",
+    "asc": "icons/soft/key",
+    "asm": "icons/soft/assembly",
+    "astro": "icons/soft/astro",
+    "avif": "icons/soft/image",
+    "bash": "icons/soft/shell",
+    "bat": "icons/soft/powershell",
+    "bin": "icons/soft/binary",
+    "c": "icons/soft/c",
+    "cc": "icons/soft/cpp",
+    "cer": "icons/soft/license",
+    "cfg": "icons/soft/config",
+    "cjs": "icons/soft/javascript",
+    "cmd": "icons/soft/powershell",
+    "code-workspace": "icons/soft/vscode",
+    "conf": "icons/soft/config",
+    "config.cjs": "icons/soft/config",
+    "config.js": "icons/soft/config",
+    "config.json": "icons/soft/config",
+    "config.mjs": "icons/soft/config",
+    "config.toml": "icons/soft/config",
+    "config.ts": "icons/soft/config",
+    "config.yaml": "icons/soft/config",
+    "config.yml": "icons/soft/config",
+    "cpp": "icons/soft/cpp",
+    "crt": "icons/soft/license",
+    "cs": "icons/soft/cs",
+    "csproj": "icons/soft/visual-studio",
+    "css": "icons/soft/css",
+    "csv": "icons/soft/csv",
+    "cts": "icons/soft/typescript",
+    "cy.ts": "icons/soft/test-blue",
+    "d.luau": "icons/soft/luau-def",
+    "d.mts": "icons/soft/typescript-def",
+    "d.ts": "icons/soft/typescript-def",
+    "dart": "icons/soft/dart",
+    "db": "icons/soft/database",
+    "dll": "icons/soft/binary",
+    "dockerfile": "icons/soft/docker",
+    "dockerignore": "icons/soft/docker",
+    "docx": "icons/soft/text",
+    "e2e-spec.ts": "icons/soft/test-blue",
+    "editorconfig": "icons/soft/config",
+    "env": "icons/soft/config",
+    "erb": "icons/soft/ruby",
+    "eslintignore": "icons/soft/git",
+    "exe": "icons/soft/binary",
+    "fish": "icons/soft/shell",
+    "flac": "icons/soft/audio",
+    "gd": "icons/soft/godot",
+    "gif": "icons/soft/image",
+    "gitignore": "icons/soft/git",
+    "gitlab-ci.yml": "icons/soft/git",
+    "gleam": "icons/soft/gleam",
+    "go": "icons/soft/go",
+    "gz": "icons/soft/zip",
+    "h": "icons/soft/c-header",
+    "hcl": "icons/soft/hcl",
+    "hh": "icons/soft/cpp-header",
+    "hpp": "icons/soft/cpp-header",
+    "htm": "icons/soft/html",
+    "html": "icons/soft/html",
+    "icns": "icons/soft/image",
+    "ico": "icons/soft/image",
+    "ini": "icons/soft/config",
+    "jar": "icons/soft/java",
+    "java": "icons/soft/java",
+    "jpeg": "icons/soft/image",
+    "jpg": "icons/soft/image",
+    "js": "icons/soft/javascript",
+    "js.map": "icons/soft/javascript-config",
+    "json": "icons/soft/json",
+    "json5": "icons/soft/json",
+    "jsonc": "icons/soft/json",
+    "jsonl": "icons/soft/json",
+    "jsx": "icons/soft/react",
+    "key": "icons/soft/key",
+    "kt": "icons/soft/kotlin",
+    "kts": "icons/soft/kotlin",
+    "less": "icons/soft/css",
+    "lock": "icons/soft/lock",
+    "lua": "icons/soft/lua",
+    "luau": "icons/soft/luau",
+    "markdown": "icons/soft/markdown",
+    "md": "icons/soft/markdown",
+    "mdx": "icons/soft/markdownx",
+    "meta.json": "icons/soft/roblox-config",
+    "mjs": "icons/soft/javascript",
+    "mk": "icons/soft/makefile",
+    "mkv": "icons/soft/video",
+    "model.json": "icons/soft/roblox-model",
+    "mov": "icons/soft/video",
+    "mp3": "icons/soft/audio",
+    "mp4": "icons/soft/video",
+    "mts": "icons/soft/typescript",
+    "nim": "icons/soft/nim",
+    "nix": "icons/soft/nix",
+    "npmignore": "icons/soft/git",
+    "ogg": "icons/soft/audio",
+    "otf": "icons/soft/font",
+    "patch": "icons/soft/git",
+    "pdf": "icons/soft/pdf",
+    "pem": "icons/soft/key",
+    "php": "icons/soft/php",
+    "plist": "icons/soft/xml",
+    "png": "icons/soft/image",
+    "prettierignore": "icons/soft/git",
+    "project.json": "icons/soft/roblox-config",
+    "ps1": "icons/soft/powershell",
+    "psd": "icons/soft/image",
+    "pub": "icons/soft/key",
+    "py": "icons/soft/python",
+    "rb": "icons/soft/ruby",
+    "rbxl": "icons/soft/roblox",
+    "rbxlx": "icons/soft/roblox",
+    "rbxm": "icons/soft/roblox-model",
+    "rbxmx": "icons/soft/roblox-model",
+    "ron": "icons/soft/rust",
+    "rs": "icons/soft/rust",
+    "rst": "icons/soft/markdown",
+    "s": "icons/soft/assembly",
+    "sass": "icons/soft/scss",
+    "scala": "icons/soft/scala",
+    "scss": "icons/soft/scss",
+    "sh": "icons/soft/shell",
+    "sln": "icons/soft/visual-studio",
+    "slnx": "icons/soft/visual-studio",
+    "so": "icons/soft/binary",
+    "spec.js": "icons/soft/test-yellow",
+    "spec.jsx": "icons/soft/test-yellow",
+    "spec.luau": "icons/soft/test-teal",
+    "spec.ts": "icons/soft/test-blue",
+    "spec.tsx": "icons/soft/test-blue",
+    "sql": "icons/soft/database",
+    "sqlite": "icons/soft/database",
+    "sqlite3": "icons/soft/database",
+    "stories.js": "icons/soft/storybook",
+    "stories.ts": "icons/soft/storybook",
+    "stories.tsx": "icons/soft/storybook",
+    "story.luau": "icons/soft/storybook",
+    "story.tsx": "icons/soft/storybook",
+    "svelte": "icons/soft/svelte",
+    "svg": "icons/soft/svg",
+    "swift": "icons/soft/swift",
+    "tar": "icons/soft/zip",
+    "test.js": "icons/soft/test-yellow",
+    "test.jsx": "icons/soft/test-yellow",
+    "test.mjs": "icons/soft/test-yellow",
+    "test.ts": "icons/soft/test-blue",
+    "test.tsx": "icons/soft/test-blue",
+    "tex": "icons/soft/latex",
+    "tf": "icons/soft/terraform",
+    "tfvars": "icons/soft/terraform",
+    "tgz": "icons/soft/zip",
+    "tmpl": "icons/soft/go",
+    "toml": "icons/soft/toml",
+    "ts": "icons/soft/typescript",
+    "ts.snap": "icons/soft/test-blue",
+    "tscn": "icons/soft/godot-assets",
+    "tsx": "icons/soft/react-typescript",
+    "ttf": "icons/soft/font",
+    "txt": "icons/soft/text",
+    "vscodeignore": "icons/soft/git",
+    "vsix": "icons/soft/vscode",
+    "vue": "icons/soft/vue",
+    "wasm": "icons/soft/web-assembly",
+    "wat": "icons/soft/web-assembly",
+    "wav": "icons/soft/audio",
+    "webm": "icons/soft/video",
+    "webmanifest": "icons/soft/json",
+    "webp": "icons/soft/image",
+    "woff": "icons/soft/font",
+    "woff2": "icons/soft/font",
+    "xlsx": "icons/soft/csv",
+    "xml": "icons/soft/xml",
+    "yaml": "icons/soft/yaml",
+    "yml": "icons/soft/yaml",
+    "zig": "icons/soft/zig",
+    "zip": "icons/soft/zip",
+    "zsh": "icons/soft/shell"
+  },
+  "folderNames": {
+    ".changesets": "icons/soft/folder_changesets",
+    ".git": "icons/soft/folder_github",
+    ".github": "icons/soft/folder_github",
+    ".husky": "icons/soft/folder_config",
+    ".next": "icons/soft/folder_config",
+    ".nuxt": "icons/soft/folder_nuxt",
+    ".storybook": "icons/soft/folder_storybook",
+    ".vscode": "icons/soft/folder_vscode",
+    ".yarn": "icons/soft/folder_yarn",
+    "__tests__": "icons/soft/folder_test",
+    "admin": "icons/soft/folder_admin",
+    "animations": "icons/soft/folder_animation",
+    "api": "icons/soft/folder_connection",
+    "app": "icons/soft/folder_client",
+    "apps": "icons/soft/folder_client",
+    "assets": "icons/soft/folder_image",
+    "audio": "icons/soft/folder_audio",
+    "auth": "icons/soft/folder_auth",
+    "backend": "icons/soft/folder_server",
+    "bin": "icons/soft/folder_dist",
+    "build": "icons/soft/folder_dist",
+    "cache": "icons/soft/folder_temp",
+    "cli": "icons/soft/folder_commands",
+    "client": "icons/soft/folder_client",
+    "commands": "icons/soft/folder_commands",
+    "component": "icons/soft/folder_component",
+    "components": "icons/soft/folder_component",
+    "composables": "icons/soft/folder_hooks",
+    "config": "icons/soft/folder_config",
+    "constants": "icons/soft/folder_constant",
+    "content": "icons/soft/folder_content",
+    "context": "icons/soft/folder_context",
+    "controllers": "icons/soft/folder_service",
+    "core": "icons/soft/folder_middleware",
+    "coverage": "icons/soft/folder_coverage",
+    "css": "icons/soft/folder_styles",
+    "data": "icons/soft/folder_database",
+    "database": "icons/soft/folder_database",
+    "db": "icons/soft/folder_database",
+    "dist": "icons/soft/folder_dist",
+    "docs": "icons/soft/folder_docs",
+    "e2e": "icons/soft/folder_coverage",
+    "errors": "icons/soft/folder_error",
+    "events": "icons/soft/folder_event",
+    "extensions": "icons/soft/folder_module",
+    "fixtures": "icons/soft/folder_module",
+    "fonts": "icons/soft/folder_fonts",
+    "frontend": "icons/soft/folder_client",
+    "functions": "icons/soft/folder_function",
+    "helpers": "icons/soft/folder_util",
+    "hooks": "icons/soft/folder_hooks",
+    "i18n": "icons/soft/folder_web",
+    "icons": "icons/soft/folder_image",
+    "images": "icons/soft/folder_image",
+    "input": "icons/soft/folder_input",
+    "interfaces": "icons/soft/folder_types",
+    "json": "icons/soft/folder_json",
+    "layouts": "icons/soft/folder_layout",
+    "lib": "icons/soft/folder_lib",
+    "libs": "icons/soft/folder_lib",
+    "locales": "icons/soft/folder_web",
+    "luau": "icons/soft/folder_luau",
+    "middleware": "icons/soft/folder_middleware",
+    "mocks": "icons/soft/folder_module",
+    "models": "icons/soft/folder_model",
+    "modules": "icons/soft/folder_module",
+    "node_modules": "icons/soft/folder_module",
+    "out": "icons/soft/folder_dist",
+    "packages": "icons/soft/folder_package",
+    "pages": "icons/soft/folder_page",
+    "plugins": "icons/soft/folder_module",
+    "posts": "icons/soft/folder_docs",
+    "providers": "icons/soft/folder_provider",
+    "public": "icons/soft/folder_web",
+    "roblox": "icons/soft/folder_roblox",
+    "router": "icons/soft/folder_routes",
+    "routes": "icons/soft/folder_routes",
+    "schemas": "icons/soft/folder_json",
+    "scripts": "icons/soft/folder_script",
+    "server": "icons/soft/folder_server",
+    "services": "icons/soft/folder_service",
+    "settings": "icons/soft/folder_config",
+    "source": "icons/soft/folder_source",
+    "sources": "icons/soft/folder_source",
+    "src": "icons/soft/folder_source",
+    "static": "icons/soft/folder_web",
+    "stories": "icons/soft/folder_storybook",
+    "styles": "icons/soft/folder_styles",
+    "svg": "icons/soft/folder_svg",
+    "temp": "icons/soft/folder_temp",
+    "templates": "icons/soft/folder_template",
+    "test": "icons/soft/folder_test",
+    "tests": "icons/soft/folder_test",
+    "tmp": "icons/soft/folder_temp",
+    "types": "icons/soft/folder_types",
+    "ui": "icons/soft/folder_layout",
+    "util": "icons/soft/folder_util",
+    "utils": "icons/soft/folder_util",
+    "vendor": "icons/soft/folder_module",
+    "video": "icons/soft/folder_video",
+    "views": "icons/soft/folder_page",
+    "web": "icons/soft/folder_web",
+    "workflows": "icons/soft/folder_service"
+  },
+  "folderNamesExpanded": {
+    ".changesets": "icons/soft/folder_changesets_open",
+    ".git": "icons/soft/folder_github_open",
+    ".github": "icons/soft/folder_github_open",
+    ".husky": "icons/soft/folder_config_open",
+    ".next": "icons/soft/folder_config_open",
+    ".nuxt": "icons/soft/folder_nuxt_open",
+    ".storybook": "icons/soft/folder_storybook_open",
+    ".vscode": "icons/soft/folder_vscode_open",
+    ".yarn": "icons/soft/folder_yarn_open",
+    "__tests__": "icons/soft/folder_test_open",
+    "admin": "icons/soft/folder_admin_open",
+    "animations": "icons/soft/folder_animation_open",
+    "api": "icons/soft/folder_connection_open",
+    "app": "icons/soft/folder_client_open",
+    "apps": "icons/soft/folder_client_open",
+    "assets": "icons/soft/folder_image_open",
+    "audio": "icons/soft/folder_audio_open",
+    "auth": "icons/soft/folder_auth_open",
+    "backend": "icons/soft/folder_server_open",
+    "bin": "icons/soft/folder_dist_open",
+    "build": "icons/soft/folder_dist_open",
+    "cache": "icons/soft/folder_temp_open",
+    "cli": "icons/soft/folder_commands_open",
+    "client": "icons/soft/folder_client_open",
+    "commands": "icons/soft/folder_commands_open",
+    "component": "icons/soft/folder_component_open",
+    "components": "icons/soft/folder_component_open",
+    "composables": "icons/soft/folder_hooks_open",
+    "config": "icons/soft/folder_config_open",
+    "constants": "icons/soft/folder_constant_open",
+    "content": "icons/soft/folder_content_open",
+    "context": "icons/soft/folder_context_open",
+    "controllers": "icons/soft/folder_service_open",
+    "core": "icons/soft/folder_middleware_open",
+    "coverage": "icons/soft/folder_coverage_open",
+    "css": "icons/soft/folder_styles_open",
+    "data": "icons/soft/folder_database_open",
+    "database": "icons/soft/folder_database_open",
+    "db": "icons/soft/folder_database_open",
+    "dist": "icons/soft/folder_dist_open",
+    "docs": "icons/soft/folder_docs_open",
+    "e2e": "icons/soft/folder_coverage_open",
+    "errors": "icons/soft/folder_error_open",
+    "events": "icons/soft/folder_event_open",
+    "extensions": "icons/soft/folder_module_open",
+    "fixtures": "icons/soft/folder_module_open",
+    "fonts": "icons/soft/folder_fonts_open",
+    "frontend": "icons/soft/folder_client_open",
+    "functions": "icons/soft/folder_function_open",
+    "helpers": "icons/soft/folder_util_open",
+    "hooks": "icons/soft/folder_hooks_open",
+    "i18n": "icons/soft/folder_web_open",
+    "icons": "icons/soft/folder_image_open",
+    "images": "icons/soft/folder_image_open",
+    "input": "icons/soft/folder_input_open",
+    "interfaces": "icons/soft/folder_types_open",
+    "json": "icons/soft/folder_json_open",
+    "layouts": "icons/soft/folder_layout_open",
+    "lib": "icons/soft/folder_lib_open",
+    "libs": "icons/soft/folder_lib_open",
+    "locales": "icons/soft/folder_web_open",
+    "luau": "icons/soft/folder_luau_open",
+    "middleware": "icons/soft/folder_middleware_open",
+    "mocks": "icons/soft/folder_module_open",
+    "models": "icons/soft/folder_model_open",
+    "modules": "icons/soft/folder_module_open",
+    "node_modules": "icons/soft/folder_module_open",
+    "out": "icons/soft/folder_dist_open",
+    "packages": "icons/soft/folder_package_open",
+    "pages": "icons/soft/folder_page_open",
+    "plugins": "icons/soft/folder_module_open",
+    "posts": "icons/soft/folder_docs_open",
+    "providers": "icons/soft/folder_provider_open",
+    "public": "icons/soft/folder_web_open",
+    "roblox": "icons/soft/folder_roblox_open",
+    "router": "icons/soft/folder_routes_open",
+    "routes": "icons/soft/folder_routes_open",
+    "schemas": "icons/soft/folder_json_open",
+    "scripts": "icons/soft/folder_script_open",
+    "server": "icons/soft/folder_server_open",
+    "services": "icons/soft/folder_service_open",
+    "settings": "icons/soft/folder_config_open",
+    "source": "icons/soft/folder_source_open",
+    "sources": "icons/soft/folder_source_open",
+    "src": "icons/soft/folder_source_open",
+    "static": "icons/soft/folder_web_open",
+    "stories": "icons/soft/folder_storybook_open",
+    "styles": "icons/soft/folder_styles_open",
+    "svg": "icons/soft/folder_svg_open",
+    "temp": "icons/soft/folder_temp_open",
+    "templates": "icons/soft/folder_template_open",
+    "test": "icons/soft/folder_test_open",
+    "tests": "icons/soft/folder_test_open",
+    "tmp": "icons/soft/folder_temp_open",
+    "types": "icons/soft/folder_types_open",
+    "ui": "icons/soft/folder_layout_open",
+    "util": "icons/soft/folder_util_open",
+    "utils": "icons/soft/folder_util_open",
+    "vendor": "icons/soft/folder_module_open",
+    "video": "icons/soft/folder_video_open",
+    "views": "icons/soft/folder_page_open",
+    "web": "icons/soft/folder_web_open",
+    "workflows": "icons/soft/folder_service_open"
+  }
+}

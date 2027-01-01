@@ -1,0 +1,25 @@
+{
+  "id": "icons-im-material",
+  "name": "IM Material Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Material Design glyphs for files, with one plain blue-gray folder for every name. An unofficial port.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-im-material",
+        "label": "IM Material Icons",
+        "path": "icons-im-material.json"
+      }
+    ]
+  }
+}

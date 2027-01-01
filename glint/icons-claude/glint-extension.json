@@ -1,0 +1,25 @@
+{
+  "id": "icons-claude",
+  "name": "Claude Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Thin outlines and letter badges in clay and muted blue, after Claude's colors. Not made by Anthropic.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-claude",
+        "label": "Claude Icons",
+        "path": "icons-claude.json"
+      }
+    ]
+  }
+}

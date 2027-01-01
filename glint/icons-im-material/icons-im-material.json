@@ -1,0 +1,643 @@
+{
+  "iconDefinitions": {
+    "assets/3d": {
+      "iconPath": "assets/3d.svg"
+    },
+    "assets/agent": {
+      "iconPath": "assets/agent.svg"
+    },
+    "assets/angular": {
+      "iconPath": "assets/angular.svg"
+    },
+    "assets/biome": {
+      "iconPath": "assets/biome.svg"
+    },
+    "assets/bun": {
+      "iconPath": "assets/bun.svg"
+    },
+    "assets/bun_light": {
+      "iconPath": "assets/bun_light.svg"
+    },
+    "assets/c": {
+      "iconPath": "assets/c.svg"
+    },
+    "assets/changelog": {
+      "iconPath": "assets/changelog.svg"
+    },
+    "assets/claude": {
+      "iconPath": "assets/claude.svg"
+    },
+    "assets/clojure": {
+      "iconPath": "assets/clojure.svg"
+    },
+    "assets/cmake": {
+      "iconPath": "assets/cmake.svg"
+    },
+    "assets/command": {
+      "iconPath": "assets/command.svg"
+    },
+    "assets/console": {
+      "iconPath": "assets/console.svg"
+    },
+    "assets/contributing": {
+      "iconPath": "assets/contributing.svg"
+    },
+    "assets/cpp": {
+      "iconPath": "assets/cpp.svg"
+    },
+    "assets/csharp": {
+      "iconPath": "assets/csharp.svg"
+    },
+    "assets/css": {
+      "iconPath": "assets/css.svg"
+    },
+    "assets/dart": {
+      "iconPath": "assets/dart.svg"
+    },
+    "assets/database": {
+      "iconPath": "assets/database.svg"
+    },
+    "assets/deno": {
+      "iconPath": "assets/deno.svg"
+    },
+    "assets/deno_light": {
+      "iconPath": "assets/deno_light.svg"
+    },
+    "assets/diff": {
+      "iconPath": "assets/diff.svg"
+    },
+    "assets/dll": {
+      "iconPath": "assets/dll.svg"
+    },
+    "assets/docker": {
+      "iconPath": "assets/docker.svg"
+    },
+    "assets/document": {
+      "iconPath": "assets/document.svg"
+    },
+    "assets/editorconfig": {
+      "iconPath": "assets/editorconfig.svg"
+    },
+    "assets/elixir": {
+      "iconPath": "assets/elixir.svg"
+    },
+    "assets/erlang": {
+      "iconPath": "assets/erlang.svg"
+    },
+    "assets/eslint": {
+      "iconPath": "assets/eslint.svg"
+    },
+    "assets/exe": {
+      "iconPath": "assets/exe.svg"
+    },
+    "assets/favicon": {
+      "iconPath": "assets/favicon.svg"
+    },
+    "assets/file": {
+      "iconPath": "assets/file.svg"
+    },
+    "assets/folder": {
+      "iconPath": "assets/folder.svg"
+    },
+    "assets/folder-open": {
+      "iconPath": "assets/folder-open.svg"
+    },
+    "assets/font": {
+      "iconPath": "assets/font.svg"
+    },
+    "assets/fsharp": {
+      "iconPath": "assets/fsharp.svg"
+    },
+    "assets/gemfile": {
+      "iconPath": "assets/gemfile.svg"
+    },
+    "assets/git": {
+      "iconPath": "assets/git.svg"
+    },
+    "assets/go": {
+      "iconPath": "assets/go.svg"
+    },
+    "assets/go-mod": {
+      "iconPath": "assets/go-mod.svg"
+    },
+    "assets/gradle": {
+      "iconPath": "assets/gradle.svg"
+    },
+    "assets/graphql": {
+      "iconPath": "assets/graphql.svg"
+    },
+    "assets/groovy": {
+      "iconPath": "assets/groovy.svg"
+    },
+    "assets/h": {
+      "iconPath": "assets/h.svg"
+    },
+    "assets/haskell": {
+      "iconPath": "assets/haskell.svg"
+    },
+    "assets/heroku": {
+      "iconPath": "assets/heroku.svg"
+    },
+    "assets/hex": {
+      "iconPath": "assets/hex.svg"
+    },
+    "assets/hpp": {
+      "iconPath": "assets/hpp.svg"
+    },
+    "assets/html": {
+      "iconPath": "assets/html.svg"
+    },
+    "assets/http": {
+      "iconPath": "assets/http.svg"
+    },
+    "assets/image": {
+      "iconPath": "assets/image.svg"
+    },
+    "assets/jar": {
+      "iconPath": "assets/jar.svg"
+    },
+    "assets/java": {
+      "iconPath": "assets/java.svg"
+    },
+    "assets/javaclass": {
+      "iconPath": "assets/javaclass.svg"
+    },
+    "assets/javascript": {
+      "iconPath": "assets/javascript.svg"
+    },
+    "assets/jenkins": {
+      "iconPath": "assets/jenkins.svg"
+    },
+    "assets/jsconfig": {
+      "iconPath": "assets/jsconfig.svg"
+    },
+    "assets/json": {
+      "iconPath": "assets/json.svg"
+    },
+    "assets/jupyter": {
+      "iconPath": "assets/jupyter.svg"
+    },
+    "assets/just": {
+      "iconPath": "assets/just.svg"
+    },
+    "assets/key": {
+      "iconPath": "assets/key.svg"
+    },
+    "assets/kotlin": {
+      "iconPath": "assets/kotlin.svg"
+    },
+    "assets/less": {
+      "iconPath": "assets/less.svg"
+    },
+    "assets/lib": {
+      "iconPath": "assets/lib.svg"
+    },
+    "assets/license": {
+      "iconPath": "assets/license.svg"
+    },
+    "assets/lock": {
+      "iconPath": "assets/lock.svg"
+    },
+    "assets/log": {
+      "iconPath": "assets/log.svg"
+    },
+    "assets/lua": {
+      "iconPath": "assets/lua.svg"
+    },
+    "assets/makefile": {
+      "iconPath": "assets/makefile.svg"
+    },
+    "assets/markdown": {
+      "iconPath": "assets/markdown.svg"
+    },
+    "assets/maven": {
+      "iconPath": "assets/maven.svg"
+    },
+    "assets/mdx": {
+      "iconPath": "assets/mdx.svg"
+    },
+    "assets/nim": {
+      "iconPath": "assets/nim.svg"
+    },
+    "assets/nodejs": {
+      "iconPath": "assets/nodejs.svg"
+    },
+    "assets/npm": {
+      "iconPath": "assets/npm.svg"
+    },
+    "assets/ocaml": {
+      "iconPath": "assets/ocaml.svg"
+    },
+    "assets/perl": {
+      "iconPath": "assets/perl.svg"
+    },
+    "assets/php": {
+      "iconPath": "assets/php.svg"
+    },
+    "assets/pnpm": {
+      "iconPath": "assets/pnpm.svg"
+    },
+    "assets/pnpm_light": {
+      "iconPath": "assets/pnpm_light.svg"
+    },
+    "assets/poetry": {
+      "iconPath": "assets/poetry.svg"
+    },
+    "assets/powershell": {
+      "iconPath": "assets/powershell.svg"
+    },
+    "assets/prettier": {
+      "iconPath": "assets/prettier.svg"
+    },
+    "assets/prolog": {
+      "iconPath": "assets/prolog.svg"
+    },
+    "assets/proto": {
+      "iconPath": "assets/proto.svg"
+    },
+    "assets/python": {
+      "iconPath": "assets/python.svg"
+    },
+    "assets/python-misc": {
+      "iconPath": "assets/python-misc.svg"
+    },
+    "assets/r": {
+      "iconPath": "assets/r.svg"
+    },
+    "assets/react": {
+      "iconPath": "assets/react.svg"
+    },
+    "assets/react_ts": {
+      "iconPath": "assets/react_ts.svg"
+    },
+    "assets/readme": {
+      "iconPath": "assets/readme.svg"
+    },
+    "assets/robots": {
+      "iconPath": "assets/robots.svg"
+    },
+    "assets/ruby": {
+      "iconPath": "assets/ruby.svg"
+    },
+    "assets/rust": {
+      "iconPath": "assets/rust.svg"
+    },
+    "assets/sass": {
+      "iconPath": "assets/sass.svg"
+    },
+    "assets/scala": {
+      "iconPath": "assets/scala.svg"
+    },
+    "assets/settings": {
+      "iconPath": "assets/settings.svg"
+    },
+    "assets/sml": {
+      "iconPath": "assets/sml.svg"
+    },
+    "assets/solidity": {
+      "iconPath": "assets/solidity.svg"
+    },
+    "assets/stylus": {
+      "iconPath": "assets/stylus.svg"
+    },
+    "assets/svelte": {
+      "iconPath": "assets/svelte.svg"
+    },
+    "assets/svg": {
+      "iconPath": "assets/svg.svg"
+    },
+    "assets/swift": {
+      "iconPath": "assets/swift.svg"
+    },
+    "assets/table": {
+      "iconPath": "assets/table.svg"
+    },
+    "assets/terraform": {
+      "iconPath": "assets/terraform.svg"
+    },
+    "assets/toml": {
+      "iconPath": "assets/toml.svg"
+    },
+    "assets/toml_light": {
+      "iconPath": "assets/toml_light.svg"
+    },
+    "assets/tsconfig": {
+      "iconPath": "assets/tsconfig.svg"
+    },
+    "assets/tune": {
+      "iconPath": "assets/tune.svg"
+    },
+    "assets/typescript": {
+      "iconPath": "assets/typescript.svg"
+    },
+    "assets/vlang": {
+      "iconPath": "assets/vlang.svg"
+    },
+    "assets/vue": {
+      "iconPath": "assets/vue.svg"
+    },
+    "assets/webassembly": {
+      "iconPath": "assets/webassembly.svg"
+    },
+    "assets/xaml": {
+      "iconPath": "assets/xaml.svg"
+    },
+    "assets/xml": {
+      "iconPath": "assets/xml.svg"
+    },
+    "assets/yaml": {
+      "iconPath": "assets/yaml.svg"
+    },
+    "assets/yarn": {
+      "iconPath": "assets/yarn.svg"
+    },
+    "assets/zig": {
+      "iconPath": "assets/zig.svg"
+    },
+    "assets/zip": {
+      "iconPath": "assets/zip.svg"
+    }
+  },
+  "file": "assets/file",
+  "folder": "assets/folder",
+  "folderExpanded": "assets/folder-open",
+  "fileNames": {
+    ".editorconfig": "assets/editorconfig",
+    ".env": "assets/tune",
+    ".env.example": "assets/tune",
+    ".env.local": "assets/tune",
+    ".env.production": "assets/tune",
+    ".eslintrc": "assets/eslint",
+    ".eslintrc.js": "assets/eslint",
+    ".eslintrc.json": "assets/eslint",
+    ".gitattributes": "assets/git",
+    ".gitignore": "assets/git",
+    ".gitkeep": "assets/git",
+    ".gitmodules": "assets/git",
+    ".htaccess": "assets/xml",
+    ".htpasswd": "assets/key",
+    ".npmrc": "assets/npm",
+    ".nvmrc": "assets/nodejs",
+    ".prettierrc": "assets/prettier",
+    ".prettierrc.json": "assets/prettier",
+    ".yarnrc": "assets/yarn",
+    ".yarnrc.yml": "assets/yarn",
+    "agents.md": "assets/agent",
+    "angular.json": "assets/angular",
+    "biome.json": "assets/biome",
+    "build.gradle": "assets/gradle",
+    "bun.lock": "assets/bun",
+    "cargo.lock": "assets/lock",
+    "cargo.toml": "assets/rust",
+    "changelog.md": "assets/changelog",
+    "claude.md": "assets/claude",
+    "cmakelists.txt": "assets/cmake",
+    "components.json": "assets/json",
+    "compose.yaml": "assets/docker",
+    "compose.yml": "assets/docker",
+    "composer.json": "assets/json",
+    "config.json": "assets/json",
+    "config.yaml": "assets/yaml",
+    "config.yml": "assets/yaml",
+    "containerfile": "assets/docker",
+    "contributing.md": "assets/contributing",
+    "copying": "assets/license",
+    "deno.json": "assets/deno",
+    "deno.jsonc": "assets/deno",
+    "docker-compose.yaml": "assets/docker",
+    "docker-compose.yml": "assets/docker",
+    "dockerfile": "assets/docker",
+    "eslint.config.js": "assets/eslint",
+    "eslint.config.mjs": "assets/eslint",
+    "favicon.ico": "assets/favicon",
+    "gemfile": "assets/gemfile",
+    "gemfile.lock": "assets/lock",
+    "gnumakefile": "assets/makefile",
+    "go.mod": "assets/go-mod",
+    "go.sum": "assets/go-mod",
+    "go.work": "assets/go-mod",
+    "go.work.sum": "assets/go-mod",
+    "gradlew": "assets/gradle",
+    "gradlew.bat": "assets/gradle",
+    "jenkinsfile": "assets/jenkins",
+    "jsconfig.json": "assets/jsconfig",
+    "justfile": "assets/just",
+    "license": "assets/license",
+    "license.md": "assets/license",
+    "license.txt": "assets/license",
+    "makefile": "assets/makefile",
+    "manifest.mf": "assets/settings",
+    "modules.xml": "assets/xml",
+    "notice": "assets/document",
+    "notice.txt": "assets/document",
+    "package-lock.json": "assets/nodejs",
+    "package.json": "assets/nodejs",
+    "pipfile": "assets/python-misc",
+    "pipfile.lock": "assets/lock",
+    "pnpm-lock.yaml": "assets/pnpm",
+    "poetry.lock": "assets/poetry",
+    "pom.xml": "assets/maven",
+    "procfile": "assets/heroku",
+    "pubspec.lock": "assets/lock",
+    "pubspec.yaml": "assets/yaml",
+    "pyproject.toml": "assets/python-misc",
+    "rakefile": "assets/ruby",
+    "readme": "assets/readme",
+    "readme.md": "assets/readme",
+    "readme.rst": "assets/readme",
+    "requirements.txt": "assets/python-misc",
+    "robots.txt": "assets/robots",
+    "settings.gradle": "assets/gradle",
+    "tsconfig.json": "assets/tsconfig",
+    "workspace.xml": "assets/xml",
+    "yarn.lock": "assets/yarn"
+  },
+  "fileExtensions": {
+    "7z": "assets/zip",
+    "a": "assets/lib",
+    "avif": "assets/image",
+    "bash": "assets/console",
+    "bat": "assets/console",
+    "bin": "assets/hex",
+    "bmp": "assets/image",
+    "bz2": "assets/zip",
+    "c": "assets/c",
+    "c++": "assets/cpp",
+    "cc": "assets/cpp",
+    "cfg": "assets/settings",
+    "cjs": "assets/javascript",
+    "class": "assets/javaclass",
+    "clj": "assets/clojure",
+    "cljc": "assets/clojure",
+    "cljs": "assets/clojure",
+    "cmd": "assets/console",
+    "cnf": "assets/settings",
+    "command": "assets/command",
+    "conf": "assets/settings",
+    "config": "assets/settings",
+    "cpp": "assets/cpp",
+    "cs": "assets/csharp",
+    "css": "assets/css",
+    "csv": "assets/table",
+    "csx": "assets/csharp",
+    "cts": "assets/typescript",
+    "cxx": "assets/cpp",
+    "dart": "assets/dart",
+    "dat": "assets/hex",
+    "db": "assets/database",
+    "ddl": "assets/database",
+    "diff": "assets/diff",
+    "dll": "assets/dll",
+    "dockerfile": "assets/docker",
+    "dtd": "assets/xml",
+    "dylib": "assets/lib",
+    "ear": "assets/zip",
+    "edn": "assets/clojure",
+    "env": "assets/tune",
+    "erl": "assets/erlang",
+    "ex": "assets/elixir",
+    "exe": "assets/exe",
+    "exs": "assets/elixir",
+    "fish": "assets/console",
+    "fs": "assets/fsharp",
+    "fsi": "assets/fsharp",
+    "fsx": "assets/fsharp",
+    "geojson": "assets/json",
+    "gif": "assets/image",
+    "go": "assets/go",
+    "gql": "assets/graphql",
+    "gradle": "assets/gradle",
+    "graphql": "assets/graphql",
+    "groovy": "assets/groovy",
+    "gvy": "assets/groovy",
+    "gz": "assets/zip",
+    "h": "assets/h",
+    "heic": "assets/image",
+    "hh": "assets/hpp",
+    "hpp": "assets/hpp",
+    "hrl": "assets/erlang",
+    "hs": "assets/haskell",
+    "htm": "assets/html",
+    "html": "assets/html",
+    "http": "assets/http",
+    "hxx": "assets/hpp",
+    "icns": "assets/image",
+    "ico": "assets/image",
+    "ini": "assets/settings",
+    "ipynb": "assets/jupyter",
+    "ipynb-json": "assets/jupyter",
+    "jar": "assets/jar",
+    "java": "assets/java",
+    "jpeg": "assets/image",
+    "jpg": "assets/image",
+    "js": "assets/javascript",
+    "json": "assets/json",
+    "json5": "assets/json",
+    "jsonc": "assets/json",
+    "jsp": "assets/java",
+    "jspx": "assets/html",
+    "jsx": "assets/react",
+    "kt": "assets/kotlin",
+    "kts": "assets/kotlin",
+    "less": "assets/less",
+    "lhs": "assets/haskell",
+    "lib": "assets/lib",
+    "lock": "assets/lock",
+    "log": "assets/log",
+    "lua": "assets/lua",
+    "map": "assets/json",
+    "markdown": "assets/markdown",
+    "md": "assets/markdown",
+    "mdx": "assets/mdx",
+    "mjs": "assets/javascript",
+    "ml": "assets/ocaml",
+    "mli": "assets/ocaml",
+    "mts": "assets/typescript",
+    "nfo": "assets/document",
+    "nim": "assets/nim",
+    "o": "assets/3d",
+    "otf": "assets/font",
+    "patch": "assets/git",
+    "php": "assets/php",
+    "phtml": "assets/php",
+    "pl": "assets/prolog",
+    "plist": "assets/xml",
+    "pm": "assets/perl",
+    "png": "assets/image",
+    "properties": "assets/settings",
+    "proto": "assets/proto",
+    "ps1": "assets/powershell",
+    "py": "assets/python",
+    "pyi": "assets/python",
+    "pyw": "assets/python",
+    "r": "assets/r",
+    "rake": "assets/ruby",
+    "rar": "assets/zip",
+    "rb": "assets/ruby",
+    "regex": "assets/settings",
+    "regexp": "assets/settings",
+    "rest": "assets/http",
+    "rest-http": "assets/http",
+    "rs": "assets/rust",
+    "rst": "assets/markdown",
+    "sass": "assets/sass",
+    "sc": "assets/scala",
+    "scala": "assets/scala",
+    "scss": "assets/sass",
+    "settings": "assets/settings",
+    "sh": "assets/console",
+    "sml": "assets/sml",
+    "so": "assets/dll",
+    "sol": "assets/solidity",
+    "sql": "assets/database",
+    "sqlite": "assets/database",
+    "sqlite3": "assets/database",
+    "styl": "assets/stylus",
+    "svelte": "assets/svelte",
+    "svg": "assets/svg",
+    "swift": "assets/swift",
+    "tar": "assets/zip",
+    "text": "assets/document",
+    "tf": "assets/terraform",
+    "tfvars": "assets/terraform",
+    "tgz": "assets/zip",
+    "tif": "assets/image",
+    "tiff": "assets/image",
+    "toml": "assets/toml",
+    "ts": "assets/typescript",
+    "tsv": "assets/table",
+    "tsx": "assets/react_ts",
+    "ttf": "assets/font",
+    "txt": "assets/document",
+    "v": "assets/vlang",
+    "vue": "assets/vue",
+    "war": "assets/zip",
+    "wasm": "assets/webassembly",
+    "webp": "assets/image",
+    "woff": "assets/font",
+    "woff2": "assets/font",
+    "wsdl": "assets/xml",
+    "xaml": "assets/xaml",
+    "xhtml": "assets/html",
+    "xml": "assets/xml",
+    "xsd": "assets/xml",
+    "xz": "assets/zip",
+    "yaml": "assets/yaml",
+    "yml": "assets/yaml",
+    "zig": "assets/zig",
+    "zip": "assets/zip",
+    "zsh": "assets/console",
+    "zst": "assets/zip"
+  },
+  "light": {
+    "fileNames": {
+      "bun.lock": "assets/bun_light",
+      "deno.json": "assets/deno_light",
+      "deno.jsonc": "assets/deno_light",
+      "pnpm-lock.yaml": "assets/pnpm_light"
+    },
+    "fileExtensions": {
+      "toml": "assets/toml_light"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "icons-flexoki",
+  "name": "Flexoki Icons",
+  "version": "1.0.0",
+  "publisher": "glint",
+  "description": "Thin glyphs in the inky colors of Flexoki, with plain outlined folders. An unofficial port.",
+  "license": "MIT",
+  "repository": "https://github.com/glinthq/extensions",
+  "glint": ">=0.5.0",
+  "keywords": [
+    "icons",
+    "files",
+    "explorer",
+    "folders"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "icons-flexoki",
+        "label": "Flexoki Icons",
+        "path": "icons-flexoki.json"
+      }
+    ]
+  }
+}

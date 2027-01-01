@@ -1,0 +1,1490 @@
+{
+  "iconDefinitions": {
+    "icons/atom-material/files/access": {
+      "iconPath": "icons/atom-material/files/access.svg"
+    },
+    "icons/atom-material/files/ai": {
+      "iconPath": "icons/atom-material/files/ai.svg"
+    },
+    "icons/atom-material/files/angularCli": {
+      "iconPath": "icons/atom-material/files/angularCli.svg"
+    },
+    "icons/atom-material/files/archive": {
+      "iconPath": "icons/atom-material/files/archive.svg"
+    },
+    "icons/atom-material/files/archive2": {
+      "iconPath": "icons/atom-material/files/archive2.svg"
+    },
+    "icons/atom-material/files/asciidoc": {
+      "iconPath": "icons/atom-material/files/asciidoc.svg"
+    },
+    "icons/atom-material/files/asm": {
+      "iconPath": "icons/atom-material/files/asm.svg"
+    },
+    "icons/atom-material/files/astro": {
+      "iconPath": "icons/atom-material/files/astro.svg"
+    },
+    "icons/atom-material/files/astroconfig": {
+      "iconPath": "icons/atom-material/files/astroconfig.svg"
+    },
+    "icons/atom-material/files/audio": {
+      "iconPath": "icons/atom-material/files/audio.svg"
+    },
+    "icons/atom-material/files/audio2": {
+      "iconPath": "icons/atom-material/files/audio2.svg"
+    },
+    "icons/atom-material/files/authors": {
+      "iconPath": "icons/atom-material/files/authors.svg"
+    },
+    "icons/atom-material/files/avif": {
+      "iconPath": "icons/atom-material/files/avif.svg"
+    },
+    "icons/atom-material/files/babel": {
+      "iconPath": "icons/atom-material/files/babel.svg"
+    },
+    "icons/atom-material/files/babelconfig": {
+      "iconPath": "icons/atom-material/files/babelconfig.svg"
+    },
+    "icons/atom-material/files/backup": {
+      "iconPath": "icons/atom-material/files/backup.svg"
+    },
+    "icons/atom-material/files/bmp": {
+      "iconPath": "icons/atom-material/files/bmp.svg"
+    },
+    "icons/atom-material/files/browserslist": {
+      "iconPath": "icons/atom-material/files/browserslist.svg"
+    },
+    "icons/atom-material/files/bunlock": {
+      "iconPath": "icons/atom-material/files/bunlock.svg"
+    },
+    "icons/atom-material/files/c": {
+      "iconPath": "icons/atom-material/files/c.svg"
+    },
+    "icons/atom-material/files/changelog": {
+      "iconPath": "icons/atom-material/files/changelog.svg"
+    },
+    "icons/atom-material/files/clojure": {
+      "iconPath": "icons/atom-material/files/clojure.svg"
+    },
+    "icons/atom-material/files/cmake": {
+      "iconPath": "icons/atom-material/files/cmake.svg"
+    },
+    "icons/atom-material/files/cmakelists": {
+      "iconPath": "icons/atom-material/files/cmakelists.svg"
+    },
+    "icons/atom-material/files/codeowners": {
+      "iconPath": "icons/atom-material/files/codeowners.svg"
+    },
+    "icons/atom-material/files/coffeescript": {
+      "iconPath": "icons/atom-material/files/coffeescript.svg"
+    },
+    "icons/atom-material/files/commitlint": {
+      "iconPath": "icons/atom-material/files/commitlint.svg"
+    },
+    "icons/atom-material/files/cpp": {
+      "iconPath": "icons/atom-material/files/cpp.svg"
+    },
+    "icons/atom-material/files/crystal": {
+      "iconPath": "icons/atom-material/files/crystal.svg"
+    },
+    "icons/atom-material/files/csharp": {
+      "iconPath": "icons/atom-material/files/csharp.svg"
+    },
+    "icons/atom-material/files/css": {
+      "iconPath": "icons/atom-material/files/css.svg"
+    },
+    "icons/atom-material/files/csv": {
+      "iconPath": "icons/atom-material/files/csv.svg"
+    },
+    "icons/atom-material/files/dart": {
+      "iconPath": "icons/atom-material/files/dart.svg"
+    },
+    "icons/atom-material/files/db": {
+      "iconPath": "icons/atom-material/files/db.svg"
+    },
+    "icons/atom-material/files/debian": {
+      "iconPath": "icons/atom-material/files/debian.svg"
+    },
+    "icons/atom-material/files/default": {
+      "iconPath": "icons/atom-material/files/default.svg"
+    },
+    "icons/atom-material/files/denorc": {
+      "iconPath": "icons/atom-material/files/denorc.svg"
+    },
+    "icons/atom-material/files/diff": {
+      "iconPath": "icons/atom-material/files/diff.svg"
+    },
+    "icons/atom-material/files/dlang": {
+      "iconPath": "icons/atom-material/files/dlang.svg"
+    },
+    "icons/atom-material/files/docker": {
+      "iconPath": "icons/atom-material/files/docker.svg"
+    },
+    "icons/atom-material/files/dockercompose": {
+      "iconPath": "icons/atom-material/files/dockercompose.svg"
+    },
+    "icons/atom-material/files/dockerignore": {
+      "iconPath": "icons/atom-material/files/dockerignore.svg"
+    },
+    "icons/atom-material/files/dts": {
+      "iconPath": "icons/atom-material/files/dts.svg"
+    },
+    "icons/atom-material/files/editorconfig": {
+      "iconPath": "icons/atom-material/files/editorconfig.svg"
+    },
+    "icons/atom-material/files/ejs": {
+      "iconPath": "icons/atom-material/files/ejs.svg"
+    },
+    "icons/atom-material/files/elm": {
+      "iconPath": "icons/atom-material/files/elm.svg"
+    },
+    "icons/atom-material/files/envs": {
+      "iconPath": "icons/atom-material/files/envs.svg"
+    },
+    "icons/atom-material/files/erb": {
+      "iconPath": "icons/atom-material/files/erb.svg"
+    },
+    "icons/atom-material/files/erlang": {
+      "iconPath": "icons/atom-material/files/erlang.svg"
+    },
+    "icons/atom-material/files/eslint": {
+      "iconPath": "icons/atom-material/files/eslint.svg"
+    },
+    "icons/atom-material/files/eslintignore": {
+      "iconPath": "icons/atom-material/files/eslintignore.svg"
+    },
+    "icons/atom-material/files/ex": {
+      "iconPath": "icons/atom-material/files/ex.svg"
+    },
+    "icons/atom-material/files/excel": {
+      "iconPath": "icons/atom-material/files/excel.svg"
+    },
+    "icons/atom-material/files/finder": {
+      "iconPath": "icons/atom-material/files/finder.svg"
+    },
+    "icons/atom-material/files/firebase": {
+      "iconPath": "icons/atom-material/files/firebase.svg"
+    },
+    "icons/atom-material/files/fsharp": {
+      "iconPath": "icons/atom-material/files/fsharp.svg"
+    },
+    "icons/atom-material/files/gemset": {
+      "iconPath": "icons/atom-material/files/gemset.svg"
+    },
+    "icons/atom-material/files/geojson": {
+      "iconPath": "icons/atom-material/files/geojson.svg"
+    },
+    "icons/atom-material/files/gif": {
+      "iconPath": "icons/atom-material/files/gif.svg"
+    },
+    "icons/atom-material/files/git": {
+      "iconPath": "icons/atom-material/files/git.svg"
+    },
+    "icons/atom-material/files/githubCode": {
+      "iconPath": "icons/atom-material/files/githubCode.svg"
+    },
+    "icons/atom-material/files/githubContributing": {
+      "iconPath": "icons/atom-material/files/githubContributing.svg"
+    },
+    "icons/atom-material/files/gitignore": {
+      "iconPath": "icons/atom-material/files/gitignore.svg"
+    },
+    "icons/atom-material/files/goconfig": {
+      "iconPath": "icons/atom-material/files/goconfig.svg"
+    },
+    "icons/atom-material/files/gradle": {
+      "iconPath": "icons/atom-material/files/gradle.svg"
+    },
+    "icons/atom-material/files/gradlekts": {
+      "iconPath": "icons/atom-material/files/gradlekts.svg"
+    },
+    "icons/atom-material/files/gradlew": {
+      "iconPath": "icons/atom-material/files/gradlew.svg"
+    },
+    "icons/atom-material/files/graphql": {
+      "iconPath": "icons/atom-material/files/graphql.svg"
+    },
+    "icons/atom-material/files/groovy": {
+      "iconPath": "icons/atom-material/files/groovy.svg"
+    },
+    "icons/atom-material/files/hack": {
+      "iconPath": "icons/atom-material/files/hack.svg"
+    },
+    "icons/atom-material/files/haml": {
+      "iconPath": "icons/atom-material/files/haml.svg"
+    },
+    "icons/atom-material/files/haskell": {
+      "iconPath": "icons/atom-material/files/haskell.svg"
+    },
+    "icons/atom-material/files/hcl": {
+      "iconPath": "icons/atom-material/files/hcl.svg"
+    },
+    "icons/atom-material/files/heroku": {
+      "iconPath": "icons/atom-material/files/heroku.svg"
+    },
+    "icons/atom-material/files/hh": {
+      "iconPath": "icons/atom-material/files/hh.svg"
+    },
+    "icons/atom-material/files/htaccess": {
+      "iconPath": "icons/atom-material/files/htaccess.svg"
+    },
+    "icons/atom-material/files/html": {
+      "iconPath": "icons/atom-material/files/html.svg"
+    },
+    "icons/atom-material/files/http": {
+      "iconPath": "icons/atom-material/files/http.svg"
+    },
+    "icons/atom-material/files/icon": {
+      "iconPath": "icons/atom-material/files/icon.svg"
+    },
+    "icons/atom-material/files/image2": {
+      "iconPath": "icons/atom-material/files/image2.svg"
+    },
+    "icons/atom-material/files/image3": {
+      "iconPath": "icons/atom-material/files/image3.svg"
+    },
+    "icons/atom-material/files/index": {
+      "iconPath": "icons/atom-material/files/index.svg"
+    },
+    "icons/atom-material/files/indexhtml": {
+      "iconPath": "icons/atom-material/files/indexhtml.svg"
+    },
+    "icons/atom-material/files/iso": {
+      "iconPath": "icons/atom-material/files/iso.svg"
+    },
+    "icons/atom-material/files/java": {
+      "iconPath": "icons/atom-material/files/java.svg"
+    },
+    "icons/atom-material/files/jinja": {
+      "iconPath": "icons/atom-material/files/jinja.svg"
+    },
+    "icons/atom-material/files/jpg": {
+      "iconPath": "icons/atom-material/files/jpg.svg"
+    },
+    "icons/atom-material/files/js": {
+      "iconPath": "icons/atom-material/files/js.svg"
+    },
+    "icons/atom-material/files/jsconfig": {
+      "iconPath": "icons/atom-material/files/jsconfig.svg"
+    },
+    "icons/atom-material/files/json": {
+      "iconPath": "icons/atom-material/files/json.svg"
+    },
+    "icons/atom-material/files/json5": {
+      "iconPath": "icons/atom-material/files/json5.svg"
+    },
+    "icons/atom-material/files/jsonld": {
+      "iconPath": "icons/atom-material/files/jsonld.svg"
+    },
+    "icons/atom-material/files/jsx": {
+      "iconPath": "icons/atom-material/files/jsx.svg"
+    },
+    "icons/atom-material/files/julia": {
+      "iconPath": "icons/atom-material/files/julia.svg"
+    },
+    "icons/atom-material/files/jupyter": {
+      "iconPath": "icons/atom-material/files/jupyter.svg"
+    },
+    "icons/atom-material/files/justfile": {
+      "iconPath": "icons/atom-material/files/justfile.svg"
+    },
+    "icons/atom-material/files/justfile-dark": {
+      "iconPath": "icons/atom-material/files/justfile-dark.svg"
+    },
+    "icons/atom-material/files/kotlin": {
+      "iconPath": "icons/atom-material/files/kotlin.svg"
+    },
+    "icons/atom-material/files/kotlinscript": {
+      "iconPath": "icons/atom-material/files/kotlinscript.svg"
+    },
+    "icons/atom-material/files/lerna": {
+      "iconPath": "icons/atom-material/files/lerna.svg"
+    },
+    "icons/atom-material/files/less": {
+      "iconPath": "icons/atom-material/files/less.svg"
+    },
+    "icons/atom-material/files/license": {
+      "iconPath": "icons/atom-material/files/license.svg"
+    },
+    "icons/atom-material/files/lint-staged": {
+      "iconPath": "icons/atom-material/files/lint-staged.svg"
+    },
+    "icons/atom-material/files/liquid": {
+      "iconPath": "icons/atom-material/files/liquid.svg"
+    },
+    "icons/atom-material/files/lock": {
+      "iconPath": "icons/atom-material/files/lock.svg"
+    },
+    "icons/atom-material/files/log": {
+      "iconPath": "icons/atom-material/files/log.svg"
+    },
+    "icons/atom-material/files/lua": {
+      "iconPath": "icons/atom-material/files/lua.svg"
+    },
+    "icons/atom-material/files/make": {
+      "iconPath": "icons/atom-material/files/make.svg"
+    },
+    "icons/atom-material/files/makefile": {
+      "iconPath": "icons/atom-material/files/makefile.svg"
+    },
+    "icons/atom-material/files/manifest": {
+      "iconPath": "icons/atom-material/files/manifest.svg"
+    },
+    "icons/atom-material/files/manifestfiles": {
+      "iconPath": "icons/atom-material/files/manifestfiles.svg"
+    },
+    "icons/atom-material/files/markdown": {
+      "iconPath": "icons/atom-material/files/markdown.svg"
+    },
+    "icons/atom-material/files/matlabext": {
+      "iconPath": "icons/atom-material/files/matlabext.svg"
+    },
+    "icons/atom-material/files/maven": {
+      "iconPath": "icons/atom-material/files/maven.svg"
+    },
+    "icons/atom-material/files/mdx": {
+      "iconPath": "icons/atom-material/files/mdx.svg"
+    },
+    "icons/atom-material/files/meson": {
+      "iconPath": "icons/atom-material/files/meson.svg"
+    },
+    "icons/atom-material/files/mustache": {
+      "iconPath": "icons/atom-material/files/mustache.svg"
+    },
+    "icons/atom-material/files/netlify": {
+      "iconPath": "icons/atom-material/files/netlify.svg"
+    },
+    "icons/atom-material/files/nextjs": {
+      "iconPath": "icons/atom-material/files/nextjs.svg"
+    },
+    "icons/atom-material/files/nimrod": {
+      "iconPath": "icons/atom-material/files/nimrod.svg"
+    },
+    "icons/atom-material/files/nodejs": {
+      "iconPath": "icons/atom-material/files/nodejs.svg"
+    },
+    "icons/atom-material/files/nodeversion": {
+      "iconPath": "icons/atom-material/files/nodeversion.svg"
+    },
+    "icons/atom-material/files/npm": {
+      "iconPath": "icons/atom-material/files/npm.svg"
+    },
+    "icons/atom-material/files/npmfiles": {
+      "iconPath": "icons/atom-material/files/npmfiles.svg"
+    },
+    "icons/atom-material/files/npmlock": {
+      "iconPath": "icons/atom-material/files/npmlock.svg"
+    },
+    "icons/atom-material/files/nunjucks": {
+      "iconPath": "icons/atom-material/files/nunjucks.svg"
+    },
+    "icons/atom-material/files/nuxt": {
+      "iconPath": "icons/atom-material/files/nuxt.svg"
+    },
+    "icons/atom-material/files/nvm": {
+      "iconPath": "icons/atom-material/files/nvm.svg"
+    },
+    "icons/atom-material/files/nx": {
+      "iconPath": "icons/atom-material/files/nx.svg"
+    },
+    "icons/atom-material/files/nx-dark": {
+      "iconPath": "icons/atom-material/files/nx-dark.svg"
+    },
+    "icons/atom-material/files/objc": {
+      "iconPath": "icons/atom-material/files/objc.svg"
+    },
+    "icons/atom-material/files/ocaml": {
+      "iconPath": "icons/atom-material/files/ocaml.svg"
+    },
+    "icons/atom-material/files/openoffice": {
+      "iconPath": "icons/atom-material/files/openoffice.svg"
+    },
+    "icons/atom-material/files/pascal": {
+      "iconPath": "icons/atom-material/files/pascal.svg"
+    },
+    "icons/atom-material/files/patch": {
+      "iconPath": "icons/atom-material/files/patch.svg"
+    },
+    "icons/atom-material/files/pdf": {
+      "iconPath": "icons/atom-material/files/pdf.svg"
+    },
+    "icons/atom-material/files/perl": {
+      "iconPath": "icons/atom-material/files/perl.svg"
+    },
+    "icons/atom-material/files/php": {
+      "iconPath": "icons/atom-material/files/php.svg"
+    },
+    "icons/atom-material/files/phtml": {
+      "iconPath": "icons/atom-material/files/phtml.svg"
+    },
+    "icons/atom-material/files/pipfile": {
+      "iconPath": "icons/atom-material/files/pipfile.svg"
+    },
+    "icons/atom-material/files/pipfilelock": {
+      "iconPath": "icons/atom-material/files/pipfilelock.svg"
+    },
+    "icons/atom-material/files/plist": {
+      "iconPath": "icons/atom-material/files/plist.svg"
+    },
+    "icons/atom-material/files/png": {
+      "iconPath": "icons/atom-material/files/png.svg"
+    },
+    "icons/atom-material/files/pnpm": {
+      "iconPath": "icons/atom-material/files/pnpm.svg"
+    },
+    "icons/atom-material/files/poetry": {
+      "iconPath": "icons/atom-material/files/poetry.svg"
+    },
+    "icons/atom-material/files/postcss": {
+      "iconPath": "icons/atom-material/files/postcss.svg"
+    },
+    "icons/atom-material/files/postcssconfig": {
+      "iconPath": "icons/atom-material/files/postcssconfig.svg"
+    },
+    "icons/atom-material/files/powerpoint": {
+      "iconPath": "icons/atom-material/files/powerpoint.svg"
+    },
+    "icons/atom-material/files/powershell": {
+      "iconPath": "icons/atom-material/files/powershell.svg"
+    },
+    "icons/atom-material/files/preferences": {
+      "iconPath": "icons/atom-material/files/preferences.svg"
+    },
+    "icons/atom-material/files/prettier": {
+      "iconPath": "icons/atom-material/files/prettier.svg"
+    },
+    "icons/atom-material/files/prettierignore": {
+      "iconPath": "icons/atom-material/files/prettierignore.svg"
+    },
+    "icons/atom-material/files/protobuf": {
+      "iconPath": "icons/atom-material/files/protobuf.svg"
+    },
+    "icons/atom-material/files/psd": {
+      "iconPath": "icons/atom-material/files/psd.svg"
+    },
+    "icons/atom-material/files/pug": {
+      "iconPath": "icons/atom-material/files/pug.svg"
+    },
+    "icons/atom-material/files/pypi": {
+      "iconPath": "icons/atom-material/files/pypi.svg"
+    },
+    "icons/atom-material/files/python": {
+      "iconPath": "icons/atom-material/files/python.svg"
+    },
+    "icons/atom-material/files/pythonconfigs": {
+      "iconPath": "icons/atom-material/files/pythonconfigs.svg"
+    },
+    "icons/atom-material/files/pythonversion": {
+      "iconPath": "icons/atom-material/files/pythonversion.svg"
+    },
+    "icons/atom-material/files/r": {
+      "iconPath": "icons/atom-material/files/r.svg"
+    },
+    "icons/atom-material/files/rake": {
+      "iconPath": "icons/atom-material/files/rake.svg"
+    },
+    "icons/atom-material/files/readme": {
+      "iconPath": "icons/atom-material/files/readme.svg"
+    },
+    "icons/atom-material/files/readme-dark": {
+      "iconPath": "icons/atom-material/files/readme-dark.svg"
+    },
+    "icons/atom-material/files/robots": {
+      "iconPath": "icons/atom-material/files/robots.svg"
+    },
+    "icons/atom-material/files/rst": {
+      "iconPath": "icons/atom-material/files/rst.svg"
+    },
+    "icons/atom-material/files/ruby": {
+      "iconPath": "icons/atom-material/files/ruby.svg"
+    },
+    "icons/atom-material/files/rubyversion": {
+      "iconPath": "icons/atom-material/files/rubyversion.svg"
+    },
+    "icons/atom-material/files/sass": {
+      "iconPath": "icons/atom-material/files/sass.svg"
+    },
+    "icons/atom-material/files/scala": {
+      "iconPath": "icons/atom-material/files/scala.svg"
+    },
+    "icons/atom-material/files/scss": {
+      "iconPath": "icons/atom-material/files/scss.svg"
+    },
+    "icons/atom-material/files/shell": {
+      "iconPath": "icons/atom-material/files/shell.svg"
+    },
+    "icons/atom-material/files/shell2": {
+      "iconPath": "icons/atom-material/files/shell2.svg"
+    },
+    "icons/atom-material/files/shuriken": {
+      "iconPath": "icons/atom-material/files/shuriken.svg"
+    },
+    "icons/atom-material/files/sketch": {
+      "iconPath": "icons/atom-material/files/sketch.svg"
+    },
+    "icons/atom-material/files/slim": {
+      "iconPath": "icons/atom-material/files/slim.svg"
+    },
+    "icons/atom-material/files/solidity": {
+      "iconPath": "icons/atom-material/files/solidity.svg"
+    },
+    "icons/atom-material/files/source": {
+      "iconPath": "icons/atom-material/files/source.svg"
+    },
+    "icons/atom-material/files/sourcemap": {
+      "iconPath": "icons/atom-material/files/sourcemap.svg"
+    },
+    "icons/atom-material/files/sql": {
+      "iconPath": "icons/atom-material/files/sql.svg"
+    },
+    "icons/atom-material/files/sqlite": {
+      "iconPath": "icons/atom-material/files/sqlite.svg"
+    },
+    "icons/atom-material/files/stylelint": {
+      "iconPath": "icons/atom-material/files/stylelint.svg"
+    },
+    "icons/atom-material/files/stylus": {
+      "iconPath": "icons/atom-material/files/stylus.svg"
+    },
+    "icons/atom-material/files/svelte": {
+      "iconPath": "icons/atom-material/files/svelte.svg"
+    },
+    "icons/atom-material/files/svelte_config": {
+      "iconPath": "icons/atom-material/files/svelte_config.svg"
+    },
+    "icons/atom-material/files/svg": {
+      "iconPath": "icons/atom-material/files/svg.svg"
+    },
+    "icons/atom-material/files/swift": {
+      "iconPath": "icons/atom-material/files/swift.svg"
+    },
+    "icons/atom-material/files/tailwindcss": {
+      "iconPath": "icons/atom-material/files/tailwindcss.svg"
+    },
+    "icons/atom-material/files/taskfile": {
+      "iconPath": "icons/atom-material/files/taskfile.svg"
+    },
+    "icons/atom-material/files/terraform": {
+      "iconPath": "icons/atom-material/files/terraform.svg"
+    },
+    "icons/atom-material/files/tex": {
+      "iconPath": "icons/atom-material/files/tex.svg"
+    },
+    "icons/atom-material/files/text": {
+      "iconPath": "icons/atom-material/files/text.svg"
+    },
+    "icons/atom-material/files/toml": {
+      "iconPath": "icons/atom-material/files/toml.svg"
+    },
+    "icons/atom-material/files/tox": {
+      "iconPath": "icons/atom-material/files/tox.svg"
+    },
+    "icons/atom-material/files/tsconfig": {
+      "iconPath": "icons/atom-material/files/tsconfig.svg"
+    },
+    "icons/atom-material/files/turborepo": {
+      "iconPath": "icons/atom-material/files/turborepo.svg"
+    },
+    "icons/atom-material/files/twig": {
+      "iconPath": "icons/atom-material/files/twig.svg"
+    },
+    "icons/atom-material/files/typeScript": {
+      "iconPath": "icons/atom-material/files/typeScript.svg"
+    },
+    "icons/atom-material/files/unlicense": {
+      "iconPath": "icons/atom-material/files/unlicense.svg"
+    },
+    "icons/atom-material/files/v": {
+      "iconPath": "icons/atom-material/files/v.svg"
+    },
+    "icons/atom-material/files/vb": {
+      "iconPath": "icons/atom-material/files/vb.svg"
+    },
+    "icons/atom-material/files/vercel": {
+      "iconPath": "icons/atom-material/files/vercel.svg"
+    },
+    "icons/atom-material/files/vercel-dark": {
+      "iconPath": "icons/atom-material/files/vercel-dark.svg"
+    },
+    "icons/atom-material/files/verilog": {
+      "iconPath": "icons/atom-material/files/verilog.svg"
+    },
+    "icons/atom-material/files/vhdl": {
+      "iconPath": "icons/atom-material/files/vhdl.svg"
+    },
+    "icons/atom-material/files/video": {
+      "iconPath": "icons/atom-material/files/video.svg"
+    },
+    "icons/atom-material/files/video2": {
+      "iconPath": "icons/atom-material/files/video2.svg"
+    },
+    "icons/atom-material/files/vim": {
+      "iconPath": "icons/atom-material/files/vim.svg"
+    },
+    "icons/atom-material/files/vite": {
+      "iconPath": "icons/atom-material/files/vite.svg"
+    },
+    "icons/atom-material/files/vitest": {
+      "iconPath": "icons/atom-material/files/vitest.svg"
+    },
+    "icons/atom-material/files/vue": {
+      "iconPath": "icons/atom-material/files/vue.svg"
+    },
+    "icons/atom-material/files/vueconfig": {
+      "iconPath": "icons/atom-material/files/vueconfig.svg"
+    },
+    "icons/atom-material/files/webassembly": {
+      "iconPath": "icons/atom-material/files/webassembly.svg"
+    },
+    "icons/atom-material/files/webp": {
+      "iconPath": "icons/atom-material/files/webp.svg"
+    },
+    "icons/atom-material/files/webpack": {
+      "iconPath": "icons/atom-material/files/webpack.svg"
+    },
+    "icons/atom-material/files/windows": {
+      "iconPath": "icons/atom-material/files/windows.svg"
+    },
+    "icons/atom-material/files/word": {
+      "iconPath": "icons/atom-material/files/word.svg"
+    },
+    "icons/atom-material/files/wsdl": {
+      "iconPath": "icons/atom-material/files/wsdl.svg"
+    },
+    "icons/atom-material/files/wxml": {
+      "iconPath": "icons/atom-material/files/wxml.svg"
+    },
+    "icons/atom-material/files/wxss": {
+      "iconPath": "icons/atom-material/files/wxss.svg"
+    },
+    "icons/atom-material/files/xml": {
+      "iconPath": "icons/atom-material/files/xml.svg"
+    },
+    "icons/atom-material/files/xml2": {
+      "iconPath": "icons/atom-material/files/xml2.svg"
+    },
+    "icons/atom-material/files/xsd": {
+      "iconPath": "icons/atom-material/files/xsd.svg"
+    },
+    "icons/atom-material/files/yaml": {
+      "iconPath": "icons/atom-material/files/yaml.svg"
+    },
+    "icons/atom-material/files/yarn": {
+      "iconPath": "icons/atom-material/files/yarn.svg"
+    },
+    "icons/atom-material/files/yarnlock": {
+      "iconPath": "icons/atom-material/files/yarnlock.svg"
+    },
+    "icons/atom-material/files/zig": {
+      "iconPath": "icons/atom-material/files/zig.svg"
+    },
+    "icons/atom-material/folders/api": {
+      "iconPath": "icons/atom-material/folders/api.svg"
+    },
+    "icons/atom-material/folders/app": {
+      "iconPath": "icons/atom-material/folders/app.svg"
+    },
+    "icons/atom-material/folders/components": {
+      "iconPath": "icons/atom-material/folders/components.svg"
+    },
+    "icons/atom-material/folders/config": {
+      "iconPath": "icons/atom-material/folders/config.svg"
+    },
+    "icons/atom-material/folders/constants": {
+      "iconPath": "icons/atom-material/folders/constants.svg"
+    },
+    "icons/atom-material/folders/controllers": {
+      "iconPath": "icons/atom-material/folders/controllers.svg"
+    },
+    "icons/atom-material/folders/core": {
+      "iconPath": "icons/atom-material/folders/core.svg"
+    },
+    "icons/atom-material/folders/default": {
+      "iconPath": "icons/atom-material/folders/default.svg"
+    },
+    "icons/atom-material/folders/dist": {
+      "iconPath": "icons/atom-material/folders/dist.svg"
+    },
+    "icons/atom-material/folders/docker": {
+      "iconPath": "icons/atom-material/folders/docker.svg"
+    },
+    "icons/atom-material/folders/docs": {
+      "iconPath": "icons/atom-material/folders/docs.svg"
+    },
+    "icons/atom-material/folders/features": {
+      "iconPath": "icons/atom-material/folders/features.svg"
+    },
+    "icons/atom-material/folders/functions": {
+      "iconPath": "icons/atom-material/folders/functions.svg"
+    },
+    "icons/atom-material/folders/git": {
+      "iconPath": "icons/atom-material/folders/git.svg"
+    },
+    "icons/atom-material/folders/github": {
+      "iconPath": "icons/atom-material/folders/github.svg"
+    },
+    "icons/atom-material/folders/helper": {
+      "iconPath": "icons/atom-material/folders/helper.svg"
+    },
+    "icons/atom-material/folders/hook": {
+      "iconPath": "icons/atom-material/folders/hook.svg"
+    },
+    "icons/atom-material/folders/icons": {
+      "iconPath": "icons/atom-material/folders/icons.svg"
+    },
+    "icons/atom-material/folders/idea": {
+      "iconPath": "icons/atom-material/folders/idea.svg"
+    },
+    "icons/atom-material/folders/images": {
+      "iconPath": "icons/atom-material/folders/images.svg"
+    },
+    "icons/atom-material/folders/java": {
+      "iconPath": "icons/atom-material/folders/java.svg"
+    },
+    "icons/atom-material/folders/kubernetes": {
+      "iconPath": "icons/atom-material/folders/kubernetes.svg"
+    },
+    "icons/atom-material/folders/layouts": {
+      "iconPath": "icons/atom-material/folders/layouts.svg"
+    },
+    "icons/atom-material/folders/lib": {
+      "iconPath": "icons/atom-material/folders/lib.svg"
+    },
+    "icons/atom-material/folders/main": {
+      "iconPath": "icons/atom-material/folders/main.svg"
+    },
+    "icons/atom-material/folders/middleware": {
+      "iconPath": "icons/atom-material/folders/middleware.svg"
+    },
+    "icons/atom-material/folders/models": {
+      "iconPath": "icons/atom-material/folders/models.svg"
+    },
+    "icons/atom-material/folders/node": {
+      "iconPath": "icons/atom-material/folders/node.svg"
+    },
+    "icons/atom-material/folders/packages": {
+      "iconPath": "icons/atom-material/folders/packages.svg"
+    },
+    "icons/atom-material/folders/python": {
+      "iconPath": "icons/atom-material/folders/python.svg"
+    },
+    "icons/atom-material/folders/redux": {
+      "iconPath": "icons/atom-material/folders/redux.svg"
+    },
+    "icons/atom-material/folders/redux-stores": {
+      "iconPath": "icons/atom-material/folders/redux-stores.svg"
+    },
+    "icons/atom-material/folders/resource": {
+      "iconPath": "icons/atom-material/folders/resource.svg"
+    },
+    "icons/atom-material/folders/routes": {
+      "iconPath": "icons/atom-material/folders/routes.svg"
+    },
+    "icons/atom-material/folders/scripts": {
+      "iconPath": "icons/atom-material/folders/scripts.svg"
+    },
+    "icons/atom-material/folders/shared": {
+      "iconPath": "icons/atom-material/folders/shared.svg"
+    },
+    "icons/atom-material/folders/src": {
+      "iconPath": "icons/atom-material/folders/src.svg"
+    },
+    "icons/atom-material/folders/styles": {
+      "iconPath": "icons/atom-material/folders/styles.svg"
+    },
+    "icons/atom-material/folders/target": {
+      "iconPath": "icons/atom-material/folders/target.svg"
+    },
+    "icons/atom-material/folders/terraform": {
+      "iconPath": "icons/atom-material/folders/terraform.svg"
+    },
+    "icons/atom-material/folders/tests": {
+      "iconPath": "icons/atom-material/folders/tests.svg"
+    },
+    "icons/atom-material/folders/tools": {
+      "iconPath": "icons/atom-material/folders/tools.svg"
+    },
+    "icons/atom-material/folders/ts": {
+      "iconPath": "icons/atom-material/folders/ts.svg"
+    },
+    "icons/atom-material/folders/views": {
+      "iconPath": "icons/atom-material/folders/views.svg"
+    },
+    "icons/atom-material/folders/vscode": {
+      "iconPath": "icons/atom-material/folders/vscode.svg"
+    },
+    "icons/atom-material/folders/web": {
+      "iconPath": "icons/atom-material/folders/web.svg"
+    },
+    "icons/atom-material/foldersOpen/api": {
+      "iconPath": "icons/atom-material/foldersOpen/api.svg"
+    },
+    "icons/atom-material/foldersOpen/app": {
+      "iconPath": "icons/atom-material/foldersOpen/app.svg"
+    },
+    "icons/atom-material/foldersOpen/components": {
+      "iconPath": "icons/atom-material/foldersOpen/components.svg"
+    },
+    "icons/atom-material/foldersOpen/config": {
+      "iconPath": "icons/atom-material/foldersOpen/config.svg"
+    },
+    "icons/atom-material/foldersOpen/constants": {
+      "iconPath": "icons/atom-material/foldersOpen/constants.svg"
+    },
+    "icons/atom-material/foldersOpen/controllers": {
+      "iconPath": "icons/atom-material/foldersOpen/controllers.svg"
+    },
+    "icons/atom-material/foldersOpen/core": {
+      "iconPath": "icons/atom-material/foldersOpen/core.svg"
+    },
+    "icons/atom-material/foldersOpen/default": {
+      "iconPath": "icons/atom-material/foldersOpen/default.svg"
+    },
+    "icons/atom-material/foldersOpen/dist": {
+      "iconPath": "icons/atom-material/foldersOpen/dist.svg"
+    },
+    "icons/atom-material/foldersOpen/docker": {
+      "iconPath": "icons/atom-material/foldersOpen/docker.svg"
+    },
+    "icons/atom-material/foldersOpen/docs": {
+      "iconPath": "icons/atom-material/foldersOpen/docs.svg"
+    },
+    "icons/atom-material/foldersOpen/features": {
+      "iconPath": "icons/atom-material/foldersOpen/features.svg"
+    },
+    "icons/atom-material/foldersOpen/functions": {
+      "iconPath": "icons/atom-material/foldersOpen/functions.svg"
+    },
+    "icons/atom-material/foldersOpen/git": {
+      "iconPath": "icons/atom-material/foldersOpen/git.svg"
+    },
+    "icons/atom-material/foldersOpen/github": {
+      "iconPath": "icons/atom-material/foldersOpen/github.svg"
+    },
+    "icons/atom-material/foldersOpen/helper": {
+      "iconPath": "icons/atom-material/foldersOpen/helper.svg"
+    },
+    "icons/atom-material/foldersOpen/hook": {
+      "iconPath": "icons/atom-material/foldersOpen/hook.svg"
+    },
+    "icons/atom-material/foldersOpen/icons": {
+      "iconPath": "icons/atom-material/foldersOpen/icons.svg"
+    },
+    "icons/atom-material/foldersOpen/idea": {
+      "iconPath": "icons/atom-material/foldersOpen/idea.svg"
+    },
+    "icons/atom-material/foldersOpen/images": {
+      "iconPath": "icons/atom-material/foldersOpen/images.svg"
+    },
+    "icons/atom-material/foldersOpen/java": {
+      "iconPath": "icons/atom-material/foldersOpen/java.svg"
+    },
+    "icons/atom-material/foldersOpen/kubernetes": {
+      "iconPath": "icons/atom-material/foldersOpen/kubernetes.svg"
+    },
+    "icons/atom-material/foldersOpen/layouts": {
+      "iconPath": "icons/atom-material/foldersOpen/layouts.svg"
+    },
+    "icons/atom-material/foldersOpen/lib": {
+      "iconPath": "icons/atom-material/foldersOpen/lib.svg"
+    },
+    "icons/atom-material/foldersOpen/main": {
+      "iconPath": "icons/atom-material/foldersOpen/main.svg"
+    },
+    "icons/atom-material/foldersOpen/middleware": {
+      "iconPath": "icons/atom-material/foldersOpen/middleware.svg"
+    },
+    "icons/atom-material/foldersOpen/models": {
+      "iconPath": "icons/atom-material/foldersOpen/models.svg"
+    },
+    "icons/atom-material/foldersOpen/node": {
+      "iconPath": "icons/atom-material/foldersOpen/node.svg"
+    },
+    "icons/atom-material/foldersOpen/packages": {
+      "iconPath": "icons/atom-material/foldersOpen/packages.svg"
+    },
+    "icons/atom-material/foldersOpen/python": {
+      "iconPath": "icons/atom-material/foldersOpen/python.svg"
+    },
+    "icons/atom-material/foldersOpen/redux": {
+      "iconPath": "icons/atom-material/foldersOpen/redux.svg"
+    },
+    "icons/atom-material/foldersOpen/redux-stores": {
+      "iconPath": "icons/atom-material/foldersOpen/redux-stores.svg"
+    },
+    "icons/atom-material/foldersOpen/resource": {
+      "iconPath": "icons/atom-material/foldersOpen/resource.svg"
+    },
+    "icons/atom-material/foldersOpen/routes": {
+      "iconPath": "icons/atom-material/foldersOpen/routes.svg"
+    },
+    "icons/atom-material/foldersOpen/scripts": {
+      "iconPath": "icons/atom-material/foldersOpen/scripts.svg"
+    },
+    "icons/atom-material/foldersOpen/shared": {
+      "iconPath": "icons/atom-material/foldersOpen/shared.svg"
+    },
+    "icons/atom-material/foldersOpen/src": {
+      "iconPath": "icons/atom-material/foldersOpen/src.svg"
+    },
+    "icons/atom-material/foldersOpen/styles": {
+      "iconPath": "icons/atom-material/foldersOpen/styles.svg"
+    },
+    "icons/atom-material/foldersOpen/target": {
+      "iconPath": "icons/atom-material/foldersOpen/target.svg"
+    },
+    "icons/atom-material/foldersOpen/terraform": {
+      "iconPath": "icons/atom-material/foldersOpen/terraform.svg"
+    },
+    "icons/atom-material/foldersOpen/tests": {
+      "iconPath": "icons/atom-material/foldersOpen/tests.svg"
+    },
+    "icons/atom-material/foldersOpen/tools": {
+      "iconPath": "icons/atom-material/foldersOpen/tools.svg"
+    },
+    "icons/atom-material/foldersOpen/ts": {
+      "iconPath": "icons/atom-material/foldersOpen/ts.svg"
+    },
+    "icons/atom-material/foldersOpen/views": {
+      "iconPath": "icons/atom-material/foldersOpen/views.svg"
+    },
+    "icons/atom-material/foldersOpen/vscode": {
+      "iconPath": "icons/atom-material/foldersOpen/vscode.svg"
+    },
+    "icons/atom-material/foldersOpen/web": {
+      "iconPath": "icons/atom-material/foldersOpen/web.svg"
+    }
+  },
+  "file": "icons/atom-material/files/default",
+  "folder": "icons/atom-material/folders/default",
+  "folderExpanded": "icons/atom-material/foldersOpen/default",
+  "fileNames": {
+    ".babelrc": "icons/atom-material/files/babel",
+    ".babelrc.js": "icons/atom-material/files/babel",
+    ".bashrc": "icons/atom-material/files/shell",
+    ".browserslistrc": "icons/atom-material/files/browserslist",
+    ".commitlintrc": "icons/atom-material/files/commitlint",
+    ".coveragerc": "icons/atom-material/files/pythonconfigs",
+    ".dockerignore": "icons/atom-material/files/dockerignore",
+    ".editorconfig": "icons/atom-material/files/editorconfig",
+    ".env": "icons/atom-material/files/envs",
+    ".env.dev": "icons/atom-material/files/envs",
+    ".env.development": "icons/atom-material/files/envs",
+    ".env.example": "icons/atom-material/files/envs",
+    ".env.local": "icons/atom-material/files/envs",
+    ".env.prod": "icons/atom-material/files/envs",
+    ".env.production": "icons/atom-material/files/envs",
+    ".env.sample": "icons/atom-material/files/envs",
+    ".env.staging": "icons/atom-material/files/envs",
+    ".env.template": "icons/atom-material/files/envs",
+    ".env.test": "icons/atom-material/files/envs",
+    ".eslintignore": "icons/atom-material/files/eslintignore",
+    ".eslintrc": "icons/atom-material/files/eslint",
+    ".eslintrc.cjs": "icons/atom-material/files/eslint",
+    ".eslintrc.js": "icons/atom-material/files/eslint",
+    ".eslintrc.json": "icons/atom-material/files/eslint",
+    ".eslintrc.mjs": "icons/atom-material/files/eslint",
+    ".eslintrc.yml": "icons/atom-material/files/eslint",
+    ".firebaserc": "icons/atom-material/files/firebase",
+    ".fishrc": "icons/atom-material/files/shell",
+    ".gitattributes": "icons/atom-material/files/git",
+    ".gitignore": "icons/atom-material/files/gitignore",
+    ".gitkeep": "icons/atom-material/files/git",
+    ".gitmodules": "icons/atom-material/files/git",
+    ".htaccess": "icons/atom-material/files/htaccess",
+    ".node-version": "icons/atom-material/files/nodeversion",
+    ".npmrc": "icons/atom-material/files/npmfiles",
+    ".nvmrc": "icons/atom-material/files/nvm",
+    ".prettierignore": "icons/atom-material/files/prettierignore",
+    ".prettierrc": "icons/atom-material/files/prettier",
+    ".prettierrc.cjs": "icons/atom-material/files/prettier",
+    ".prettierrc.js": "icons/atom-material/files/prettier",
+    ".prettierrc.json": "icons/atom-material/files/prettier",
+    ".prettierrc.mjs": "icons/atom-material/files/prettier",
+    ".prettierrc.yml": "icons/atom-material/files/prettier",
+    ".profile": "icons/atom-material/files/shell",
+    ".python-version": "icons/atom-material/files/pythonversion",
+    ".ruby-gemset": "icons/atom-material/files/gemset",
+    ".ruby-version": "icons/atom-material/files/rubyversion",
+    ".stylelintrc": "icons/atom-material/files/stylelint",
+    ".stylelintrc.js": "icons/atom-material/files/stylelint",
+    ".stylelintrc.json": "icons/atom-material/files/stylelint",
+    ".vimrc": "icons/atom-material/files/vim",
+    ".yarnrc": "icons/atom-material/files/yarn",
+    ".yarnrc.yml": "icons/atom-material/files/yarn",
+    ".zshrc": "icons/atom-material/files/shell",
+    "angular-cli.json": "icons/atom-material/files/angularCli",
+    "angular.json": "icons/atom-material/files/angularCli",
+    "app.js": "icons/atom-material/files/nodejs",
+    "app.ts": "icons/atom-material/files/nodejs",
+    "astro.config.mjs": "icons/atom-material/files/astroconfig",
+    "authors": "icons/atom-material/files/authors",
+    "babel.config.cjs": "icons/atom-material/files/babelconfig",
+    "babel.config.js": "icons/atom-material/files/babelconfig",
+    "babel.config.json": "icons/atom-material/files/babelconfig",
+    "bsdmakefile": "icons/atom-material/files/makefile",
+    "build.gradle": "icons/atom-material/files/gradle",
+    "build.gradle.kts": "icons/atom-material/files/gradlekts",
+    "bun.lockb": "icons/atom-material/files/bunlock",
+    "changelog": "icons/atom-material/files/changelog",
+    "changelog.md": "icons/atom-material/files/changelog",
+    "changes.md": "icons/atom-material/files/changelog",
+    "cmakelists.txt": "icons/atom-material/files/cmakelists",
+    "code_of_conduct.md": "icons/atom-material/files/githubCode",
+    "codeowners": "icons/atom-material/files/codeowners",
+    "commitlint.config.js": "icons/atom-material/files/commitlint",
+    "components.json": "icons/atom-material/files/json",
+    "compose.yaml": "icons/atom-material/files/dockercompose",
+    "compose.yml": "icons/atom-material/files/dockercompose",
+    "contributing": "icons/atom-material/files/githubContributing",
+    "contributing.md": "icons/atom-material/files/githubContributing",
+    "deno.json": "icons/atom-material/files/denorc",
+    "deno.jsonc": "icons/atom-material/files/denorc",
+    "docker-compose.dev.yml": "icons/atom-material/files/dockercompose",
+    "docker-compose.yaml": "icons/atom-material/files/dockercompose",
+    "docker-compose.yml": "icons/atom-material/files/dockercompose",
+    "dockerfile": "icons/atom-material/files/docker",
+    "eslint.config.cjs": "icons/atom-material/files/eslint",
+    "eslint.config.js": "icons/atom-material/files/eslint",
+    "eslint.config.mjs": "icons/atom-material/files/eslint",
+    "firebase.json": "icons/atom-material/files/firebase",
+    "gnumakefile": "icons/atom-material/files/makefile",
+    "go.mod": "icons/atom-material/files/goconfig",
+    "go.sum": "icons/atom-material/files/goconfig",
+    "go.work": "icons/atom-material/files/goconfig",
+    "gradle.properties": "icons/atom-material/files/gradlew",
+    "gradlew": "icons/atom-material/files/gradlew",
+    "gradlew.bat": "icons/atom-material/files/gradlew",
+    "index.html": "icons/atom-material/files/indexhtml",
+    "index.js": "icons/atom-material/files/index",
+    "index.ts": "icons/atom-material/files/index",
+    "index.tsx": "icons/atom-material/files/index",
+    "jsconfig.json": "icons/atom-material/files/jsconfig",
+    "justfile": "icons/atom-material/files/justfile-dark",
+    "lerna.json": "icons/atom-material/files/lerna",
+    "licence": "icons/atom-material/files/license",
+    "licence.txt": "icons/atom-material/files/license",
+    "license": "icons/atom-material/files/license",
+    "license.md": "icons/atom-material/files/license",
+    "license.txt": "icons/atom-material/files/license",
+    "lint-staged.config.js": "icons/atom-material/files/lint-staged",
+    "main.js": "icons/atom-material/files/nodejs",
+    "main.ts": "icons/atom-material/files/nodejs",
+    "makefile": "icons/atom-material/files/makefile",
+    "manifest.json": "icons/atom-material/files/manifest",
+    "manifest.xml": "icons/atom-material/files/manifest",
+    "meson.build": "icons/atom-material/files/meson",
+    "netlify.toml": "icons/atom-material/files/netlify",
+    "next.config.cjs": "icons/atom-material/files/nextjs",
+    "next.config.js": "icons/atom-material/files/nextjs",
+    "next.config.mjs": "icons/atom-material/files/nextjs",
+    "next.config.ts": "icons/atom-material/files/nextjs",
+    "nuxt.config.js": "icons/atom-material/files/nuxt",
+    "nuxt.config.mjs": "icons/atom-material/files/nuxt",
+    "nuxt.config.ts": "icons/atom-material/files/nuxt",
+    "nx.json": "icons/atom-material/files/nx-dark",
+    "package-lock.json": "icons/atom-material/files/npmlock",
+    "package.json": "icons/atom-material/files/npm",
+    "pipfile": "icons/atom-material/files/pipfile",
+    "pipfile.lock": "icons/atom-material/files/pipfilelock",
+    "pnpm-lock.yaml": "icons/atom-material/files/pnpm",
+    "pnpm-workspace.yaml": "icons/atom-material/files/pnpm",
+    "poetry.lock": "icons/atom-material/files/poetry",
+    "pom.xml": "icons/atom-material/files/maven",
+    "postcss.config.cjs": "icons/atom-material/files/postcssconfig",
+    "postcss.config.js": "icons/atom-material/files/postcssconfig",
+    "postcss.config.mjs": "icons/atom-material/files/postcssconfig",
+    "procfile": "icons/atom-material/files/heroku",
+    "project.json": "icons/atom-material/files/nx-dark",
+    "pyproject.toml": "icons/atom-material/files/poetry",
+    "readme": "icons/atom-material/files/readme-dark",
+    "readme.md": "icons/atom-material/files/readme-dark",
+    "readme.txt": "icons/atom-material/files/readme-dark",
+    "requirements.in": "icons/atom-material/files/pypi",
+    "requirements.txt": "icons/atom-material/files/pypi",
+    "robots.txt": "icons/atom-material/files/robots",
+    "server.js": "icons/atom-material/files/nodejs",
+    "server.ts": "icons/atom-material/files/nodejs",
+    "settings.gradle": "icons/atom-material/files/gradle",
+    "settings.gradle.kts": "icons/atom-material/files/gradlekts",
+    "stylelint.config.js": "icons/atom-material/files/stylelint",
+    "svelte.config.js": "icons/atom-material/files/svelte_config",
+    "tailwind.config.js": "icons/atom-material/files/tailwindcss",
+    "tailwind.config.ts": "icons/atom-material/files/tailwindcss",
+    "taskfile.yaml": "icons/atom-material/files/taskfile",
+    "taskfile.yml": "icons/atom-material/files/taskfile",
+    "tox.ini": "icons/atom-material/files/tox",
+    "tsconfig.json": "icons/atom-material/files/tsconfig",
+    "turbo.json": "icons/atom-material/files/turborepo",
+    "unlicense": "icons/atom-material/files/unlicense",
+    "vercel.json": "icons/atom-material/files/vercel-dark",
+    "vite.config.cjs": "icons/atom-material/files/vite",
+    "vite.config.js": "icons/atom-material/files/vite",
+    "vite.config.mjs": "icons/atom-material/files/vite",
+    "vite.config.ts": "icons/atom-material/files/vite",
+    "vitest.config.js": "icons/atom-material/files/vitest",
+    "vitest.config.ts": "icons/atom-material/files/vitest",
+    "vue.config.js": "icons/atom-material/files/vueconfig",
+    "webpack.common.js": "icons/atom-material/files/webpack",
+    "webpack.config.cjs": "icons/atom-material/files/webpack",
+    "webpack.config.js": "icons/atom-material/files/webpack",
+    "webpack.config.mjs": "icons/atom-material/files/webpack",
+    "webpack.config.ts": "icons/atom-material/files/webpack",
+    "webpack.dev.js": "icons/atom-material/files/webpack",
+    "webpack.prod.js": "icons/atom-material/files/webpack",
+    "workspace.json": "icons/atom-material/files/nx-dark",
+    "yarn.lock": "icons/atom-material/files/yarnlock"
+  },
+  "fileExtensions": {
+    "7z": "icons/atom-material/files/archive",
+    "aac": "icons/atom-material/files/audio",
+    "accdb": "icons/atom-material/files/access",
+    "adoc": "icons/atom-material/files/asciidoc",
+    "ai": "icons/atom-material/files/ai",
+    "asciidoc": "icons/atom-material/files/asciidoc",
+    "asm": "icons/atom-material/files/asm",
+    "astro": "icons/atom-material/files/astro",
+    "avi": "icons/atom-material/files/video",
+    "avif": "icons/atom-material/files/avif",
+    "bak": "icons/atom-material/files/backup",
+    "bash": "icons/atom-material/files/shell",
+    "bat": "icons/atom-material/files/windows",
+    "bmp": "icons/atom-material/files/bmp",
+    "bz2": "icons/atom-material/files/archive2",
+    "c": "icons/atom-material/files/c",
+    "c++": "icons/atom-material/files/cpp",
+    "cc": "icons/atom-material/files/cpp",
+    "cfg": "icons/atom-material/files/preferences",
+    "cjs": "icons/atom-material/files/js",
+    "clj": "icons/atom-material/files/clojure",
+    "cljc": "icons/atom-material/files/clojure",
+    "cljs": "icons/atom-material/files/clojure",
+    "cmake": "icons/atom-material/files/cmake",
+    "cmd": "icons/atom-material/files/powershell",
+    "coffee": "icons/atom-material/files/coffeescript",
+    "cpp": "icons/atom-material/files/cpp",
+    "cr": "icons/atom-material/files/crystal",
+    "cs": "icons/atom-material/files/csharp",
+    "css": "icons/atom-material/files/css",
+    "csv": "icons/atom-material/files/csv",
+    "csx": "icons/atom-material/files/csharp",
+    "cts": "icons/atom-material/files/typeScript",
+    "cxx": "icons/atom-material/files/cpp",
+    "d": "icons/atom-material/files/dlang",
+    "d.ts": "icons/atom-material/files/dts",
+    "dart": "icons/atom-material/files/dart",
+    "db": "icons/atom-material/files/db",
+    "db3": "icons/atom-material/files/db",
+    "deb": "icons/atom-material/files/debian",
+    "diff": "icons/atom-material/files/diff",
+    "dmg": "icons/atom-material/files/finder",
+    "doc": "icons/atom-material/files/word",
+    "docx": "icons/atom-material/files/word",
+    "ejs": "icons/atom-material/files/ejs",
+    "elm": "icons/atom-material/files/elm",
+    "env": "icons/atom-material/files/envs",
+    "erb": "icons/atom-material/files/erb",
+    "erl": "icons/atom-material/files/erlang",
+    "ex": "icons/atom-material/files/ex",
+    "exs": "icons/atom-material/files/ex",
+    "fig": "icons/atom-material/files/matlabext",
+    "fish": "icons/atom-material/files/shell",
+    "flac": "icons/atom-material/files/audio",
+    "flv": "icons/atom-material/files/video",
+    "fs": "icons/atom-material/files/fsharp",
+    "fsx": "icons/atom-material/files/fsharp",
+    "fxml": "icons/atom-material/files/xml",
+    "geojson": "icons/atom-material/files/geojson",
+    "gif": "icons/atom-material/files/gif",
+    "gql": "icons/atom-material/files/graphql",
+    "gradle": "icons/atom-material/files/gradle",
+    "graphql": "icons/atom-material/files/graphql",
+    "groovy": "icons/atom-material/files/groovy",
+    "gz": "icons/atom-material/files/archive2",
+    "h": "icons/atom-material/files/hh",
+    "haml": "icons/atom-material/files/haml",
+    "hbs": "icons/atom-material/files/mustache",
+    "hcl": "icons/atom-material/files/hcl",
+    "heic": "icons/atom-material/files/image2",
+    "hh": "icons/atom-material/files/hack",
+    "hpp": "icons/atom-material/files/hh",
+    "hrl": "icons/atom-material/files/erlang",
+    "hs": "icons/atom-material/files/haskell",
+    "htm": "icons/atom-material/files/html",
+    "html": "icons/atom-material/files/html",
+    "http": "icons/atom-material/files/http",
+    "hxx": "icons/atom-material/files/hh",
+    "ico": "icons/atom-material/files/icon",
+    "ini": "icons/atom-material/files/preferences",
+    "ipynb": "icons/atom-material/files/jupyter",
+    "iso": "icons/atom-material/files/iso",
+    "j2": "icons/atom-material/files/jinja",
+    "jar": "icons/atom-material/files/java",
+    "java": "icons/atom-material/files/java",
+    "jinja": "icons/atom-material/files/jinja",
+    "jl": "icons/atom-material/files/julia",
+    "jpeg": "icons/atom-material/files/jpg",
+    "jpg": "icons/atom-material/files/jpg",
+    "js": "icons/atom-material/files/js",
+    "json": "icons/atom-material/files/json",
+    "json5": "icons/atom-material/files/json5",
+    "jsonc": "icons/atom-material/files/json",
+    "jsonl": "icons/atom-material/files/jsonld",
+    "jsonld": "icons/atom-material/files/jsonld",
+    "jsx": "icons/atom-material/files/jsx",
+    "ksh": "icons/atom-material/files/shell2",
+    "kt": "icons/atom-material/files/kotlin",
+    "ktm": "icons/atom-material/files/kotlin",
+    "kts": "icons/atom-material/files/kotlinscript",
+    "less": "icons/atom-material/files/less",
+    "liquid": "icons/atom-material/files/liquid",
+    "lock": "icons/atom-material/files/lock",
+    "log": "icons/atom-material/files/log",
+    "lua": "icons/atom-material/files/lua",
+    "m": "icons/atom-material/files/objc",
+    "m4a": "icons/atom-material/files/audio",
+    "m4v": "icons/atom-material/files/video2",
+    "manifest": "icons/atom-material/files/manifestfiles",
+    "map": "icons/atom-material/files/sourcemap",
+    "markdown": "icons/atom-material/files/markdown",
+    "md": "icons/atom-material/files/markdown",
+    "mdx": "icons/atom-material/files/mdx",
+    "mjs": "icons/atom-material/files/js",
+    "mk": "icons/atom-material/files/make",
+    "mkv": "icons/atom-material/files/video",
+    "ml": "icons/atom-material/files/ocaml",
+    "mli": "icons/atom-material/files/ocaml",
+    "mm": "icons/atom-material/files/objc",
+    "mov": "icons/atom-material/files/video",
+    "mp3": "icons/atom-material/files/audio",
+    "mp4": "icons/atom-material/files/video",
+    "msi": "icons/atom-material/files/windows",
+    "mts": "icons/atom-material/files/typeScript",
+    "mustache": "icons/atom-material/files/mustache",
+    "nim": "icons/atom-material/files/nimrod",
+    "ninja": "icons/atom-material/files/shuriken",
+    "njk": "icons/atom-material/files/nunjucks",
+    "odp": "icons/atom-material/files/openoffice",
+    "ods": "icons/atom-material/files/openoffice",
+    "odt": "icons/atom-material/files/word",
+    "ogg": "icons/atom-material/files/audio2",
+    "pas": "icons/atom-material/files/pascal",
+    "patch": "icons/atom-material/files/patch",
+    "pcss": "icons/atom-material/files/postcss",
+    "pdf": "icons/atom-material/files/pdf",
+    "php": "icons/atom-material/files/php",
+    "phtml": "icons/atom-material/files/phtml",
+    "pl": "icons/atom-material/files/perl",
+    "plist": "icons/atom-material/files/plist",
+    "pm": "icons/atom-material/files/perl",
+    "png": "icons/atom-material/files/png",
+    "ppt": "icons/atom-material/files/powerpoint",
+    "pptx": "icons/atom-material/files/powerpoint",
+    "properties": "icons/atom-material/files/source",
+    "proto": "icons/atom-material/files/protobuf",
+    "ps1": "icons/atom-material/files/powershell",
+    "psd": "icons/atom-material/files/psd",
+    "pug": "icons/atom-material/files/pug",
+    "py": "icons/atom-material/files/python",
+    "pyi": "icons/atom-material/files/python",
+    "pyw": "icons/atom-material/files/python",
+    "r": "icons/atom-material/files/r",
+    "rake": "icons/atom-material/files/rake",
+    "rar": "icons/atom-material/files/archive",
+    "rb": "icons/atom-material/files/ruby",
+    "rest": "icons/atom-material/files/http",
+    "rst": "icons/atom-material/files/rst",
+    "sass": "icons/atom-material/files/sass",
+    "sc": "icons/atom-material/files/scala",
+    "scala": "icons/atom-material/files/scala",
+    "scss": "icons/atom-material/files/scss",
+    "sh": "icons/atom-material/files/shell",
+    "sketch": "icons/atom-material/files/sketch",
+    "slim": "icons/atom-material/files/slim",
+    "sol": "icons/atom-material/files/solidity",
+    "sql": "icons/atom-material/files/sql",
+    "sqlite": "icons/atom-material/files/sqlite",
+    "sqlite3": "icons/atom-material/files/sqlite",
+    "styl": "icons/atom-material/files/stylus",
+    "sv": "icons/atom-material/files/verilog",
+    "svelte": "icons/atom-material/files/svelte",
+    "svg": "icons/atom-material/files/svg",
+    "svgz": "icons/atom-material/files/svg",
+    "swift": "icons/atom-material/files/swift",
+    "tar": "icons/atom-material/files/archive",
+    "tex": "icons/atom-material/files/tex",
+    "tf": "icons/atom-material/files/terraform",
+    "tfvars": "icons/atom-material/files/terraform",
+    "tgz": "icons/atom-material/files/archive2",
+    "tiff": "icons/atom-material/files/image3",
+    "toml": "icons/atom-material/files/toml",
+    "ts": "icons/atom-material/files/typeScript",
+    "tsv": "icons/atom-material/files/csv",
+    "tsx": "icons/atom-material/files/jsx",
+    "twig": "icons/atom-material/files/twig",
+    "txt": "icons/atom-material/files/text",
+    "v": "icons/atom-material/files/v",
+    "vb": "icons/atom-material/files/vb",
+    "vhd": "icons/atom-material/files/vhdl",
+    "vhdl": "icons/atom-material/files/vhdl",
+    "vue": "icons/atom-material/files/vue",
+    "war": "icons/atom-material/files/java",
+    "wasm": "icons/atom-material/files/webassembly",
+    "wav": "icons/atom-material/files/audio2",
+    "webm": "icons/atom-material/files/video2",
+    "webp": "icons/atom-material/files/webp",
+    "wmv": "icons/atom-material/files/video2",
+    "wsdl": "icons/atom-material/files/wsdl",
+    "wxml": "icons/atom-material/files/wxml",
+    "wxss": "icons/atom-material/files/wxss",
+    "xhtml": "icons/atom-material/files/html",
+    "xls": "icons/atom-material/files/excel",
+    "xlsx": "icons/atom-material/files/excel",
+    "xml": "icons/atom-material/files/xml",
+    "xsd": "icons/atom-material/files/xsd",
+    "xsl": "icons/atom-material/files/xml2",
+    "xslt": "icons/atom-material/files/xml2",
+    "xz": "icons/atom-material/files/archive",
+    "yaml": "icons/atom-material/files/yaml",
+    "yml": "icons/atom-material/files/yaml",
+    "zig": "icons/atom-material/files/zig",
+    "zip": "icons/atom-material/files/archive",
+    "zsh": "icons/atom-material/files/shell"
+  },
+  "folderNames": {
+    ".git": "icons/atom-material/folders/git",
+    ".github": "icons/atom-material/folders/github",
+    ".idea": "icons/atom-material/folders/idea",
+    ".vscode": "icons/atom-material/folders/vscode",
+    "__tests__": "icons/atom-material/folders/tests",
+    "api": "icons/atom-material/folders/api",
+    "app": "icons/atom-material/folders/app",
+    "assets": "icons/atom-material/folders/resource",
+    "bin": "icons/atom-material/folders/core",
+    "build": "icons/atom-material/folders/dist",
+    "components": "icons/atom-material/folders/components",
+    "config": "icons/atom-material/folders/config",
+    "constants": "icons/atom-material/folders/constants",
+    "controllers": "icons/atom-material/folders/controllers",
+    "core": "icons/atom-material/folders/core",
+    "dist": "icons/atom-material/folders/dist",
+    "doc": "icons/atom-material/folders/docs",
+    "docker": "icons/atom-material/folders/docker",
+    "docs": "icons/atom-material/folders/docs",
+    "features": "icons/atom-material/folders/features",
+    "helpers": "icons/atom-material/folders/helper",
+    "hooks": "icons/atom-material/folders/hook",
+    "icons": "icons/atom-material/folders/icons",
+    "images": "icons/atom-material/folders/images",
+    "img": "icons/atom-material/folders/images",
+    "java": "icons/atom-material/folders/java",
+    "k8s": "icons/atom-material/folders/kubernetes",
+    "kubernetes": "icons/atom-material/folders/kubernetes",
+    "layouts": "icons/atom-material/folders/layouts",
+    "lib": "icons/atom-material/folders/lib",
+    "main": "icons/atom-material/folders/main",
+    "middleware": "icons/atom-material/folders/middleware",
+    "models": "icons/atom-material/folders/models",
+    "modules": "icons/atom-material/folders/packages",
+    "node_modules": "icons/atom-material/folders/node",
+    "out": "icons/atom-material/folders/dist",
+    "packages": "icons/atom-material/folders/packages",
+    "pages": "icons/atom-material/folders/views",
+    "public": "icons/atom-material/folders/web",
+    "python": "icons/atom-material/folders/python",
+    "redux": "icons/atom-material/folders/redux",
+    "resources": "icons/atom-material/folders/resource",
+    "routes": "icons/atom-material/folders/routes",
+    "scripts": "icons/atom-material/folders/scripts",
+    "services": "icons/atom-material/folders/functions",
+    "shared": "icons/atom-material/folders/shared",
+    "src": "icons/atom-material/folders/src",
+    "static": "icons/atom-material/folders/web",
+    "store": "icons/atom-material/folders/redux-stores",
+    "styles": "icons/atom-material/folders/styles",
+    "target": "icons/atom-material/folders/target",
+    "templates": "icons/atom-material/folders/views",
+    "terraform": "icons/atom-material/folders/terraform",
+    "test": "icons/atom-material/folders/tests",
+    "tests": "icons/atom-material/folders/tests",
+    "tools": "icons/atom-material/folders/tools",
+    "types": "icons/atom-material/folders/ts",
+    "utils": "icons/atom-material/folders/tools",
+    "vendor": "icons/atom-material/folders/lib",
+    "views": "icons/atom-material/folders/views"
+  },
+  "folderNamesExpanded": {
+    ".git": "icons/atom-material/foldersOpen/git",
+    ".github": "icons/atom-material/foldersOpen/github",
+    ".idea": "icons/atom-material/foldersOpen/idea",
+    ".vscode": "icons/atom-material/foldersOpen/vscode",
+    "__tests__": "icons/atom-material/foldersOpen/tests",
+    "api": "icons/atom-material/foldersOpen/api",
+    "app": "icons/atom-material/foldersOpen/app",
+    "assets": "icons/atom-material/foldersOpen/resource",
+    "bin": "icons/atom-material/foldersOpen/core",
+    "build": "icons/atom-material/foldersOpen/dist",
+    "components": "icons/atom-material/foldersOpen/components",
+    "config": "icons/atom-material/foldersOpen/config",
+    "constants": "icons/atom-material/foldersOpen/constants",
+    "controllers": "icons/atom-material/foldersOpen/controllers",
+    "core": "icons/atom-material/foldersOpen/core",
+    "dist": "icons/atom-material/foldersOpen/dist",
+    "doc": "icons/atom-material/foldersOpen/docs",
+    "docker": "icons/atom-material/foldersOpen/docker",
+    "docs": "icons/atom-material/foldersOpen/docs",
+    "features": "icons/atom-material/foldersOpen/features",
+    "helpers": "icons/atom-material/foldersOpen/helper",
+    "hooks": "icons/atom-material/foldersOpen/hook",
+    "icons": "icons/atom-material/foldersOpen/icons",
+    "images": "icons/atom-material/foldersOpen/images",
+    "img": "icons/atom-material/foldersOpen/images",
+    "java": "icons/atom-material/foldersOpen/java",
+    "k8s": "icons/atom-material/foldersOpen/kubernetes",
+    "kubernetes": "icons/atom-material/foldersOpen/kubernetes",
+    "layouts": "icons/atom-material/foldersOpen/layouts",
+    "lib": "icons/atom-material/foldersOpen/lib",
+    "main": "icons/atom-material/foldersOpen/main",
+    "middleware": "icons/atom-material/foldersOpen/middleware",
+    "models": "icons/atom-material/foldersOpen/models",
+    "modules": "icons/atom-material/foldersOpen/packages",
+    "node_modules": "icons/atom-material/foldersOpen/node",
+    "out": "icons/atom-material/foldersOpen/dist",
+    "packages": "icons/atom-material/foldersOpen/packages",
+    "pages": "icons/atom-material/foldersOpen/views",
+    "public": "icons/atom-material/foldersOpen/web",
+    "python": "icons/atom-material/foldersOpen/python",
+    "redux": "icons/atom-material/foldersOpen/redux",
+    "resources": "icons/atom-material/foldersOpen/resource",
+    "routes": "icons/atom-material/foldersOpen/routes",
+    "scripts": "icons/atom-material/foldersOpen/scripts",
+    "services": "icons/atom-material/foldersOpen/functions",
+    "shared": "icons/atom-material/foldersOpen/shared",
+    "src": "icons/atom-material/foldersOpen/src",
+    "static": "icons/atom-material/foldersOpen/web",
+    "store": "icons/atom-material/foldersOpen/redux-stores",
+    "styles": "icons/atom-material/foldersOpen/styles",
+    "target": "icons/atom-material/foldersOpen/target",
+    "templates": "icons/atom-material/foldersOpen/views",
+    "terraform": "icons/atom-material/foldersOpen/terraform",
+    "test": "icons/atom-material/foldersOpen/tests",
+    "tests": "icons/atom-material/foldersOpen/tests",
+    "tools": "icons/atom-material/foldersOpen/tools",
+    "types": "icons/atom-material/foldersOpen/ts",
+    "utils": "icons/atom-material/foldersOpen/tools",
+    "vendor": "icons/atom-material/foldersOpen/lib",
+    "views": "icons/atom-material/foldersOpen/views"
+  },
+  "light": {
+    "fileNames": {
+      "justfile": "icons/atom-material/files/justfile",
+      "nx.json": "icons/atom-material/files/nx",
+      "project.json": "icons/atom-material/files/nx",
+      "readme": "icons/atom-material/files/readme",
+      "readme.md": "icons/atom-material/files/readme",
+      "readme.txt": "icons/atom-material/files/readme",
+      "vercel.json": "icons/atom-material/files/vercel",
+      "workspace.json": "icons/atom-material/files/nx"
+    }
+  }
+}
